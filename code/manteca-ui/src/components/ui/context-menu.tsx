@@ -1,8 +1,8 @@
 import * as React from "react"
 import { ContextMenu as Menu } from "radix-ui"
-import { IconCheck } from "@tabler/icons-react"
+import { IconCheck, IconChevronRight } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
-import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes } from "./menu-variants"
+import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes, menuSubOffset, menuSubTrigger } from "./menu-variants"
 
 export const ContextMenu = Menu.Root
 /** Área que abre el menú. Dale `tabIndex={0}` para abrirlo con Shift + F10. */
@@ -39,6 +39,23 @@ export function ContextMenuRadioItem({ className, size = "sm", children, ...prop
       {children}
       <Menu.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Menu.ItemIndicator>
     </Menu.RadioItem>
+  )
+}
+/** Submenú: `ContextMenuSubTrigger` y `ContextMenuSubContent`. Un solo nivel. */
+export const ContextMenuSub = Menu.Sub
+export function ContextMenuSubTrigger({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.SubTrigger> & { size?: keyof typeof menuSizes }) {
+  return (
+    <Menu.SubTrigger className={cn(menuSubTrigger, menuSizes[size], className)} {...props}>
+      {children}
+      <IconChevronRight aria-hidden className="ml-auto" />
+    </Menu.SubTrigger>
+  )
+}
+export function ContextMenuSubContent({ className, ...props }: React.ComponentProps<typeof Menu.SubContent>) {
+  return (
+    <Menu.Portal>
+      <Menu.SubContent {...menuSubOffset()} collisionPadding={8} className={cn(menuPanel, "max-h-(--radix-context-menu-content-available-height)", className)} {...props} />
+    </Menu.Portal>
   )
 }
 export function ContextMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {

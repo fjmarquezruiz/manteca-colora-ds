@@ -1,6 +1,6 @@
 # Manteca Colora UI
 
-React + Tailwind v4 + Radix (patrón shadcn). Los 74 componentes del inventario (ver `../../inventario/componentes.md`).
+React + Tailwind v4 + Radix (patrón shadcn). Los 78 componentes del inventario (ver `../../inventario/componentes.md`).
 
 ```bash
 npm install

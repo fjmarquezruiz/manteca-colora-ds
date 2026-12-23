@@ -22,6 +22,12 @@ Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener o
 - Código: `ContextMenuCheckboxItem` (`checked`, `onCheckedChange`) y `ContextMenuRadioItem` dentro de `ContextMenuRadioGroup` (`value`, `onValueChange`, `aria-label`).
 - Al elegir se cierra el menú; para evitarlo, `onSelect={(e) => e.preventDefault()}`.
 
+## Submenús
+
+- Figma: `showSubmenu` en Menu Item; con el submenú abierto, el ítem va en `hover`.
+- Código: `ContextMenuSub`, `ContextMenuSubTrigger` y `ContextMenuSubContent`. Un solo nivel.
+- Flecha derecha abre y flecha izquierda cierra. Por debajo de 480 px se superpone, debajo del ítem que lo abre.
+
 ## Redimensionado (Figma)
 
 Opciones y separador llenan el ancho del menú.

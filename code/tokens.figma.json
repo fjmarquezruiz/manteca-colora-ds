@@ -159,5 +159,5 @@
     "--badge": "--layer-04",
     "--accent-foreground": "--foreground"
   },
-  "withoutCode": ["icon/default/icon-02", "text/default/text-02", "text/form/text-02", "text/form/text-03", "shadow/color-05", "shadow/color-08", "shadow/color-10", "shadow/color-15", "shadow/color-20", "shadow/color-25"]
+  "withoutCode": ["icon/default/icon-02", "text/default/text-02", "shadow/color-05", "shadow/color-08", "shadow/color-10", "shadow/color-15", "shadow/color-20", "shadow/color-25"]
 }

@@ -1,0 +1,26 @@
+# Toolbar
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2170-1265) · [Código](../../code/manteca-ui/src/components/ui/toolbar.tsx) · shadcn no lo tiene (Radix Toolbar)
+
+Acciones agrupadas sobre un mismo contenido, como un editor. Para dos o tres botones, [Button Group](button-group.md); para los menús de una aplicación, [Menubar](menubar.md).
+
+## Variantes (4)
+
+| Propiedad | Valores |
+| --- | --- |
+| orientation | horizontal, vertical |
+| size | sm (32 px por acción), md (40 px) |
+
+- Figma: IconButton, Toggle, Button y Separator anidados; se ocultan los que no se usen.
+- Código: `Toolbar`, `ToolbarButton`, `ToolbarIconButton`, `ToolbarToggleGroup`, `ToolbarToggleItem`, `ToolbarSeparator`.
+
+## Comportamiento y accesibilidad
+
+- Una sola parada de Tab; dentro, flechas, Inicio y Fin. Se salta lo desactivado.
+- `aria-label` en la barra, en cada grupo y en cada acción solo con icono, que además lo muestra en un Tooltip.
+- `ToolbarButton` sirve de disparador de Dropdown Menu con `asChild`.
+- Si no cabe, salta de línea. Como mucho una acción `primary`, al final.
+
+## Tokens
+
+`background`, `border` y los de Button, Toggle y Separator. Radio `lg` en la barra y `md` en las acciones. Sin tokens nuevos.

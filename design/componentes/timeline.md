@@ -1,0 +1,24 @@
+# Timeline
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2169-1906) · [Código](../../code/manteca-ui/src/components/ui/timeline.tsx) · shadcn no lo tiene
+
+Historial de actividad, del suceso más reciente al más antiguo. Para los pasos de un proceso, [Stepper](stepper.md); para los de un agente, [Trace](trace.md).
+
+## Variantes (4)
+
+| Propiedad | Valores |
+| --- | --- |
+| marker | dot, icon |
+| size | sm, md |
+
+- Figma, Timeline Item (20): además `type` default, info, success, warning, danger; `title`, `time`, `description`, `showTime`, `showDescription`, `showConnector`. El icono se cambia dentro de la marca.
+- Código: `Timeline` (`size`) y `TimelineItem` (`title`, `time`, `dateTime`, `icon`, `variant`, detalle en `children`). Con `icon`, la marca es un círculo; sin él, un punto. El último no lleva línea.
+
+## Accesibilidad
+
+- Lista ordenada con `aria-label`; la fecha es un elemento `time`.
+- La marca es decorativa: el título dice qué ha pasado, sin depender del color.
+
+## Tokens
+
+Punto: `input`, `info-border`, `success-border`, `warning-border`, `field-border-error`. Círculo: `muted`, `info`, `success`, `warning`, `destructive` y su texto. Línea: `border`. Sin tokens nuevos.
