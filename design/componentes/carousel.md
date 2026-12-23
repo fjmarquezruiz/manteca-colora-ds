@@ -2,16 +2,23 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2096-40) · [Código](../../code/manteca-ui/src/components/ui/carousel.tsx) · shadcn/Embla
 
-Una diapositiva por vista, con flechas, deslizamiento y posición. Sin avance automático. No metas contenido crítico.
+Una diapositiva por vista, con deslizamiento, posición (contador o bullets) y flechas opcionales. Sin avance automático. No metas contenido crítico.
 
 ## Variantes
 
-position: first, middle, last (3).
+- indicator: counter (por defecto), bullets.
+- position: first, middle, last.
+- arrows: true (por defecto), false. Booleano.
+
+`indicator="bullets"` sustituye «1 de 3» por un punto por diapositiva. Úsalo con 7 o menos; con más, `counter`.
+
+`arrows={false}` quita las flechas. Úsalo solo con bullets (móvil o carruseles decorativos): se navega con los puntos, deslizando o con el teclado.
 
 ## Accesibilidad
 
 - `aria-roledescription` carrusel y diapositiva; necesita `aria-label`.
-- Flechas izquierda y derecha; posición anunciada.
+- Teclas de flecha izquierda y derecha; posición anunciada.
+- Cada bullet es un botón de 24 px («Ir a la diapositiva n»); el actual lleva `aria-current` y es más ancho, no solo de otro color.
 - Diapositivas ocultas `inert`; botones `aria-disabled` para no perder el foco.
 - Sin animación con movimiento reducido.
 
@@ -21,8 +28,8 @@ La diapositiva llena ancho y alto.
 
 ## Composición
 
-Las flechas son IconButton ghost sm.
+Las flechas son IconButton ghost sm. Los puntos son `Carousel Bullet` (state: default, hover, active, focus).
 
 ## Tokens
 
-`layer-02`, `border`, `rounded-lg`. Sin tokens nuevos.
+`layer-02`, `border`, `rounded-lg`. Bullets: `bg-input` (`border/form/default`), `bg-field-border-hover`, `bg-primary`, `ring`, `rounded-full`, `size-6`, `h-2`, `w-2`/`w-4`. Sin tokens nuevos.
