@@ -72,7 +72,7 @@ export function NumberInput({
   const button = (label: string, Icon: typeof IconPlus, delta: number, atLimit: boolean) => (
     <Button
       variant="ghost"
-      size={`icon-${size}`}
+      size={`icon-field-${size}`}
       tabIndex={-1}
       aria-label={label}
       disabled={disabled || atLimit}
@@ -83,7 +83,7 @@ export function NumberInput({
   )
 
   return (
-    <InputGroup size={size} className={cn("w-40 gap-1 px-0 has-[>[data-slot=button]:last-child]:pr-0", className)}>
+    <InputGroup size={size} className={cn("w-40 gap-1", className)}>
       {button(decrementLabel, IconMinus, -step, current <= min)}
       <InputGroupInput
         role="spinbutton"

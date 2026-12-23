@@ -20,7 +20,7 @@ Código: `value`, `onValueChange`, `onSearch`, `clearLabel`.
 
 ## Composición
 
-Excepción: limpiar mide 24 px y no usa IconButton, que empieza en 32 (no cabe en el campo sm).
+Limpiar es un IconButton ghost `field-*`, a 2 px del borde.
 
 ## Tokens
 

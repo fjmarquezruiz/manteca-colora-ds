@@ -31,6 +31,10 @@ export const buttonVariants = cva(
         "icon-sm": "size-8 [&_svg]:size-4",
         "icon-md": "size-10 [&_svg]:size-5",
         "icon-lg": "size-12 [&_svg]:size-6",
+        // Dentro de un campo: su alto menos 1 px de borde y 2 px de margen por lado.
+        "icon-field-sm": "size-6.5 rounded-md [&_svg]:size-4",
+        "icon-field-md": "size-8.5 rounded-md [&_svg]:size-5",
+        "icon-field-lg": "size-10.5 rounded-md [&_svg]:size-6",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

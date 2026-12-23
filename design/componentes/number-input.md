@@ -19,7 +19,7 @@ Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale
 
 ## Composición
 
-Restar y sumar son IconButton ghost (sm, md, lg), con icono de 16, 20 y 24 px.
+Restar y sumar son IconButton ghost `field-*`: 26, 34 y 42 px, a 2 px del borde, con icono de 16, 20 y 24 px.
 
 ## Tokens
 
