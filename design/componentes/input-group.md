@@ -34,6 +34,10 @@ Piezas: `InputGroup`, `InputGroupInput`, `InputGroupText`. Enlazar prefijo y suf
 
 `status="error"` pone `aria-invalid` en `InputGroupInput`. Enlaza el mensaje con `aria-describedby`.
 
+## Botones dentro del campo
+
+Llenan el alto con 2 px hasta el borde (26, 34 y 42 px) y radio `border/radius/md`. En código lo aplica `InputGroup` a cualquier `Button` hijo directo.
+
 ## Tokens
 
 `background/form/*`, `border/form/*`, radio `lg`.

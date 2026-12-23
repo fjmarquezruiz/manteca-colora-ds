@@ -1,6 +1,7 @@
 import * as React from "react"
 import { IconClock } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
+import { Button } from "./button"
 import { InputGroup, InputGroupInput } from "./input-group"
 
 /**
@@ -24,7 +25,7 @@ export function TimePicker({
   const empty = !(value ?? inner)
   const invalid = props["aria-invalid"] === true || props["aria-invalid"] === "true"
   return (
-    <InputGroup size={size} status={invalid ? "error" : status} className={cn("pr-1", className)}>
+    <InputGroup size={size} status={invalid ? "error" : status} className={className}>
       <InputGroupInput
         ref={ref}
         type="time"
@@ -42,8 +43,9 @@ export function TimePicker({
         )}
         {...props}
       />
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size={`icon-field-${size ?? "md"}`}
         aria-label={buttonLabel}
         disabled={disabled || readOnly}
         onClick={() => {
@@ -53,10 +55,9 @@ export function TimePicker({
             ref.current?.focus()
           }
         }}
-        className="flex size-6 shrink-0 items-center justify-center rounded-md text-field-foreground-secondary outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:text-field-foreground-disabled"
       >
-        <IconClock aria-hidden className="size-4" />
-      </button>
+        <IconClock aria-hidden />
+      </Button>
     </InputGroup>
   )
 }

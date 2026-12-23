@@ -1,7 +1,12 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-const sizes = { sm: "h-8 text-sm", md: "h-10 text-base", lg: "h-12 text-lg" }
+// Los botones hijos dejan 2 px hasta el borde y usan radio `md`, concéntrico con el `lg` del campo.
+const sizes = {
+  sm: "h-8 text-sm [&>[data-slot=button]]:h-6.5",
+  md: "h-10 text-base [&>[data-slot=button]]:h-8.5",
+  lg: "h-12 text-lg [&>[data-slot=button]]:h-10.5",
+}
 
 const statuses = {
   default: "",
@@ -24,7 +29,7 @@ export function InputGroup({
       <div
         data-slot="input-group"
         className={cn(
-          "flex w-full items-center gap-2 rounded-lg border border-input bg-field px-3 text-field-foreground transition-colors hover:border-field-border-hover hover:bg-field-hover has-[input:focus-visible]:border-field-border-focus has-[input:focus-visible]:ring-1 has-[input:focus-visible]:ring-field-border-focus has-[input:focus-visible]:ring-inset has-[input[aria-invalid=true]]:border-field-border-error has-[input[readonly]]:bg-field-readonly has-[input:disabled]:border-field-border-disabled has-[input:disabled]:bg-field-disabled has-[input:disabled]:text-field-foreground-disabled has-[>[data-slot=button]:last-child]:pr-1 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary",
+          "flex w-full items-center gap-2 rounded-lg border border-input bg-field px-3 text-field-foreground transition-colors hover:border-field-border-hover hover:bg-field-hover has-[input:focus-visible]:border-field-border-focus has-[input:focus-visible]:ring-1 has-[input:focus-visible]:ring-field-border-focus has-[input:focus-visible]:ring-inset has-[input[aria-invalid=true]]:border-field-border-error has-[input[readonly]]:bg-field-readonly has-[input:disabled]:border-field-border-disabled has-[input:disabled]:bg-field-disabled has-[input:disabled]:text-field-foreground-disabled has-[>[data-slot=button]:first-child]:pl-0.5 has-[>[data-slot=button]:last-child]:pr-0.5 [&>[data-slot=button]]:rounded-md [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary",
           sizes[size],
           statuses[status],
           className

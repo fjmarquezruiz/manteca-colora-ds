@@ -22,7 +22,7 @@ Textos: `placeholder`, `value`. En código hay además `readOnly`.
 
 ## Composición
 
-Excepción: el botón de reloj mide 24 px y no usa IconButton, que empieza en 32 (no cabe en el campo sm).
+El botón de reloj es un IconButton ghost `field-*`, a 2 px del borde.
 
 ## Tokens
 

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { IconSearch, IconX } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
 
@@ -43,7 +44,7 @@ export function SearchField({
         onSearch?.(current)
       }}
     >
-      <InputGroup size={size} className={cn(current && !disabled && "pr-1")}>
+      <InputGroup size={size}>
         <IconSearch aria-hidden />
         <InputGroupInput
           ref={ref}
@@ -63,17 +64,17 @@ export function SearchField({
           {...props}
         />
         {current && !disabled && (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size={`icon-field-${size ?? "md"}`}
             aria-label={clearLabel}
             onClick={() => {
               set("")
               ref.current?.focus()
             }}
-            className="flex size-6 shrink-0 items-center justify-center rounded-md text-field-foreground-secondary outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
-            <IconX aria-hidden className="size-4" />
-          </button>
+            <IconX aria-hidden />
+          </Button>
         )}
       </InputGroup>
     </form>

@@ -10,6 +10,7 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 - Tipografía: solo regular y bold.
 - Iconos: [Tabler Icons](https://tabler.io/icons).
 - Componentes con variantes de tipo, tamaño y estado, en grid dentro del set. Button e IconButton son la referencia.
+- Un botón dentro de un campo deja 2 px hasta el borde y usa radio `md` (ver [icon-button.md](design/componentes/icon-button.md#dentro-de-un-campo)).
 - Si una pieza ya existe como componente (IconButton, Separator, Spinner…), se usa una instancia; no se redibuja.
 - Cada componente nuevo o rehecho lleva documentación en Figma, en español.
 - Antes de borrar estilos, variables, componentes o páginas: comprobar usos y pedir confirmación.
@@ -128,7 +129,7 @@ Revisados en Chrome (22-12-2026): teclado, foco, axe (claro y oscuro), árbol de
 - Los campos `size="sm"` usan 14 px: iOS hace zoom al enfocarlos. En móvil usa `md`.
 
 - Select no tiene animación de salida (limitación de Radix).
-- IconButton no tiene tamaño de 24 px: limpiar (Search Field), el reloj (Time Picker), quitar (Tag) y «más niveles» (Breadcrumb) siguen hechos a mano.
+- Quitar (Tag) y «más niveles» (Breadcrumb) miden 24 px y siguen hechos a mano: IconButton no tiene ese tamaño.
 - No existe `border/danger/default` (Alert usa `border/form/error`).
 - `icon/*` no tiene variables CSS.
 - Input, Textarea y Select son solo el control (Figma y código): etiqueta, mensaje y contador con Field; iconos y acciones con Input Group.
