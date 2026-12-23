@@ -1,0 +1,22 @@
+# Number Input
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2072-245) · [Código](../../code/manteca-ui/src/components/ui/number-input.tsx) · sin equivalente en shadcn
+
+Cantidad con botones de restar y sumar.
+
+## Variantes (15)
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm, md, lg |
+| state | default, hover, focus, error, disabled |
+
+Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale` (es-ES).
+
+## Accesibilidad
+
+`spinbutton`: flechas, Re/Av Pág (×10), Inicio y Fin. Botones fuera del Tab; se desactivan en el límite.
+
+## Tokens
+
+form/*, `border/radius/lg`, `icon/xs`. Añadido el icono `plus` (Tabler), que no existía.

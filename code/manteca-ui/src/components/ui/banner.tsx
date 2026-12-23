@@ -1,0 +1,74 @@
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { IconAlertTriangle, IconCircleCheck, IconCircleX, IconInfoCircle, IconX } from "@tabler/icons-react"
+import { cn } from "@/lib/utils"
+
+export const bannerVariants = cva("flex w-full items-center gap-3 pr-2 pl-4", {
+  variants: {
+    variant: {
+      default: "bg-muted text-foreground [&_[data-slot=banner-dismiss]]:hover:bg-accent-pressed",
+      info: "bg-info text-info-foreground [&_[data-slot=banner-dismiss]]:hover:bg-info-hover",
+      success: "bg-success text-success-foreground [&_[data-slot=banner-dismiss]]:hover:bg-success-hover",
+      warning: "bg-warning text-warning-foreground [&_[data-slot=banner-dismiss]]:hover:bg-warning-hover",
+      danger: "bg-destructive text-destructive-foreground [&_[data-slot=banner-dismiss]]:hover:bg-destructive-hover",
+    },
+    size: { sm: "min-h-10 py-1 text-sm", md: "min-h-12 py-2 text-base" },
+  },
+  defaultVariants: { variant: "default", size: "md" },
+})
+
+const icons = { default: IconInfoCircle, info: IconInfoCircle, success: IconCircleCheck, warning: IconAlertTriangle, danger: IconCircleX }
+
+/** Enlace de la acción del banner: hereda el color del texto. */
+export const bannerActionClass =
+  "inline-flex min-h-6 items-center rounded-sm font-bold underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-current"
+
+/**
+ * Aviso global a todo el ancho. Con `onDismiss` muestra el botón de cerrar.
+ * `danger` se anuncia como alerta.
+ */
+export function Banner({
+  className,
+  variant = "default",
+  size = "md",
+  action,
+  onDismiss,
+  dismissLabel = "Cerrar aviso",
+  showIcon = true,
+  children,
+  ...props
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof bannerVariants> & {
+    action?: React.ReactNode
+    onDismiss?: () => void
+    dismissLabel?: string
+    showIcon?: boolean
+  }) {
+  const Icon = icons[variant ?? "default"]
+  return (
+    <div
+      role={variant === "danger" ? "alert" : "region"}
+      aria-label="Aviso"
+      data-slot="banner"
+      className={cn(bannerVariants({ variant, size }), className)}
+      {...props}
+    >
+      {showIcon && <Icon aria-hidden className={cn("shrink-0", size === "sm" ? "size-4" : "size-5")} />}
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+        <p className="min-w-0 flex-1 basis-48">{children}</p>
+        {action}
+      </div>
+      {onDismiss && (
+        <button
+          type="button"
+          data-slot="banner-dismiss"
+          aria-label={dismissLabel}
+          onClick={onDismiss}
+          className="flex size-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-inset"
+        >
+          <IconX aria-hidden className="size-4" />
+        </button>
+      )}
+    </div>
+  )
+}

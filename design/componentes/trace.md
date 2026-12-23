@@ -1,0 +1,21 @@
+# Trace
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2110-87) · [Código](../../code/manteca-ui/src/components/ui/trace.tsx) · shadcn (implementación propia)
+
+Pasos de un agente: estado, dato breve y detalle desplegable.
+
+## Variantes (8)
+
+Trace Step: status: done, running, error, pending × expanded: false, true.
+
+## Accesibilidad
+
+Lista ordenada; estado leído en texto; filas con detalle son botones.
+
+## Redimensionado (Figma)
+
+La descripción ocupa el espacio libre y se trunca.
+
+## Tokens
+
+`foreground`, `foreground-subtle`, `field-helper-error`, `border`. Sin tokens nuevos.

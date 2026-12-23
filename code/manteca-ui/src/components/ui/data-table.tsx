@@ -1,0 +1,146 @@
+import * as React from "react"
+import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useReactTable, type ColumnDef } from "@tanstack/react-table"
+import { IconArrowsSort, IconChevronDown, IconChevronUp } from "@tabler/icons-react"
+import { Checkbox } from "./checkbox"
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "./empty"
+import { Pagination } from "./pagination"
+import { SearchField } from "./search-field"
+import { Skeleton } from "./skeleton"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./table"
+import { cn } from "@/lib/utils"
+
+export type { ColumnDef }
+
+/** `meta.align: "right"` alinea números; `meta.name` nombra la columna si la cabecera no es texto. */
+declare module "@tanstack/react-table" {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface ColumnMeta<TData, TValue> {
+    align?: "right"
+  }
+}
+
+/**
+ * Tabla con filtro, orden, selección y paginación (TanStack Table).
+ * `rowLabel` nombra la casilla de cada fila.
+ */
+export function DataTable<T>({
+  columns,
+  data,
+  label,
+  rowLabel,
+  filterLabel = "Filtrar",
+  pageSize = 10,
+  loading = false,
+  onSelectionChange,
+}: {
+  columns: ColumnDef<T, unknown>[]
+  data: T[]
+  label: string
+  rowLabel: (row: T) => string
+  filterLabel?: string
+  pageSize?: number
+  loading?: boolean
+  onSelectionChange?: (rows: T[]) => void
+}) {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    initialState: { pagination: { pageIndex: 0, pageSize } },
+  })
+  const { rowSelection, pagination, globalFilter } = table.getState()
+  const total = table.getFilteredRowModel().rows.length
+  const selected = table.getSelectedRowModel().rows.length
+  const rows = table.getRowModel().rows
+  const span = columns.length + 1
+
+  React.useEffect(() => {
+    onSelectionChange?.(table.getSelectedRowModel().rows.map((r) => r.original))
+  }, [rowSelection]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <div data-slot="data-table" className="flex w-full flex-col gap-3">
+      <SearchField size="sm" className="max-w-56" aria-label={filterLabel} placeholder={`${filterLabel}…`} value={globalFilter ?? ""} onValueChange={(v) => table.setGlobalFilter(v)} />
+      <Table label={label} aria-busy={loading || undefined}>
+        <TableHeader>
+          {table.getHeaderGroups().map((group) => (
+            <TableRow key={group.id}>
+              <TableHead className="w-12">
+                <Checkbox
+                  size="sm"
+                  className="align-middle"
+                  aria-label="Seleccionar toda la página"
+                  disabled={loading || rows.length === 0}
+                  checked={table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? "indeterminate" : false}
+                  onCheckedChange={(v) => table.toggleAllPageRowsSelected(v === true)}
+                />
+              </TableHead>
+              {group.headers.map((header) => {
+                const sort = header.column.getIsSorted()
+                const right = header.column.columnDef.meta?.align === "right"
+                const Icon = sort === "asc" ? IconChevronUp : sort === "desc" ? IconChevronDown : IconArrowsSort
+                const content = flexRender(header.column.columnDef.header, header.getContext())
+                return (
+                  <TableHead key={header.id} aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : undefined} className={cn(right && "text-right")}>
+                    {header.column.getCanSort() ? (
+                      <button type="button" onClick={header.column.getToggleSortingHandler()} className="inline-flex min-h-6 items-center gap-1 rounded-sm font-bold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+                        {content}
+                        <Icon aria-hidden className="size-4" />
+                      </button>
+                    ) : (
+                      content
+                    )}
+                  </TableHead>
+                )
+              })}
+            </TableRow>
+          ))}
+        </TableHeader>
+        <TableBody>
+          {loading ? (
+            Array.from({ length: 3 }, (_, i) => (
+              <TableRow key={i}>
+                <TableCell colSpan={span}><Skeleton variant="text" /></TableCell>
+              </TableRow>
+            ))
+          ) : rows.length === 0 ? (
+            <tr>
+              <td colSpan={span}>
+                <Empty size="sm">
+                  <EmptyHeader>
+                    <EmptyTitle as="h3">Sin resultados</EmptyTitle>
+                    <EmptyDescription>Prueba con otro filtro.</EmptyDescription>
+                  </EmptyHeader>
+                </Empty>
+              </td>
+            </tr>
+          ) : (
+            rows.map((row) => (
+              <TableRow key={row.id} data-state={row.getIsSelected() ? "selected" : undefined}>
+                <TableCell className="w-12">
+                  <Checkbox size="sm" className="align-middle" aria-label={`Seleccionar ${rowLabel(row.original)}`} checked={row.getIsSelected()} onCheckedChange={(v) => row.toggleSelected(v === true)} />
+                </TableCell>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell key={cell.id} className={cn(cell.column.columnDef.meta?.align === "right" && "text-right")}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p role="status" className="text-sm text-foreground-subtle">
+          {selected ? `${selected} de ${total} seleccionadas` : `${total} resultados`}
+        </p>
+        {!loading && table.getPageCount() > 1 && (
+          <Pagination size="sm" layout="compact" page={pagination.pageIndex + 1} pageCount={table.getPageCount()} onPageChange={(n) => table.setPageIndex(n - 1)} />
+        )}
+      </div>
+    </div>
+  )
+}

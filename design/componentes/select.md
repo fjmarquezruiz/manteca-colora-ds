@@ -1,0 +1,20 @@
+# Select
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2051-781) · [Código](../../code/manteca-ui/src/components/ui/select.tsx) · shadcn: Select
+
+Elegir una opción de una lista. Es solo el control: etiqueta y mensaje con [Field](field.md).
+
+## Variantes (21 (+2 de SelectContent))
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm 32, md 40, lg 48 px |
+| state | default, hover, focus, filled, open, disabled, error |
+
+## Comportamiento y accesibilidad
+
+Piezas: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`. Figma: `placeholder`, `value`.
+
+## Tokens
+
+`background/form/*`, `border/form/*`, `shadow/md`.

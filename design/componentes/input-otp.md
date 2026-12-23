@@ -1,0 +1,24 @@
+# Input OTP
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2093-164) · [Código](../../code/manteca-ui/src/components/ui/input-otp.tsx) · [shadcn](https://ui.shadcn.com/docs/components/input-otp)
+
+Código de verificación de longitud fija, sobre `input-otp`. Partes: Group, Slot, Separator.
+
+## Variantes (10)
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm (32 px), md (40 px) |
+| state | default, focus, filled, error, disabled |
+
+Input OTP Slot: size × default, filled, focus, error, disabled.
+
+## Accesibilidad
+
+- Es un único input: el lector no anuncia seis campos.
+- Permite pegar y autorrellenar (`one-time-code`).
+- El error necesita mensaje visible, `aria-invalid` y `aria-describedby`.
+
+## Tokens
+
+Los de campo (`field-*`), `input`. Sin tokens nuevos.

@@ -1,0 +1,88 @@
+import * as React from "react"
+import { IconCalendar } from "@tabler/icons-react"
+import { format } from "date-fns"
+import { es } from "date-fns/locale"
+import type { DateRange, Matcher } from "react-day-picker"
+import { cn } from "@/lib/utils"
+import { Calendar } from "./calendar"
+import { fieldVariants, type FieldOptions } from "./field-variants"
+import { Popover, PopoverContent, PopoverTrigger } from "./popover"
+
+type Common = FieldOptions &
+  Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "onChange" | "type"> & {
+    placeholder?: string
+    /** Días que no se pueden elegir (matcher de react-day-picker). */
+    disabledDays?: Matcher | Matcher[]
+  }
+
+type DatePickerProps = Common &
+  (
+    | { mode?: "single"; value?: Date; defaultValue?: Date; onValueChange?: (value: Date | undefined) => void }
+    | { mode: "range"; value?: DateRange; defaultValue?: DateRange; onValueChange?: (value: DateRange | undefined) => void }
+  )
+
+const short = (d: Date) => format(d, "d MMM yyyy", { locale: es })
+
+function label(value: Date | DateRange | undefined) {
+  if (!value) return undefined
+  if (value instanceof Date) return short(value)
+  if (!value.from) return undefined
+  return value.to ? `${short(value.from)} – ${short(value.to)}` : `${short(value.from)} – …`
+}
+
+/**
+ * Campo de fecha que abre un Calendar. `mode="range"` elige un intervalo.
+ * Necesita nombre: `aria-label` o una etiqueta asociada por `id`.
+ */
+export function DatePicker({ mode = "single", value, defaultValue, onValueChange, placeholder = "Elige una fecha", disabledDays, size = "md", status, className, ...props }: DatePickerProps) {
+  const [open, setOpen] = React.useState(false)
+  const [inner, setInner] = React.useState<Date | DateRange | undefined>(defaultValue)
+  const current = value !== undefined ? value : inner
+  const textId = React.useId()
+  const text = label(current)
+  const change = (next: Date | DateRange | undefined) => {
+    setInner(next)
+    ;(onValueChange as ((v: typeof next) => void) | undefined)?.(next)
+  }
+  const month = current instanceof Date ? current : current?.from
+  const calendar = { className: "border-0", autoFocus: true, defaultMonth: month, disabled: disabledDays }
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          data-slot="date-picker"
+          {...props}
+          // Con aria-label, el valor va en el nombre; con <label>, en la descripción.
+          aria-label={props["aria-label"] && `${props["aria-label"]}: ${text ?? placeholder}`}
+          aria-describedby={[props["aria-describedby"], !props["aria-label"] && textId].filter(Boolean).join(" ") || undefined}
+          className={cn(
+            fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }),
+            "flex items-center justify-between gap-2 text-left read-only:bg-field read-only:hover:bg-field-hover data-[state=open]:border-field-border-focus [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary disabled:[&>svg]:text-field-foreground-disabled",
+            { sm: "h-8", md: "h-10", lg: "h-12" }[size ?? "md"],
+            className
+          )}
+        >
+          <span id={textId} className={cn("truncate", !text && "text-field-placeholder", !text && props.disabled && "text-field-foreground-disabled")}>
+            {text ?? placeholder}
+          </span>
+          <IconCalendar aria-hidden />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent aria-label="Calendario" align="start" className="w-auto p-0" onOpenAutoFocus={(e) => e.preventDefault()}>
+        {mode === "range" ? (
+          <Calendar {...calendar} mode="range" min={1} selected={current as DateRange | undefined} onSelect={(range: DateRange | undefined) => {
+            change(range)
+            if (range?.from && range.to) setOpen(false)
+          }} />
+        ) : (
+          <Calendar {...calendar} mode="single" selected={current as Date | undefined} onSelect={(date: Date | undefined) => {
+            change(date)
+            setOpen(false)
+          }} />
+        )}
+      </PopoverContent>
+    </Popover>
+  )
+}

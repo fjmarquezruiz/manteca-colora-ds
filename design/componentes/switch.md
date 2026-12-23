@@ -1,0 +1,23 @@
+# Switch
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2049-2002) · [Código](../../code/manteca-ui/src/components/ui/switch.tsx) · shadcn: Switch
+
+Ajuste con efecto inmediato.
+
+## Variantes (16)
+
+| Propiedad | Valores |
+| --- | --- |
+| checked | false, true |
+| size | sm 28×16, md 36×20 |
+| state | default, hover, focus, disabled |
+
+## Comportamiento y accesibilidad
+
+`role="switch"`; la etiqueta no cambia al activarlo.
+
+En código, el área táctil mide al menos 24 px de alto y ancho (`size-6` / `h-6` invisible); no cambia el diseño.
+
+## Tokens
+
+Apagado `border/form/default`; encendido `background/primary/*`.

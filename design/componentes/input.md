@@ -1,0 +1,24 @@
+# Input
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2041-1774) · [Código](../../code/manteca-ui/src/components/ui/input.tsx) · shadcn: Input
+
+Caja de una línea. Es solo el control.
+
+## Variantes (72)
+
+| Propiedad | Valores |
+| --- | --- |
+| type (`status`) | default, error, success, warning |
+| size | sm, md, lg |
+| state | default, hover, focus, filled, disabled, readonly |
+
+- Figma: `placeholder`, `value`. Código: `<input>` con `size` y `status`.
+- Etiqueta, mensaje y contador: [Field](field.md). Iconos y acciones: [Input Group](input-group.md).
+
+## Accesibilidad
+
+`<label>` asociado o `aria-label`; mensaje enlazado con `aria-describedby`; `aria-invalid` en error.
+
+## Tokens
+
+`background/form/*`, `text/form/*`, `border/form/*`, `border/radius/lg`, `border/width/1` (foco 2), `space/*`.

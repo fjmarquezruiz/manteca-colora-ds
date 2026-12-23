@@ -1,0 +1,18 @@
+# Resizable
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2100-59) · [Código](../../code/manteca-ui/src/components/ui/resizable.tsx) · shadcn/react-resizable-panels
+
+Paneles ajustables (lista y detalle, editor y consola). Define mínimos.
+
+## Variantes (8)
+
+orientation: horizontal, vertical × state: default, hover, active, focus.
+
+## Accesibilidad
+
+- Separador enfocable, flechas, Inicio y Fin. Necesita `aria-label`.
+- Zona de agarre de 24 px; línea de 1 px.
+
+## Tokens
+
+`border`, `field-border-hover`, `field-border-pressed`, `ring`. Sin tokens nuevos.

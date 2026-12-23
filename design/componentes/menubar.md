@@ -1,0 +1,25 @@
+# Menubar
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2095-65) · [Código](../../code/manteca-ui/src/components/ui/menubar.tsx) · [shadcn](https://ui.shadcn.com/docs/components/menubar)
+
+Barra de menús de una aplicación de escritorio. Para navegar, Navigation Menu; para un solo menú, Dropdown Menu. No está adaptada a pantallas estrechas.
+
+## Variantes (2)
+
+| Propiedad | Valores |
+| --- | --- |
+| state | closed, open |
+
+Menubar Trigger: default, hover, focus, open.
+
+## Accesibilidad
+
+- Una sola parada de Tab; flechas entre menús, abajo abre, Escape devuelve el foco.
+
+## Redimensionado (Figma)
+
+La barra llena el ancho.
+
+## Tokens
+
+`popover`, `border`, `accent`, `ghost-foreground`, `ring`. Sin tokens nuevos.

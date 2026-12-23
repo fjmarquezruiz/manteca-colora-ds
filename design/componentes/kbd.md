@@ -1,0 +1,22 @@
+# Kbd
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2067-11) · [Código](../../code/manteca-ui/src/components/ui/kbd.tsx) · shadcn: Kbd
+
+Tecla o atajo. No es interactivo.
+
+## Variantes (4)
+
+| Propiedad | Valores |
+| --- | --- |
+| type (`variant`) | default, outline |
+| size | sm 20, md 24 px |
+
+Figma: `label`. Código: `Kbd`, `KbdGroup`. En Figma no escribir ⌘ ⇧ ⌥: Arimo no los dibuja.
+
+## Accesibilidad
+
+Elemento `kbd`. Texto alternativo si usas símbolos. Ocultar atajos en táctil sin teclado.
+
+## Tokens
+
+layer-03, border/default, text-04, `border/radius/sm`, `space/5` y `6`.

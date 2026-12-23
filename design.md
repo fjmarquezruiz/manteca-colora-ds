@@ -1,0 +1,138 @@
+# Manteca Colora · Sistema de diseño
+
+Actualizado: 2026-12-23 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
+
+Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo después.
+
+## Reglas
+
+- Solo variables, estilos y tokens que ya existan. Si falta uno, se propone antes de crearlo.
+- Tipografía: solo regular y bold.
+- Iconos: [Tabler Icons](https://tabler.io/icons).
+- Componentes con variantes de tipo, tamaño y estado, en grid dentro del set. Button e IconButton son la referencia.
+- Cada componente nuevo o rehecho lleva documentación en Figma, en español.
+- Antes de borrar estilos, variables, componentes o páginas: comprobar usos y pedir confirmación.
+- Verificar cada cambio visual con capturas e indicar lo que no se ha comprobado.
+
+## Documentación
+
+| Archivo | Contenido |
+| --- | --- |
+| [design/tokens.md](design/tokens.md) | Color, espaciado, radios, bordes, breakpoints, grids y efectos |
+| [design/tipografia-e-iconos.md](design/tipografia-e-iconos.md) | Fuentes, estilos de texto e iconos |
+| [design/contribuir.md](design/contribuir.md) | Cómo crear o modificar y qué actualizar |
+| [inventario/componentes.md](inventario/componentes.md) | Componentes existentes y pendientes, con prioridad y referencias |
+| [code/globals.css](code/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
+| [code/manteca-ui/](code/manteca-ui/README.md) | Proyecto React con los componentes en código |
+
+## Componentes
+
+| Componente | Página de Figma | Código | Ficha |
+| --- | --- | --- | --- |
+| Button | `Button` | `button.tsx` | [button.md](design/componentes/button.md) |
+| IconButton | `Button` | `button.tsx` (tamaños `icon-*`) | [icon-button.md](design/componentes/icon-button.md) |
+| Accordion | `Accordion` | `accordion.tsx` | [accordion.md](design/componentes/accordion.md) |
+| Tag | `Tag` | `badge.tsx` | [tag.md](design/componentes/tag.md) |
+| Input | `Input` | `input.tsx` | [input.md](design/componentes/input.md) |
+| Textarea | `Textarea` | `textarea.tsx` | [textarea.md](design/componentes/textarea.md) |
+| Label | `Label` | `label.tsx` | [label.md](design/componentes/label.md) |
+| Separator | `Separator` | `separator.tsx` | [separator.md](design/componentes/separator.md) |
+| Link | `Link` | `link.tsx` | [link.md](design/componentes/link.md) |
+| Spinner | `Spinner` | `spinner.tsx` | [spinner.md](design/componentes/spinner.md) |
+| Avatar | `Avatar` | `avatar.tsx` | [avatar.md](design/componentes/avatar.md) |
+| Field | `Field` | `field.tsx` | [field.md](design/componentes/field.md) |
+| Input Group | `Input Group` | `input-group.tsx` | [input-group.md](design/componentes/input-group.md) |
+| Checkbox | `Checkbox` | `checkbox.tsx` | [checkbox.md](design/componentes/checkbox.md) |
+| Radio Group | `Radio Group` | `radio-group.tsx` | [radio-group.md](design/componentes/radio-group.md) |
+| Switch | `Switch` | `switch.tsx` | [switch.md](design/componentes/switch.md) |
+| Popover | `Popover` | `popover.tsx` | [popover.md](design/componentes/popover.md) |
+| Tooltip | `Tooltip` | `tooltip.tsx` | [tooltip.md](design/componentes/tooltip.md) |
+| Dropdown Menu | `Dropdown Menu` | `dropdown-menu.tsx` | [dropdown-menu.md](design/componentes/dropdown-menu.md) |
+| Select | `Select` | `select.tsx` | [select.md](design/componentes/select.md) |
+| Card | `Card` | `card.tsx` | [card.md](design/componentes/card.md) |
+| Tabs | `Tabs` | `tabs.tsx` | [tabs.md](design/componentes/tabs.md) |
+| Alert | `Alert` | `alert.tsx` | [alert.md](design/componentes/alert.md) |
+| Dialog | `Dialog` | `dialog.tsx` | [dialog.md](design/componentes/dialog.md) |
+| Alert Dialog | `Alert Dialog` | `alert-dialog.tsx` | [alert-dialog.md](design/componentes/alert-dialog.md) |
+| Toast | `Toast` | `toast.tsx` | [toast.md](design/componentes/toast.md) |
+| Button Group | `Button Group` | `button-group.tsx` | [button-group.md](design/componentes/button-group.md) |
+| Toggle | `Toggle` | `toggle.tsx` | [toggle.md](design/componentes/toggle.md) |
+| Toggle Group | `Toggle Group` | `toggle-group.tsx`, `toggle-variants.ts` | [toggle-group.md](design/componentes/toggle-group.md) |
+| Item | `Item` | `item.tsx` | [item.md](design/componentes/item.md) |
+| Kbd | `Kbd` | `kbd.tsx` | [kbd.md](design/componentes/kbd.md) |
+| Skeleton | `Skeleton` | `skeleton.tsx` | [skeleton.md](design/componentes/skeleton.md) |
+| Progress | `Progress` | `progress.tsx` | [progress.md](design/componentes/progress.md) |
+| Empty | `Empty` | `empty.tsx` | [empty.md](design/componentes/empty.md) |
+| Banner | `Banner` | `banner.tsx` | [banner.md](design/componentes/banner.md) |
+| Search Field | `Search Field` | `search-field.tsx` | [search-field.md](design/componentes/search-field.md) |
+| Number Input | `Number Input` | `number-input.tsx` | [number-input.md](design/componentes/number-input.md) |
+| Slider | `Slider` | `slider.tsx` | [slider.md](design/componentes/slider.md) |
+| File Upload | `File Upload` | `file-upload.tsx` | [file-upload.md](design/componentes/file-upload.md) |
+| Command | `Command` | `command.tsx` | [command.md](design/componentes/command.md) |
+| Combobox | `Combobox` | `combobox.tsx` | [combobox.md](design/componentes/combobox.md) |
+| Calendar | `Calendar` | `calendar.tsx` | [calendar.md](design/componentes/calendar.md) |
+| Date Picker | `Date Picker` | `date-picker.tsx` | [date-picker.md](design/componentes/date-picker.md) |
+| Time Picker | `Time Picker` | `time-picker.tsx` | [time-picker.md](design/componentes/time-picker.md) |
+| Breadcrumb | `Breadcrumb` | `breadcrumb.tsx` | [breadcrumb.md](design/componentes/breadcrumb.md) |
+| Pagination | `Pagination` | `pagination.tsx` | [pagination.md](design/componentes/pagination.md) |
+| Stepper | `Stepper` | `stepper.tsx` | [stepper.md](design/componentes/stepper.md) |
+| Navigation Menu | `Navigation Menu` | `navigation-menu.tsx` | [navigation-menu.md](design/componentes/navigation-menu.md) |
+| Sheet | `Sheet` | `sheet.tsx` | [sheet.md](design/componentes/sheet.md) |
+| Drawer | `Drawer` | `drawer.tsx` | [drawer.md](design/componentes/drawer.md) |
+| Collapsible | `Collapsible` | `collapsible.tsx` | [collapsible.md](design/componentes/collapsible.md) |
+| Sidebar | `Sidebar` | `sidebar.tsx` | [sidebar.md](design/componentes/sidebar.md) |
+| Table | `Table` | `table.tsx` | [table.md](design/componentes/table.md) |
+| Data Table | `Data Table` | `data-table.tsx` | [data-table.md](design/componentes/data-table.md) |
+| Native Select | `Native Select` | `native-select.tsx` | [native-select.md](design/componentes/native-select.md) |
+| Input OTP | `Input OTP` | `input-otp.tsx` | [input-otp.md](design/componentes/input-otp.md) |
+| Context Menu | `Context Menu` | `context-menu.tsx` | [context-menu.md](design/componentes/context-menu.md) |
+| Hover Card | `Hover Card` | `hover-card.tsx` | [hover-card.md](design/componentes/hover-card.md) |
+| Menubar | `Menubar` | `menubar.tsx` | [menubar.md](design/componentes/menubar.md) |
+| Tree View | `Tree View` | `tree-view.tsx` | [tree-view.md](design/componentes/tree-view.md) |
+| Carousel | `Carousel` | `carousel.tsx` | [carousel.md](design/componentes/carousel.md) |
+| Chart | `Chart` | `chart.tsx` | [chart.md](design/componentes/chart.md) |
+| Aspect Ratio | `Aspect Ratio` | `aspect-ratio.tsx` | [aspect-ratio.md](design/componentes/aspect-ratio.md) |
+| Resizable | `Resizable` | `resizable.tsx` | [resizable.md](design/componentes/resizable.md) |
+| Scroll Area | `Scroll Area` | `scroll-area.tsx` | [scroll-area.md](design/componentes/scroll-area.md) |
+| Bubble | `Bubble` | `bubble.tsx` | [bubble.md](design/componentes/bubble.md) |
+| Message | `Message` | `message.tsx` | [message.md](design/componentes/message.md) |
+| Message Scroller | `Message Scroller` | `message-scroller.tsx` | [message-scroller.md](design/componentes/message-scroller.md) |
+| Attachment | `Attachment` | `attachment.tsx` | [attachment.md](design/componentes/attachment.md) |
+| Marker | `Marker` | `marker.tsx` | [marker.md](design/componentes/marker.md) |
+| Questionnaire | `Questionnaire` | `questionnaire.tsx` | [questionnaire.md](design/componentes/questionnaire.md) |
+| Code Block | `Code Block` | `code-block.tsx` | [code-block.md](design/componentes/code-block.md) |
+| Trace | `Trace` | `trace.tsx` | [trace.md](design/componentes/trace.md) |
+| Icon | `icons` | `@tabler/icons-react` | [tipografia-e-iconos.md](design/tipografia-e-iconos.md#iconos) |
+
+## Organización de Figma
+
+Una página por componente, agrupadas con separadores `----`: Acciones, Formularios, Feedback, Overlays, Navegación, Datos y contenido, Layout y Chat e IA (orden alfabético en cada grupo).
+
+## Redimensionado
+
+Todo componente debe seguir el tamaño de la instancia: hijos en **Fill** (auto layout) o con restricciones. Probarlo estirando una instancia antes de darlo por hecho. Los controles de texto corto (Button, Toggle, Label, Checkbox, Radio, Switch) y los grupos horizontales se ajustan a su contenido a propósito.
+
+## Primitivas
+
+shadcn/ui sobre **Radix** (paquete `radix-ui`).
+
+## Accesibilidad de los P1
+
+Revisados en Chrome (22-12-2026): teclado, foco, axe (claro y oscuro), árbol de accesibilidad y móvil emulado (360 y 320 px).
+
+## Pendientes conocidos
+
+- Figma, Field: al cambiar `type`, un control sustituido vuelve a Input (ver [field.md](design/componentes/field.md)).
+- Sin probar con lector de pantalla real (VoiceOver, NVDA, TalkBack) ni en un móvil físico.
+- Los campos `size="sm"` usan 14 px: iOS hace zoom al enfocarlos. En móvil usa `md`.
+
+- Select no tiene animación de salida (limitación de Radix).
+- No existe `border/danger/default` (Alert usa `border/form/error`).
+- `icon/*` no tiene variables CSS.
+- Input, Textarea y Select son solo el control (Figma y código): etiqueta, mensaje y contador con Field; iconos y acciones con Input Group.
+- La versión de Select con etiqueta y ayuda está en `_temporal` («Select (con etiqueta y ayuda)»).
+- P2 y P3 completos (inventario: 74 de 74). Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real ni móvil físico.
+- Hallazgos de axe aceptados: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
+- Chart admite hasta 5 series. Code Block colorea la sintaxis si recibe `language`.
+- Figma, Dropdown Menu: el atajo «⌘,» se ve como «,» porque Arimo no tiene ese glifo.
+- Las versiones antiguas siguen en la página `_temporal` de Figma.

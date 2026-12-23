@@ -1,0 +1,45 @@
+import * as React from "react"
+import { Select as SelectPrimitive } from "radix-ui"
+import { IconCheck, IconChevronDown, IconChevronUp } from "@tabler/icons-react"
+import { cn } from "@/lib/utils"
+import { fieldVariants, type FieldOptions } from "./field-variants"
+import { menuItem, menuPanel, menuSizes } from "./menu-variants"
+
+export const Select = SelectPrimitive.Root
+export const SelectValue = SelectPrimitive.Value
+
+/** Control de Select. Mismos tamaños y estados que Input. */
+export function SelectTrigger({ className, size = "md", status, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger> & FieldOptions) {
+  return (
+    <SelectPrimitive.Trigger
+      className={cn(
+        fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }),
+        "group flex items-center justify-between gap-2 text-left read-only:bg-field read-only:hover:bg-field-hover data-placeholder:text-field-placeholder data-[state=open]:border-field-border-focus [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary",
+        { sm: "h-8", md: "h-10", lg: "h-12" }[size],
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <IconChevronDown aria-hidden className="group-data-[state=open]:hidden" />
+      <IconChevronUp aria-hidden className="hidden group-data-[state=open]:block" />
+    </SelectPrimitive.Trigger>
+  )
+}
+export function SelectContent({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+  return (
+    <SelectPrimitive.Portal>
+      <SelectPrimitive.Content position="popper" sideOffset={4} className={cn(menuPanel, "max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-y-auto", className)} {...props}>
+        <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
+      </SelectPrimitive.Content>
+    </SelectPrimitive.Portal>
+  )
+}
+export function SelectItem({ className, children, size = "sm", ...props }: React.ComponentProps<typeof SelectPrimitive.Item> & { size?: keyof typeof menuSizes }) {
+  return (
+    <SelectPrimitive.Item className={cn(menuItem, menuSizes[size], "pr-8", className)} {...props}>
+      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemIndicator className="absolute right-2"><IconCheck aria-hidden /></SelectPrimitive.ItemIndicator>
+    </SelectPrimitive.Item>
+  )
+}

@@ -1,0 +1,31 @@
+# Dropdown Menu
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2051-196) · [Código](../../code/manteca-ui/src/components/ui/dropdown-menu.tsx) · shadcn: Dropdown Menu
+
+Menú de acciones.
+
+## Variantes (2 (+16 de MenuItem))
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm, md |
+| MenuItem type | default, destructive |
+| MenuItem state | default, hover, focus, disabled |
+
+## Comportamiento y accesibilidad
+
+Ítems de 32 o 40 px (`menu-variants.ts`, compartido con Select). Flechas y Esc.
+
+Con movimiento reducido no hay animación de entrada ni de salida.
+
+## Redimensionado (Figma)
+
+Opciones y separador llenan el ancho del menú.
+
+## Tokens
+
+`background/ghost/hover`, `text/danger link/default`, `shadow/md`.
+
+## Pendientes
+
+- Sin submenús, ítems con check ni radio en código.

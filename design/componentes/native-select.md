@@ -1,0 +1,23 @@
+# Native Select
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2092-645) · [Código](../../code/manteca-ui/src/components/ui/native-select.tsx) · [shadcn](https://ui.shadcn.com/docs/components/native-select)
+
+`<select>` del sistema. Para formularios sencillos y móvil. Con iconos o búsqueda, usa Select o Combobox.
+
+## Variantes (30)
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm, md, lg |
+| filled | false, true |
+| state | default, hover, focus, error, disabled |
+
+## Accesibilidad
+
+- Teclado y lector nativos. Etiqueta con `htmlFor` o `aria-label`.
+- El placeholder es una opción con `value=""`.
+- La lista la pinta el sistema y no se puede estilar.
+
+## Tokens
+
+Los de campo (`field-*`). Sin tokens nuevos.

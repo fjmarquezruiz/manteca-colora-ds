@@ -1,0 +1,24 @@
+# Context Menu
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2094-109) · [Código](../../code/manteca-ui/src/components/ui/context-menu.tsx) · [shadcn](https://ui.shadcn.com/docs/components/context-menu)
+
+Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener otra vía. Para un botón visible, usa Dropdown Menu.
+
+## Variantes (2)
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm, md |
+
+## Accesibilidad
+
+- Con `tabIndex={0}` en el área, Shift + F10 lo abre; flechas, Enter y Escape.
+- Como Dropdown Menu, al abrir oculta el resto de la página al lector (axe lo señala como `aria-hidden-focus`, comportamiento de Radix).
+
+## Redimensionado (Figma)
+
+Opciones y separador llenan el ancho del menú.
+
+## Tokens
+
+Los de Dropdown Menu. Sin tokens nuevos.

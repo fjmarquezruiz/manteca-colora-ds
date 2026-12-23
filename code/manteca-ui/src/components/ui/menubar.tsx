@@ -1,0 +1,29 @@
+import * as React from "react"
+import { Menubar as Bar } from "radix-ui"
+import { cn } from "@/lib/utils"
+import { menuItem, menuPanel, menuSizes } from "./menu-variants"
+
+export const MenubarMenu = Bar.Menu
+
+export function Menubar({ className, ...props }: React.ComponentProps<typeof Bar.Root>) {
+  return <Bar.Root data-slot="menubar" className={cn("flex w-fit items-center gap-1 rounded-lg border bg-popover p-1", className)} {...props} />
+}
+export function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Bar.Trigger>) {
+  return <Bar.Trigger className={cn("flex h-8 items-center rounded-md px-3 text-sm font-bold text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent", className)} {...props} />
+}
+export function MenubarContent({ className, align = "start", sideOffset = 4, ...props }: React.ComponentProps<typeof Bar.Content>) {
+  return (
+    <Bar.Portal>
+      <Bar.Content align={align} sideOffset={sideOffset} className={cn(menuPanel, className)} {...props} />
+    </Bar.Portal>
+  )
+}
+export function MenubarItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Bar.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
+  return <Bar.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-danger-link data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
+}
+export function MenubarShortcut({ className, ...props }: React.ComponentProps<"span">) {
+  return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
+}
+export function MenubarSeparator({ className, ...props }: React.ComponentProps<typeof Bar.Separator>) {
+  return <Bar.Separator className={cn("my-1 h-px bg-border", className)} {...props} />
+}

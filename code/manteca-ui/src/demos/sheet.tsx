@@ -1,0 +1,25 @@
+import { Button } from "@/components/ui/button"
+import { Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+
+export default function Demo() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      {(["right", "left", "top", "bottom"] as const).map((side) => (
+        <Sheet key={side}>
+          <SheetTrigger asChild><Button variant="secondary">Abrir {side}</Button></SheetTrigger>
+          <SheetContent side={side}>
+            <SheetTitle>Filtros</SheetTitle>
+            <SheetDescription>Ajusta los resultados de la lista.</SheetDescription>
+            <SheetBody tabIndex={0} aria-label="Contenido" role="region">
+              {Array.from({ length: 20 }, (_, i) => <p key={i} className="py-1 text-base">Opción {i + 1}</p>)}
+            </SheetBody>
+            <SheetFooter>
+              <SheetClose asChild><Button size="sm" variant="secondary">Cancelar</Button></SheetClose>
+              <SheetClose asChild><Button size="sm">Guardar</Button></SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
+      ))}
+    </div>
+  )
+}

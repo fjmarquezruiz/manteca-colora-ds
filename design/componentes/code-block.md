@@ -1,0 +1,21 @@
+# Code Block
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2109-99) · [Código](../../code/manteca-ui/src/components/ui/code-block.tsx) · shadcn (implementación propia)
+
+Código con copiar y sintaxis coloreada. Pasa `language` (`ts`, `python`, `bash`…, los comunes de highlight.js, vía `lowlight`). Sin él va sin color.
+
+## Variantes (8)
+
+header: true, false × lineNumbers: false, true × highlight: false, true.
+
+## Accesibilidad
+
+Zona enfocable con nombre; «Código copiado» anunciado; los números no se copian; colores de sintaxis por encima de 4,5:1.
+
+## Redimensionado (Figma)
+
+Sigue ancho y alto: título y líneas siguen el ancho (se recortan) y el área de código llena el alto.
+
+## Tokens
+
+`layer-02`, `border`, `font-mono`, `syntax-keyword`, `syntax-string`, `syntax-number`, `syntax-function`, `foreground-subtle` (comentarios).

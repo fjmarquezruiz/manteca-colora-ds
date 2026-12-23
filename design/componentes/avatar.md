@@ -1,0 +1,26 @@
+# Avatar
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2047-643) · [Código](../../code/manteca-ui/src/components/ui/avatar.tsx) · shadcn: Avatar
+
+Identidad de una persona.
+
+## Variantes (6)
+
+| Propiedad | Valores |
+| --- | --- |
+| type | initials, icon |
+| size | sm 32, md 40, lg 48 px |
+
+## Comportamiento y accesibilidad
+
+Piezas: `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup` (solape de 8 px).
+
+Sin foto, da nombre con `aria-label` si las iniciales no van junto al nombre visible.
+
+## Tokens
+
+`background/default/layer-04`, radio `full`.
+
+## Pendientes
+
+- La foto no es una variante en Figma: se aplica como relleno.

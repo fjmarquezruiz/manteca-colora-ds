@@ -1,0 +1,25 @@
+# Tag
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1441) · [Código](../../code/manteca-ui/src/components/ui/badge.tsx) · shadcn: Badge
+
+Comunica estado, categoría o atributo. No sustituye a un botón.
+
+## Variantes (64)
+
+| Propiedad | Valores |
+| --- | --- |
+| type (`variant`) | primary, secondary, outline, brand, success, warning, info, danger |
+| size | sm 20 px (`xs/regular`, icono 14), md 24 px (`sm/regular`, icono 16) |
+| state | default, hover, focus, disabled |
+
+- Figma: `label`, `showIconLeft`, `showIconRight`, `iconLeft`, `iconRight`.
+- Eliminable: en Figma, icono `x` en `iconRight`; en código, `onRemove` y `removeLabel` (p. ej. «Quitar React»).
+
+## Uso y accesibilidad
+
+- hover, focus y disabled solo si es interactivo (enlace, filtro o eliminable).
+- No depender solo del color. Una o dos palabras, máximo tres tags juntos.
+
+## Tokens
+
+primary, brand, danger: `background/*` y `text/*`. secondary: `layer-04` (hover `layer-05`). outline: `outline/*`. success, warning, info: `background/*/default` y `hover`. Radio `full`.

@@ -1,0 +1,20 @@
+# Tipografía e iconos
+
+## Tipografía
+
+| Token | Figma | Código |
+| --- | --- | --- |
+| `font/family/sans` | Arimo (el MCP de Figma no puede cargar Arial) | `Arial, Arimo, sans-serif` |
+| `font/family/serif` | Noto Serif | `font-serif` |
+| `font/family/mono` | Google Sans Code | `font-mono` |
+
+- Pesos: solo `regular` y `bold` (`font-normal`, `font-bold`).
+- Estilos de texto: `{xs, sm, base, lg, xl, 2xl … 9xl}/{regular, bold}`. Usan `font/size/*` y `font/line-height/*`, equivalentes a `text-*` de Tailwind.
+
+## Iconos
+
+- Librería: [Tabler Icons](https://tabler.io/icons). En código, `@tabler/icons-react`.
+- En Figma (página `icons`): box-margin, heart, user, users, home, settings, arrow-narrow-left, arrow-narrow-right, arrow-left, arrow-right, chevron-up, chevron-down, x, check, minus, chevron-right, loader-2, search, info-circle, alert-triangle, circle-check, circle-x, dots, calendar, arrows-sort, clock, layout-sidebar, plus, upload, arrow-down, file, copy.
+- Tamaños: `icon/3xs, 2xs, xs, sm, base, lg, xl` (`2xs` 14 px, `xs` 16 px).
+- El color sigue al texto del componente. Para iconos sueltos, `icon/default/icon-01…04`.
+- Un icono sin texto necesita etiqueta accesible; uno decorativo, `aria-hidden`.

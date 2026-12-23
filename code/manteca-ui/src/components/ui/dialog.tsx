@@ -1,0 +1,42 @@
+import * as React from "react"
+import { Dialog as DialogPrimitive } from "radix-ui"
+import { IconX } from "@tabler/icons-react"
+import { cn } from "@/lib/utils"
+import { Button } from "./button"
+
+export const Dialog = DialogPrimitive.Root
+export const DialogTrigger = DialogPrimitive.Trigger
+export const DialogClose = DialogPrimitive.Close
+
+const sizes = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-lg" }
+
+/** Ventana modal. Incluye siempre un DialogTitle. */
+export function DialogContent({ className, size = "md", showClose = true, children, ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & { size?: keyof typeof sizes; showClose?: boolean }) {
+  return (
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-overlay duration-base ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none!" />
+      <DialogPrimitive.Content
+        className={cn("fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-xl border bg-background p-6 shadow-xl outline-none duration-base ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none! zoom-in-95 data-[state=closed]:zoom-out-95", sizes[size], className)}
+        {...props}
+      >
+        {children}
+        {showClose && (
+          <DialogPrimitive.Close asChild>
+            <Button variant="ghost" size="icon-sm" aria-label="Cerrar" className="absolute top-5 right-5">
+              <IconX aria-hidden />
+            </Button>
+          </DialogPrimitive.Close>
+        )}
+      </DialogPrimitive.Content>
+    </DialogPrimitive.Portal>
+  )
+}
+export function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
+  return <DialogPrimitive.Title className={cn("pr-10 text-lg font-bold", className)} {...props} />
+}
+export function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
+  return <DialogPrimitive.Description className={cn("text-sm text-foreground-subtle", className)} {...props} />
+}
+export function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return <div className={cn("flex flex-wrap justify-end gap-2", className)} {...props} />
+}

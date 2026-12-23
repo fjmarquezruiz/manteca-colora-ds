@@ -1,0 +1,23 @@
+# File Upload
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2074-63) · [Código](../../code/manteca-ui/src/components/ui/file-upload.tsx) · sin equivalente en shadcn
+
+Seleccionar o arrastrar archivos, con lista de progreso y error.
+
+## Variantes
+
+| Set | Propiedad | Valores |
+| --- | --- | --- |
+| File Upload (12) | size | sm, md |
+| | state | default, hover, focus, dragging, error, disabled |
+| File Upload Item (3) | state | uploading, complete, error |
+
+Código: `FileUpload` (`accept`, `multiple`, `maxSize`, `invalid`, `hint`, `onFiles`, `onReject`), `FileUploadItem` (`progress`, `error`, `onRemove`).
+
+## Accesibilidad
+
+La zona es un botón (Enter/Espacio). Errores con `role="alert"`. Quitar nombra el archivo. Validar también en servidor.
+
+## Tokens
+
+form/*, border/focus, Progress. Añadido el icono `upload` (Tabler), que no existía.

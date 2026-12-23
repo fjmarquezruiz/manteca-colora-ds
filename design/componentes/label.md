@@ -1,0 +1,20 @@
+# Label
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2047-27) · [Código](../../code/manteca-ui/src/components/ui/label.tsx) · shadcn: Label
+
+Nombra un control de formulario.
+
+## Variantes (6)
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm, md, lg |
+| state | default, disabled |
+
+## Comportamiento y accesibilidad
+
+Asociar con `htmlFor`. `optional` añade «(opcional)».
+
+## Tokens
+
+`text/form/primary`, `secondary`, `disabled`; texto bold.

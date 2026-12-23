@@ -1,0 +1,27 @@
+# Sidebar
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2088-234) · [Código](../../code/manteca-ui/src/components/ui/sidebar.tsx) · [shadcn](https://ui.shadcn.com/docs/components/sidebar)
+
+Navegación lateral de una aplicación. Partes: Provider, Sidebar, Header, Content, Group, Item, Footer, Inset, Trigger. Versión reducida de la de shadcn (sin submenús ni cookie: controla `collapsed` para recordar la preferencia).
+
+## Variantes (2)
+
+| Propiedad | Valores |
+| --- | --- |
+| collapsed | false (256 px), true (56 px) |
+
+Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `label`, `icon`.
+
+## Accesibilidad
+
+- Ctrl o Cmd + B pliega. Plegada, cada icono conserva su nombre y muestra Tooltip.
+- Página actual con `aria-current="page"`, negrita y fondo.
+- Por debajo de 768 px es un Sheet izquierdo; al cerrar, el foco vuelve a quien lo abrió.
+
+## Redimensionado (Figma)
+
+Las opciones llenan el ancho al expandir.
+
+## Tokens
+
+`layer-02`, `border`, `accent`, `ghost-foreground`, `ring`. No necesita tokens propios.

@@ -1,0 +1,150 @@
+# Manteca Colora · Inventario de componentes
+
+Actualizado: 2026-12-22. Stack: React, Tailwind, shadcn/ui.
+Figma: https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459
+
+Total 74 · Existen 74 · Faltan 0
+
+Prioridad: P1 imprescindible, P2 habitual, P3 según producto. `—` en prioridad = ya existe.
+Si cambia el estado de un componente, actualizar este archivo y la página Inventario de Figma.
+
+## Acciones
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| Button | Existe | — | [Button](https://ui.shadcn.com/docs/components/button) | Ejecutar una acción | Primer: jerarquía y estado de carga |
+| IconButton | Existe | — | [Button (icon)](https://ui.shadcn.com/docs/components/button) | Acción solo con icono | Carbon: tooltip obligatorio en botones de icono |
+| Button Group | Existe | — | [Button Group](https://ui.shadcn.com/docs/components/button-group) | Agrupar acciones relacionadas | Atlassian: agrupación y separación |
+| Link | Existe | — | — | Navegar dentro del texto | GOV.UK: estilos de enlace y foco visible |
+| Toggle | Existe | — | [Toggle](https://ui.shadcn.com/docs/components/toggle) | Activar o desactivar una opción | Spectrum: estado seleccionado |
+| Toggle Group | Existe | — | [Toggle Group](https://ui.shadcn.com/docs/components/toggle-group) | Elegir entre opciones visibles | Material: segmented buttons, selección única y múltiple |
+
+## Formularios
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| Input | Existe | — | [Input](https://ui.shadcn.com/docs/components/input) | Texto de una línea | GOV.UK: anchura según el dato esperado y errores |
+| Textarea | Existe | — | [Textarea](https://ui.shadcn.com/docs/components/textarea) | Texto largo | GOV.UK: contador de caracteres |
+| Field | Existe | — | [Field](https://ui.shadcn.com/docs/components/field) | Etiqueta, ayuda y error | GOV.UK: orden etiqueta, ayuda, error y redacción |
+| Label | Existe | — | [Label](https://ui.shadcn.com/docs/components/label) | Nombrar un control | GOV.UK: marcar lo opcional en vez de lo obligatorio |
+| Input Group | Existe | — | [Input Group](https://ui.shadcn.com/docs/components/input-group) | Input con prefijos o acciones | Ant: prefijos, sufijos y acciones |
+| Checkbox | Existe | — | [Checkbox](https://ui.shadcn.com/docs/components/checkbox) | Selección múltiple | Carbon: estado indeterminado y grupos |
+| Radio Group | Existe | — | [Radio Group](https://ui.shadcn.com/docs/components/radio-group) | Selección única | GOV.UK: cuándo usarlo y opciones con ayuda |
+| Switch | Existe | — | [Switch](https://ui.shadcn.com/docs/components/switch) | Ajuste de efecto inmediato | Material: estados del control y área táctil |
+| Select | Existe | — | [Select](https://ui.shadcn.com/docs/components/select) | Elegir de una lista | Spectrum: teclado y comportamiento de la lista |
+| Native Select | Existe | — | [Native Select](https://ui.shadcn.com/docs/components/native-select) | Select nativo del sistema | GOV.UK: cuándo evitar un select |
+| Combobox | Existe | — | [Combobox](https://ui.shadcn.com/docs/components/combobox) | Lista con búsqueda | Spectrum: filtrado, teclado y sin resultados |
+| Search Field | Existe | — | — | Buscar contenido | Spectrum: limpiar y enviar |
+| Number Input | Existe | — | — | Cantidades | Spectrum: incrementos, límites y formato local |
+| Slider | Existe | — | [Slider](https://ui.shadcn.com/docs/components/slider) | Valor dentro de un rango | Spectrum: rango, teclado y valor visible |
+| Input OTP | Existe | — | [Input OTP](https://ui.shadcn.com/docs/components/input-otp) | Código de verificación | GOV.UK: redacción de códigos de confirmación |
+| Calendar | Existe | — | [Calendar](https://ui.shadcn.com/docs/components/calendar) | Seleccionar fechas | Spectrum: navegación por teclado y localización |
+| Date Picker | Existe | — | [Date Picker](https://ui.shadcn.com/docs/components/date-picker) | Fecha en un campo | Spectrum: entrada por segmentos y calendario |
+| Time Picker | Existe | — | — | Seleccionar hora | Spectrum: campo de hora por segmentos |
+| File Upload | Existe | — | — | Subir archivos | Carbon: lista de archivos, progreso y error |
+
+## Feedback
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| Alert | Existe | — | [Alert](https://ui.shadcn.com/docs/components/alert) | Mensaje en contexto | Carbon: variantes de notificación y cuándo usar cada una |
+| Toast | Existe | — | [Toast](https://ui.shadcn.com/docs/components/toast) | Aviso temporal | Atlassian: duración, apilado y una acción |
+| Banner | Existe | — | — | Aviso global | Atlassian: avisos de sistema a todo el ancho |
+| Spinner | Existe | — | [Spinner](https://ui.shadcn.com/docs/components/spinner) | Carga breve | Atlassian: tamaños y cuándo mostrarlo |
+| Skeleton | Existe | — | [Skeleton](https://ui.shadcn.com/docs/components/skeleton) | Carga de contenido | Carbon: patrones de carga |
+| Progress | Existe | — | [Progress](https://ui.shadcn.com/docs/components/progress) | Avance de una tarea | Material: determinado e indeterminado |
+| Empty | Existe | — | [Empty](https://ui.shadcn.com/docs/components/empty) | Estado sin contenido | Atlassian: empty state con título, texto y acción |
+
+## Overlays
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| Dialog | Existe | — | [Dialog](https://ui.shadcn.com/docs/components/dialog) | Tarea o información modal | Atlassian: tamaños, scroll y jerarquía de acciones |
+| Alert Dialog | Existe | — | [Alert Dialog](https://ui.shadcn.com/docs/components/alert-dialog) | Confirmar acciones críticas | GOV.UK y Atlassian: confirmar acciones destructivas |
+| Tooltip | Existe | — | [Tooltip](https://ui.shadcn.com/docs/components/tooltip) | Ayuda breve | Carbon: cuándo usar tooltip o toggletip |
+| Popover | Existe | — | [Popover](https://ui.shadcn.com/docs/components/popover) | Contenido flotante | Spectrum: posicionamiento y gestión del foco |
+| Dropdown Menu | Existe | — | [Dropdown Menu](https://ui.shadcn.com/docs/components/dropdown-menu) | Menú de acciones | Fluent: submenús, atajos y teclado |
+| Sheet | Existe | — | [Sheet](https://ui.shadcn.com/docs/components/sheet) | Panel lateral | Material: side sheets |
+| Drawer | Existe | — | [Drawer](https://ui.shadcn.com/docs/components/drawer) | Panel inferior en móvil | Material: bottom sheets y gesto de cierre |
+| Context Menu | Existe | — | [Context Menu](https://ui.shadcn.com/docs/components/context-menu) | Menú con clic derecho | Fluent: acciones y atajos |
+| Hover Card | Existe | — | [Hover Card](https://ui.shadcn.com/docs/components/hover-card) | Vista previa al pasar | Primer: vista previa sin contenido crítico |
+| Command | Existe | — | [Command](https://ui.shadcn.com/docs/components/command) | Paleta de comandos | Primer: action list y búsqueda |
+
+## Navegación
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| Tabs | Existe | — | [Tabs](https://ui.shadcn.com/docs/components/tabs) | Cambiar de vista | Carbon: variantes y desbordamiento |
+| Breadcrumb | Existe | — | [Breadcrumb](https://ui.shadcn.com/docs/components/breadcrumb) | Ubicación jerárquica | GOV.UK: cuándo usarlo y colapso en móvil |
+| Pagination | Existe | — | [Pagination](https://ui.shadcn.com/docs/components/pagination) | Recorrer páginas | GOV.UK: anterior, siguiente y numeración |
+| Navigation Menu | Existe | — | [Navigation Menu](https://ui.shadcn.com/docs/components/navigation-menu) | Navegación principal | Primer: patrones de navegación |
+| Sidebar | Existe | — | [Sidebar](https://ui.shadcn.com/docs/components/sidebar) | Navegación lateral | Atlassian: navegación lateral colapsable |
+| Menubar | Existe | — | [Menubar](https://ui.shadcn.com/docs/components/menubar) | Barra de menús | Fluent: menú de aplicación y teclado |
+| Stepper | Existe | — | — | Pasos de un proceso | Carbon: progress indicator |
+
+## Datos y contenido
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| Accordion | Existe | — | [Accordion](https://ui.shadcn.com/docs/components/accordion) | Contenido plegable | GOV.UK: títulos claros y abrir todo |
+| Tag / Badge | Existe | — | [Badge](https://ui.shadcn.com/docs/components/badge) | Etiquetar y clasificar | Carbon: tags eliminables y seleccionables |
+| Icon | Existe | — | — | Iconografía (24 iconos) | Carbon: rejilla y tamaños de iconos |
+| Avatar | Existe | — | [Avatar](https://ui.shadcn.com/docs/components/avatar) | Identidad de persona | Primer: tamaños y grupos |
+| Card | Existe | — | [Card](https://ui.shadcn.com/docs/components/card) | Agrupar contenido | Material: variantes y card clicable |
+| Separator | Existe | — | [Separator](https://ui.shadcn.com/docs/components/separator) | Dividir secciones | Fluent: divider con etiqueta |
+| Table | Existe | — | [Table](https://ui.shadcn.com/docs/components/table) | Datos tabulares | Carbon: densidad, alineación y orden |
+| Data Table | Existe | — | [Data Table](https://ui.shadcn.com/docs/components/data-table) | Tabla con orden y filtros | Ant: filtros, selección, paginación y columnas fijas |
+| Item | Existe | — | [Item](https://ui.shadcn.com/docs/components/item) | Fila de lista | Primer: action list con texto secundario |
+| Collapsible | Existe | — | [Collapsible](https://ui.shadcn.com/docs/components/collapsible) | Mostrar u ocultar un bloque | Primer: disclosure |
+| Chart | Existe | — | [Chart](https://ui.shadcn.com/docs/components/chart) | Gráficos | Carbon: color y accesibilidad en gráficos |
+| Carousel | Existe | — | [Carousel](https://ui.shadcn.com/docs/components/carousel) | Secuencia deslizable | Material: carousel |
+| Kbd | Existe | — | [Kbd](https://ui.shadcn.com/docs/components/kbd) | Atajos de teclado | Primer: atajos de teclado |
+| Tree View | Existe | — | — | Jerarquías | Primer: tree view, teclado y carga diferida |
+
+## Layout
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| Aspect Ratio | Existe | — | [Aspect Ratio](https://ui.shadcn.com/docs/components/aspect-ratio) | Mantener proporción | shadcn: tal cual |
+| Resizable | Existe | — | [Resizable](https://ui.shadcn.com/docs/components/resizable) | Paneles redimensionables | shadcn: tal cual, revisando el teclado |
+| Scroll Area | Existe | — | [Scroll Area](https://ui.shadcn.com/docs/components/scroll-area) | Scroll personalizado | shadcn: tal cual |
+
+## Chat e IA (solo si se necesita)
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| Message | Existe | — | [Message](https://ui.shadcn.com/docs/components/message) | Mensaje de conversación | shadcn: tal cual |
+| Bubble | Existe | — | [Bubble](https://ui.shadcn.com/docs/components/bubble) | Burbuja de texto | shadcn: tal cual |
+| Message Scroller | Existe | — | [Message Scroller](https://ui.shadcn.com/docs/components/message-scroller) | Lista de mensajes | shadcn: tal cual |
+| Attachment | Existe | — | [Attachment](https://ui.shadcn.com/docs/components/attachment) | Archivo adjunto | shadcn: tal cual |
+| Marker | Existe | — | [Marker](https://ui.shadcn.com/docs/components/marker) | Marca de estado o separador | shadcn: tal cual |
+| Questionnaire | Existe | — | [Questionnaire](https://ui.shadcn.com/docs/components/questionnaire) | Preguntas guiadas | shadcn: tal cual |
+| Code Block | Existe | — | [Code Block](https://ui.shadcn.com/docs/components/code-block) | Mostrar código | shadcn: tal cual |
+| Trace | Existe | — | [Trace](https://ui.shadcn.com/docs/components/trace) | Pasos de un agente | shadcn: tal cual |
+
+## Dónde consultar cada referencia
+
+| Sistema | Enlace | Úsalo para |
+| --- | --- | --- |
+| shadcn/ui | https://ui.shadcn.com/docs/components | Base: anatomía, props y código |
+| Carbon | https://carbondesignsystem.com/components/overview/components/ | Documentación, datos y carga |
+| Atlassian | https://atlassian.design/components | Tokens, overlays y avisos |
+| GOV.UK | https://github.com/alphagov/govuk-frontend | Accesibilidad, errores y textos |
+| Spectrum | https://react-spectrum.adobe.com/releases/ | Teclado, inputs y fechas |
+| Material 3 | https://m3.material.io/get-started | Estados, táctil y móvil |
+| Fluent 2 | https://fluent2.microsoft.design/components/web/react | Menús y densidad |
+| Primer | https://github.com/primer/react | Listas y navegación |
+| Ant Design | https://github.com/ant-design/ant-design | Tablas y formularios complejos |
+
+## Cómo usarlo al crear un componente
+
+1. Partir de shadcn/ui (Radix) para anatomía y nombres de props.
+2. Tomar de la referencia solo el comportamiento o criterio indicado, no su estilo visual.
+3. Aplicar tokens, estilos y variables de Manteca Colora; variantes y documentación como Button.
+4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
+## Notas
+
+- Accordion (default, outline; sm, md, lg) y Tag (equivale a Badge) rehechos el 2026-12-22. Versiones antiguas en `_temporal`.
+- Input y Textarea rehechos desde cero el 2026-12-22 (antes `Forms/textInput` y `Forms/textarea`, ahora en `_temporal`).
+- Direction y Typography de shadcn no se listan: son utilidad y estilos de texto.
+- Los 20 componentes P1 y los 47 P2 y P3 se crearon el 2026-12-22.

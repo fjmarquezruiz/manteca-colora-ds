@@ -1,0 +1,96 @@
+# Tokens
+
+Fuente de verdad: variables de Figma. En código: [globals.css](../code/globals.css).
+
+## Colecciones en Figma
+
+| Colección | Modos | Contenido |
+| --- | --- | --- |
+| `color` | light, dark | Colores semánticos. Es la que se usa en componentes |
+| `color primitives` | único | Escalas blue, green, neutral, orange, red, white, black. No aplicar directamente |
+| `tokens` | Baseline | Espaciado, radios, bordes, tipografía, iconos, blur, breakpoints y contenedores |
+
+## Color: Figma a CSS
+
+En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover`). El modo oscuro se activa con la clase `.dark`.
+
+| Variable CSS | Token en Figma |
+| --- | --- |
+| `--background`, `--card`, `--popover` | `background/default/layer-01` |
+| `--layer-01…05`, `--inverse-layer-01…05` | `background/default/layer-*`, `inverse-layer-*` |
+| `--secondary`, `--muted` | `background/default/layer-03` |
+| `--badge`, `--secondary-hover` | `background/default/layer-04`, `layer-05` |
+| `--foreground` | `text/default/text-01` |
+| `--foreground-subtle`, `--muted-foreground` | `text/default/text-03`, `text-04` |
+| `--accent`, `--accent-pressed` | `background/ghost/hover`, `pressed` |
+| `--primary-*`, `--primary-foreground-*` | `background/primary/*`, `text/primary/*` |
+| `--brand-*`, `--brand-foreground-*` | `background/brand/*`, `text/brand/*` |
+| `--destructive-*`, `--destructive-foreground-*` | `background/danger/*`, `text/danger/*` |
+| `--link-*`, `--danger-link-*` | `text/brand link/*`, `text/danger link/*` |
+| `--outline-foreground-*` | `text/outline/*` |
+| `--outline-border-*` | `border/outline/*` |
+| `--outline-hover`, `--outline-pressed` | `background/outline/*` |
+| `--ghost-foreground-*` | `text/ghost/*` |
+| `--success`, `-hover`, `-foreground`, `-border` (igual warning e info) | `background/success/*`, `text/success/default`, `border/success/default` |
+| `--field-*` | `background/form/*`, `text/form/*`, `border/form/*`, `text/form/helper/*` |
+| `--border`, `--input`, `--ring` | `border/default/default`, `border/form/default`, `border/focus` |
+| `--overlay` | `overlay/default` |
+
+- Los tokens `icon/*` no tienen variable CSS: el icono hereda el color del texto.
+- `shadow/color-*` se usa desde los estilos de sombra.
+
+## Medidas
+
+- **Espaciado** (`space/*`), texto, sombras y blur: escala por defecto de Tailwind.
+- **Radios** (`border/radius/*`): none 0, xs 2, sm 4, md 6, lg 8, xl 12, 2xl 16, 3xl 24, 4xl 32, full. `--radius` es `lg`.
+- **Borde** (`border/width/*`): none, 1, 2, 4, 6, 8.
+- **Breakpoints** (px): 2xs 360, xs 480, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 4xl 1920.
+- **Contenedores** (`containers/*`): escala de Tailwind más `8xl` (84rem) y `9xl` (90rem).
+
+## Animación
+
+En la colección `tokens`. Figma no permite enlazarlos a los prototipos: se aplican en código y se anotan en la documentación.
+
+| Token | Valor | Clase |
+| --- | --- | --- |
+| `motion/duration/fast` | 150 ms | `duration-fast` |
+| `motion/duration/base` | 200 ms | `duration-base` |
+| `motion/duration/slow` | 300 ms | `duration-slow` |
+| `motion/easing/standard` | cubic-bezier(0.4, 0, 0.2, 1) | `ease-standard` |
+| `motion/easing/enter` | cubic-bezier(0, 0, 0.2, 1) | `ease-enter` |
+| `motion/easing/exit` | cubic-bezier(0.4, 0, 1, 1) | `ease-exit` |
+
+- Popover, Tooltip, Dropdown Menu y Select: `fast`. Select no anima la salida (Radix lo desmonta).
+- Dialog y Alert Dialog: `base`. Toast: entra con `slow`, sale con `base`.
+- Con movimiento reducido no hay animación.
+
+## Estilos
+
+- **Sombras:** `shadow/2xs…2xl` y `text-shadow/2xs…lg`.
+- **Blur:** `background-blur/xs…3xl` y `layer-blur/xs…3xl`.
+- **Grids:** `grid/4-columns` (gutter 16), `grid/8-columns` y `grid/12-columns` (gutter 32).
+
+## Gráficos (22 y 23/12/2026)
+
+Series en este orden. Alias de primitivos; `violet/600`, `violet/700` y `pink/600` son primitivos nuevos, porque el único tono libre que quedaba era el de error.
+
+| Variable | CSS | Claro | Oscuro |
+|---|---|---|---|
+| `chart/1` | `--chart-1` | blue/600 | blue/500 |
+| `chart/2` | `--chart-2` | orange/600 | orange/700 |
+| `chart/3` | `--chart-3` | green/800 | green/600 |
+| `chart/4` | `--chart-4` | violet/700 | violet/600 |
+| `chart/5` | `--chart-5` | pink/600 | pink/600 |
+
+## Sintaxis de código (23/12/2026)
+
+| Variable | CSS | Claro | Oscuro |
+|---|---|---|---|
+| `syntax/keyword` | `--syntax-keyword` | red/700 | red/300 |
+| `syntax/string` | `--syntax-string` | green/800 | green/300 |
+| `syntax/number` | `--syntax-number` | orange/800 | orange/300 |
+| `syntax/function` | `--syntax-function` | blue/700 | blue/300 |
+
+## Animación (solo código)
+
+`--animate-progress-indeterminate`: barra indeterminada de Progress. Se detiene con movimiento reducido.

@@ -1,0 +1,21 @@
+# Attachment
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2106-129) · [Código](../../code/manteca-ui/src/components/ui/attachment.tsx) · shadcn
+
+Archivo adjunto en mensajes o en el cuadro de escritura. Para seleccionar archivos, File Upload.
+
+## Variantes (6)
+
+size: sm, md × state: done, uploading, error. Propiedades `name` y `removable`. Solo horizontal.
+
+## Accesibilidad
+
+Error con `role="alert"` y motivo; «Quitar {nombre}»; con `href`, toda la tarjeta es pulsable.
+
+## Redimensionado (Figma)
+
+Nombre y descripción se truncan con puntos suspensivos.
+
+## Tokens
+
+`card`, `layer-02`, `border`, `field-border-error`. Sin tokens nuevos. Icono nuevo: file.

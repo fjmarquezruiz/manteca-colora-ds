@@ -1,0 +1,44 @@
+import * as React from "react"
+import { cn } from "@/lib/utils"
+
+const sizes = { sm: "h-8 text-sm", md: "h-10 text-base", lg: "h-12 text-lg" }
+
+const statuses = {
+  default: "",
+  error: "border-field-border-error hover:border-field-border-error has-[input:focus-visible]:border-field-border-error has-[input:focus-visible]:ring-field-border-error",
+  success: "border-field-border-success hover:border-field-border-success has-[input:focus-visible]:border-field-border-success has-[input:focus-visible]:ring-field-border-success",
+  warning: "border-field-border-warning hover:border-field-border-warning has-[input:focus-visible]:border-field-border-warning has-[input:focus-visible]:ring-field-border-warning",
+}
+
+const InvalidContext = React.createContext(false)
+
+/** Campo con icono, prefijo, sufijo o acción dentro del mismo borde. */
+export function InputGroup({
+  className,
+  size = "md",
+  status = "default",
+  ...props
+}: Omit<React.ComponentProps<"div">, "size"> & { size?: keyof typeof sizes; status?: keyof typeof statuses }) {
+  return (
+    <InvalidContext.Provider value={status === "error"}>
+      <div
+        data-slot="input-group"
+        className={cn(
+          "flex w-full items-center gap-2 rounded-lg border border-input bg-field px-3 text-field-foreground transition-colors hover:border-field-border-hover hover:bg-field-hover has-[input:focus-visible]:border-field-border-focus has-[input:focus-visible]:ring-1 has-[input:focus-visible]:ring-field-border-focus has-[input:focus-visible]:ring-inset has-[input[aria-invalid=true]]:border-field-border-error has-[input[readonly]]:bg-field-readonly has-[input:disabled]:border-field-border-disabled has-[input:disabled]:bg-field-disabled has-[input:disabled]:text-field-foreground-disabled has-[>[data-slot=button]:last-child]:pr-1 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary",
+          sizes[size],
+          statuses[status],
+          className
+        )}
+        {...props}
+      />
+    </InvalidContext.Provider>
+  )
+}
+export function InputGroupInput({ className, ...props }: React.ComponentProps<"input">) {
+  const invalid = React.useContext(InvalidContext)
+  return <input aria-invalid={invalid || undefined} className={cn("h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-field-placeholder disabled:placeholder:text-field-foreground-disabled", className)} {...props} />
+}
+/** Prefijo o sufijo de texto. */
+export function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
+  return <span className={cn("text-field-foreground-secondary", className)} {...props} />
+}

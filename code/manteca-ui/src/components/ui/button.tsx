@@ -1,0 +1,53 @@
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { Slot } from "radix-ui"
+import { cn } from "@/lib/utils"
+
+const primary =
+  "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground-hover active:bg-primary-pressed active:text-primary-foreground-pressed disabled:bg-primary-disabled disabled:text-primary-foreground-disabled"
+const secondary =
+  "border border-outline-border text-outline-foreground hover:border-outline-border-hover hover:bg-outline-hover active:border-outline-border-pressed active:bg-outline-pressed disabled:border-outline-border-disabled disabled:bg-transparent disabled:text-outline-foreground-disabled"
+
+export const buttonVariants = cva(
+  "inline-flex shrink-0 items-center justify-center rounded-lg font-bold whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        primary,
+        secondary,
+        ghost:
+          "text-ghost-foreground hover:bg-accent active:bg-accent-pressed disabled:text-ghost-foreground-disabled",
+        link: "text-link hover:text-link-hover active:text-link-pressed disabled:text-link-disabled",
+        destructive:
+          "bg-destructive text-destructive-foreground hover:bg-destructive-hover hover:text-destructive-foreground-hover active:bg-destructive-pressed active:text-destructive-foreground-pressed disabled:bg-destructive-disabled disabled:text-destructive-foreground-disabled",
+        // Alias de shadcn, para los componentes que los importan.
+        default: primary,
+        outline: secondary,
+      },
+      size: {
+        sm: "h-8 gap-1.5 px-3 text-sm [&_svg]:size-4",
+        md: "h-10 gap-2 px-4 text-base [&_svg]:size-5",
+        lg: "h-12 gap-2 px-5 text-lg [&_svg]:size-6",
+        "icon-sm": "size-8 [&_svg]:size-4",
+        "icon-md": "size-10 [&_svg]:size-5",
+        "icon-lg": "size-12 [&_svg]:size-6",
+      },
+    },
+    defaultVariants: { variant: "primary", size: "md" },
+  }
+)
+
+/**
+ * Botón de Manteca Colora (Button e IconButton en Figma).
+ * Con un tamaño `icon-*` es obligatorio pasar `aria-label`.
+ */
+export function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+  const Comp = asChild ? Slot.Root : "button"
+  return <Comp data-slot="button" className={cn(buttonVariants({ variant, size }), className)} {...props} />
+}

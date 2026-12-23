@@ -1,0 +1,25 @@
+# Date Picker
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2079-159) · [Código](../../code/manteca-ui/src/components/ui/date-picker.tsx) · [shadcn](https://ui.shadcn.com/docs/components/date-picker)
+
+Campo que abre un Calendar en un Popover. `mode="single"` (por defecto) o `"range"`; `disabledDays` bloquea fechas. Si el calendario debe verse siempre, usa Calendar.
+
+## Variantes (30)
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm, md, lg |
+| filled | false, true |
+| state | default, hover, focus, error, disabled |
+
+Textos: `placeholder`, `value`.
+
+## Accesibilidad
+
+- Enter o Espacio abren con el foco en la fecha elegida; flechas, Av y Re Pág navegan; Enter elige y cierra; Escape cierra. El foco vuelve al campo.
+- Necesita `aria-label` o una etiqueta con `htmlFor`. La fecha se anuncia en el nombre o en la descripción.
+- El intervalo se cierra al elegir las dos fechas.
+
+## Tokens
+
+Los de campo (`field-*`), Popover y Calendar. Sin tokens nuevos.
