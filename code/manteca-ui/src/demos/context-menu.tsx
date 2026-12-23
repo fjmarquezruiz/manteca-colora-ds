@@ -1,9 +1,10 @@
 import * as React from "react"
-import { IconCheck } from "@tabler/icons-react"
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "@/components/ui/context-menu"
+import { IconCopy } from "@tabler/icons-react"
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "@/components/ui/context-menu"
 
 export default function Demo() {
   const [last, setLast] = React.useState("")
+  const [pinned, setPinned] = React.useState(true)
   return (
     <div className="flex flex-col gap-3">
       <ContextMenu>
@@ -12,8 +13,9 @@ export default function Demo() {
         </ContextMenuTrigger>
         <ContextMenuContent aria-label="Acciones">
           <ContextMenuLabel>Archivo</ContextMenuLabel>
-          <ContextMenuItem onSelect={() => setLast("copiar")}><IconCheck aria-hidden />Copiar<ContextMenuShortcut>Ctrl C</ContextMenuShortcut></ContextMenuItem>
+          <ContextMenuItem onSelect={() => setLast("copiar")}><IconCopy aria-hidden />Copiar<ContextMenuShortcut>Ctrl C</ContextMenuShortcut></ContextMenuItem>
           <ContextMenuItem disabled>Pegar</ContextMenuItem>
+          <ContextMenuCheckboxItem checked={pinned} onCheckedChange={setPinned}>Fijado</ContextMenuCheckboxItem>
           <ContextMenuSeparator />
           <ContextMenuItem variant="destructive" onSelect={() => setLast("borrar")}>Eliminar</ContextMenuItem>
         </ContextMenuContent>

@@ -1,8 +1,8 @@
 import * as React from "react"
 import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useReactTable, type ColumnDef } from "@tanstack/react-table"
-import { IconArrowsSort, IconChevronDown, IconChevronUp } from "@tabler/icons-react"
+import { IconArrowsSort, IconChevronDown, IconChevronUp, IconSearch } from "@tabler/icons-react"
 import { Checkbox } from "./checkbox"
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "./empty"
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "./empty"
 import { Pagination } from "./pagination"
 import { SearchField } from "./search-field"
 import { Skeleton } from "./skeleton"
@@ -110,6 +110,7 @@ export function DataTable<T>({
             <tr>
               <td colSpan={span}>
                 <Empty size="sm">
+                  <EmptyMedia><IconSearch /></EmptyMedia>
                   <EmptyHeader>
                     <EmptyTitle as="h3">Sin resultados</EmptyTitle>
                     <EmptyDescription>Prueba con otro filtro.</EmptyDescription>

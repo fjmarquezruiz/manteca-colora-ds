@@ -17,6 +17,12 @@ Menubar Trigger: default, hover, focus, open.
 - Una sola parada de Tab; flechas entre menús, abajo abre, Escape devuelve el foco.
 - Si no cabe en pantalla, se limita al espacio libre y se desplaza.
 
+## Opciones con marca
+
+- Figma: `showCheck` en MenuItem.
+- Código: `MenubarCheckboxItem` (`checked`, `onCheckedChange`) y `MenubarRadioItem` dentro de `MenubarRadioGroup` (`value`, `onValueChange`, `aria-label`).
+- Al elegir se cierra el menú; para evitarlo, `onSelect={(e) => e.preventDefault()}`.
+
 ## Redimensionado (Figma)
 
 La barra llena el ancho.

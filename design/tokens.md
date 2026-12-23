@@ -39,9 +39,12 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | `--border`, `--input`, `--ring` | `border/default/default`, `border/form/default`, `border/focus` |
 | `--overlay` | `overlay/default` |
 
+- Texto secundario (descripciones, celdas, atajos, títulos de grupo): `text/default/text-03`. Texto auxiliar (ayudas, Kbd, Item, Empty): `text-04`. El contenido principal va en `text-01`.
+- Iconos dentro de un campo: `text/form/secondary`.
+- En Dev Mode, cada variable de color muestra su nombre de `globals.css`. No tienen equivalente en código `text/default/text-02`, `icon/default/icon-02`, `text/form/text-02`, `text/form/text-03` ni `shadow/color-*`.
 - `primary`: acciones y estados seleccionados. `brand`: elementos de identidad, nunca botones ni controles.
 - Los enlaces usan `link`, no `brand`.
-- Los tokens `icon/*` no tienen variable CSS: el icono hereda el color del texto.
+- Los tokens `icon/*` no tienen variable CSS propia: el icono hereda el color del texto, y Dev Mode muestra esa variable.
 - `shadow/color-*` se usa desde los estilos de sombra.
 
 ## Medidas

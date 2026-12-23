@@ -10,6 +10,10 @@ Table con filtro, orden, selección y paginación, sobre TanStack Table v8. Sin 
 | --- | --- |
 | state | default, selected, loading, empty |
 
+- `loading`: tres filas Skeleton y «Cargando…», sin paginación.
+- `empty`: Empty `sm` con icono de búsqueda, «Sin resultados» y «Prueba con otro filtro.».
+- En los dos, la casilla general está desactivada.
+
 ## Accesibilidad
 
 - Cabeceras ordenables como botones con `aria-sort` e icono.

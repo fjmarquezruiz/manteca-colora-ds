@@ -40,6 +40,8 @@ export const buttonVariants = cva(
         "icon-field-lg": "size-10.5 rounded-md [&_svg]:size-6",
       },
     },
+    // Un enlace no tiene fondo: su margen lateral es mínimo.
+    compoundVariants: [{ variant: "link", size: ["sm", "md", "lg"], className: "px-1" }],
     defaultVariants: { variant: "primary", size: "md" },
   }
 )

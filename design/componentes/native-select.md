@@ -12,6 +12,8 @@
 | filled | false, true |
 | state | default, hover, focus, error, disabled |
 
+Margen lateral, también del icono: 12 px; 16 px en `lg`.
+
 ## Accesibilidad
 
 - Teclado y lector nativos. Etiqueta con `htmlFor` o `aria-label`.
