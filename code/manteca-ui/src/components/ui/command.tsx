@@ -21,7 +21,7 @@ export function Command({ className, size = "md", ...props }: React.ComponentPro
 export function CommandInput({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   const size = React.useContext(CommandContext)
   return (
-    <div className="flex items-center gap-2 border-b px-3 has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-inset">
+    <div className="flex items-center gap-2 border-b px-3 has-focus-visible:border-ring">
       <IconSearch aria-hidden className="size-4 shrink-0 text-field-foreground-secondary" />
       <CommandPrimitive.Input
         className={cn("w-full bg-transparent outline-none placeholder:text-field-placeholder", size === "sm" ? "py-2" : "py-3", className)}
