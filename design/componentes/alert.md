@@ -14,6 +14,8 @@ Mensaje en contexto.
 
 `title`, `children`, `action`, `onClose`. Por defecto `role="status"`; pasar `role="alert"` si es urgente.
 
+La acción queda a 12 px de la descripción (`space/1` + `space/2`).
+
 ## Tokens
 
 `background|text|border/{info,success,warning}/default`; danger: `background/danger`, `border/form/error`.

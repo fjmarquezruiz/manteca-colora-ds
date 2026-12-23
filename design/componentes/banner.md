@@ -17,6 +17,10 @@ Figma: `message`, `actionLabel`, `showIcon`, `showAction`, `dismissible`. Códig
 
 `region` con nombre; danger es `alert`. Anillo del color del texto. Cerrar 32 px.
 
+## Responsive
+
+Si no caben en una línea, la acción baja debajo del mensaje. El mensaje mide como mínimo 192 px (`space/48`): en Figma, capas `content` (con salto) y `message-slot`; en código, `flex-wrap` y `basis-48`.
+
 ## Composición
 
 Cerrar es un IconButton ghost sm, con el color del texto en código.

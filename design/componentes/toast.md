@@ -14,6 +14,8 @@ Aviso temporal.
 
 Radix Toast (`ToastProvider`, `ToastViewport`). 5 s; con acción o danger no desaparece solo.
 
+Icono, acción y cerrar se alinean con la línea del título. Acción y cerrar (32 px) sobresalen 6 px por arriba y por abajo: en Figma van en una capa de 20 px (`space/5`), en código con `-my-1.5`.
+
 F8 lleva a la zona de avisos, que muestra anillo de foco.
 
 Con movimiento reducido no hay animación de entrada ni de salida.
