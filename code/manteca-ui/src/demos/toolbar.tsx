@@ -2,8 +2,9 @@ import * as React from "react"
 import { IconAlignCenter, IconAlignLeft, IconAlignRight, IconArrowBackUp, IconArrowForwardUp, IconBold, IconChevronDown, IconItalic } from "@tabler/icons-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Toolbar, ToolbarButton, ToolbarIconButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "@/components/ui/toolbar"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [last, setLast] = React.useState("")
   return (
     <div className="flex flex-col items-start gap-4">
@@ -39,5 +40,22 @@ export default function Demo() {
       ))}
       <p role="status" className="text-sm">{last}</p>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Toolbar"
+        fixed='aria-label="Formato"'
+        controls={{ size: { options: ["sm", "md"], value: "sm" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" } }}
+        body={'<ToolbarIconButton aria-label="Negrita">…</ToolbarIconButton>'}
+        render={(args) => (
+        <Toolbar aria-label="Barra de ejemplo" {...args}><ToolbarIconButton aria-label="Negrita"><IconBold aria-hidden /></ToolbarIconButton><ToolbarIconButton aria-label="Cursiva"><IconItalic aria-hidden /></ToolbarIconButton><ToolbarSeparator /><ToolbarButton>Insertar</ToolbarButton></Toolbar>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

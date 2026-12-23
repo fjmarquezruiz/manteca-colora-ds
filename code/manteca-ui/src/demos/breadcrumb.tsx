@@ -1,8 +1,9 @@
 import * as React from "react"
 import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-col gap-6">
       {(["sm", "md"] as const).map((size) => (
@@ -37,5 +38,26 @@ export default function Demo() {
         </React.Fragment>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Breadcrumb"
+        controls={{ size: { options: ["sm", "md"], value: "md" } }}
+        body={'<BreadcrumbList>…</BreadcrumbList>'}
+        render={(args) => (
+        <Breadcrumb aria-label="Ruta de ejemplo" {...args}>
+          <BreadcrumbList>
+            <BreadcrumbItem><BreadcrumbLink href="#clientes">Clientes</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator />
+            <BreadcrumbItem><BreadcrumbPage>Ana García</BreadcrumbPage></BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

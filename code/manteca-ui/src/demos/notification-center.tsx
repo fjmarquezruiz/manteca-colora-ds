@@ -3,6 +3,7 @@ import { IconCircleCheck } from "@tabler/icons-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Link } from "@/components/ui/link"
 import { NotificationCenter, type Notification } from "@/components/ui/notification-center"
+import { Playground } from "@/docs/playground"
 
 const person = (text: string) => <Avatar size="sm"><AvatarFallback>{text}</AvatarFallback></Avatar>
 export const sample: Notification[] = [
@@ -11,7 +12,7 @@ export const sample: Notification[] = [
   { id: "3", title: "Eva Soto ha compartido un archivo", description: "ventas.csv", time: "Ayer", media: person("ES") },
 ]
 
-export default function Demo() {
+function Examples() {
   const [items, setItems] = React.useState(sample)
   return (
     <div className="flex min-h-96 w-full max-w-md justify-end gap-4">
@@ -23,5 +24,21 @@ export default function Demo() {
         footer={<Link href="#todas" size="sm">Ver todas</Link>}
       />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="NotificationCenter"
+        fixed='onSelect={abrir} onReadAll={leerTodas}'
+        controls={{ notifications: { value: 3, min: 0, max: 3 } }}
+        render={(args) => (
+        <NotificationCenter aria-label="Notificaciones de ejemplo" notifications={sample.slice(0, args.notifications)} onSelect={() => {}} onReadAll={() => {}} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

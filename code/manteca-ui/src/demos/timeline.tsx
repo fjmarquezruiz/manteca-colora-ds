@@ -1,7 +1,8 @@
 import { IconAlertTriangle, IconCheck, IconFile, IconUser, IconX } from "@tabler/icons-react"
 import { Timeline, TimelineItem } from "@/components/ui/timeline"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="grid w-full max-w-3xl gap-10 md:grid-cols-2">
       {(["md", "sm"] as const).map((size) => (
@@ -21,5 +22,20 @@ export default function Demo() {
         </Timeline>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="TimelineItem"
+        controls={{ variant: { options: ["default", "success", "warning", "danger", "info"], value: "default" }, title: "Pedido entregado", time: "Hoy, 10:24", children: "Lo recogió Ana." }}
+        render={(args) => (
+        <Timeline aria-label="Actividad de ejemplo"><TimelineItem {...args} /></Timeline>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

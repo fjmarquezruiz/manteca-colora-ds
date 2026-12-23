@@ -1,7 +1,8 @@
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-wrap gap-3">
       <AlertDialog>
@@ -21,5 +22,28 @@ export default function Demo() {
         </AlertDialogContent>
       </AlertDialog>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="AlertDialogContent"
+        controls={{ size: { options: ["sm", "md"], value: "md" } }}
+        body={'<AlertDialogTitle>¿Salir sin guardar?</AlertDialogTitle>\n  …'}
+        render={(args) => (
+        <AlertDialog>
+          <AlertDialogTrigger asChild><Button>Abrir</Button></AlertDialogTrigger>
+          <AlertDialogContent {...args}>
+            <AlertDialogTitle>¿Salir sin guardar?</AlertDialogTitle>
+            <AlertDialogDescription>Perderás los cambios de esta página.</AlertDialogDescription>
+            <AlertDialogFooter><AlertDialogCancel /><AlertDialogAction>Salir</AlertDialogAction></AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

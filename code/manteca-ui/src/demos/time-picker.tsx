@@ -1,6 +1,7 @@
 import { TimePicker } from "@/components/ui/time-picker"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-60 flex-col gap-4">
       {(["sm", "md", "lg"] as const).map((s) => (
@@ -14,5 +15,21 @@ export default function Demo() {
       <TimePicker aria-label="Hora de solo lectura" readOnly defaultValue="09:15" />
       <TimePicker aria-label="Hora desactivada" disabled defaultValue="14:30" />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="TimePicker"
+        fixed='aria-label="Hora" defaultValue="09:30"'
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, readOnly: false, disabled: false }}
+        render={(args) => (
+        <div className="w-60 max-w-full"><TimePicker aria-label="Hora de ejemplo" defaultValue="09:30" {...args} /></div>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

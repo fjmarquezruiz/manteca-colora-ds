@@ -1,8 +1,9 @@
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
+import { Playground } from "@/docs/playground"
 
 const Box = ({ t }: { t: string }) => <div className="flex h-full items-center justify-center text-sm text-foreground-subtle">{t}</div>
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-[480px] max-w-full flex-col gap-4">
       <div className="h-48 rounded-lg border">
@@ -20,5 +21,20 @@ export default function Demo() {
         </ResizablePanelGroup>
       </div>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="ResizablePanelGroup"
+        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, withHandle: true }}
+        render={(args) => (
+        <div className="h-48 w-full max-w-md rounded-lg border"><ResizablePanelGroup key={args.orientation} orientation={args.orientation}><ResizablePanel minSize="20"><Box t="Uno" /></ResizablePanel><ResizableHandle withHandle={args.withHandle} aria-label="Tamaño de los paneles" /><ResizablePanel minSize="20"><Box t="Dos" /></ResizablePanel></ResizablePanelGroup></div>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

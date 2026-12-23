@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="grid w-full max-w-3xl gap-6 md:grid-cols-2">
       {(["outline", "elevated"] as const).map((variant) =>
@@ -17,5 +18,25 @@ export default function Demo() {
         <a href="#facturas"><CardHeader><CardTitle>Facturas</CardTitle><CardDescription>Toda la tarjeta es un enlace.</CardDescription></CardHeader></a>
       </Card>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Card"
+        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" } }}
+        body={'<CardHeader>…</CardHeader>\n  <CardContent>…</CardContent>'}
+        render={(args) => (
+        <Card className="w-full max-w-sm" {...args}>
+          <CardHeader><CardTitle>Plan Equipo</CardTitle><CardDescription>Hasta diez personas.</CardDescription></CardHeader>
+          <CardContent>Se renueva el 1 de enero.</CardContent>
+          <CardFooter><Button size="sm">Cambiar plan</Button></CardFooter>
+        </Card>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

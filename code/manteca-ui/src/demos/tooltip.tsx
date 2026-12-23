@@ -1,10 +1,11 @@
 import { IconCopy } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { Playground } from "@/docs/playground"
 
 const sides = { top: "Arriba", right: "Derecha", bottom: "Abajo", left: "Izquierda" } as const
 
-export default function Demo() {
+function Examples() {
   return (
     <TooltipProvider>
       <div className="flex flex-wrap gap-3 p-8">
@@ -20,5 +21,20 @@ export default function Demo() {
         </Tooltip>
       </div>
     </TooltipProvider>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="TooltipContent"
+        controls={{ side: { options: ["top", "right", "bottom", "left"], value: "top" }, children: "Guardar cambios" }}
+        render={(args) => (
+        <TooltipProvider><Tooltip><TooltipTrigger asChild><Button variant="secondary">Pasa por aquí</Button></TooltipTrigger><TooltipContent {...args} /></Tooltip></TooltipProvider>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

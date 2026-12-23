@@ -2,8 +2,9 @@ import * as React from "react"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { MessageScroller } from "@/components/ui/message-scroller"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [items, setItems] = React.useState(Array.from({ length: 12 }, (_, i) => `Mensaje ${i + 1}`))
   return (
     <div className="flex w-[360px] max-w-full flex-col gap-2">
@@ -16,5 +17,22 @@ export default function Demo() {
       </MessageScroller>
       <Button variant="outline" onClick={() => setItems((x) => [...x, `Mensaje ${x.length + 1}`])}>Añadir mensaje</Button>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="MessageScroller"
+        fixed='aria-label="Conversación"'
+        controls={{ messages: { value: 8, min: 1, max: 30 } }}
+        body={'{mensajes}'}
+        render={(args) => (
+        <MessageScroller aria-label="Conversación de ejemplo" className="h-48 w-72 max-w-full rounded-lg border"><div className="flex flex-col gap-2">{Array.from({ length: args.messages }, (_, i) => <Bubble key={i} variant="muted"><BubbleContent>Mensaje {i + 1}</BubbleContent></Bubble>)}</div></MessageScroller>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

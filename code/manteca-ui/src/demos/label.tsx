@@ -1,7 +1,8 @@
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6">
       {(["sm", "md", "lg"] as const).map((size) => (
@@ -12,5 +13,20 @@ export default function Demo() {
       ))}
       <div className="flex flex-col gap-1.5"><Label optional htmlFor="telefono">Teléfono</Label><Input id="telefono" type="tel" /></div>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Label"
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, optional: false, children: "Nombre" }}
+        render={(args) => (
+        <Label {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

@@ -1,10 +1,11 @@
 import { Field, FieldDescription, FieldMessage } from "@/components/ui/field"
 import { Label } from "@/components/ui/label"
 import { MultiSelect } from "@/components/ui/multi-select"
+import { Playground } from "@/docs/playground"
 
 const cities = ["Madrid", "Málaga", "Murcia", "San Cristóbal de La Laguna", "Sevilla", "Valencia", "Zaragoza"].map((c) => ({ value: c.toLowerCase(), label: c, disabled: c === "Murcia" }))
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
       {(["sm", "md", "lg"] as const).map((s) => <MultiSelect key={s} size={s} options={cities} aria-label={`Ciudades ${s}`} placeholder="Elige ciudades…" />)}
@@ -22,5 +23,21 @@ export default function Demo() {
       <MultiSelect options={cities} disabled aria-label="Desactivado" />
       <MultiSelect options={cities} disabled defaultValue={["madrid", "sevilla"]} aria-label="Desactivado con valor" />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="MultiSelect"
+        fixed='options={ciudades} aria-label="Ciudades"'
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false, placeholder: "Elige opciones…" }}
+        render={(args) => (
+        <div className="w-72 max-w-full"><MultiSelect options={cities} aria-label="Ciudades de ejemplo" {...args} /></div>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

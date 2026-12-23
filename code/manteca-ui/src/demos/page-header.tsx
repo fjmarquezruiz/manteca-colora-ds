@@ -3,6 +3,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { Button } from "@/components/ui/button"
 import { PageHeader } from "@/components/ui/page-header"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Playground } from "@/docs/playground"
 
 const trail = (
   <Breadcrumb size="sm">
@@ -14,7 +15,7 @@ const trail = (
   </Breadcrumb>
 )
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-full max-w-4xl flex-col gap-12">
       <Tabs variant="line" defaultValue="resumen">
@@ -33,5 +34,21 @@ export default function Demo() {
       </Tabs>
       <PageHeader as="h2" size="sm" title="Facturas" description="Emitidas en los últimos 12 meses." actions={<Button size="sm">Nueva factura</Button>} />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="PageHeader"
+        fixed='actions={<Button size="sm">Añadir</Button>}'
+        controls={{ as: { options: ["h1", "h2"], value: "h1" }, size: { options: ["sm", "md"], value: "md" }, title: "Clientes", description: "Quién te compra y cuánto." }}
+        render={(args) => (
+        <PageHeader actions={<Button size="sm">Añadir</Button>} {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

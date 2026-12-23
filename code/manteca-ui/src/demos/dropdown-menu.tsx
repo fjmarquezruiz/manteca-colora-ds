@@ -5,8 +5,9 @@ import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
   DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [last, setLast] = React.useState("")
   const [alerts, setAlerts] = React.useState(true)
   const [order, setOrder] = React.useState("fecha")
@@ -39,5 +40,20 @@ export default function Demo() {
       ))}
       <p role="status" className="text-sm">{last}</p>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="DropdownMenuItem"
+        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, children: "Duplicar" }}
+        render={(args) => (
+        <DropdownMenu><DropdownMenuTrigger asChild><Button>Abrir</Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem {...args} /></DropdownMenuContent></DropdownMenu>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

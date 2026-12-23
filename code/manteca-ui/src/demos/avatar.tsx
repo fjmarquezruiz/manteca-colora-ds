@@ -1,7 +1,8 @@
 import { IconUser } from "@tabler/icons-react"
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-col gap-6">
       {(["sm", "md", "lg"] as const).map((size) => (
@@ -16,5 +17,21 @@ export default function Demo() {
         </div>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Avatar"
+        fixed='aria-label="Ana García"'
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, children: "AG" }}
+        render={(args) => (
+        <Avatar size={args.size} aria-label="Ana García"><AvatarFallback>{args.children}</AvatarFallback></Avatar>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

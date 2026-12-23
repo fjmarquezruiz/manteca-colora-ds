@@ -1,8 +1,9 @@
 import { StatCard } from "@/components/ui/stat-card"
+import { Playground } from "@/docs/playground"
 
 const sales = [31, 34, 33, 38, 36, 41, 40, 46]
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-full max-w-4xl flex-col gap-6">
       <div className="grid gap-4 sm:grid-cols-3">
@@ -16,5 +17,21 @@ export default function Demo() {
         <StatCard size="sm" label="Visitas" value="–" loading />
       </div>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="StatCard"
+        fixed='trend={{ value: "12 %", direction: "up" }} series={ventas}'
+        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" }, label: "Desayunos", value: "1.248", description: "frente a ayer", loading: false }}
+        render={(args) => (
+        <StatCard className="w-full max-w-xs" trend={{ value: "12 %", direction: "up" }} series={sales} {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

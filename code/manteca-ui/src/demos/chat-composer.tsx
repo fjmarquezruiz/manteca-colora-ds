@@ -1,8 +1,9 @@
 import * as React from "react"
 import { Attachment } from "@/components/ui/attachment"
 import { ChatComposer } from "@/components/ui/chat-composer"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [files, setFiles] = React.useState(["informe-trimestral.pdf"])
   const [sent, setSent] = React.useState<string[]>([])
   const [streaming, setStreaming] = React.useState(false)
@@ -26,5 +27,21 @@ export default function Demo() {
       <ChatComposer aria-label="Mensaje desactivado" disabled onSend={() => {}} onAttach={() => {}} />
       <ul aria-label="Enviados" className="text-sm">{sent.map((s, i) => <li key={i} className="whitespace-pre-wrap">{s}</li>)}</ul>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="ChatComposer"
+        fixed='onSend={enviar} onAttach={adjuntar}'
+        controls={{ size: { options: ["sm", "md"], value: "md" }, streaming: false, disabled: false, placeholder: "Escribe un mensaje…" }}
+        render={(args) => (
+        <ChatComposer className="w-full max-w-lg" aria-label="Mensaje de ejemplo" onSend={() => {}} onAttach={() => {}} {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

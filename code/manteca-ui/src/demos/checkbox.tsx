@@ -1,8 +1,9 @@
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field } from "@/components/ui/field"
 import { Label } from "@/components/ui/label"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-wrap gap-12">
       {(["sm", "md"] as const).map((size) => (
@@ -16,5 +17,20 @@ export default function Demo() {
         </div>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Checkbox"
+        controls={{ size: { options: ["sm", "md"], value: "md" }, disabled: false, "aria-invalid": false }}
+        render={(args) => (
+        <Label><Checkbox {...args} />Acepto las condiciones</Label>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

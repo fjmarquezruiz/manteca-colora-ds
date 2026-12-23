@@ -1,6 +1,7 @@
 import { Progress } from "@/components/ui/progress"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
       {(["default", "success", "danger"] as const).map((v) =>
@@ -12,5 +13,21 @@ export default function Demo() {
       <Progress value={60} aria-labelledby="l" />
       <Progress aria-label="Procesando" />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Progress"
+        fixed='aria-label="Subida"'
+        controls={{ variant: { options: ["default", "success", "danger"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, value: { value: 60, min: 0, max: 100 } }}
+        render={(args) => (
+        <Progress className="max-w-sm" aria-label="Progreso de ejemplo" {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

@@ -1,6 +1,7 @@
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-[360px] max-w-full flex-col gap-4">
       <ScrollArea aria-label="Versiones" className="h-48 rounded-lg border">
@@ -14,5 +15,22 @@ export default function Demo() {
         </ul>
       </ScrollArea>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="ScrollArea"
+        fixed='aria-label="Notas"'
+        controls={{ orientation: { options: ["vertical", "horizontal", "both"], value: "vertical" } }}
+        body={'<p>…</p>'}
+        render={(args) => (
+        <ScrollArea aria-label="Ejemplo con desplazamiento" className="h-32 w-64 max-w-full rounded-lg border" {...args}><div className={args.orientation === "vertical" ? "p-4 text-sm" : "w-max p-4 text-sm"}>{Array.from({ length: 12 }, (_, i) => <p key={i}>Línea {i + 1} de un texto que ocupa más que su caja visible</p>)}</div></ScrollArea>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

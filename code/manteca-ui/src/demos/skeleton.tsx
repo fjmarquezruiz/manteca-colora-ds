@@ -1,6 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div aria-busy="true" className="flex w-full max-w-sm flex-col gap-4">
       <span role="status" className="sr-only">Cargando</span>
@@ -12,5 +13,20 @@ export default function Demo() {
       ))}
       {(["sm", "md", "lg"] as const).map((s) => <Skeleton key={s} variant="block" size={s} />)}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Skeleton"
+        controls={{ variant: { options: ["text", "circle", "block"], value: "text" }, size: { options: ["sm", "md", "lg"], value: "md" } }}
+        render={(args) => (
+        <div className="flex w-full max-w-xs justify-center"><Skeleton {...args} /></div>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

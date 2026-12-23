@@ -4,6 +4,7 @@ import { BulkActionBar } from "@/components/ui/bulk-action-bar"
 import { Button } from "@/components/ui/button"
 import { DataTable, type ColumnDef } from "@/components/ui/data-table"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Playground } from "@/docs/playground"
 
 type Invoice = { client: string; status: string }
 const start: Invoice[] = ["Ana Ruiz", "Luis Gil", "Eva Soto", "Iván Mora", "Sara Pina"].map((client, i) => ({ client, status: i % 2 ? "Pendiente" : "Pagado" }))
@@ -22,7 +23,7 @@ function Actions({ onDelete }: { onDelete?: () => void }) {
   )
 }
 
-export default function Demo() {
+function Examples() {
   const [count, setCount] = React.useState(3)
   const [data, setData] = React.useState(start)
   return (
@@ -45,5 +46,22 @@ export default function Demo() {
         )}
       />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="BulkActionBar"
+        fixed='total={24} onSelectAll={elegirTodo} onClear={limpiar}'
+        controls={{ count: { value: 3, min: 0, max: 24 } }}
+        body={'<Button variant="ghost" size="sm">Exportar</Button>'}
+        render={(args) => (
+        <BulkActionBar aria-label="Acciones de ejemplo" total={24} onSelectAll={() => {}} onClear={() => {}} {...args}><Button variant="ghost" size="sm">Exportar</Button></BulkActionBar>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

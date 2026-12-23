@@ -3,8 +3,9 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-wrap gap-3">
       {(["sm", "md", "lg"] as const).map((size) => (
@@ -22,5 +23,29 @@ export default function Demo() {
         </Dialog>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="DialogContent"
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, showClose: true }}
+        body={'<DialogTitle>Invitar al equipo</DialogTitle>\n  …'}
+        render={(args) => (
+        <Dialog>
+          <DialogTrigger asChild><Button>Abrir</Button></DialogTrigger>
+          <DialogContent {...args}>
+            <DialogTitle>Invitar al equipo</DialogTitle>
+            <DialogDescription>Recibirán un correo con el enlace.</DialogDescription>
+            <Field><Label>Correo</Label><Input type="email" /></Field>
+            <DialogFooter><DialogClose asChild><Button size="sm">Invitar</Button></DialogClose></DialogFooter>
+          </DialogContent>
+        </Dialog>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

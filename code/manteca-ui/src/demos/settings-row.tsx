@@ -3,8 +3,9 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SettingsGroup, SettingsRow } from "@/components/ui/settings-row"
 import { Switch } from "@/components/ui/switch"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-[640px] max-w-full flex-col gap-10">
       <SettingsGroup title="Avisos" description="Se aplican al momento.">
@@ -19,5 +20,22 @@ export default function Demo() {
         <SettingsRow title="Verificación en dos pasos"><Switch size="sm" /></SettingsRow>
       </SettingsGroup>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="SettingsRow"
+        fixed='icon={<IconBell />}'
+        controls={{ title: "Modo silencio", description: "Hasta mañana a las 8:00.", disabled: false }}
+        body={'<Switch />'}
+        render={(args) => (
+        <SettingsGroup className="w-full max-w-lg"><SettingsRow icon={<IconBell />} {...args}><Switch /></SettingsRow></SettingsGroup>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

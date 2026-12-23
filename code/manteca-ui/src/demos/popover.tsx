@@ -3,8 +3,9 @@ import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-wrap gap-3">
       {(["sm", "md"] as const).map((size) => (
@@ -18,5 +19,25 @@ export default function Demo() {
         </Popover>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="PopoverContent"
+        fixed='aria-label="Nota"'
+        controls={{ size: { options: ["sm", "md"], value: "md" }, side: { options: ["bottom", "right", "top", "left"], value: "bottom" }, align: { options: ["start", "center", "end"], value: "center" } }}
+        body={'<p>Se guarda sola mientras escribes.</p>'}
+        render={(args) => (
+        <Popover>
+          <PopoverTrigger asChild><Button variant="secondary">Abrir</Button></PopoverTrigger>
+          <PopoverContent aria-label="Nota" {...args}><p className="text-sm font-bold">Nota</p><p className="text-sm">Se guarda sola mientras escribes.</p></PopoverContent>
+        </Popover>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

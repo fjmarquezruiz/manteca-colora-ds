@@ -1,10 +1,11 @@
 import * as React from "react"
 import type { DateRange } from "react-day-picker"
 import { Calendar } from "@/components/ui/calendar"
+import { Playground } from "@/docs/playground"
 
 const month = new Date(2026, 11)
 
-export default function Demo() {
+function Examples() {
   const [day, setDay] = React.useState<Date | undefined>(new Date(2026, 11, 17))
   const [range, setRange] = React.useState<DateRange | undefined>({ from: new Date(2026, 11, 15), to: new Date(2026, 11, 19) })
   return (
@@ -16,5 +17,20 @@ export default function Demo() {
         </React.Fragment>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Calendar"
+        controls={{ size: { options: ["sm", "md"], value: "md" }, mode: { options: ["single", "range"], value: "single" }, showOutsideDays: true }}
+        render={(args) => (
+        <Calendar key={args.mode} labels={{ labelNav: () => "Meses, ejemplo" }} defaultMonth={month} {...args} required={false} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

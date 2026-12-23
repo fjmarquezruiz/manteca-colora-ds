@@ -1,6 +1,7 @@
 import { IconChevronRight, IconHeart } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { Playground } from "@/docs/playground"
 
 const body = (
   <>
@@ -12,7 +13,7 @@ const body = (
   </>
 )
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       {(["default", "outline", "muted"] as const).map((v) =>
@@ -29,5 +30,21 @@ export default function Demo() {
         <Item asChild variant="outline"><button type="button" disabled>{body}</button></Item>
       </ItemGroup>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Item"
+        controls={{ variant: { options: ["default", "outline", "muted"], value: "default" }, size: { options: ["sm", "md"], value: "md" } }}
+        body={'<ItemMedia>…</ItemMedia>\n  <ItemContent>…</ItemContent>'}
+        render={(args) => (
+        <Item className="max-w-sm" {...args}>{body}</Item>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

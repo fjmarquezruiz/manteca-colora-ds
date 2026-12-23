@@ -4,12 +4,13 @@ import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { NativeSelect } from "@/components/ui/native-select"
+import { NumberInput } from "@/components/ui/number-input"
 import { Switch } from "@/components/ui/switch"
 
-/** Interruptor, texto o lista, según el valor inicial. */
-type Control = boolean | string | { options: readonly string[]; value: string }
+/** Interruptor, texto, número o lista, según el valor inicial. */
+type Control = boolean | string | { value: number; min: number; max: number } | { options: readonly string[]; value: string }
 type Args<C> = {
-  [K in keyof C]: C[K] extends { options: readonly (infer O)[] } ? O : C[K] extends boolean ? boolean : string
+  [K in keyof C]: C[K] extends { options: readonly (infer O)[] } ? O : C[K] extends { value: number } ? number : C[K] extends boolean ? boolean : string
 }
 
 const initial = (control: Control) => (typeof control === "object" ? control.value : control)
@@ -18,23 +19,25 @@ const initial = (control: Control) => (typeof control === "object" ? control.val
  * Prueba las props de un componente y copia el resultado.
  * Los valores iniciales son los del componente: el código solo muestra los que cambian. `children` va como contenido.
  */
-export function Playground<const C extends Record<string, Control>>({ name, controls, fixed = "", render }: {
+export function Playground<const C extends Record<string, Control>>({ name, controls, fixed = "", body, render }: {
   /** Etiqueta JSX del componente. */
   name: string
   controls: C
   /** Props que el ejemplo siempre lleva, tal como se escriben. */
   fixed?: string
+  /** Contenido que se muestra en el código cuando no hay control `children`. */
+  body?: string
   render: (args: Args<C>) => React.ReactNode
 }) {
-  const [args, setArgs] = React.useState<Record<string, string | boolean>>(() => Object.fromEntries(Object.entries(controls).map(([k, c]) => [k, initial(c)])))
-  const set = (key: string, value: string | boolean) => setArgs((a) => ({ ...a, [key]: value }))
+  const [args, setArgs] = React.useState<Record<string, string | number | boolean>>(() => Object.fromEntries(Object.entries(controls).map(([k, c]) => [k, initial(c)])))
+  const set = (key: string, value: string | number | boolean) => setArgs((a) => ({ ...a, [key]: value }))
 
   const props = Object.entries(args)
     .filter(([k, v]) => k !== "children" && v !== initial(controls[k]))
-    .map(([k, v]) => (v === true ? ` ${k}` : typeof v === "string" ? ` ${k}=${JSON.stringify(v)}` : ` ${k}={false}`))
+    .map(([k, v]) => (v === true ? ` ${k}` : typeof v === "string" ? ` ${k}=${JSON.stringify(v)}` : ` ${k}={${v}}`))
     .join("")
   const open = `<${name}${fixed && ` ${fixed}`}${props}`
-  const code = args.children ? `${open}>${args.children}</${name}>` : `${open} />`
+  const code = args.children ? `${open}>${args.children}</${name}>` : body ? `${open}>\n  ${body}\n</${name}>` : `${open} />`
 
   return (
     <div className="flex w-full flex-col rounded-xl border">
@@ -43,7 +46,9 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
         {Object.entries(controls).map(([key, control]) => (
           <Field key={key}>
             <Label>{key}</Label>
-            {typeof control === "object" ? (
+            {typeof control === "object" && "min" in control ? (
+              <NumberInput size="sm" min={control.min} max={control.max} value={Number(args[key])} onValueChange={(v) => set(key, v)} />
+            ) : typeof control === "object" ? (
               <NativeSelect size="sm" value={String(args[key])} onChange={(e) => set(key, e.target.value)}>
                 {control.options.map((o) => <option key={o}>{o}</option>)}
               </NativeSelect>

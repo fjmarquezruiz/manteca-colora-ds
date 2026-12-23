@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button"
 import { toast, Toaster } from "@/components/ui/toast"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-wrap gap-3">
       <Button variant="secondary" onClick={() => toast("Enlace copiado")}>Básico</Button>
@@ -20,5 +21,20 @@ export default function Demo() {
       <Button variant="ghost" onClick={() => toast.dismiss()}>Cerrar todos</Button>
       <Toaster />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="toast"
+        controls={{ variant: { options: ["default", "info", "success", "warning", "danger"], value: "default" }, title: "Cambios guardados", description: "Tu perfil está actualizado." }}
+        render={(args) => (
+        <Button onClick={() => toast(args.title, { variant: args.variant, description: args.description })}>Mostrar aviso</Button>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

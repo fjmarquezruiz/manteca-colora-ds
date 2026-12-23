@@ -1,7 +1,8 @@
 import { IconExternalLink } from "@tabler/icons-react"
 import { Link } from "@/components/ui/link"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-col gap-4">
       {(["default", "neutral", "danger"] as const).map((variant) => (
@@ -12,5 +13,21 @@ export default function Demo() {
         </div>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Link"
+        fixed='href="#detalles"'
+        controls={{ variant: { options: ["default", "neutral", "danger"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, "aria-disabled": false, children: "Ver detalles" }}
+        render={(args) => (
+        <Link href="#detalles" {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

@@ -1,7 +1,8 @@
 import * as React from "react"
 import { Pagination } from "@/components/ui/pagination"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [page, setPage] = React.useState(1)
   return (
     <div className="flex flex-col items-start gap-6">
@@ -11,5 +12,21 @@ export default function Demo() {
       <Pagination aria-label="Compacta sm" size="sm" layout="compact" page={2} pageCount={12} />
       <Pagination aria-label="Compacta md" layout="compact" page={1} pageCount={12} />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Pagination"
+        fixed='pageCount={12} onPageChange={cambiar}'
+        controls={{ size: { options: ["sm", "md"], value: "md" }, layout: { options: ["numbers", "compact"], value: "numbers" }, page: { value: 3, min: 1, max: 12 } }}
+        render={(args) => (
+        <Pagination aria-label="Páginas de ejemplo" pageCount={12} {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

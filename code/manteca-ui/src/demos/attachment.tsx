@@ -1,7 +1,8 @@
 import * as React from "react"
 import { Attachment } from "@/components/ui/attachment"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [files, setFiles] = React.useState(["informe-trimestral.pdf", "ventas.csv"])
   return (
     <div className="flex w-[480px] max-w-full flex-col items-start gap-2">
@@ -12,5 +13,21 @@ export default function Demo() {
       <Attachment name="video-demo.mp4" description="Supera los 25 MB" state="error" />
       <Attachment name="acta.docx" description="DOCX · 40 KB" href="#acta" />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Attachment"
+        fixed='onRemove={quitar}'
+        controls={{ state: { options: ["done", "uploading", "error"], value: "done" }, size: { options: ["sm", "md"], value: "md" }, name: "acta.pdf", description: "PDF · 40 KB" }}
+        render={(args) => (
+        <Attachment onRemove={() => {}} {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

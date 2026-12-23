@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-wrap gap-3">
       {(["right", "left", "top", "bottom"] as const).map((side) => (
@@ -21,5 +22,21 @@ export default function Demo() {
         </Sheet>
       ))}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="SheetContent"
+        controls={{ side: { options: ["right", "left", "top", "bottom"], value: "right" } }}
+        body={'<SheetTitle>Detalle</SheetTitle>\n  …'}
+        render={(args) => (
+        <Sheet><SheetTrigger asChild><Button>Abrir</Button></SheetTrigger><SheetContent {...args}><SheetTitle>Detalle</SheetTitle><SheetDescription>Entra desde el borde que elijas.</SheetDescription></SheetContent></Sheet>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

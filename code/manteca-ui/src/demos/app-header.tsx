@@ -3,8 +3,9 @@ import { NotificationCenter } from "@/components/ui/notification-center"
 import { SearchField } from "@/components/ui/search-field"
 import { UserMenu } from "@/components/ui/user-menu"
 import { sample } from "./notification-center"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="min-h-96 w-full">
       <AppHeader
@@ -25,5 +26,21 @@ export default function Demo() {
       />
       <p id="contenido" tabIndex={-1} className="p-4 outline-none">Contenido de la página.</p>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="AppHeader"
+        fixed='navigation={enlaces}'
+        controls={{ brand: "Manteca", search: true }}
+        render={(args) => (
+        <AppHeader aria-label="Cabecera de ejemplo" brand={args.brand} navigation={[{ label: "Inicio", href: "#inicio", active: true }, { label: "Clientes", href: "#clientes" }]} search={args.search && <SearchField size="sm" aria-label="Buscar en el ejemplo" />} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }
