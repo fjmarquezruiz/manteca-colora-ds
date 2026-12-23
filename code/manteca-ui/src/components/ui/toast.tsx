@@ -32,21 +32,21 @@ export function Toast({ className, variant = "default", title, description, acti
   return (
     <ToastPrimitive.Root
       duration={duration ?? (action || variant === "danger" ? Infinity : 5000)}
-      className={cn("flex items-center gap-3 rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg duration-slow ease-enter animate-in slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-base data-[state=closed]:ease-exit motion-reduce:animate-none!", className)}
+      className={cn("flex items-start gap-3 rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg duration-slow ease-enter animate-in slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-base data-[state=closed]:ease-exit motion-reduce:animate-none!", className)}
       {...props}
     >
       <Icon aria-hidden className={cn("size-5 shrink-0", tone)} />
       <div className="flex flex-1 flex-col gap-0.5">
         <ToastPrimitive.Title className="text-sm font-bold">{title}</ToastPrimitive.Title>
         {description && <ToastPrimitive.Description className="text-sm text-foreground-subtle">{description}</ToastPrimitive.Description>}
+        {action && (
+          <ToastPrimitive.Action asChild altText={action.altText}>
+            <Button variant="secondary" size="sm" className="mt-2.5 self-start" onClick={action.onClick}>{action.label}</Button>
+          </ToastPrimitive.Action>
+        )}
       </div>
-      {action && (
-        <ToastPrimitive.Action asChild altText={action.altText}>
-          <Button variant="secondary" size="sm" onClick={action.onClick}>{action.label}</Button>
-        </ToastPrimitive.Action>
-      )}
       <ToastPrimitive.Close asChild>
-        <Button variant="ghost" size="icon-sm" aria-label="Cerrar"><IconX aria-hidden /></Button>
+        <Button variant="ghost" size="icon-sm" aria-label="Cerrar" className="-my-1.5"><IconX aria-hidden /></Button>
       </ToastPrimitive.Close>
     </ToastPrimitive.Root>
   )

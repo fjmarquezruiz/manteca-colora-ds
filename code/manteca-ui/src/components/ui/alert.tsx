@@ -30,7 +30,7 @@ export function Alert({ className, variant, title, action, onClose, children, ..
       <div className="flex flex-1 flex-col items-start gap-1">
         <p className="text-sm font-bold">{title}</p>
         {children && <div className="text-sm">{children}</div>}
-        {action}
+        {action && <div className="pt-2">{action}</div>}
       </div>
       {onClose && (
         <Button variant="ghost" size="icon-sm" aria-label="Cerrar" className="text-inherit" onClick={onClose}>
