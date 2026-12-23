@@ -18,4 +18,4 @@ La descripción ocupa el espacio libre y se trunca. La flecha queda siempre a la
 
 ## Tokens
 
-`foreground`, `foreground-subtle`, `field-helper-error`, `border`. Sin tokens nuevos.
+`foreground`, `foreground-subtle`, `field-helper-error`, `border`, iconos de 16 px (`icon/xs`). Sin tokens nuevos.
