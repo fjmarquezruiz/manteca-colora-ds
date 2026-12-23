@@ -32,7 +32,7 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 | Componente | Página de Figma | Código | Ficha |
 | --- | --- | --- | --- |
 | Button | `Button` | `button.tsx` | [button.md](design/componentes/button.md) |
-| IconButton | `Button` | `button.tsx` (tamaños `icon-*`) | [icon-button.md](design/componentes/icon-button.md) |
+| IconButton | `IconButton` | `button.tsx` (tamaños `icon-*`) | [icon-button.md](design/componentes/icon-button.md) |
 | Accordion | `Accordion` | `accordion.tsx` | [accordion.md](design/componentes/accordion.md) |
 | Tag | `Tag` | `badge.tsx` | [tag.md](design/componentes/tag.md) |
 | Input | `Input` | `input.tsx` | [input.md](design/componentes/input.md) |

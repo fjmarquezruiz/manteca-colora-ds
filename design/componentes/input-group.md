@@ -37,7 +37,7 @@ Piezas: `InputGroup`, `InputGroupInput`, `InputGroupText`, `InputGroupButton`. E
 
 ## Botones dentro del campo
 
-Llenan el alto con 2 px hasta el borde (26, 34 y 42 px) y radio `border/radius/md`. En código lo aplica `InputGroup` a cualquier `Button` hijo directo.
+Llenan el alto con 2 px hasta el borde (26, 34 y 42 px) y radio `border/radius/md`. Los ghost usan `background/ghost/pressed` en hover y `background/default/layer-05` en pressed. En código lo aplica `InputGroup` a cualquier `Button` hijo directo.
 
 ```tsx
 <InputGroup size="md">
