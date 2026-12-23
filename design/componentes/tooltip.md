@@ -12,7 +12,7 @@ Texto breve al pasar o enfocar.
 
 ## Comportamiento y accesibilidad
 
-Requiere `TooltipProvider`. No poner contenido imprescindible. No sustituye a `aria-label`.
+Requiere `TooltipProvider`. No poner contenido imprescindible. No sustituye a `aria-label`. Máximo `containers/xs` (320 px) o el ancho de la pantalla; después salta de línea.
 
 Con movimiento reducido no hay animación de entrada ni de salida.
 

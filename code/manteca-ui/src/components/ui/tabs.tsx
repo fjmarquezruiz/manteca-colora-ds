@@ -17,7 +17,28 @@ export function TabsList({ className, ...props }: React.ComponentProps<typeof Ta
   const { variant } = React.useContext(Ctx)
   return <TabsPrimitive.List className={cn("flex gap-1 overflow-x-auto", variant === "default" ? "w-fit max-w-full rounded-lg bg-muted p-1" : "border-b", className)} {...props} />
 }
-export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+
+/** Reserva el ancho del texto en negrita para que las demás pestañas no se muevan al activar una. */
+function reserveBold(children: React.ReactNode) {
+  const parts: React.ReactNode[] = []
+  for (const child of React.Children.toArray(children)) {
+    const previous = parts.at(-1)
+    if (typeof child !== "string" && typeof child !== "number") parts.push(child)
+    else if (typeof previous === "string") parts[parts.length - 1] = previous + child
+    else parts.push(String(child))
+  }
+  return parts.map((part, i) =>
+    typeof part === "string" ? (
+      <span key={`text-${i}`} data-label={part} className="inline-flex flex-col items-center after:invisible after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)]">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  )
+}
+
+export function TabsTrigger({ className, children, asChild, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   const { variant, size } = React.useContext(Ctx)
   return (
     <TabsPrimitive.Trigger
@@ -27,8 +48,11 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
         variant === "default" ? "rounded-md data-[state=active]:bg-background data-[state=active]:shadow-xs" : "border-b-2 border-transparent hover:border-border data-[state=active]:border-foreground",
         className
       )}
+      asChild={asChild}
       {...props}
-    />
+    >
+      {asChild ? children : reserveBold(children)}
+    </TabsPrimitive.Trigger>
   )
 }
 export function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {

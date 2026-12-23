@@ -13,7 +13,7 @@ Elegir una opción de una lista. Es solo el control: etiqueta y mensaje con [Fie
 
 ## Comportamiento y accesibilidad
 
-Piezas: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`. Figma: `placeholder`, `value`.
+Piezas: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`. Figma: `placeholder`, `value`. `status="error"` añade `aria-invalid`.
 
 ## Tokens
 

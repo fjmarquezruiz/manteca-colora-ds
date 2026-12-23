@@ -10,7 +10,7 @@ export const DropdownMenuTrigger = Menu.Trigger
 export function DropdownMenuContent({ className, sideOffset = 4, align = "start", ...props }: React.ComponentProps<typeof Menu.Content>) {
   return (
     <Menu.Portal>
-      <Menu.Content sideOffset={sideOffset} align={align} className={cn(menuPanel, className)} {...props} />
+      <Menu.Content sideOffset={sideOffset} align={align} collisionPadding={8} className={cn(menuPanel, "max-h-(--radix-dropdown-menu-content-available-height)", className)} {...props} />
     </Menu.Portal>
   )
 }

@@ -47,14 +47,16 @@ export const buttonVariants = cva(
 /**
  * Botón de Manteca Colora (Button e IconButton en Figma).
  * Con un tamaño `icon-*` es obligatorio pasar `aria-label`.
+ * No envía formularios salvo que se pase `type="submit"`.
  */
 export function Button({
   className,
   variant,
   size,
   asChild = false,
+  type,
   ...props
 }: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "button"
-  return <Comp data-slot="button" data-variant={variant ?? "primary"} className={cn(buttonVariants({ variant, size }), className)} {...props} />
+  return <Comp type={type ?? (asChild ? undefined : "button")} data-slot="button" data-variant={variant ?? "primary"} className={cn(buttonVariants({ variant, size }), className)} {...props} />
 }

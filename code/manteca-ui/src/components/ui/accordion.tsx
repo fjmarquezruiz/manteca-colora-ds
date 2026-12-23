@@ -16,7 +16,7 @@ export function Accordion({
   return (
     <AccordionContext.Provider value={{ variant, size }}>
       <AccordionPrimitive.Root
-        className={cn("w-full max-w-xs", variant === "outline" && "space-y-2", className)}
+        className={cn("w-full", variant === "outline" && "space-y-2", className)}
         {...(props as React.ComponentProps<typeof AccordionPrimitive.Root>)}
       />
     </AccordionContext.Provider>

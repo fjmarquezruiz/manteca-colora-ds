@@ -9,6 +9,7 @@ export function NativeSelect({ className, size = "md", status, children, ...prop
     <div className={cn("relative w-full", className)}>
       <select
         data-slot="native-select"
+        aria-invalid={status === "error" || undefined}
         className={cn(
           fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }),
           "w-full appearance-none pr-10 read-only:bg-field read-only:hover:bg-field-hover disabled:pr-10 [&:has(option[value='']:checked)]:text-field-placeholder disabled:[&:has(option[value='']:checked)]:text-field-foreground-disabled [&_option]:bg-popover [&_option]:text-popover-foreground",

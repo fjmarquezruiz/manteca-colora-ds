@@ -4,17 +4,28 @@ import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
 
-/** Convierte "1.234,5" en 1234.5 según el idioma. */
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+
+/**
+ * Convierte "1.234,5" en 1234.5 según el idioma. El separador de miles solo cuenta como tal
+ * si agrupa de tres en tres: en español, "1.5" es 1,5 y "1.500" es mil quinientos.
+ */
 function parse(text: string, locale: string) {
-  const parts = new Intl.NumberFormat(locale).formatToParts(1000.1)
-  const group = locale.startsWith("es") ? "." : (parts.find((p) => p.type === "group")?.value ?? ",")
+  const parts = new Intl.NumberFormat(locale, { useGrouping: true }).formatToParts(10000.1)
+  const group = (parts.find((p) => p.type === "group")?.value ?? "").trim()
   const decimal = parts.find((p) => p.type === "decimal")?.value ?? "."
-  return Number(text.replace(/\s/g, "").split(group).join("").replace(decimal, "."))
+  const clean = text.replace(/\s/g, "").replace("\u2212", "-")
+  if (!/\d/.test(clean)) return NaN
+  const [g, d] = [escape(group), escape(decimal)]
+  if (group && new RegExp(`^[+-]?\\d{1,3}(${g}\\d{3})+(${d}\\d*)?$`).test(clean)) return Number(clean.split(group).join("").replace(decimal, "."))
+  if (new RegExp(`^[+-]?\\d*(${d}\\d*)?$`).test(clean)) return Number(clean.replace(decimal, "."))
+  if (group && new RegExp(`^[+-]?\\d*${g}\\d*$`).test(clean)) return Number(clean.replace(group, "."))
+  return NaN
 }
 
 /**
  * Cantidad con botones de restar y sumar (`spinbutton`).
- * Pasa `aria-label` o `id` con una etiqueta.
+ * Pasa `aria-label` o `id` con una etiqueta. Con `readOnly` el valor se lee, pero no cambia.
  */
 export function NumberInput({
   className,
@@ -27,6 +38,10 @@ export function NumberInput({
   step = 1,
   locale = "es-ES",
   disabled,
+  readOnly,
+  onChange,
+  onBlur,
+  onKeyDown,
   decrementLabel = "Restar",
   incrementLabel = "Sumar",
   ...props
@@ -59,7 +74,9 @@ export function NumberInput({
     return Number.isNaN(n) ? current : n
   }
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    onKeyDown?.(e)
+    if (readOnly || e.defaultPrevented) return
     const delta = { ArrowUp: step, ArrowDown: -step, PageUp: step * 10, PageDown: -step * 10 }[e.key]
     if (delta !== undefined) commit(typed() + delta)
     else if (e.key === "Home" && Number.isFinite(min)) commit(min)
@@ -75,7 +92,7 @@ export function NumberInput({
       size={`icon-field-${size}`}
       tabIndex={-1}
       aria-label={label}
-      disabled={disabled || atLimit}
+      disabled={disabled || readOnly || atLimit}
       onClick={() => commit(typed() + delta)}
     >
       <Icon aria-hidden />
@@ -93,9 +110,17 @@ export function NumberInput({
         aria-valuemax={Number.isFinite(max) ? max : undefined}
         value={draft ?? format(current)}
         disabled={disabled}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={() => commit(typed())}
-        onKeyDown={onKeyDown}
+        readOnly={readOnly}
+        aria-readonly={readOnly || undefined}
+        onChange={(e) => {
+          onChange?.(e)
+          setDraft(e.target.value)
+        }}
+        onBlur={(e) => {
+          if (!readOnly) commit(typed())
+          onBlur?.(e)
+        }}
+        onKeyDown={handleKeyDown}
         className="w-full text-center"
         {...props}
       />

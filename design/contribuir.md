@@ -18,6 +18,8 @@
 
 - Componente en [manteca-ui](../code/manteca-ui/README.md)`/src/components/ui/`, con `cva` y JSDoc.
 - Sin valores sueltos; probar en claro y oscuro.
+- Los manejadores propios del componente se encadenan con los que recibe (`onBlur?.(e)`); `{...props}` no puede anularlos.
+- Foco: `outline-none` con anillo `ring`. Con contraste forzado, `globals.css` pone un contorno del sistema.
 
 ## Actualizar siempre
 

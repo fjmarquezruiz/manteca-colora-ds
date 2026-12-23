@@ -14,7 +14,7 @@ Table con filtro, orden, selección y paginación, sobre TanStack Table v8. Sin 
 
 - Cabeceras ordenables como botones con `aria-sort` e icono.
 - Cada casilla tiene nombre; la general admite estado parcial. Zona táctil de 24 px.
-- El recuento de resultados y selección se anuncia; `aria-busy` al cargar.
+- El recuento de resultados y selección se anuncia; al cargar dice «Cargando…», con `aria-busy`.
 
 ## Redimensionado (Figma)
 

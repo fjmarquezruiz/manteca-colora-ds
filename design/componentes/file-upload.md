@@ -16,7 +16,7 @@ Código: `FileUpload` (`accept`, `multiple`, `maxSize`, `invalid`, `hint`, `onFi
 
 ## Accesibilidad
 
-La zona es un botón (Enter/Espacio). Errores con `role="alert"`. Quitar nombra el archivo. Validar también en servidor.
+La zona es un botón (Enter/Espacio). Un `onClick` propio se suma; con `preventDefault()` no se abre el selector. Errores con `role="alert"`. Quitar nombra el archivo. Validar también en servidor.
 
 ## Composición
 

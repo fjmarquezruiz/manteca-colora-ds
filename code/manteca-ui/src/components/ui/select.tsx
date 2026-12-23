@@ -12,6 +12,7 @@ export const SelectValue = SelectPrimitive.Value
 export function SelectTrigger({ className, size = "md", status, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger> & FieldOptions) {
   return (
     <SelectPrimitive.Trigger
+      aria-invalid={status === "error" || undefined}
       className={cn(
         fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }),
         "group flex items-center justify-between gap-2 text-left read-only:bg-field read-only:hover:bg-field-hover data-placeholder:text-field-placeholder data-[state=open]:border-field-border-focus [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary",
@@ -29,7 +30,7 @@ export function SelectTrigger({ className, size = "md", status, children, ...pro
 export function SelectContent({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
     <SelectPrimitive.Portal>
-      <SelectPrimitive.Content position="popper" sideOffset={4} className={cn(menuPanel, "max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-y-auto", className)} {...props}>
+      <SelectPrimitive.Content position="popper" sideOffset={4} className={cn(menuPanel, "max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width)", className)} {...props}>
         <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>

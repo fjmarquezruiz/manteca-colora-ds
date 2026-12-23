@@ -18,6 +18,8 @@ export function SearchField({
   placeholder = "Buscar…",
   clearLabel = "Limpiar búsqueda",
   disabled,
+  onChange,
+  onKeyDown,
   ...props
 }: Omit<React.ComponentProps<"input">, "size" | "value" | "defaultValue" | "type"> & {
   size?: "sm" | "md" | "lg"
@@ -53,9 +55,13 @@ export function SearchField({
           value={current}
           placeholder={placeholder}
           disabled={disabled}
-          onChange={(e) => set(e.target.value)}
+          onChange={(e) => {
+            onChange?.(e)
+            set(e.target.value)
+          }}
           onKeyDown={(e) => {
-            if (e.key === "Escape" && current) {
+            onKeyDown?.(e)
+            if (!e.defaultPrevented && e.key === "Escape" && current) {
               e.preventDefault()
               set("")
             }

@@ -39,6 +39,8 @@ export function DatePicker({ mode = "single", value, defaultValue, onValueChange
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(defaultValue)
   const current = value !== undefined ? value : inner
   const textId = React.useId()
+  const errorId = React.useId()
+  const invalid = status === "error" || (!!props["aria-invalid"] && props["aria-invalid"] !== "false")
   const text = label(current)
   const change = (next: Date | DateRange | undefined) => {
     setInner(next)
@@ -54,11 +56,13 @@ export function DatePicker({ mode = "single", value, defaultValue, onValueChange
           type="button"
           data-slot="date-picker"
           {...props}
+          // `aria-invalid` no está permitido en un botón: el error se anuncia en la descripción.
+          aria-invalid={undefined}
           // Con aria-label, el valor va en el nombre; con <label>, en la descripción.
           aria-label={props["aria-label"] && `${props["aria-label"]}: ${text ?? placeholder}`}
-          aria-describedby={[props["aria-describedby"], !props["aria-label"] && textId].filter(Boolean).join(" ") || undefined}
+          aria-describedby={[props["aria-describedby"], !props["aria-label"] && textId, invalid && errorId].filter(Boolean).join(" ") || undefined}
           className={cn(
-            fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }),
+            fieldVariants({ size, status: invalid ? "error" : status }),
             "flex items-center justify-between gap-2 text-left read-only:bg-field read-only:hover:bg-field-hover data-[state=open]:border-field-border-focus [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary disabled:[&>svg]:text-field-foreground-disabled",
             { sm: "h-8", md: "h-10", lg: "h-12" }[size ?? "md"],
             className
@@ -67,6 +71,7 @@ export function DatePicker({ mode = "single", value, defaultValue, onValueChange
           <span id={textId} className={cn("truncate", !text && "text-field-placeholder", !text && props.disabled && "text-field-foreground-disabled")}>
             {text ?? placeholder}
           </span>
+          {invalid && <span id={errorId} hidden>Con error</span>}
           <IconCalendar aria-hidden />
         </button>
       </PopoverTrigger>

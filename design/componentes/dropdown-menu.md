@@ -14,7 +14,7 @@ Menú de acciones.
 
 ## Comportamiento y accesibilidad
 
-Ítems de 32 o 40 px (`menu-variants.ts`, compartido con Select). Flechas y Esc.
+Ítems de 32 o 40 px (`menu-variants.ts`, compartido con Select). Flechas y Esc. Si no cabe en pantalla, se limita al espacio libre y se desplaza.
 
 Con movimiento reducido no hay animación de entrada ni de salida.
 

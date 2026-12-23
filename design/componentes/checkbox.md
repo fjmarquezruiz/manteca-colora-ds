@@ -14,7 +14,7 @@ Selección múltiple o confirmación.
 
 ## Comportamiento y accesibilidad
 
-Espacio para marcar. En grupos, `fieldset` y `legend`. En código, la etiqueta se compone con `Label`.
+Espacio para marcar. Desactivado se ve gris en los tres valores, también en indeterminate. En grupos, `fieldset` y `legend`. En código, la etiqueta se compone con `Label`.
 
 En código, el área táctil mide al menos 24 px de alto y ancho (`size-6` / `h-6` invisible); no cambia el diseño.
 

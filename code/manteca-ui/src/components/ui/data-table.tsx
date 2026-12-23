@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 
 export type { ColumnDef }
 
-/** `meta.align: "right"` alinea números; `meta.name` nombra la columna si la cabecera no es texto. */
+/** `meta.align: "right"` alinea números. */
 declare module "@tanstack/react-table" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface ColumnMeta<TData, TValue> {
@@ -135,7 +135,7 @@ export function DataTable<T>({
       </Table>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p role="status" className="text-sm text-foreground-subtle">
-          {selected ? `${selected} de ${total} seleccionadas` : `${total} resultados`}
+          {loading ? "Cargando…" : selected ? `${selected} de ${total} ${total === 1 ? "seleccionada" : "seleccionadas"}` : `${total} ${total === 1 ? "resultado" : "resultados"}`}
         </p>
         {!loading && table.getPageCount() > 1 && (
           <Pagination size="sm" layout="compact" page={pagination.pageIndex + 1} pageCount={table.getPageCount()} onPageChange={(n) => table.setPageIndex(n - 1)} />
