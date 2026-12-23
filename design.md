@@ -111,11 +111,21 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 | Multi Select | `Multi Select` | `multi-select.tsx` | [multi-select.md](design/componentes/multi-select.md) |
 | Description List | `Description List` | `description-list.tsx` | [description-list.md](design/componentes/description-list.md) |
 | Timeline | `Timeline` | `timeline.tsx` | [timeline.md](design/componentes/timeline.md) |
+| App Header | `App Header` | `app-header.tsx` | [app-header.md](design/componentes/app-header.md) |
+| Bulk Action Bar | `Bulk Action Bar` | `bulk-action-bar.tsx` | [bulk-action-bar.md](design/componentes/bulk-action-bar.md) |
+| Chat Composer | `Chat Composer` | `chat-composer.tsx` | [chat-composer.md](design/componentes/chat-composer.md) |
+| Filter Bar | `Filter Bar` | `filter-bar.tsx` | [filter-bar.md](design/componentes/filter-bar.md) |
+| Form Section | `Form Section` | `form-section.tsx` | [form-section.md](design/componentes/form-section.md) |
+| Notification Center | `Notification Center` | `notification-center.tsx` | [notification-center.md](design/componentes/notification-center.md) |
+| Page Header | `Page Header` | `page-header.tsx` | [page-header.md](design/componentes/page-header.md) |
+| Settings Row | `Settings Row` | `settings-row.tsx` | [settings-row.md](design/componentes/settings-row.md) |
+| Stat Card | `Stat Card` | `stat-card.tsx` | [stat-card.md](design/componentes/stat-card.md) |
+| User Menu | `User Menu` | `user-menu.tsx` | [user-menu.md](design/componentes/user-menu.md) |
 | Icon | `icons` | `@tabler/icons-react` | [tipografia-e-iconos.md](design/tipografia-e-iconos.md#iconos) |
 
 ## Organización de Figma
 
-Una página por componente, agrupadas con separadores `----`: Acciones, Formularios, Feedback, Overlays, Navegación, Datos y contenido, Layout y Chat e IA (orden alfabético en cada grupo).
+Una página por componente, agrupadas con separadores `----`: Acciones, Formularios, Feedback, Overlays, Navegación, Datos y contenido, Layout, Chat e IA y Moléculas (orden alfabético en cada grupo).
 
 ## Redimensionado
 
@@ -145,7 +155,7 @@ Revisados en Chrome (22-12-2026): teclado, foco, axe (claro y oscuro), árbol de
 - `icon/*` no tiene variables CSS.
 - Input, Textarea y Select son solo el control (Figma y código): etiqueta, mensaje y contador con Field; iconos y acciones con Input Group.
 - La versión de Select con etiqueta y ayuda está en `_temporal` («Select (con etiqueta y ayuda)»).
-- Inventario completo: 78 de 78. Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real ni móvil físico.
+- Inventario completo: 88 de 88. Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real ni móvil físico.
 - Hallazgos de axe aceptados: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
 - Chart admite hasta 5 series. Code Block colorea la sintaxis si recibe `language`.
 - Las versiones antiguas siguen en la página `_temporal` de Figma. `_Header`, la cabecera de la documentación, está en `_interno`.

@@ -3,7 +3,7 @@
 Actualizado: 2026-12-23. Stack: React, Tailwind, shadcn/ui.
 Figma: https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459
 
-Total 78 · Existen 78 · Faltan 0
+Total 88 · Existen 88 · Faltan 0
 
 Prioridad: P1 imprescindible, P2 habitual, P3 según producto. `—` en prioridad = ya existe.
 Si cambia el estado de un componente, actualizar este archivo y la página Inventario de Figma.
@@ -90,7 +90,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | --- | --- | --- | --- | --- | --- |
 | Accordion | Existe | — | [Accordion](https://ui.shadcn.com/docs/components/accordion) | Contenido plegable | GOV.UK: títulos claros y abrir todo |
 | Tag / Badge | Existe | — | [Badge](https://ui.shadcn.com/docs/components/badge) | Etiquetar y clasificar | Carbon: tags eliminables y seleccionables |
-| Icon | Existe | — | — | Iconografía (24 iconos) | Carbon: rejilla y tamaños de iconos |
+| Icon | Existe | — | — | Iconografía (47 iconos) | Carbon: rejilla y tamaños de iconos |
 | Avatar | Existe | — | [Avatar](https://ui.shadcn.com/docs/components/avatar) | Identidad de persona | Primer: tamaños y grupos |
 | Card | Existe | — | [Card](https://ui.shadcn.com/docs/components/card) | Agrupar contenido | Material: variantes y card clicable |
 | Separator | Existe | — | [Separator](https://ui.shadcn.com/docs/components/separator) | Dividir secciones | Fluent: divider con etiqueta |
@@ -126,6 +126,21 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | Code Block | Existe | — | [Code Block](https://ui.shadcn.com/docs/components/code-block) | Mostrar código | shadcn: tal cual |
 | Trace | Existe | — | [Trace](https://ui.shadcn.com/docs/components/trace) | Pasos de un agente | shadcn: tal cual |
 
+## Moléculas
+
+| Componente | Estado | Prioridad | shadcn/ui | Para qué | Copiar de (además de la base) |
+| --- | --- | --- | --- | --- | --- |
+| App Header | Existe | — | — | Cabecera de la aplicación | Primer: enlace para saltar al contenido |
+| Bulk Action Bar | Existe | — | — | Acciones sobre varios elementos | Carbon: acciones por lotes en tablas |
+| Chat Composer | Existe | — | — | Escribir y enviar un mensaje | shadcn: Input Group con acciones |
+| Filter Bar | Existe | — | — | Buscar y filtrar una lista | Carbon: filtros aplicados como tags |
+| Form Section | Existe | — | — | Agrupar campos y resumir errores | GOV.UK: resumen de errores |
+| Notification Center | Existe | — | — | Consultar los avisos | Atlassian: insignia y lista |
+| Page Header | Existe | — | — | Título y acciones de una página | Atlassian: page header |
+| Settings Row | Existe | — | — | Un ajuste con su control | Material: filas de ajustes |
+| Stat Card | Existe | — | — | Cifra clave con su cambio | Ant: estadística y tendencia |
+| User Menu | Existe | — | — | Cuenta y cierre de sesión | shadcn: bloque de Sidebar |
+
 ## Dónde consultar cada referencia
 
 | Sistema | Enlace | Úsalo para |
@@ -148,6 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-23: diez moléculas nuevas, hechas con los componentes que ya había. Data Table gana `bulkActions`. En Figma, las propiedades de texto e icono de Link, Button, Input Group, Popover, Breadcrumb, Navigation Menu y Pagination funcionan en todas las variantes. Nueve iconos más.
 - 2026-12-23: nuevos Multi Select, Description List, Timeline y Toolbar. Submenús en Dropdown Menu, Context Menu y Menubar. Retiradas de Figma `text/form/text-02` y `text/form/text-03`, sin uso.
 - 2026-12-23: Button e IconButton ganan `loading`; Field enlaza solo sus piezas; Toast tiene `toast()` y `<Toaster />`; Drawer pasa de `vaul` a Base UI; los paneles flotantes usan `background/default/floating`.
 - 2026-12-23: Figma ordenado: nombres unificados (`type`, `showX`, sets con espacios), descripción en cada set y secciones «Propiedades» y «Tokens» en todas las páginas. Reglas en `design/contribuir.md`.

@@ -1,0 +1,29 @@
+import { AppHeader } from "@/components/ui/app-header"
+import { NotificationCenter } from "@/components/ui/notification-center"
+import { SearchField } from "@/components/ui/search-field"
+import { UserMenu } from "@/components/ui/user-menu"
+import { sample } from "./notification-center"
+
+export default function Demo() {
+  return (
+    <div className="min-h-96 w-full">
+      <AppHeader
+        brand="Manteca"
+        contentId="contenido"
+        navigation={[
+          { label: "Inicio", href: "#inicio", active: true },
+          { label: "Productos", items: [{ label: "Analítica", href: "#analitica", description: "Informes y métricas de uso." }, { label: "Automatización", href: "#auto", description: "Flujos sin escribir código." }] },
+          { label: "Clientes", href: "#clientes" },
+        ]}
+        search={<SearchField size="sm" aria-label="Buscar en la aplicación" />}
+        actions={
+          <>
+            <NotificationCenter notifications={sample} onSelect={() => {}} onReadAll={() => {}} />
+            <UserMenu name="Ana García" detail="ana@ejemplo.com" onSignOut={() => {}} />
+          </>
+        }
+      />
+      <p id="contenido" tabIndex={-1} className="p-4 outline-none">Contenido de la página.</p>
+    </div>
+  )
+}

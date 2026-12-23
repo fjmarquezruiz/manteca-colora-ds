@@ -33,6 +33,8 @@ async function check(name) {
     for (const v of violations) failures.push(`${where}: axe ${v.id} (${v.impact}) ×${v.nodes.length}: ${v.nodes[0].html.slice(0, 160)}`)
     if (!dark) {
       await page.setViewportSize({ width: 360, height: 740 })
+      // Lo que cambia con matchMedia (Sidebar) se vuelve a dibujar un instante después de cambiar el ancho.
+      await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, null, { timeout: 1000 }).catch(() => {})
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       if (extra > 0) failures.push(`${where}: sobresale ${extra} px a 360 px`)
     }
