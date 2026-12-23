@@ -15,7 +15,7 @@
   - Lo que se muestra u oculta empieza por `show`: `showIcon`, `showClose`. Los estados propios no: `checked`, `selected`, `open`, `collapsed`, `filled`.
 - Cada set lleva una descripción de una frase: qué es y cuándo usarlo.
 - La página termina con «Propiedades» y «Tokens».
-- Todo enlazado a variables y estilos, también el grosor de los bordes (`border/width/*`).
+- Todo enlazado a variables y estilos, también el grosor de los bordes (`border/width/*`), en cada lado que lo lleve.
 - Lo que ya existe como componente entra como instancia (ver «Composición» en cada ficha).
 - Documentación en español junto al componente.
 - Capturas en claro y oscuro.
