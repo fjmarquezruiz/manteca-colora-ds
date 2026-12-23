@@ -53,6 +53,7 @@
   --color-foreground-subtle: var(--foreground-subtle);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-foreground-danger: var(--foreground-danger);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -175,6 +176,7 @@
   --syntax-number: #963E0A;
   --syntax-function: #2565D0;
   --foreground: #0A0A0A;
+  --foreground-danger: #B81F1D;
   --card: #FFFFFF;
   --card-foreground: #0A0A0A;
   --popover: #FFFFFF;
@@ -296,6 +298,7 @@
   --syntax-number: #FFD548;
   --syntax-function: #98D0F8;
   --foreground: #FAFAFA;
+  --foreground-danger: #F77472;
   --card: #0C0C0D;
   --card-foreground: #FAFAFA;
   --popover: #0C0C0D;

@@ -19,7 +19,7 @@ export function MenubarContent({ className, align = "start", sideOffset = 4, ...
   )
 }
 export function MenubarItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Bar.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
-  return <Bar.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-danger-link data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
+  return <Bar.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
 }
 export function MenubarShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />

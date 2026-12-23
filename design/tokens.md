@@ -22,6 +22,7 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | `--badge`, `--secondary-hover` | `background/default/layer-04`, `layer-05` |
 | `--foreground` | `text/default/text-01` |
 | `--foreground-subtle`, `--muted-foreground` | `text/default/text-03`, `text-04` |
+| `--foreground-danger` | `text/default/danger` |
 | `--accent`, `--accent-pressed` | `background/ghost/hover`, `pressed` |
 | `--primary-*`, `--primary-foreground-*` | `background/primary/*`, `text/primary/*` |
 | `--brand-*`, `--brand-foreground-*` | `background/brand/*`, `text/brand/*` |

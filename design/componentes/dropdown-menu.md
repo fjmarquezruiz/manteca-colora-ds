@@ -28,7 +28,7 @@ En Figma, el divisor es una instancia de Separator. En código, el separador de 
 
 ## Tokens
 
-`background/ghost/hover`, `text/danger link/default`, `shadow/md`.
+`background/ghost/hover`, `text/default/danger`, `shadow/md`.
 
 ## Pendientes
 

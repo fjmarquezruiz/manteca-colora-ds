@@ -18,7 +18,7 @@ export function DropdownMenuLabel({ className, ...props }: React.ComponentProps<
   return <Menu.Label className={cn("px-2 py-1.5 text-xs font-bold text-muted-foreground", className)} {...props} />
 }
 export function DropdownMenuItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Menu.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
-  return <Menu.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-danger-link data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
+  return <Menu.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
 }
 export function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
