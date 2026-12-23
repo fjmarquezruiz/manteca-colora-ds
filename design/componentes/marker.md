@@ -12,6 +12,10 @@ variant: default, separator, border.
 
 `role="status"` para estados en vivo; icono decorativo.
 
+## Composición
+
+En Figma, las líneas son instancias de Separator.
+
 ## Tokens
 
 `foreground-subtle`, `border`. Sin tokens nuevos.

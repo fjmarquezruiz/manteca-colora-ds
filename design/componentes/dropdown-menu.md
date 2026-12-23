@@ -22,6 +22,10 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 Opciones y separador llenan el ancho del menú.
 
+## Composición
+
+En Figma, el divisor es una instancia de Separator. En código, el separador de Radix.
+
 ## Tokens
 
 `background/ghost/hover`, `text/danger link/default`, `shadow/md`.

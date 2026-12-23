@@ -19,6 +19,10 @@ Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener o
 
 Opciones y separador llenan el ancho del menú.
 
+## Composición
+
+En Figma, el divisor es una instancia de Separator. En código, el separador de Radix.
+
 ## Tokens
 
 Los de Dropdown Menu. Sin tokens nuevos.

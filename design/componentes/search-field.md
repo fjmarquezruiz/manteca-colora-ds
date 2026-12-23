@@ -18,6 +18,10 @@ Código: `value`, `onValueChange`, `onSearch`, `clearLabel`.
 
 `role="search"` con nombre. Enter busca, Escape limpia; limpiar devuelve el foco. Usa md en móvil.
 
+## Composición
+
+Excepción: limpiar mide 24 px y no usa IconButton, que empieza en 32 (no cabe en el campo sm).
+
 ## Tokens
 
 form/*, `border/radius/lg`.

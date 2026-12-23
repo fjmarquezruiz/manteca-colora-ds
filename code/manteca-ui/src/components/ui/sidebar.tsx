@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { IconLayoutSidebar } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { Sheet, SheetContent, SheetTitle } from "./sheet"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip"
@@ -100,16 +101,17 @@ export function Sidebar({ className, children, label = "Menú principal" }: { cl
 export function SidebarTrigger({ className, ...props }: React.ComponentProps<"button">) {
   const { toggle, collapsed, mobile, open } = useSidebar()
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      size="icon-sm"
       aria-label={mobile ? "Abrir menú" : "Plegar menú"}
       aria-expanded={mobile ? open : !collapsed}
       onClick={toggle}
-      className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", className)}
+      className={className}
       {...props}
     >
-      <IconLayoutSidebar aria-hidden className="size-4" />
-    </button>
+      <IconLayoutSidebar aria-hidden />
+    </Button>
   )
 }
 /** Marca a la izquierda y botón de plegado. */

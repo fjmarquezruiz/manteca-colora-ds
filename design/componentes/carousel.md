@@ -19,6 +19,10 @@ position: first, middle, last (3).
 
 La diapositiva llena ancho y alto.
 
+## Composición
+
+Las flechas son IconButton ghost sm.
+
 ## Tokens
 
 `layer-02`, `border`, `rounded-lg`. Sin tokens nuevos.

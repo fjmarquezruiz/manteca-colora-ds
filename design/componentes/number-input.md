@@ -17,6 +17,10 @@ Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale
 
 `spinbutton`: flechas, Re/Av Pág (×10), Inicio y Fin. Botones fuera del Tab; se desactivan en el límite.
 
+## Composición
+
+Restar y sumar son IconButton ghost (sm, md, lg), con icono de 16, 20 y 24 px.
+
 ## Tokens
 
 form/*, `border/radius/lg`, `icon/xs`. Añadido el icono `plus` (Tabler), que no existía.

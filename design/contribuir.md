@@ -10,6 +10,7 @@
 
 - Variantes de tipo, tamaño y estado, en grid dentro del set.
 - Todo enlazado a variables y estilos.
+- Lo que ya existe como componente entra como instancia (ver «Composición» en cada ficha).
 - Documentación en español junto al componente.
 - Capturas en claro y oscuro.
 

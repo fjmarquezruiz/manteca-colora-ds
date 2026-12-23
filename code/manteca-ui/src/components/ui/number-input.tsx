@@ -1,9 +1,8 @@
 import * as React from "react"
 import { IconMinus, IconPlus } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
-
-const stepper = { sm: "size-8", md: "size-10", lg: "size-12" }
 
 /** Convierte "1.234,5" en 1234.5 según el idioma. */
 function parse(text: string, locale: string) {
@@ -32,7 +31,7 @@ export function NumberInput({
   incrementLabel = "Sumar",
   ...props
 }: Omit<React.ComponentProps<"input">, "size" | "value" | "defaultValue" | "min" | "max" | "step" | "type"> & {
-  size?: keyof typeof stepper
+  size?: "sm" | "md" | "lg"
   value?: number
   defaultValue?: number
   onValueChange?: (value: number) => void
@@ -71,23 +70,20 @@ export function NumberInput({
   }
 
   const button = (label: string, Icon: typeof IconPlus, delta: number, atLimit: boolean) => (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      size={`icon-${size}`}
       tabIndex={-1}
       aria-label={label}
       disabled={disabled || atLimit}
       onClick={() => commit(typed() + delta)}
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-lg text-field-foreground outline-none hover:bg-accent active:bg-accent-pressed disabled:pointer-events-none disabled:text-field-foreground-disabled",
-        stepper[size]
-      )}
     >
-      <Icon aria-hidden className="size-4" />
-    </button>
+      <Icon aria-hidden />
+    </Button>
   )
 
   return (
-    <InputGroup size={size} className={cn("w-40 gap-1 px-0", className)}>
+    <InputGroup size={size} className={cn("w-40 gap-1 px-0 has-[>[data-slot=button]:last-child]:pr-0", className)}>
       {button(decrementLabel, IconMinus, -step, current <= min)}
       <InputGroupInput
         role="spinbutton"

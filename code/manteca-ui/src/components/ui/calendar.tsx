@@ -2,12 +2,15 @@ import * as React from "react"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
 import { DayPicker, type DayButtonProps } from "react-day-picker"
 import { es } from "react-day-picker/locale"
+import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const cell = { sm: "size-8 text-sm", md: "size-10 text-base" }
 
-const nav =
-  "flex size-8 items-center justify-center rounded-lg outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-disabled:pointer-events-none aria-disabled:text-ghost-foreground-disabled"
+const nav = cn(
+  buttonVariants({ variant: "ghost", size: "icon-sm" }),
+  "aria-disabled:pointer-events-none aria-disabled:text-ghost-foreground-disabled"
+)
 
 const SizeContext = React.createContext<keyof typeof cell>("md")
 
@@ -69,7 +72,7 @@ export function Calendar({ className, size = "md", classNames, components, ...pr
           DayButton,
           Chevron: ({ orientation }) => {
             const Icon = orientation === "left" ? IconArrowLeft : IconArrowRight
-            return <Icon aria-hidden className="size-4" />
+            return <Icon aria-hidden />
           },
           ...components,
         }}

@@ -16,6 +16,10 @@ Error con `role="alert"` y motivo; «Quitar {nombre}»; con `href`, toda la tarj
 
 Nombre y descripción se truncan con puntos suspensivos.
 
+## Composición
+
+Quitar es un IconButton ghost sm; la carga usa Spinner sm.
+
 ## Tokens
 
 `card`, `layer-02`, `border`, `field-border-error`. Sin tokens nuevos. Icono nuevo: file.
