@@ -39,12 +39,12 @@ export function Toast({ className, variant = "default", title, description, acti
       <div className="flex flex-1 flex-col gap-0.5">
         <ToastPrimitive.Title className="text-sm font-bold">{title}</ToastPrimitive.Title>
         {description && <ToastPrimitive.Description className="text-sm text-foreground-subtle">{description}</ToastPrimitive.Description>}
+        {action && (
+          <ToastPrimitive.Action asChild altText={action.altText}>
+            <Button variant="secondary" size="sm" className="mt-2.5 self-start" onClick={action.onClick}>{action.label}</Button>
+          </ToastPrimitive.Action>
+        )}
       </div>
-      {action && (
-        <ToastPrimitive.Action asChild altText={action.altText}>
-          <Button variant="secondary" size="sm" className="-my-1.5" onClick={action.onClick}>{action.label}</Button>
-        </ToastPrimitive.Action>
-      )}
       <ToastPrimitive.Close asChild>
         <Button variant="ghost" size="icon-sm" aria-label="Cerrar" className="-my-1.5"><IconX aria-hidden /></Button>
       </ToastPrimitive.Close>
