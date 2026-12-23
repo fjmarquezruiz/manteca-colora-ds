@@ -89,7 +89,7 @@ export default function AppP1() {
                   <DropdownMenuItem variant="destructive">Cerrar sesión</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <Popover open={is("popover")}><PopoverTrigger asChild><Button variant="secondary">Popover</Button></PopoverTrigger><PopoverContent size="sm" aria-label="Dimensiones"><p className="text-sm font-bold">Dimensiones</p><p className="text-sm">Ajusta el tamaño.</p></PopoverContent></Popover>
+              <Popover open={is("popover")}><PopoverTrigger asChild><Button variant="secondary">Popover</Button></PopoverTrigger><PopoverContent size="sm" aria-label="Dimensiones"><p className="text-sm font-medium">Dimensiones</p><p className="text-sm">Ajusta el tamaño.</p></PopoverContent></Popover>
               <Tooltip open={is("tooltip")}><TooltipTrigger asChild><Button variant="secondary">Tooltip</Button></TooltipTrigger><TooltipContent>Guardar cambios</TooltipContent></Tooltip>
             </div>
           </section>

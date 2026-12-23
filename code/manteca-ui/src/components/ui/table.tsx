@@ -35,13 +35,13 @@ export function TableBody(props: React.ComponentProps<"tbody">) {
   return <tbody className="[&_tr:hover]:bg-layer-02 [&_tr[data-state=selected]]:bg-accent" {...props} />
 }
 export function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
-  return <tfoot className={cn("font-bold", className)} {...props} />
+  return <tfoot className={cn("font-medium", className)} {...props} />
 }
 export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return <tr className={cn("border-b", className)} {...props} />
 }
 export function TableHead({ className, ...props }: React.ComponentProps<"th">) {
-  return <th scope="col" className={cn("px-3 text-left align-middle font-bold whitespace-nowrap", className)} {...props} />
+  return <th scope="col" className={cn("px-3 text-left align-middle font-medium whitespace-nowrap", className)} {...props} />
 }
 export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return <td className={cn("px-3 align-middle text-foreground-subtle", className)} {...props} />

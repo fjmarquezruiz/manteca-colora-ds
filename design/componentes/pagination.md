@@ -16,7 +16,7 @@ Pagination Item: size × type page, current, previous, next, ellipsis × state d
 ## Accesibilidad
 
 - `nav` con nombre; botones «Página anterior», «Página siguiente», «Página 3».
-- Página actual con `aria-current="page"`, borde y negrita.
+- Página actual con `aria-current="page"`, borde y peso medium.
 - En los extremos las flechas quedan desactivadas y fuera del tabulador.
 
 ## Tokens

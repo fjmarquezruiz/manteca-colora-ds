@@ -12,7 +12,7 @@ export function AvatarImage({ className, ...props }: React.ComponentProps<typeof
   return <AvatarPrimitive.Image className={cn("size-full object-cover", className)} {...props} />
 }
 export function AvatarFallback({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
-  return <AvatarPrimitive.Fallback className={cn("flex size-full items-center justify-center bg-layer-04 font-bold text-foreground", className)} {...props} />
+  return <AvatarPrimitive.Fallback className={cn("flex size-full items-center justify-center bg-layer-04 font-medium text-foreground", className)} {...props} />
 }
 /** Avatares solapados. */
 export function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {

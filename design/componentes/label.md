@@ -17,4 +17,4 @@ Asociar con `htmlFor`. `optional` añade «(opcional)».
 
 ## Tokens
 
-`text/form/primary`, `secondary`, `disabled`; texto bold.
+`text/form/primary`, `secondary`, `disabled`; texto medium.

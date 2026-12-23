@@ -4,7 +4,7 @@ import { Label as LabelPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { useFieldPart } from "./field-context"
 
-const labelVariants = cva("inline-flex items-center gap-1 font-bold text-field-foreground peer-disabled:text-field-foreground-disabled", {
+const labelVariants = cva("inline-flex items-center gap-1 font-medium text-field-foreground peer-disabled:text-field-foreground-disabled", {
   variants: { size: { sm: "text-xs", md: "text-sm", lg: "text-base" } },
   defaultVariants: { size: "md" },
 })

@@ -28,7 +28,7 @@ export function Alert({ className, variant, title, action, onClose, children, ..
     <div data-slot="alert" role="status" className={cn(alertVariants({ variant }), className)} {...props}>
       <Icon aria-hidden className="size-5 shrink-0" />
       <div className="flex flex-1 flex-col items-start gap-1">
-        <p className="text-sm font-bold">{title}</p>
+        <p className="text-sm font-medium">{title}</p>
         {children && <div className="text-sm">{children}</div>}
         {action && <div className="pt-2">{action}</div>}
       </div>

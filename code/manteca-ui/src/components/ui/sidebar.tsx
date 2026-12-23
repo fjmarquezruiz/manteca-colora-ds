@@ -119,7 +119,7 @@ export function SidebarHeader({ className, children, ...props }: React.Component
   const { collapsed, mobile } = useSidebar()
   return (
     <div className={cn("flex h-10 shrink-0 items-center gap-2", collapsed ? "justify-center" : "justify-between", className)} {...props}>
-      {!collapsed && <div className="truncate font-bold">{children}</div>}
+      {!collapsed && <div className="truncate font-medium">{children}</div>}
       {!mobile && <SidebarTrigger />}
     </div>
   )
@@ -164,7 +164,7 @@ export function SidebarItem({
       className={cn(
         "flex h-10 items-center gap-3 rounded-lg text-sm text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
         collapsed ? "justify-center" : "px-3",
-        active && "bg-accent font-bold",
+        active && "bg-accent font-medium",
         className
       )}
       {...props}

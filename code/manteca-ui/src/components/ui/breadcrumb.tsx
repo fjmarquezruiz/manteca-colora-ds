@@ -22,7 +22,7 @@ export function BreadcrumbLink({ asChild, className, ...props }: React.Component
 }
 /** Página actual: texto, no enlace. */
 export function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
-  return <span aria-current="page" className={cn(item, "font-bold text-foreground", className)} {...props} />
+  return <span aria-current="page" className={cn(item, "font-medium text-foreground", className)} {...props} />
 }
 export function BreadcrumbSeparator({ className, ...props }: React.ComponentProps<"li">) {
   return (

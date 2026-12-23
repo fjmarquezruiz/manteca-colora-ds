@@ -17,7 +17,7 @@ Item: type trigger, link × state default, hover, focus, open o active. Link de 
 ## Accesibilidad
 
 - Enter o Espacio abren; Tab entra en el panel; Escape cierra y devuelve el foco; flechas entre elementos.
-- La página actual lleva `aria-current="page"` y negrita.
+- La página actual lleva `aria-current="page"` y peso medium.
 - Limitación conocida: con el panel abierto, axe marca `aria-hidden-focus` en el elemento auxiliar que Radix usa para ordenar el foco.
 
 ## Redimensionado (Figma)

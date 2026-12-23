@@ -46,7 +46,7 @@ export function ButtonGroupText({
   return (
     <Comp
       data-slot="button-group-text"
-      className={cn("flex items-center gap-2 rounded-lg border border-outline-border bg-muted px-3 text-sm font-bold", className)}
+      className={cn("flex items-center gap-2 rounded-lg border border-outline-border bg-muted px-3 text-sm font-medium", className)}
       {...props}
     />
   )

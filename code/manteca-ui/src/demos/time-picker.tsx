@@ -7,7 +7,7 @@ function Examples() {
       {(["sm", "md", "lg"] as const).map((s) => (
         <TimePicker key={s} size={s} aria-label={`Hora ${s}`} />
       ))}
-      <label className="text-sm font-bold" htmlFor="hora">
+      <label className="text-sm font-medium" htmlFor="hora">
         Hora de recogida
       </label>
       <TimePicker id="hora" defaultValue="14:30" />

@@ -6,7 +6,7 @@ function Sample({ label, indicator, arrows }: { label: string; indicator?: "coun
     <Carousel aria-label={label} indicator={indicator} arrows={arrows} className="w-[360px] max-w-full">
       {[1, 2, 3].map((n) => (
         <div key={n} className="flex h-48 flex-col items-center justify-center gap-2 rounded-lg border bg-layer-02">
-          <p className="font-bold">Diapositiva {n}</p>
+          <p className="font-medium">Diapositiva {n}</p>
           <a href={`#${label}-${n}`} className="rounded-sm text-link underline outline-none focus-visible:ring-2 focus-visible:ring-ring">Ver {n}</a>
         </div>
       ))}
@@ -33,7 +33,7 @@ export default function Demo() {
         controls={{ indicator: { options: ["counter", "bullets"], value: "counter" }, arrows: true }}
         body={'<div>1</div>\n  <div>2</div>'}
         render={(args) => (
-        <Carousel aria-label="Fotos" className="w-72 max-w-full" {...args}>{[1, 2, 3].map((n) => <div key={n} className="flex h-32 items-center justify-center rounded-lg border bg-layer-02 text-2xl font-bold">{n}</div>)}</Carousel>
+        <Carousel aria-label="Fotos" className="w-72 max-w-full" {...args}>{[1, 2, 3].map((n) => <div key={n} className="flex h-32 items-center justify-center rounded-lg border bg-layer-02 text-2xl font-medium">{n}</div>)}</Carousel>
         )}
       />
       <Examples />

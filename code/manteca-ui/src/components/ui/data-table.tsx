@@ -104,7 +104,7 @@ export function DataTable<T>({
                 return (
                   <TableHead key={header.id} aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : undefined} className={cn(right && "text-right")}>
                     {header.column.getCanSort() ? (
-                      <button type="button" onClick={header.column.getToggleSortingHandler()} className="inline-flex min-h-6 items-center gap-1 rounded-sm font-bold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+                      <button type="button" onClick={header.column.getToggleSortingHandler()} className="inline-flex min-h-6 items-center gap-1 rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
                         {content}
                         <Icon aria-hidden className="size-4" />
                       </button>

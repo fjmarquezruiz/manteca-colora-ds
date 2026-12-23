@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority"
 
 /** Estilos compartidos por Toggle y Toggle Group. */
 export const toggleVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-lg font-bold whitespace-nowrap text-ghost-foreground outline-none transition-colors motion-reduce:transition-none hover:bg-accent active:bg-accent-pressed focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:text-ghost-foreground-disabled data-[state=on]:border-transparent data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-hover data-[state=on]:active:bg-primary-pressed data-[state=on]:disabled:bg-primary-disabled data-[state=on]:disabled:text-primary-foreground-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap text-ghost-foreground outline-none transition-colors motion-reduce:transition-none hover:bg-accent active:bg-accent-pressed focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:text-ghost-foreground-disabled data-[state=on]:border-transparent data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-hover data-[state=on]:active:bg-primary-pressed data-[state=on]:disabled:bg-primary-disabled data-[state=on]:disabled:text-primary-foreground-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {

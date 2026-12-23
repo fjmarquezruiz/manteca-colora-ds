@@ -17,7 +17,7 @@ Cabecera de la aplicación, fija arriba: marca, navegación, búsqueda y cuenta.
 
 - Por debajo de `lg`, navegación y búsqueda pasan a un Sheet. Elegir un enlace lo cierra.
 - `contentId` añade «Saltar al contenido», visible con el foco.
-- La página actual lleva `aria-current="page"`, fondo y negrita.
+- La página actual lleva `aria-current="page"`, fondo y peso medium.
 - Alto de 56 px. Deja ese margen al enlazar a una sección: `scroll-mt-14`.
 
 ## Tokens

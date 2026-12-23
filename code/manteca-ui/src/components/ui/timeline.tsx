@@ -51,7 +51,7 @@ export function TimelineItem({ className, title, time, dateTime, icon, variant =
       </span>
       <div className={cn("flex min-w-0 flex-1 flex-col gap-0.5 group-last/timeline:pb-0", sm ? "pt-0.5 pb-4 text-sm" : "pt-1 pb-6 text-base")}>
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <p className="min-w-0 font-bold wrap-break-word">{title}</p>
+          <p className="min-w-0 font-medium wrap-break-word">{title}</p>
           {time && <time dateTime={dateTime} className={cn("shrink-0 text-foreground-subtle", sm ? "text-xs" : "text-sm")}>{time}</time>}
         </div>
         {children && <div className={cn("wrap-break-word text-foreground-subtle", sm ? "text-xs" : "text-sm")}>{children}</div>}

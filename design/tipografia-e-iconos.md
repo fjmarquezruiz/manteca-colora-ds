@@ -8,11 +8,20 @@
 | `font/family/serif` | Noto Serif | `font-serif` |
 | `font/family/mono` | Google Sans Code | `font-mono` |
 
-- Pesos: solo `regular` y `bold` (`font-normal`, `font-bold`).
-- Estilos de texto: `{xs, sm, base, lg, xl, 2xl … 9xl}/{regular, bold}`. Usan `font/size/*` y `font/line-height/*`, equivalentes a `text-*` de Tailwind.
-- En código, las tres familias se cargan con `@fontsource` desde `globals.css` (400 y 700).
+- Estilos de texto: `{xs, sm, base, lg, xl, 2xl … 9xl}/{regular, medium, bold}`. Usan `font/size/*` y `font/line-height/*`, equivalentes a `text-*` de Tailwind.
+- En código, las tres familias se cargan con `@fontsource` desde `globals.css`: Geist en 400, 500 y 700; las otras dos en 400 y 700.
 - Geist no tiene ⌘ ⇧ ⌥ ← → ✓: se dibujan con otra fuente. Para flechas y marcas, usa un icono.
 - Código: `mono/sm/regular` (`font-mono text-sm`). Lo usa Code Block.
+
+### Pesos
+
+Solo estos tres:
+
+| Peso | Token | Código | Uso |
+| --- | --- | --- | --- |
+| 400 | `font/weight/regular` | `font-normal` | Texto corrido, ayudas y celdas |
+| 500 | `font/weight/medium` | `font-medium` | Botones, etiquetas, pestañas, menús, cabeceras de tabla, elemento actual y títulos de piezas pequeñas (Item, Alert, Toast, Popover…) |
+| 700 | `font/weight/bold` | `font-bold` | Títulos de página, sección y contenedor (Page Header, Card, Dialog, Alert Dialog, Sheet, Drawer, Empty, Form Section, Settings Group, Notification Center), cifras (Stat Card) y énfasis dentro de un texto |
 
 ## Iconos
 

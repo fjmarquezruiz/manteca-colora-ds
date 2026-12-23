@@ -50,7 +50,7 @@ export function ItemContent({ className, ...props }: React.ComponentProps<"span"
   return <span data-slot="item-content" className={cn("flex min-w-0 flex-1 flex-col gap-0.5", className)} {...props} />
 }
 export function ItemTitle({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="item-title" className={cn("font-bold", className)} {...props} />
+  return <span data-slot="item-title" className={cn("font-medium", className)} {...props} />
 }
 export function ItemDescription({ className, ...props }: React.ComponentProps<"span">) {
   return (

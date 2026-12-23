@@ -1,8 +1,9 @@
 /* Manteca Colora · Tailwind v4 + shadcn. Generado desde las variables de Figma (22/12/2026). */
 @import "tailwindcss";
 @import "tw-animate-css";
-/* Fuentes: solo regular y bold. El navegador descarga únicamente las que se usan. */
+/* Fuentes: regular y bold; Geist, también medium. El navegador descarga únicamente las que se usan. */
 @import "@fontsource/geist/400.css";
+@import "@fontsource/geist/500.css";
 @import "@fontsource/geist/700.css";
 @import "@fontsource/google-sans-code/400.css";
 @import "@fontsource/google-sans-code/700.css";
@@ -14,7 +15,7 @@
 @custom-variant interactive (&:is(a, button, :has(> button)));
 
 /* Espaciado, radios, texto, sombras y blur coinciden con los valores por defecto de Tailwind.
-   Tipografía: usar solo font-normal y font-bold. */
+   Tipografía: usar solo font-normal, font-medium y font-bold. */
 @theme {
   --font-sans: Geist, sans-serif;
   --font-serif: "Noto Serif", serif;

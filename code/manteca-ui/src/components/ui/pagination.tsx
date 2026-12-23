@@ -42,7 +42,7 @@ export function Pagination({
     const shared = {
       "aria-label": label,
       "aria-current": current ? ("page" as const) : undefined,
-      className: cn(base, sizes[size], current && "border border-outline-border font-bold text-outline-foreground hover:border-outline-border-hover hover:bg-outline-hover"),
+      className: cn(base, sizes[size], current && "border border-outline-border font-medium text-outline-foreground hover:border-outline-border-hover hover:bg-outline-hover"),
       onClick: () => !current && onPageChange?.(to),
     }
     if (!getHref) return <button type="button" disabled={disabled} {...shared}>{content}</button>

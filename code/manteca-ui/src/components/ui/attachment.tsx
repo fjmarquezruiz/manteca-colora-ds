@@ -45,9 +45,9 @@ export function Attachment({ name, description, state = "done", size = "md", ima
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         {href ? (
-          <a href={href} className="truncate text-sm font-bold outline-none after:absolute after:inset-0 after:rounded-xl">{name}</a>
+          <a href={href} className="truncate text-sm font-medium outline-none after:absolute after:inset-0 after:rounded-xl">{name}</a>
         ) : (
-          <span title={name} className="truncate text-sm font-bold">{name}</span>
+          <span title={name} className="truncate text-sm font-medium">{name}</span>
         )}
         <span role={state === "error" ? "alert" : undefined} className={cn("truncate text-xs", state === "error" ? "text-field-helper-error" : "text-foreground-subtle")}>
           {description}
