@@ -1,0 +1,101 @@
+/** Lee la documentación del repositorio. El catálogo no guarda ninguna copia. */
+import design from "../../../../design.md?raw"
+import inventory from "../../../../inventario/componentes.md?raw"
+import readme from "../../README.md?raw"
+
+const files = import.meta.glob<string>("../../../../design/**/*.md", { query: "?raw", import: "default", eager: true })
+
+/** Markdown por su ruta en el repositorio. */
+const docs: Record<string, string> = {
+  "design.md": design,
+  "inventario/componentes.md": inventory,
+  "code/manteca-ui/README.md": readme,
+  ...Object.fromEntries(Object.entries(files).map(([file, text]) => [file.replace("../../../../", ""), text])),
+}
+
+export const repository = "https://github.com/fjmarquezruiz/manteca-colora-ds"
+export const figma = design.match(/\((https:\/\/www\.figma\.com[^)]+)\)/)![1]
+
+export type Page = {
+  /** Dirección en el catálogo: `#/componentes/button`. */
+  path: string
+  title: string
+  /** Archivo del repositorio. */
+  file: string
+  group: string
+  /** Texto breve, en Markdown. */
+  summary: string
+  /** Nombre de la demo, solo en componentes. */
+  demo?: string
+}
+
+const cells = (row: string) => row.split("|").slice(1, -1).map((c) => c.trim())
+
+/** Grupo y uso de cada componente, en el orden del inventario. */
+const listed = inventory.split(/^## /m).slice(1).flatMap((section) => {
+  const group = section.split("\n")[0].replace(/ \(.*\)/, "")
+  return section.split("\n").filter((l) => /\| Existe \|/.test(l)).map((l) => {
+    const [name, , , , summary] = cells(l)
+    return { name: name.split(" / ")[0], group, summary }
+  })
+})
+/** Ficha de cada componente, de la tabla de `design.md`. */
+const sheets = new Map(
+  design.split("\n").flatMap((l) => {
+    const sheet = l.match(/^\| ([^|]+?) \|.*\((design\/componentes\/([\w-]+)\.md)\) \|$/)
+    return sheet ? [[sheet[1], { file: sheet[2], slug: sheet[3] }] as const] : []
+  })
+)
+
+/** Componentes del inventario, incluido Icon. */
+export const total = listed.length
+
+export const components: Page[] = listed.flatMap(({ name, group, summary }) => {
+  if (name === "Icon") return [] // Tiene su página en Fundamentos.
+  const sheet = sheets.get(name)
+  if (!sheet) {
+    console.warn(`${name} está en el inventario y no en la tabla de design.md`)
+    return []
+  }
+  return [{ path: `componentes/${sheet.slug}`, title: name, file: sheet.file, group, summary, demo: sheet.slug }]
+})
+
+export const foundations: Page[] = [
+  { path: "fundamentos/colores", title: "Colores", file: "design/tokens.md", group: "Fundamentos", summary: "Tokens de color en claro y oscuro" },
+  { path: "fundamentos/medidas", title: "Medidas y efectos", file: "design/tokens.md", group: "Fundamentos", summary: "Espaciado, radios, bordes, sombras y animación" },
+  { path: "fundamentos/tipografia-e-iconos", title: "Tipografía e iconos", file: "design/tipografia-e-iconos.md", group: "Fundamentos", summary: "Fuentes, estilos de texto e iconos" },
+]
+export const guides: Page[] = [
+  { path: "guias/sistema", title: "Reglas y estado", file: "design.md", group: "Guías", summary: "Reglas del sistema, organización y pendientes" },
+  { path: "guias/contribuir", title: "Contribuir", file: "design/contribuir.md", group: "Guías", summary: "Cómo crear o modificar un componente" },
+  { path: "guias/inventario", title: "Inventario", file: "inventario/componentes.md", group: "Guías", summary: "Componentes, prioridad y referencias" },
+  { path: "guias/codigo", title: "Proyecto en código", file: "code/manteca-ui/README.md", group: "Guías", summary: "Instalación, demos y comprobaciones" },
+]
+export const pages = [...foundations, ...guides, ...components]
+
+/** Páginas agrupadas, en orden. */
+export const groups = [...Map.groupBy(pages, (p) => p.group)]
+
+/** Bloques de una ficha: enlaces, resumen y resto. Las demás guías solo pierden el título. */
+export function read(page: Page) {
+  const blocks = docs[page.file].trim().split(/\n{2,}/)
+  if (!page.demo) return { body: blocks.slice(1).join("\n\n") }
+  return { links: blocks[1], lead: blocks[2], body: blocks.slice(3).join("\n\n") }
+}
+
+/** Secciones `##` cuyo título cumple la condición. */
+export const sections = (body: string, keep: (title: string) => boolean) =>
+  body.split(/^(?=## )/m).filter((s) => keep(s.startsWith("## ") ? s.slice(3).split("\n")[0] : "")).join("")
+
+/** Ancla de un título, igual que en GitHub. */
+export const slug = (text: string) => text.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-")
+
+/** Convierte un enlace de un documento en una dirección del catálogo o, si no es una página, de GitHub. */
+export function resolve(href: string, from: string) {
+  if (/^[a-z]+:/i.test(href)) return href
+  const { pathname, hash } = new URL(href, `https://repo/${from}`)
+  const file = decodeURIComponent(pathname.slice(1))
+  const page = pages.find((p) => p.file === file)
+  if (page) return `#/${page.path}${hash && `/${hash.slice(1)}`}`
+  return `${repository}/${file.endsWith("/") ? "tree" : "blob"}/main/${file}${hash}`
+}

@@ -22,4 +22,4 @@ Margen lateral: 12 px; 16 px en `lg`.
 
 ## Tokens
 
-form/*, y los de Command.
+form/\*, y los de Command.

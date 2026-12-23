@@ -25,4 +25,4 @@ Restar y sumar son IconButton ghost `field-*`: 26, 34 y 42 px, a 2 px del borde,
 
 ## Tokens
 
-form/*, `border/radius/lg`, `icon/xs`. Añadido el icono `plus` (Tabler), que no existía.
+form/\*, `border/radius/lg`, `icon/xs`. Añadido el icono `plus` (Tabler), que no existía.

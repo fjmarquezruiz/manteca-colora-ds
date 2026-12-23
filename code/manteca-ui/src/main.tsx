@@ -1,21 +1,29 @@
 import * as React from "react"
 import { createRoot } from "react-dom/client"
-import App from "./App"
-import AppP1 from "./AppP1"
 import "./styles/globals.css"
 
 const params = new URLSearchParams(location.search)
+const name = params.get("c")
+
+/** Demos por componente en `src/demos/`: `?c=nombre`. Con `&embed`, sin título, para el marco del catálogo. */
+const demos = import.meta.glob<{ default: React.ComponentType }>("./demos/*.tsx")
+
+/** Sin parámetros, el catálogo. `?p1` e `?inicio` son páginas de prueba. */
+async function view() {
+  const demo = demos[`./demos/${name}.tsx`]
+  if (demo) {
+    const { default: Demo } = await demo()
+    if (params.has("embed")) return <main className="flex flex-col items-start gap-6 p-4"><Demo /></main>
+    return (
+      <main className="flex min-h-screen flex-col items-start gap-6 bg-background p-4 text-foreground">
+        <h1 className="text-xl font-bold">{name}</h1>
+        <Demo />
+      </main>
+    )
+  }
+  const { default: Page } = await (params.has("p1") ? import("./AppP1") : params.has("inicio") ? import("./App") : import("./docs/catalog"))
+  return <Page />
+}
+
 if (params.has("dark")) document.documentElement.classList.add("dark")
-
-/** Demos por componente en `src/demos/`: `?c=nombre`. */
-const demos = import.meta.glob<{ default: React.ComponentType }>("./demos/*.tsx", { eager: true })
-const Demo = demos[`./demos/${params.get("c")}.tsx`]?.default
-
-createRoot(document.getElementById("root")!).render(
-  Demo ? (
-    <main className="flex min-h-screen flex-col items-start gap-6 bg-background p-4 text-foreground">
-      <h1 className="text-xl font-bold">{params.get("c")}</h1>
-      <Demo />
-    </main>
-  ) : params.has("p1") ? <AppP1 /> : <App />
-)
+view().then((page) => createRoot(document.getElementById("root")!).render(page))
