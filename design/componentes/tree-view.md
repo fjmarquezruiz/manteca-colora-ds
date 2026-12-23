@@ -6,7 +6,13 @@ Jerarquía desplegable con selección única. Recibe `nodes` `{id, label, childr
 
 ## Variantes
 
-Tree Item (12): type closed, open, leaf × state default, hover, focus, selected.
+- Tree View (2): `lines` false, true. En código, prop `lines`.
+- Tree Item (12): type closed, open, leaf × state default, hover, focus, selected.
+- Tree Branch (5): type line, tee, elbow, tee-leaf, elbow-leaf. Pieza de Tree View.
+
+## Ramas
+
+Con `lines`, unas líneas de 1 px unen cada carpeta con su contenido; el primer nivel no lleva. En las filas no hay separación para que la línea sea continua. Son decorativas (`aria-hidden`): la jerarquía ya la da `aria-level`.
 
 ## Accesibilidad
 
@@ -16,4 +22,4 @@ Tree Item (12): type closed, open, leaf × state default, hover, focus, selected
 
 ## Tokens
 
-`ghost-foreground`, `accent`, `ring`. Sin tokens nuevos.
+`ghost-foreground`, `accent`, `ring` e `input` (ramas; `border` no se ve sobre `accent` en oscuro). Sin tokens nuevos.

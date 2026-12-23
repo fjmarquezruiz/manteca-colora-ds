@@ -99,7 +99,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | Chart | Existe | — | [Chart](https://ui.shadcn.com/docs/components/chart) | Gráficos | Carbon: color y accesibilidad en gráficos |
 | Carousel | Existe | — | [Carousel](https://ui.shadcn.com/docs/components/carousel) | Secuencia deslizable | Material: carousel |
 | Kbd | Existe | — | [Kbd](https://ui.shadcn.com/docs/components/kbd) | Atajos de teclado | Primer: atajos de teclado |
-| Tree View | Existe | — | — | Jerarquías | Primer: tree view, teclado y carga diferida |
+| Tree View | Existe | — | — | Jerarquías, con o sin ramas | Primer: tree view, teclado y carga diferida |
 
 ## Layout
 

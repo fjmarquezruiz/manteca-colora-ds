@@ -9,5 +9,10 @@ const nodes = [
 ]
 
 export default function Demo() {
-  return <TreeView aria-label="Archivos" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} />
+  return (
+    <div className="flex flex-wrap gap-8">
+      <TreeView aria-label="Archivos" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} />
+      <TreeView aria-label="Archivos con ramas" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
+    </div>
+  )
 }

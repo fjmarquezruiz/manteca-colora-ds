@@ -3,28 +3,32 @@ import { IconChevronDown, IconChevronRight } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
 export type TreeNode = { id: string; label: string; children?: TreeNode[] }
-type Row = { node: TreeNode; level: number; parent?: string; index: number; size: number; open: boolean }
+type Row = { node: TreeNode; level: number; parent?: string; index: number; size: number; open: boolean; trail: boolean[] }
 
-function visible(nodes: TreeNode[], expanded: Set<string>, level = 1, parent?: string): Row[] {
+function visible(nodes: TreeNode[], expanded: Set<string>, level = 1, parent?: string, trail: boolean[] = []): Row[] {
   return nodes.flatMap((node, index) => {
     const open = !!node.children && expanded.has(node.id)
-    const row = { node, level, parent, index: index + 1, size: nodes.length, open }
-    return open ? [row, ...visible(node.children!, expanded, level + 1, node.id)] : [row]
+    // Por nivel (desde el 2), si la rama sigue hacia abajo; el primer nivel no lleva líneas.
+    const own = level === 1 ? trail : [...trail, index < nodes.length - 1]
+    const row = { node, level, parent, index: index + 1, size: nodes.length, open, trail: own }
+    return open ? [row, ...visible(node.children!, expanded, level + 1, node.id, own)] : [row]
   })
 }
 
 /**
  * Árbol con selección única (patrón ARIA tree, lista plana con aria-level).
  * Flechas, Inicio, Fin, Enter y Espacio. Necesita `aria-label`.
+ * `lines` dibuja las ramas que unen cada carpeta con su contenido.
  */
 export function TreeView({
   nodes,
   defaultExpanded = [],
   selected,
   onSelect,
+  lines = false,
   className,
   ...props
-}: Omit<React.ComponentProps<"ul">, "onSelect"> & { nodes: TreeNode[]; defaultExpanded?: string[]; selected?: string; onSelect?: (node: TreeNode) => void; "aria-label": string }) {
+}: Omit<React.ComponentProps<"ul">, "onSelect"> & { nodes: TreeNode[]; defaultExpanded?: string[]; selected?: string; onSelect?: (node: TreeNode) => void; lines?: boolean; "aria-label": string }) {
   const [expanded, setExpanded] = React.useState(() => new Set(defaultExpanded))
   const [inner, setInner] = React.useState<string>()
   const [active, setActive] = React.useState(nodes[0]?.id)
@@ -68,8 +72,8 @@ export function TreeView({
   }
 
   return (
-    <ul role="tree" data-slot="tree-view" className={cn("flex w-full flex-col gap-0.5", className)} {...props}>
-      {rows.map(({ node, level, index, size, open }, i) => (
+    <ul role="tree" data-slot="tree-view" className={cn("flex w-full flex-col", !lines && "gap-0.5", className)} {...props}>
+      {rows.map(({ node, level, index, size, open, trail }, i) => (
         <li
           key={node.id}
           ref={(el) => {
@@ -91,10 +95,26 @@ export function TreeView({
           }}
           style={{ paddingLeft: `calc(var(--spacing) * ${2 + (level - 1) * 4})` }}
           className={cn(
-            "flex h-8 cursor-default items-center gap-2 rounded-md pr-2 text-sm text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+            "relative flex h-8 shrink-0 cursor-default items-center gap-2 rounded-md pr-2 text-sm text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
             current === node.id && "bg-accent font-bold"
           )}
         >
+          {lines &&
+            trail.map((continues, k) => {
+              const own = k === trail.length - 1
+              if (!own && !continues) return null
+              return (
+                <span
+                  key={k}
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 w-4"
+                  style={{ left: `calc(var(--spacing) * ${2 + k * 4})` }}
+                >
+                  <span className={cn("absolute top-0 left-2 border-l border-input", continues ? "bottom-0" : "h-[calc(50%+1px)]")} />
+                  {own && <span className={cn("absolute top-1/2 left-2 border-t border-input", node.children ? "w-2" : "w-6")} />}
+                </span>
+              )
+            })}
           <span aria-hidden className="flex size-4 shrink-0">
             {node.children && (open ? <IconChevronDown className="size-4" /> : <IconChevronRight className="size-4" />)}
           </span>
