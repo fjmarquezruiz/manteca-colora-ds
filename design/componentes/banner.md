@@ -11,7 +11,7 @@ Aviso global a todo el ancho. Para una zona, Alert; breve y temporal, Toast.
 | type (`variant`) | default, info, success, warning, danger |
 | size | sm, md |
 
-Figma: `message`, `actionLabel`, `showIcon`, `showAction`, `dismissible`. Código: `action` (usa `bannerActionClass`), `onDismiss`, `dismissLabel`, `showIcon`.
+Figma: `message`, `actionLabel`, `showIcon`, `showAction`, `showClose`. Código: `action` (usa `bannerActionClass`), `onDismiss`, `dismissLabel`, `showIcon`.
 
 ## Accesibilidad
 

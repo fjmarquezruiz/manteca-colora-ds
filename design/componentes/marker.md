@@ -6,7 +6,7 @@ Estado, hito o separador de fecha en una conversación.
 
 ## Variantes (3)
 
-variant: default, separator, border.
+type (`variant`): default, separator, border.
 
 ## Accesibilidad
 

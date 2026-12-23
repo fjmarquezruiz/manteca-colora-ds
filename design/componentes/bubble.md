@@ -6,7 +6,7 @@ Globo de texto. `end` para la persona, `start` para la IA; `ghost` para respuest
 
 ## Variantes (10)
 
-variant: default, muted, outline, ghost, danger × align: start, end. Propiedades `text` y `reactions`.
+type (`variant`): default, muted, outline, ghost, danger × align: start, end. Propiedades `text` y `showReactions`.
 
 Respecto a shadcn: sin `secondary` (igual que muted) ni `tinted` (pedía token nuevo).
 
