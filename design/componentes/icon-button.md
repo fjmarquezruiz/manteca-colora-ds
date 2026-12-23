@@ -18,6 +18,8 @@ Acción conocida y repetida (cerrar, editar) cuando hay poco espacio.
 
 Usa `field-*` del mismo tamaño que el campo: 2 px (`space/0,5`) hasta el borde, radio `border/radius/md` (concéntrico con el `lg` del campo) e icono de 16, 20 o 24 px. El lado sale del alto del campo menos borde y margen; no tiene token propio. En Figma el botón llena el alto con la proporción bloqueada. En estados con borde de 2 px el padding baja a `space/px` para que no cambie de tamaño.
 
+En `field-*`, hover usa `background/ghost/pressed` y pressed `background/default/layer-05`, porque el hover ghost normal no se distingue del fondo del campo.
+
 ## Accesibilidad
 
 - `aria-label` obligatorio.
