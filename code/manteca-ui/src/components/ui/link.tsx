@@ -9,6 +9,7 @@ const linkVariants = cva(
     variants: {
       variant: {
         default: "text-link hover:text-link-hover active:text-link-pressed aria-disabled:text-link-disabled",
+        neutral: "text-foreground hover:text-foreground-subtle active:text-muted-foreground aria-disabled:text-link-disabled",
         danger: "text-danger-link hover:text-danger-link-hover active:text-danger-link-pressed aria-disabled:text-danger-link-disabled",
       },
       size: { sm: "text-sm", md: "text-base", lg: "text-lg [&_svg]:size-5" },

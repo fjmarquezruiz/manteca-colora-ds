@@ -28,4 +28,4 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 
 ## Tokens
 
-`primary`: primary/*. `secondary`: outline/*. `ghost`: ghost/*. `link`: brand link/*. `destructive`: danger/*. Radio `border/radius/lg`. Foco: `border/focus`, trazo interior de 2 px.
+`primary`: primary/*. `secondary`: outline/*. `ghost`: ghost/*. `link`: link/*. `destructive`: danger/*. Radio `border/radius/lg`. Foco: `border/focus`, trazo interior de 2 px.

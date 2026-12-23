@@ -4,13 +4,17 @@
 
 Navega a otra página o sección. Para acciones, Button.
 
-## Variantes (30)
+## Variantes (45)
 
 | Propiedad | Valores |
 | --- | --- |
-| type (`variant`) | default, danger |
+| type (`variant`) | default, neutral, danger |
 | size | sm, md, lg |
 | state | default, hover, pressed, focus, disabled |
+
+- `default`: navegación.
+- `neutral`: enlaces secundarios (pies de página, menús).
+- `danger`: lleva a algo destructivo.
 
 ## Comportamiento y accesibilidad
 
@@ -20,4 +24,4 @@ Con `aria-disabled` se quita el `href`: no recibe foco ni navega.
 
 ## Tokens
 
-`text/brand link/*`, `text/danger link/*`, `border/focus`.
+`text/link/*`, `text/danger link/*`, `border/focus`. `neutral`: `text/default/text-01` (hover `text-03`, pressed `text-04`) y `text/link/disabled`.
