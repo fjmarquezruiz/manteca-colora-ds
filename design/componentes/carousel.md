@@ -2,7 +2,7 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2096-40) · [Código](../../code/manteca-ui/src/components/ui/carousel.tsx) · shadcn/Embla
 
-Una diapositiva por vista, con flechas, deslizamiento y posición. Sin avance automático. No metas contenido crítico.
+Una diapositiva por vista, con deslizamiento, posición (contador o bullets) y flechas opcionales. Sin avance automático. No metas contenido crítico.
 
 ## Variantes
 
@@ -17,7 +17,7 @@ Una diapositiva por vista, con flechas, deslizamiento y posición. Sin avance au
 ## Accesibilidad
 
 - `aria-roledescription` carrusel y diapositiva; necesita `aria-label`.
-- Flechas izquierda y derecha; posición anunciada.
+- Teclas de flecha izquierda y derecha; posición anunciada.
 - Cada bullet es un botón de 24 px («Ir a la diapositiva n»); el actual lleva `aria-current` y es más ancho, no solo de otro color.
 - Diapositivas ocultas `inert`; botones `aria-disabled` para no perder el foco.
 - Sin animación con movimiento reducido.
