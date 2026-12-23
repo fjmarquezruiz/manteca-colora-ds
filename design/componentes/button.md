@@ -4,12 +4,13 @@
 
 Dispara una acción. Etiquetas cortas que empiecen por verbo.
 
-## Variantes (75)
+## Variantes (90)
 
 | Propiedad | Valores |
 | --- | --- |
 | type (`variant`) | primary, secondary, ghost, link, destructive |
 | size | sm 32, md 40, lg 48 px |
+| size en campo | field-sm 26, field-md 34, field-lg 42 px, solo ghost |
 | state | default, hover, pressed, focus, disabled |
 
 - Figma: `label`, `showIconLeft`, `showIconRight`, `iconLeft`, `iconRight`.
@@ -20,6 +21,10 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 
 - Un solo `primary` por vista.
 - `destructive` solo para acciones que eliminan o no se pueden deshacer.
+
+## Dentro de un campo
+
+`field-sm`, `field-md`, `field-lg` (solo ghost, mismo tamaño que el campo): 26, 34 y 42 px de alto, radio `border/radius/md`, hover `background/ghost/pressed` y pressed `background/default/layer-05`. Texto, padding e icono como `sm`, `md` y `lg`. Para solo icono, ver [IconButton](icon-button.md).
 
 ## Tokens
 
