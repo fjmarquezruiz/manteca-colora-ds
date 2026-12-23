@@ -13,6 +13,7 @@ Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener o
 ## Accesibilidad
 
 - Con `tabIndex={0}` en el área, Shift + F10 lo abre; flechas, Enter y Escape.
+- Si no cabe en pantalla, se limita al espacio libre y se desplaza.
 - Como Dropdown Menu, al abrir oculta el resto de la página al lector (axe lo señala como `aria-hidden-focus`, comportamiento de Radix).
 
 ## Redimensionado (Figma)

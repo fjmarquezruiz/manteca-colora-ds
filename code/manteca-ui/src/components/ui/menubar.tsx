@@ -14,7 +14,7 @@ export function MenubarTrigger({ className, ...props }: React.ComponentProps<typ
 export function MenubarContent({ className, align = "start", sideOffset = 4, ...props }: React.ComponentProps<typeof Bar.Content>) {
   return (
     <Bar.Portal>
-      <Bar.Content align={align} sideOffset={sideOffset} className={cn(menuPanel, className)} {...props} />
+      <Bar.Content align={align} sideOffset={sideOffset} collisionPadding={8} className={cn(menuPanel, "max-h-(--radix-menubar-content-available-height)", className)} {...props} />
     </Bar.Portal>
   )
 }

@@ -11,7 +11,7 @@ export const ContextMenuTrigger = Menu.Trigger
 export function ContextMenuContent({ className, ...props }: React.ComponentProps<typeof Menu.Content>) {
   return (
     <Menu.Portal>
-      <Menu.Content className={cn(menuPanel, className)} {...props} />
+      <Menu.Content collisionPadding={8} className={cn(menuPanel, "max-h-(--radix-context-menu-content-available-height)", className)} {...props} />
     </Menu.Portal>
   )
 }

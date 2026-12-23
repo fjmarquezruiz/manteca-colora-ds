@@ -15,6 +15,7 @@ Menubar Trigger: default, hover, focus, open.
 ## Accesibilidad
 
 - Una sola parada de Tab; flechas entre menús, abajo abre, Escape devuelve el foco.
+- Si no cabe en pantalla, se limita al espacio libre y se desplaza.
 
 ## Redimensionado (Figma)
 

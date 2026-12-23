@@ -12,6 +12,8 @@ Fuente de verdad: variables de Figma. En código: [globals.css](../code/globals.
 
 ## Color: Figma a CSS
 
+`globals.css` declara `color-scheme` (`light` en `:root`, `dark` en `.dark`) para que barras de desplazamiento, listas y selectores nativos sigan el modo.
+
 En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover`). El modo oscuro se activa con la clase `.dark`.
 
 | Variable CSS | Token en Figma |

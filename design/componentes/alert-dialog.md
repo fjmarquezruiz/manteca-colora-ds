@@ -13,6 +13,8 @@ Confirmar acciones importantes.
 
 ## Comportamiento y accesibilidad
 
+Si no cabe en pantalla, se desplaza solo la descripción (también con teclado); título y botones siguen a la vista.
+
 No se cierra al pulsar fuera; foco inicial en Cancelar. El tipo se define con `AlertDialogAction variant`.
 
 Con movimiento reducido no hay animación de entrada ni de salida.
