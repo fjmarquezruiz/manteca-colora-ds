@@ -1,6 +1,6 @@
 # Tree View
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2095-280) · [Código](../../code/manteca-ui/src/components/ui/tree-view.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2135-9499) · [Código](../../code/manteca-ui/src/components/ui/tree-view.tsx) · shadcn no lo tiene
 
 Jerarquía desplegable con selección única. Recibe `nodes` `{id, label, icon, children}`. Sin casillas ni carga diferida. Para navegación de aplicación, Sidebar.
 
