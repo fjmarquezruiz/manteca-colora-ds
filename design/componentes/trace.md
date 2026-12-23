@@ -14,7 +14,7 @@ Lista ordenada; estado leído en texto; filas con detalle son botones.
 
 ## Redimensionado (Figma)
 
-La descripción ocupa el espacio libre y se trunca.
+La descripción ocupa el espacio libre y se trunca. La flecha queda siempre a la derecha, con o sin descripción (`lead` agrupa icono, título y descripción).
 
 ## Tokens
 

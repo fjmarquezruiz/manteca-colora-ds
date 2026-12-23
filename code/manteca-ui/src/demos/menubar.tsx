@@ -1,6 +1,9 @@
-import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from "@/components/ui/menubar"
+import * as React from "react"
+import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarTrigger } from "@/components/ui/menubar"
 
 export default function Demo() {
+  const [ruler, setRuler] = React.useState(true)
+  const [zoom, setZoom] = React.useState("100")
   return (
     <div className="min-h-56">
       <Menubar aria-label="Editor">
@@ -15,6 +18,16 @@ export default function Demo() {
             </MenubarContent>
           </MenubarMenu>
         ))}
+        <MenubarMenu>
+          <MenubarTrigger>Opciones</MenubarTrigger>
+          <MenubarContent>
+            <MenubarCheckboxItem checked={ruler} onCheckedChange={setRuler}>Mostrar regla<MenubarShortcut>Ctrl R</MenubarShortcut></MenubarCheckboxItem>
+            <MenubarSeparator />
+            <MenubarRadioGroup aria-label="Zoom" value={zoom} onValueChange={setZoom}>
+              {["50", "100", "200"].map((z) => <MenubarRadioItem key={z} value={z}>{z} %</MenubarRadioItem>)}
+            </MenubarRadioGroup>
+          </MenubarContent>
+        </MenubarMenu>
       </Menubar>
     </div>
   )

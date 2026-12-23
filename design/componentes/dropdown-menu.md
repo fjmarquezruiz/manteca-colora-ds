@@ -18,6 +18,12 @@ Menú de acciones.
 
 Con movimiento reducido no hay animación de entrada ni de salida.
 
+## Opciones con marca
+
+- Figma: `showCheck` en MenuItem.
+- Código: `DropdownMenuCheckboxItem` (`checked`, `onCheckedChange`) y `DropdownMenuRadioItem` dentro de `DropdownMenuRadioGroup` (`value`, `onValueChange`, `aria-label`).
+- Al elegir se cierra el menú; para evitarlo, `onSelect={(e) => e.preventDefault()}`.
+
 ## Redimensionado (Figma)
 
 Opciones y separador llenan el ancho del menú.
@@ -32,4 +38,4 @@ En Figma, el divisor es una instancia de Separator. En código, el separador de 
 
 ## Pendientes
 
-- Sin submenús, ítems con check ni radio en código.
+- Sin submenús, en Figma ni en código.

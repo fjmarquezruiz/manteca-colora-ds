@@ -14,6 +14,8 @@ Campo que abre un Calendar en un Popover. `mode="single"` (por defecto) o `"rang
 
 Textos: `placeholder`, `value`.
 
+Margen lateral, también del icono: 12 px; 16 px en `lg`.
+
 ## Accesibilidad
 
 - Enter o Espacio abren con el foco en la fecha elegida; flechas, Av y Re Pág navegan; Enter elige y cierra; Escape cierra. El foco vuelve al campo.

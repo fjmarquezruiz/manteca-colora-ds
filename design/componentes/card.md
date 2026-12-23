@@ -12,6 +12,8 @@ Agrupa contenido relacionado.
 | size | sm (16), md (24) |
 | state | default, hover, focus |
 
+Título: 16 px en `sm` y 18 px en `md`. La descripción va en `text-03` y el contenido en `text-01`.
+
 ## Comportamiento y accesibilidad
 
 hover y focus solo si toda la tarjeta es un enlace (`asChild`).

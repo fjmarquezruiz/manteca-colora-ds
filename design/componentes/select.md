@@ -11,6 +11,8 @@ Elegir una opción de una lista. Es solo el control: etiqueta y mensaje con [Fie
 | size | sm 32, md 40, lg 48 px |
 | state | default, hover, focus, filled, open, disabled, error |
 
+Margen lateral: 12 px; 16 px en `lg`.
+
 ## Comportamiento y accesibilidad
 
 Piezas: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`. Figma: `placeholder`, `value`. `status="error"` añade `aria-invalid`.

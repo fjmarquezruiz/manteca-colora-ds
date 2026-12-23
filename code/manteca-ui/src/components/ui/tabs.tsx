@@ -43,7 +43,7 @@ export function TabsTrigger({ className, children, asChild, ...props }: React.Co
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "inline-flex items-center justify-center px-3 whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:text-ghost-foreground-disabled data-[state=active]:font-bold data-[state=active]:text-foreground",
+        "inline-flex items-center justify-center px-3 whitespace-nowrap text-foreground-subtle outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:text-ghost-foreground-disabled data-[state=active]:font-bold data-[state=active]:text-foreground",
         size === "sm" ? "h-8 text-sm" : "h-10 text-base",
         variant === "default" ? "rounded-md data-[state=active]:bg-background data-[state=active]:shadow-xs" : "border-b-2 border-transparent hover:border-border data-[state=active]:border-foreground",
         className

@@ -1,7 +1,8 @@
 import * as React from "react"
 import { Menubar as Bar } from "radix-ui"
+import { IconCheck } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
-import { menuItem, menuPanel, menuSizes } from "./menu-variants"
+import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes } from "./menu-variants"
 
 export const MenubarMenu = Bar.Menu
 
@@ -21,8 +22,27 @@ export function MenubarContent({ className, align = "start", sideOffset = 4, ...
 export function MenubarItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Bar.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
   return <Bar.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
 }
+/** Opción que se activa o desactiva. Para no cerrar el menú al elegir: `onSelect={(e) => e.preventDefault()}`. */
+export function MenubarCheckboxItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Bar.CheckboxItem> & { size?: keyof typeof menuSizes }) {
+  return (
+    <Bar.CheckboxItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
+      {children}
+      <Bar.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Bar.ItemIndicator>
+    </Bar.CheckboxItem>
+  )
+}
+/** Grupo de opciones excluyentes. Usa `value` y `onValueChange`, y dale `aria-label`. */
+export const MenubarRadioGroup = Bar.RadioGroup
+export function MenubarRadioItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Bar.RadioItem> & { size?: keyof typeof menuSizes }) {
+  return (
+    <Bar.RadioItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
+      {children}
+      <Bar.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Bar.ItemIndicator>
+    </Bar.RadioItem>
+  )
+}
 export function MenubarShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
+  return <span className={cn("ml-auto text-xs text-foreground-subtle", className)} {...props} />
 }
 export function MenubarSeparator({ className, ...props }: React.ComponentProps<typeof Bar.Separator>) {
   return <Bar.Separator className={cn("my-1 h-px bg-border", className)} {...props} />

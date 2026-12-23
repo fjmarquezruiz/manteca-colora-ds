@@ -15,6 +15,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 
 - Figma: `label`, `showIconLeft`, `showIconRight`, `iconLeft`, `iconRight`.
 - Código: `default` y `outline` son alias de `primary` y `secondary`. Admite `asChild`.
+- `link` (sm, md, lg) deja 4 px a cada lado: no tiene fondo.
 - Texto `sm/bold`, `base/bold`, `lg/bold`. Iconos de 16, 20 y 24 px.
 
 ## Uso

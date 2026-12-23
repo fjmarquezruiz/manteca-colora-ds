@@ -14,13 +14,13 @@ const cardVariants = cva(
 /** Agrupa contenido. Con `asChild` sobre un enlace, toda la tarjeta es pulsable. */
 export function Card({ className, variant, size, asChild, ...props }: React.ComponentProps<"div"> & VariantProps<typeof cardVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "div"
-  return <Comp data-slot="card" className={cn(cardVariants({ variant, size }), className)} {...props} />
+  return <Comp data-slot="card" data-size={size ?? "md"} className={cn("group/card", cardVariants({ variant, size }), className)} {...props} />
 }
 export function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("flex flex-col gap-1", className)} {...props} />
 }
 export function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 className={cn("text-lg font-bold", className)} {...props} />
+  return <h3 className={cn("text-lg font-bold group-data-[size=sm]/card:text-base", className)} {...props} />
 }
 export function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return <p className={cn("text-sm text-foreground-subtle", className)} {...props} />

@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldCounter, FieldDescription, FieldFooter, FieldMessage } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -84,6 +84,7 @@ export default function AppP1() {
                 <DropdownMenuContent>
                   <DropdownMenuLabel>Mi cuenta</DropdownMenuLabel>
                   <DropdownMenuItem>Ajustes<DropdownMenuShortcut>⌘,</DropdownMenuShortcut></DropdownMenuItem>
+                  <DropdownMenuCheckboxItem checked>Avisos</DropdownMenuCheckboxItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive">Cerrar sesión</DropdownMenuItem>
                 </DropdownMenuContent>

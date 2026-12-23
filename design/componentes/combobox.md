@@ -14,6 +14,8 @@ Select con búsqueda (Popover + Command). Menos de 10 opciones: Select.
 
 Código: `options`, `value`, `onValueChange`, `status`, `placeholder`, `searchPlaceholder`, `emptyText`.
 
+Margen lateral: 12 px; 16 px en `lg`.
+
 ## Accesibilidad
 
 `combobox` con `aria-expanded`; filtra sin acentos; Escape o elegir devuelven el foco. «Sin resultados» va fuera del `listbox`.

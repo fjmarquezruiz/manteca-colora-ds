@@ -19,7 +19,7 @@ export function NativeSelect({ className, size = "md", status, children, ...prop
       >
         {children}
       </select>
-      <IconChevronDown aria-hidden className={cn("pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2", props.disabled ? "text-field-foreground-disabled" : "text-field-foreground-secondary")} />
+      <IconChevronDown aria-hidden className={cn("pointer-events-none absolute top-1/2 size-4 -translate-y-1/2", size === "lg" ? "right-4" : "right-3", props.disabled ? "text-field-foreground-disabled" : "text-field-foreground-secondary")} />
     </div>
   )
 }

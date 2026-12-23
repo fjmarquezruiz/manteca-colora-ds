@@ -9,7 +9,7 @@ export function Separator({ className, orientation = "horizontal", decorative = 
     return <SeparatorPrimitive.Root data-slot="separator" orientation={orientation} decorative={decorative} className={cn(line, className)} {...props} />
   const vertical = orientation === "vertical"
   return (
-    <div data-slot="separator" className={cn("flex items-center text-xs text-muted-foreground", vertical ? "flex-col gap-2 self-stretch" : "w-full gap-3", className)}>
+    <div data-slot="separator" className={cn("flex items-center text-xs text-foreground-subtle", vertical ? "flex-col gap-2 self-stretch" : "w-full gap-3", className)}>
       <SeparatorPrimitive.Root orientation={orientation} decorative={decorative} className={cn(line, "flex-1 shrink")} {...props} />
       <span>{children}</span>
       <SeparatorPrimitive.Root orientation={orientation} decorative className={cn(line, "flex-1 shrink")} />

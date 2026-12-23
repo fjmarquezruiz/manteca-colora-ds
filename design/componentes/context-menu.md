@@ -16,6 +16,12 @@ Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener o
 - Si no cabe en pantalla, se limita al espacio libre y se desplaza.
 - Como Dropdown Menu, al abrir oculta el resto de la página al lector (axe lo señala como `aria-hidden-focus`, comportamiento de Radix).
 
+## Opciones con marca
+
+- Figma: `showCheck` en MenuItem.
+- Código: `ContextMenuCheckboxItem` (`checked`, `onCheckedChange`) y `ContextMenuRadioItem` dentro de `ContextMenuRadioGroup` (`value`, `onValueChange`, `aria-label`).
+- Al elegir se cierra el menú; para evitarlo, `onSelect={(e) => e.preventDefault()}`.
+
 ## Redimensionado (Figma)
 
 Opciones y separador llenan el ancho del menú.

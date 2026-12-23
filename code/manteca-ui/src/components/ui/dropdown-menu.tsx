@@ -1,7 +1,8 @@
 import * as React from "react"
 import { DropdownMenu as Menu } from "radix-ui"
+import { IconCheck } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
-import { menuItem, menuPanel, menuSizes } from "./menu-variants"
+import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes } from "./menu-variants"
 
 export const DropdownMenu = Menu.Root
 export const DropdownMenuTrigger = Menu.Trigger
@@ -15,13 +16,32 @@ export function DropdownMenuContent({ className, sideOffset = 4, align = "start"
   )
 }
 export function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof Menu.Label>) {
-  return <Menu.Label className={cn("px-2 py-1.5 text-xs font-bold text-muted-foreground", className)} {...props} />
+  return <Menu.Label className={cn("px-2 py-1.5 text-xs font-bold text-foreground-subtle", className)} {...props} />
 }
 export function DropdownMenuItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Menu.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
   return <Menu.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
 }
+/** Opción que se activa o desactiva. Para no cerrar el menú al elegir: `onSelect={(e) => e.preventDefault()}`. */
+export function DropdownMenuCheckboxItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem> & { size?: keyof typeof menuSizes }) {
+  return (
+    <Menu.CheckboxItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
+      {children}
+      <Menu.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Menu.ItemIndicator>
+    </Menu.CheckboxItem>
+  )
+}
+/** Grupo de opciones excluyentes. Usa `value` y `onValueChange`, y dale `aria-label`. */
+export const DropdownMenuRadioGroup = Menu.RadioGroup
+export function DropdownMenuRadioItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.RadioItem> & { size?: keyof typeof menuSizes }) {
+  return (
+    <Menu.RadioItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
+      {children}
+      <Menu.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Menu.ItemIndicator>
+    </Menu.RadioItem>
+  )
+}
 export function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
+  return <span className={cn("ml-auto text-xs text-foreground-subtle", className)} {...props} />
 }
 export function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof Menu.Separator>) {
   return <Menu.Separator className={cn("my-1 h-px bg-border", className)} {...props} />
