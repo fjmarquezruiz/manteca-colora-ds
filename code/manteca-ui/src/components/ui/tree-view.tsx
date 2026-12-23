@@ -1,8 +1,8 @@
 import * as React from "react"
-import { IconChevronDown, IconChevronRight } from "@tabler/icons-react"
+import { IconChevronDown, IconChevronRight, IconFile, IconFolderFilled, IconFolderOpenFilled } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
-export type TreeNode = { id: string; label: string; children?: TreeNode[] }
+export type TreeNode = { id: string; label: string; icon?: React.ReactNode; children?: TreeNode[] }
 type Row = { node: TreeNode; level: number; parent?: string; index: number; size: number; open: boolean; trail: boolean[] }
 
 function visible(nodes: TreeNode[], expanded: Set<string>, level = 1, parent?: string, trail: boolean[] = []): Row[] {
@@ -18,6 +18,7 @@ function visible(nodes: TreeNode[], expanded: Set<string>, level = 1, parent?: s
 /**
  * Árbol con selección única (patrón ARIA tree, lista plana con aria-level).
  * Flechas, Inicio, Fin, Enter y Espacio. Necesita `aria-label`.
+ * Carpetas y archivos llevan icono; `icon` lo sustituye por nodo.
  * `lines` dibuja las ramas que unen cada carpeta con su contenido.
  */
 export function TreeView({
@@ -93,7 +94,7 @@ export function TreeView({
             select(node)
             if (node.children) toggle(node.id, !open)
           }}
-          style={{ paddingLeft: `calc(var(--spacing) * ${2 + (level - 1) * 4})` }}
+          style={{ paddingLeft: `calc(var(--spacing) * ${2 + (level - 1) * 6})` }}
           className={cn(
             "relative flex h-8 shrink-0 cursor-default items-center gap-2 rounded-md pr-2 text-sm text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
             current === node.id && "bg-accent font-bold"
@@ -103,20 +104,21 @@ export function TreeView({
             trail.map((continues, k) => {
               const own = k === trail.length - 1
               if (!own && !continues) return null
+              // Los archivos no tienen chevron: su rama llega hasta el icono.
+              const reach = node.children ? "w-3" : "w-9"
               return (
-                <span
-                  key={k}
-                  aria-hidden
-                  className="pointer-events-none absolute inset-y-0 w-4"
-                  style={{ left: `calc(var(--spacing) * ${2 + k * 4})` }}
-                >
-                  <span className={cn("absolute top-0 left-2 border-l border-input", continues ? "bottom-0" : "h-[calc(50%+1px)]")} />
-                  {own && <span className={cn("absolute top-1/2 left-2 border-t border-input", node.children ? "w-2" : "w-6")} />}
+                <span key={k} aria-hidden className="pointer-events-none absolute inset-y-0 w-6" style={{ left: `calc(var(--spacing) * ${2 + k * 6})` }}>
+                  {continues && <span className="absolute inset-y-0 left-2 border-l border-input" />}
+                  {own && !continues && <span className={cn("absolute top-0 left-2 h-[calc(50%+1px)] rounded-bl-md border-b border-l border-input", reach)} />}
+                  {own && continues && <span className={cn("absolute top-1/2 left-2 border-t border-input", reach)} />}
                 </span>
               )
             })}
-          <span aria-hidden className="flex size-4 shrink-0">
+          <span aria-hidden className="flex size-4 shrink-0 text-muted-foreground">
             {node.children && (open ? <IconChevronDown className="size-4" /> : <IconChevronRight className="size-4" />)}
+          </span>
+          <span aria-hidden className={cn("flex size-4 shrink-0 [&_svg]:size-4", node.children ? "text-link" : "text-muted-foreground")}>
+            {node.icon ?? (node.children ? open ? <IconFolderOpenFilled /> : <IconFolderFilled /> : <IconFile />)}
           </span>
           <span className="truncate">{node.label}</span>
         </li>

@@ -1,11 +1,12 @@
+import { IconBraces, IconFileText, IconMarkdown } from "@tabler/icons-react"
 import { TreeView } from "@/components/ui/tree-view"
 
 const nodes = [
   { id: "p", label: "Proyectos", children: [
-    { id: "m", label: "Manteca", children: [{ id: "t", label: "tokens.json" }, { id: "g", label: "guia.md" }] },
-    { id: "a", label: "Archivo", children: [{ id: "v", label: "viejo.md" }] },
+    { id: "m", label: "Manteca", children: [{ id: "t", label: "tokens.json", icon: <IconBraces /> }, { id: "g", label: "guia.md", icon: <IconMarkdown /> }] },
+    { id: "a", label: "Archivo", children: [{ id: "v", label: "viejo.md", icon: <IconMarkdown /> }] },
   ] },
-  { id: "n", label: "notas.txt" },
+  { id: "n", label: "notas.txt", icon: <IconFileText /> },
 ]
 
 export default function Demo() {
