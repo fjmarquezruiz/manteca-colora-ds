@@ -23,6 +23,7 @@ En `field-*`, hover usa `background/ghost/pressed` y pressed `background/default
 ## Accesibilidad
 
 - `aria-label` obligatorio.
+- En un formulario no envía, salvo con `type="submit"`.
 - [Tooltip](tooltip.md) si el icono no es evidente.
 - En móvil, preferir md o lg.
 

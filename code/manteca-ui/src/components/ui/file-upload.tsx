@@ -30,6 +30,9 @@ export function FileUpload({
   hint,
   onFiles,
   onReject,
+  onClick,
+  onDragOver,
+  onDragLeave,
   children = "Arrastra archivos o selecciónalos",
   ...props
 }: Omit<React.ComponentProps<"button">, "onDrop"> & {
@@ -69,12 +72,17 @@ export function FileUpload({
         data-invalid={invalid || undefined}
         aria-describedby={hint ? hintId : undefined}
         disabled={disabled}
-        onClick={() => input.current?.click()}
+        onClick={(e) => {
+          onClick?.(e)
+          if (!e.defaultPrevented) input.current?.click()
+        }}
         onDragOver={(e) => {
+          onDragOver?.(e)
           e.preventDefault()
           if (!disabled) setDragging(true)
         }}
         onDragLeave={(e) => {
+          onDragLeave?.(e)
           if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false)
         }}
         onDrop={(e) => {

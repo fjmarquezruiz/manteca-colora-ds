@@ -15,7 +15,9 @@ Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale
 
 ## Accesibilidad
 
-`spinbutton`: flechas, Re/Av Pág (×10), Inicio y Fin. Botones fuera del Tab; se desactivan en el límite.
+`spinbutton`: flechas, Re/Av Pág (×10), Inicio y Fin. Botones fuera del Tab; se desactivan en el límite y con `readOnly`.
+
+El valor escrito se ajusta al salir. El punto de miles solo cuenta si agrupa de tres en tres: en español, `1.5` es 1,5 y `1.500` es 1500. Lo que no es un número recupera el valor anterior. `onChange`, `onBlur` y `onKeyDown` propios se suman a los del componente; `preventDefault()` en `onKeyDown` anula el suyo.
 
 ## Composición
 

@@ -18,6 +18,7 @@ Textos: `placeholder`, `value`.
 
 - Enter o Espacio abren con el foco en la fecha elegida; flechas, Av y Re Pág navegan; Enter elige y cierra; Escape cierra. El foco vuelve al campo.
 - Necesita `aria-label` o una etiqueta con `htmlFor`. La fecha se anuncia en el nombre o en la descripción.
+- Con `status="error"` (o `aria-invalid`), el lector anuncia «Con error» en la descripción: un botón no admite `aria-invalid`.
 - El intervalo se cierra al elegir las dos fechas.
 
 ## Tokens

@@ -15,6 +15,7 @@
 ## Accesibilidad
 
 - Teclado y lector nativos. Etiqueta con `htmlFor` o `aria-label`.
+- `status="error"` añade `aria-invalid`.
 - El placeholder es una opción con `value=""`.
 - La lista la pinta el sistema y no se puede estilar.
 

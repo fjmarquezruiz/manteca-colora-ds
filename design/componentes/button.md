@@ -20,6 +20,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 ## Uso
 
 - Un solo `primary` por vista.
+- En un formulario solo envía con `type="submit"`: por defecto es `type="button"`. Con `asChild` no se añade `type`.
 - `destructive` solo para acciones que eliminan o no se pueden deshacer.
 
 ## Dentro de un campo

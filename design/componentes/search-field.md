@@ -16,7 +16,7 @@ Código: `value`, `onValueChange`, `onSearch`, `clearLabel`.
 
 ## Accesibilidad
 
-`role="search"` con nombre. Enter busca, Escape limpia; limpiar devuelve el foco. Usa md en móvil.
+`role="search"` con nombre. Enter busca, Escape limpia; limpiar devuelve el foco. `onChange` y `onKeyDown` propios se suman a los del componente. Usa md en móvil.
 
 ## Composición
 

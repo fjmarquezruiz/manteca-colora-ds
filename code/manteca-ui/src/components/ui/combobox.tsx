@@ -52,7 +52,7 @@ export function Combobox({
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           aria-invalid={status === "error" || undefined}
-          className={cn(fieldVariants({ size, status }), "group flex items-center justify-between gap-2 py-0 text-left read-only:bg-field read-only:hover:bg-field-hover disabled:bg-field-disabled", heights[size], className)}
+          className={cn(fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }), "group flex items-center justify-between gap-2 py-0 text-left read-only:bg-field read-only:hover:bg-field-hover disabled:bg-field-disabled", heights[size], className)}
           {...props}
         >
           <span className={cn("truncate", !selected && "text-field-placeholder group-disabled:text-field-foreground-disabled")}>{selected?.label ?? placeholder}</span>
