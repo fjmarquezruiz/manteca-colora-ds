@@ -144,6 +144,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-23: Input Group admite uno o dos IconButton (`addon=icon-button`, `InputGroupButton`).
 - 2026-12-23: IconButton gana los tamaños `field-sm`, `field-md` y `field-lg` para ir dentro de Number Input, Search Field y Time Picker.
 - 2026-12-23: botones de icono, divisores y spinner hechos a mano sustituidos por IconButton, Separator y Spinner (ver «Composición» en cada ficha).
 - Accordion (default, outline; sm, md, lg) y Tag (equivale a Badge) rehechos el 2026-12-22. Versiones antiguas en `_temporal`.

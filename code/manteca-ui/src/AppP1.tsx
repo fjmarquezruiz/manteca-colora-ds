@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconCalendar, IconSearch } from "@tabler/icons-react"
+import { IconCalendar, IconSearch, IconCopy, IconX } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Alert } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
@@ -11,7 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Field, FieldCounter, FieldDescription, FieldFooter, FieldMessage } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { InputGroup, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
+import { InputGroup, InputGroupButton, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
 import { Link } from "@/components/ui/link"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -46,6 +46,15 @@ export default function AppP1() {
             </Field>
             <InputGroup className="w-80"><IconSearch aria-hidden /><InputGroupInput placeholder="Buscar…" aria-label="Buscar" /></InputGroup>
             <InputGroup className="w-80"><InputGroupText>https://</InputGroupText><InputGroupInput defaultValue="manteca" aria-label="Web" /><Button variant="ghost" size="sm">Copiar</Button></InputGroup>
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <InputGroup key={s} size={s} className="w-80">
+                <IconSearch aria-hidden />
+                <InputGroupInput defaultValue="manteca" aria-label={`Dos acciones ${s}`} />
+                <InputGroupButton aria-label="Copiar"><IconCopy aria-hidden /></InputGroupButton>
+                <InputGroupButton aria-label="Borrar"><IconX aria-hidden /></InputGroupButton>
+              </InputGroup>
+            ))}
+            <InputGroup className="w-80"><InputGroupInput defaultValue="manteca" aria-label="Una acción" /><InputGroupButton aria-label="Borrar"><IconX aria-hidden /></InputGroupButton></InputGroup>
             {(["success", "warning", "error"] as const).map((s) => (
               <InputGroup key={s} status={s} className="w-80"><IconCalendar aria-hidden /><InputGroupInput defaultValue={s} aria-label={s} /></InputGroup>
             ))}
