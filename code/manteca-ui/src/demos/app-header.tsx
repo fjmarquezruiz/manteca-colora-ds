@@ -34,8 +34,8 @@ export default function Demo() {
     <>
       <Playground
         name="AppHeader"
-        fixed='navigation={enlaces}'
         controls={{ brand: "Manteca", search: true }}
+        code={({ brand, search }) => `<AppHeader brand=${JSON.stringify(brand)} navigation={enlaces}${search ? ' search={<SearchField size="sm" aria-label="Buscar" />}' : ""} />`}
         render={(args) => (
         <AppHeader aria-label="Cabecera de ejemplo" brand={args.brand} navigation={[{ label: "Inicio", href: "#inicio", active: true }, { label: "Clientes", href: "#clientes" }]} search={args.search && <SearchField size="sm" aria-label="Buscar en el ejemplo" />} />
         )}

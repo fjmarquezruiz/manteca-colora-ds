@@ -27,8 +27,8 @@ export default function Demo() {
     <>
       <Playground
         name="Chart"
-        fixed='data={datos} category="Mes"'
         controls={{ type: { options: ["bar", "line"], value: "bar" }, label: "Pedidos de ejemplo", series: { value: 2, min: 1, max: 5 } }}
+        code={({ type, label, series }) => `<Chart${type === "line" ? ' type="line"' : ""} label=${JSON.stringify(label)} data={datos} category="Mes" series={${JSON.stringify(five.slice(0, series))}} />`}
         render={(args) => (
         <Chart className="w-full max-w-md" data={more} category="Mes" type={args.type} label={args.label} series={five.slice(0, args.series) as unknown as typeof five} />
         )}

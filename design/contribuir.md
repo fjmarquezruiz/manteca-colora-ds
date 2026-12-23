@@ -27,7 +27,7 @@
 - Los manejadores propios del componente se encadenan con los que recibe (`onBlur?.(e)`); `{...props}` no puede anularlos.
 - Un control de formulario nuevo usa `useFieldControl`, para enlazarse solo con su Field.
 - Antes del PR: `npm run build`, `npm run check:tokens` y `npm run check:a11y`. GitHub los repite en cada PR.
-- Cada componente nuevo lleva una demo en `src/demos/`, con el nombre de su ficha: es lo que muestra el catálogo y revisa `check:a11y`. Con `Playground` (`src/docs/playground.tsx`) se pueden cambiar sus props.
+- Cada componente nuevo lleva una demo en `src/demos/`, con el nombre de su ficha: es lo que muestra el catálogo y revisa `check:a11y`. Empieza con un `Playground` (`src/docs/playground.tsx`) con sus props.
 - El catálogo toma nombre, grupo y ficha de las tablas de `design.md` y del inventario: al añadir ahí el componente, aparece solo.
 - Foco: `outline-none` con anillo `ring`. Con contraste forzado, `globals.css` pone un contorno del sistema.
 

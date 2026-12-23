@@ -43,9 +43,8 @@ export default function Demo() {
     <>
       <Playground
         name="FilterBar"
-        fixed='onClear={limpiar}'
         controls={{ results: "24 resultados", filters: { value: 2, min: 0, max: 3 } }}
-        body={'<SearchField />'}
+        code={({ results, filters }) => `<FilterBar results=${JSON.stringify(results)}${filters ? " filters={filtros} onClear={limpiar}" : ""}>\n  <SearchField aria-label="Buscar" />\n</FilterBar>`}
         render={(args) => (
         <FilterBar className="w-full" aria-label="Filtros de ejemplo" results={args.results} filters={["Estado: Pagado", "Mes: Diciembre", "Canal: Web"].slice(0, args.filters).map((label) => ({ id: label, label, onRemove: () => {} }))} onClear={() => {}}><SearchField className="sm:w-64" aria-label="Buscar en el ejemplo" /></FilterBar>
         )}

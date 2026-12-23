@@ -24,8 +24,8 @@ export default function Demo() {
     <>
       <Playground
         name="CodeBlock"
-        fixed='code={codigo}'
         controls={{ language: { options: ["ts", "python", "bash", "css"], value: "ts" }, title: "ejemplo", lineNumbers: false }}
+        code={({ language, title, lineNumbers }) => `<CodeBlock language="${language}"${title && ` title=${JSON.stringify(title)}`}${lineNumbers ? " lineNumbers" : ""} code={codigo} />`}
         render={(args) => (
         <CodeBlock className="max-w-md" code={snippets[args.language]} {...args} title={args.title || undefined} />
         )}

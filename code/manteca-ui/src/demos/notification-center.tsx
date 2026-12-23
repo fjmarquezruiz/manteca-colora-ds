@@ -32,10 +32,10 @@ export default function Demo() {
     <>
       <Playground
         name="NotificationCenter"
-        fixed='onSelect={abrir} onReadAll={leerTodas}'
         controls={{ notifications: { value: 3, min: 0, max: 3 } }}
+        code={() => "<NotificationCenter notifications={avisos} onSelect={abrir} onReadAll={leerTodas} />"}
         render={(args) => (
-        <NotificationCenter aria-label="Notificaciones de ejemplo" notifications={sample.slice(0, args.notifications)} onSelect={() => {}} onReadAll={() => {}} />
+        <NotificationCenter notifications={sample.slice(0, args.notifications)} onSelect={() => {}} onReadAll={() => {}} />
         )}
       />
       <Examples />

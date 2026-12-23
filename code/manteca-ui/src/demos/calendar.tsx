@@ -26,6 +26,7 @@ export default function Demo() {
       <Playground
         name="Calendar"
         controls={{ size: { options: ["sm", "md"], value: "md" }, mode: { options: ["single", "range"], value: "single" }, showOutsideDays: true }}
+        code={({ mode, size, showOutsideDays }) => `<Calendar mode="${mode}"${size === "sm" ? ' size="sm"' : ""}${showOutsideDays ? "" : " showOutsideDays={false}"} selected={fecha} onSelect={setFecha} />`}
         render={(args) => (
         <Calendar key={args.mode} labels={{ labelNav: () => "Meses, ejemplo" }} defaultMonth={month} {...args} required={false} />
         )}

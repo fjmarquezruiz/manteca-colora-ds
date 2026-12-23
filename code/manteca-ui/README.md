@@ -13,7 +13,8 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 
 - La documentación se lee de `design.md`, `design/`, `inventario/` y este archivo. No hay copias: al editarlos, cambia el catálogo.
 - Cada componente muestra su demo de `src/demos/` en un marco, con ancho completo, de 768 o de 360 px, y su código.
-- Button, IconButton, Tag, Alert, Input y Textarea tienen controles para cambiar sus props.
+- Todos los componentes empiezan con un player (`Playground`): cambia sus props y copia el código.
+- La portada permite elegir el color del catálogo entre seis parejas de tokens (`src/docs/tone.tsx`). Se recuerda en el navegador.
 - Ctrl K (o Cmd K) busca componentes, guías y tokens de color.
 - Las direcciones usan `#/`, así que `dist` funciona en la raíz de cualquier servidor estático. No está publicado.
 - Páginas sueltas: `?c=<nombre>` una demo, `?p1` e `?inicio` las de prueba, `&dark` el modo oscuro.
@@ -27,6 +28,6 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 - Comprobaciones, también en cada PR (`.github/workflows/checks.yml`):
   - `npm run build`: tipos y compilación.
   - `npm run check:tokens`: colores de `globals.css` contra `../tokens.figma.json` y colores sueltos en componentes.
-  - `npm run check:a11y`: axe en claro y oscuro, avisos de consola y desbordamiento a 360 px en cada demo y en las páginas principales del catálogo. Necesita la compilación; `-- field toast` revisa solo esas demos y `-- catalogo`, el catálogo.
+  - `npm run check:a11y`: axe en claro y oscuro, avisos de consola y desbordamiento a 360 px en cada demo y en las páginas principales del catálogo. También falla si una ficha no tiene demo o una demo no tiene player. Necesita la compilación; `-- field toast` revisa solo esas demos y `-- catalogo`, el catálogo.
 - Iconos: Tabler (`@tabler/icons-react`).
 - Los componentes se adaptaron del registro `new-york-v4` de shadcn; no se instalaron con su CLI.

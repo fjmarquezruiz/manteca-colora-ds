@@ -24,7 +24,7 @@ export default function Demo() {
       <Playground
         name="TimePicker"
         fixed='aria-label="Hora" defaultValue="09:30"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, readOnly: false, disabled: false }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, step: { options: ["60", "300", "900", "1800"], value: "60" }, readOnly: false, disabled: false }}
         render={(args) => (
         <div className="w-60 max-w-full"><TimePicker aria-label="Hora de ejemplo" defaultValue="09:30" {...args} /></div>
         )}

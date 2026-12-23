@@ -21,7 +21,7 @@ export default function Demo() {
       <Playground
         name="AspectRatio"
         controls={{ ratio: { options: ["16 / 9", "4 / 3", "1 / 1", "9 / 16"], value: "16 / 9" } }}
-        body={'<img src="foto.jpg" alt="" />'}
+        code={({ ratio }) => `<AspectRatio ratio={${ratio}}>\n  <img src="foto.jpg" alt="" />\n</AspectRatio>`}
         render={(args) => (
         <div className="w-48"><AspectRatio ratio={ratios[args.ratio]}><div className="flex size-full items-center justify-center rounded-lg border bg-layer-02 text-sm text-foreground-subtle">{args.ratio}</div></AspectRatio></div>
         )}

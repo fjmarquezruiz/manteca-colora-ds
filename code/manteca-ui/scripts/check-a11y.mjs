@@ -3,7 +3,7 @@
  * Necesita la compilación (`npm run build`). `npm run check:a11y -- field toast` revisa solo esas demos.
  * CHROMIUM_PATH indica un navegador ya instalado.
  */
-import { readdirSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import AxeBuilder from "@axe-core/playwright"
 import { chromium } from "playwright-core"
 import { preview } from "vite"
@@ -21,6 +21,13 @@ const server = await preview({ preview: { port: 0 }, logLevel: "error" })
 const base = server.resolvedUrls.local[0]
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
 const failures = []
+
+// Cada ficha tiene su demo y cada demo, su player.
+for (const sheet of readdirSync("../../design/componentes")) {
+  const demo = `src/demos/${sheet.replace(".md", ".tsx")}`
+  if (!existsSync(demo)) failures.push(`${sheet}: falta ${demo}`)
+  else if (!readFileSync(demo, "utf8").includes("<Playground")) failures.push(`${demo}: falta el Playground`)
+}
 
 async function check(name) {
   for (const dark of [false, true]) {

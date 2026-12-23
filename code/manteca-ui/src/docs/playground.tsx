@@ -17,9 +17,10 @@ const initial = (control: Control) => (typeof control === "object" ? control.val
 
 /**
  * Prueba las props de un componente y copia el resultado.
- * Los valores iniciales son los del componente: el código solo muestra los que cambian. `children` va como contenido.
+ * En listas e interruptores, el valor inicial es el que ya trae el componente y no aparece en el código; textos y números, siempre.
+ * `children` va como contenido. Si un control no es una prop tal cual, escribe el resultado con `code`.
  */
-export function Playground<const C extends Record<string, Control>>({ name, controls, fixed = "", body, render }: {
+export function Playground<const C extends Record<string, Control>>({ name, controls, fixed = "", body, code: custom, render }: {
   /** Etiqueta JSX del componente. */
   name: string
   controls: C
@@ -27,17 +28,18 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
   fixed?: string
   /** Contenido que se muestra en el código cuando no hay control `children`. */
   body?: string
+  code?: (args: Args<C>) => string
   render: (args: Args<C>) => React.ReactNode
 }) {
   const [args, setArgs] = React.useState<Record<string, string | number | boolean>>(() => Object.fromEntries(Object.entries(controls).map(([k, c]) => [k, initial(c)])))
   const set = (key: string, value: string | number | boolean) => setArgs((a) => ({ ...a, [key]: value }))
 
   const props = Object.entries(args)
-    .filter(([k, v]) => k !== "children" && v !== initial(controls[k]))
+    .filter(([k, v]) => k !== "children" && v !== "" && (v !== initial(controls[k]) || typeof controls[k] === "string" || typeof v === "number"))
     .map(([k, v]) => (v === true ? ` ${k}` : typeof v === "string" ? ` ${k}=${JSON.stringify(v)}` : ` ${k}={${v}}`))
     .join("")
   const open = `<${name}${fixed && ` ${fixed}`}${props}`
-  const code = args.children ? `${open}>${args.children}</${name}>` : body ? `${open}>\n  ${body}\n</${name}>` : `${open} />`
+  const code = custom ? custom(args as Args<C>) : args.children ? `${open}>${args.children}</${name}>` : body ? `${open}>\n  ${body}\n</${name}>` : `${open} />`
 
   return (
     <div className="flex w-full flex-col rounded-xl border">

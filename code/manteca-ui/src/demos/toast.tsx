@@ -30,6 +30,7 @@ export default function Demo() {
       <Playground
         name="toast"
         controls={{ variant: { options: ["default", "info", "success", "warning", "danger"], value: "default" }, title: "Cambios guardados", description: "Tu perfil está actualizado." }}
+        code={({ title, variant, description }) => `toast${variant === "default" ? "" : `.${variant}`}(${JSON.stringify(title)}${description && `, { description: ${JSON.stringify(description)} }`})`}
         render={(args) => (
         <Button onClick={() => toast(args.title, { variant: args.variant, description: args.description })}>Mostrar aviso</Button>
         )}
