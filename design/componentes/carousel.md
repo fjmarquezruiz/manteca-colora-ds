@@ -8,8 +8,11 @@ Una diapositiva por vista, con flechas, deslizamiento y posición. Sin avance au
 
 - indicator: counter (por defecto), bullets.
 - position: first, middle, last.
+- arrows: true (por defecto), false. Booleano.
 
 `indicator="bullets"` sustituye «1 de 3» por un punto por diapositiva. Úsalo con 7 o menos; con más, `counter`.
+
+`arrows={false}` quita las flechas. Úsalo solo con bullets (móvil o carruseles decorativos): se navega con los puntos, deslizando o con el teclado.
 
 ## Accesibilidad
 

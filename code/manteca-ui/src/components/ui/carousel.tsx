@@ -9,8 +9,9 @@ import { Button } from "./button"
  * Cada hijo es una diapositiva. Las que no se ven quedan `inert`.
  *
  * @param indicator `counter` muestra «1 de 3»; `bullets`, un botón por diapositiva (7 o menos).
+ * @param arrows Botones anterior y siguiente. Quítalos solo con `bullets`.
  */
-export function Carousel({ className, children, "aria-label": label, indicator = "counter", ...props }: React.ComponentProps<"section"> & { "aria-label": string; indicator?: "counter" | "bullets" }) {
+export function Carousel({ className, children, "aria-label": label, indicator = "counter", arrows = true, ...props }: React.ComponentProps<"section"> & { "aria-label": string; indicator?: "counter" | "bullets"; arrows?: boolean }) {
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const [ref, api] = useEmblaCarousel({ duration: reduced ? 0 : 25 })
   const [index, setIndex] = React.useState(0)
@@ -51,9 +52,11 @@ export function Carousel({ className, children, "aria-label": label, indicator =
       </div>
       <div className="flex items-center gap-3">
         {/* aria-disabled en vez de disabled: el foco no se pierde al llegar al extremo */}
-        <Button variant="ghost" size="icon-sm" aria-label="Anterior" aria-disabled={index === 0} className="aria-disabled:text-ghost-foreground-disabled aria-disabled:hover:bg-transparent" onClick={() => go(-1)}>
-          <IconArrowLeft aria-hidden />
-        </Button>
+        {arrows && (
+          <Button variant="ghost" size="icon-sm" aria-label="Anterior" aria-disabled={index === 0} className="aria-disabled:text-ghost-foreground-disabled aria-disabled:hover:bg-transparent" onClick={() => go(-1)}>
+            <IconArrowLeft aria-hidden />
+          </Button>
+        )}
         {/* Con bullets el texto sigue presente, oculto, para anunciar la posición */}
         <p aria-live="polite" className={indicator === "bullets" ? "sr-only" : "text-sm text-foreground-subtle"}>
           {index + 1} de {slides.length}
@@ -74,9 +77,11 @@ export function Carousel({ className, children, "aria-label": label, indicator =
             ))}
           </div>
         )}
-        <Button variant="ghost" size="icon-sm" aria-label="Siguiente" aria-disabled={index === slides.length - 1} className="aria-disabled:text-ghost-foreground-disabled aria-disabled:hover:bg-transparent" onClick={() => go(1)}>
-          <IconArrowRight aria-hidden />
-        </Button>
+        {arrows && (
+          <Button variant="ghost" size="icon-sm" aria-label="Siguiente" aria-disabled={index === slides.length - 1} className="aria-disabled:text-ghost-foreground-disabled aria-disabled:hover:bg-transparent" onClick={() => go(1)}>
+            <IconArrowRight aria-hidden />
+          </Button>
+        )}
       </div>
     </section>
   )
