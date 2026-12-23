@@ -163,6 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-23: Time Picker cambia el selector del navegador por un panel propio (Time Picker Item y Time Picker Panel en Figma). El foco de la búsqueda de Command pasa de anillo a línea inferior.
 - 2026-12-23: diez moléculas nuevas, hechas con los componentes que ya había. Data Table gana `bulkActions`. En Figma, las propiedades de texto e icono de Link, Button, Input Group, Popover, Breadcrumb, Navigation Menu y Pagination funcionan en todas las variantes. Nueve iconos más.
 - 2026-12-23: nuevos Multi Select, Description List, Timeline y Toolbar. Submenús en Dropdown Menu, Context Menu y Menubar. Retiradas de Figma `text/form/text-02` y `text/form/text-03`, sin uso.
 - 2026-12-23: Button e IconButton ganan `loading`; Field enlaza solo sus piezas; Toast tiene `toast()` y `<Toaster />`; Drawer pasa de `vaul` a Base UI; los paneles flotantes usan `background/default/floating`.

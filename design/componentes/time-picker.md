@@ -2,7 +2,7 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2080-413) · [Código](../../code/manteca-ui/src/components/ui/time-picker.tsx) · shadcn no lo tiene
 
-Campo de hora sobre `<input type="time">`, con valor `"HH:mm"`. Un botón de reloj abre el selector del dispositivo. Para pocas franjas fijas, usa Select.
+Campo de hora sobre `<input type="time">`, con valor `"HH:mm"`. Un botón de reloj abre un panel propio de horas y minutos (`step`, en segundos, marca el salto de minutos). Para pocas franjas fijas, usa Select.
 
 ## Variantes (30)
 
@@ -14,9 +14,20 @@ Campo de hora sobre `<input type="time">`, con valor `"HH:mm"`. Un botón de rel
 
 Textos: `placeholder`, `value`. En código hay además `readOnly`.
 
+## Panel
+
+| Set en Figma | Propiedad | Valores |
+| --- | --- | --- |
+| Time Picker Item (4) | state | default, hover, selected, focus |
+| | value | texto |
+| Time Picker Panel | — | dos columnas con Separator |
+
+El panel usa siempre 24 h. En el campo, pulsar los segmentos en móvil sigue abriendo el selector del dispositivo.
+
 ## Accesibilidad
 
 - Tab pasa por horas, minutos y botón; flechas cambian el valor; se puede teclear.
+- El reloj o Alt + ↓ abre el panel: flechas, Inicio y Fin eligen, Tab cambia de columna, Esc cierra y devuelve el foco al reloj.
 - Necesita `aria-label` o una etiqueta con `htmlFor`.
 - 12 o 24 horas según el idioma del navegador. El resaltado del segmento activo es el del navegador.
 
@@ -26,4 +37,4 @@ El botón de reloj es un IconButton ghost `field-*`, a 2 px del borde.
 
 ## Tokens
 
-Los de campo (`field-*`). Sin tokens nuevos.
+Campo: `field-*`. Panel: los de Popover, `primary` (seleccionado), `accent` (hover), `ring` (foco) y radio `md`. Sin tokens nuevos.

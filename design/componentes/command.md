@@ -8,14 +8,14 @@ Paleta de comandos con búsqueda, en línea o en `CommandDialog`.
 
 | Set | Propiedad | Valores |
 | --- | --- | --- |
-| Command (4) | size | sm, md |
-| | state | results, empty |
+| Command (6) | size | sm, md |
+| | state | results, empty, focus |
 | Command Item (6) | size | sm, md |
 | | state | default, selected, disabled |
 
 ## Accesibilidad
 
-combobox + listbox; flechas, Enter, Escape. `label` obligatorio. `CommandDialog` devuelve el foco a quien lo abrió. El foco de la búsqueda es un anillo interior (solo en código).
+combobox + listbox; flechas, Enter, Escape. `label` obligatorio. `CommandDialog` devuelve el foco a quien lo abrió. Con foco, la línea bajo la búsqueda pasa a `ring` (`border/form/focus`).
 
 ## Composición
 
@@ -23,4 +23,4 @@ En Figma, los divisores son instancias de Separator. En código, el separador de
 
 ## Tokens
 
-`background/default/floating`, border/default, ghost/hover, shadow/md, `border/radius/lg` y `md`.
+`background/default/floating`, border/default, border/form/focus, ghost/hover, shadow/md, `border/radius/lg` y `md`.
