@@ -18,7 +18,7 @@ function visible(nodes: TreeNode[], expanded: Set<string>, level = 1, parent?: s
 /**
  * Árbol con selección única (patrón ARIA tree, lista plana con aria-level).
  * Flechas, Inicio, Fin, Enter y Espacio. Necesita `aria-label`.
- * Carpetas y archivos llevan icono; `icon` lo sustituye por nodo.
+ * Carpetas y archivos llevan icono (`icons={false}` los oculta); `icon` lo sustituye por nodo.
  * `lines` dibuja las ramas que unen cada carpeta con su contenido.
  */
 export function TreeView({
@@ -27,9 +27,10 @@ export function TreeView({
   selected,
   onSelect,
   lines = false,
+  icons = true,
   className,
   ...props
-}: Omit<React.ComponentProps<"ul">, "onSelect"> & { nodes: TreeNode[]; defaultExpanded?: string[]; selected?: string; onSelect?: (node: TreeNode) => void; lines?: boolean; "aria-label": string }) {
+}: Omit<React.ComponentProps<"ul">, "onSelect"> & { nodes: TreeNode[]; defaultExpanded?: string[]; selected?: string; onSelect?: (node: TreeNode) => void; lines?: boolean; icons?: boolean; "aria-label": string }) {
   const [expanded, setExpanded] = React.useState(() => new Set(defaultExpanded))
   const [inner, setInner] = React.useState<string>()
   const [active, setActive] = React.useState(nodes[0]?.id)
@@ -117,9 +118,11 @@ export function TreeView({
           <span aria-hidden className="flex size-4 shrink-0 text-muted-foreground">
             {node.children && (open ? <IconChevronDown className="size-4" /> : <IconChevronRight className="size-4" />)}
           </span>
-          <span aria-hidden className={cn("flex size-4 shrink-0 [&_svg]:size-4", node.children ? "text-link" : "text-muted-foreground")}>
-            {node.icon ?? (node.children ? open ? <IconFolderOpenFilled /> : <IconFolderFilled /> : <IconFile />)}
-          </span>
+          {icons && (
+            <span aria-hidden className={cn("flex size-4 shrink-0 [&_svg]:size-4", node.children ? "text-link" : "text-muted-foreground")}>
+              {node.icon ?? (node.children ? open ? <IconFolderOpenFilled /> : <IconFolderFilled /> : <IconFile />)}
+            </span>
+          )}
           <span className="truncate">{node.label}</span>
         </li>
       ))}

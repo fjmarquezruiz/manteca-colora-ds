@@ -12,6 +12,8 @@ Jerarquía desplegable con selección única. Recibe `nodes` `{id, label, icon, 
 
 ## Iconos
 
+Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la propiedad `icon visible` de Tree Item.
+
 - Carpetas: `folder-filled` y `folder-open-filled` en `text-link` (`icon/link`).
 - Archivos: `file` por defecto, o el de su tipo (`braces`, `markdown`, `file-text`) con `icon`, en `muted-foreground` (`icon/default/icon-04`).
 - Sangría: 24 px por nivel.
