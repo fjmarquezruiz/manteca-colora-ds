@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
+import { Spinner } from "./spinner"
 
 const primary =
   "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground-hover active:bg-primary-pressed active:text-primary-foreground-pressed disabled:bg-primary-disabled disabled:text-primary-foreground-disabled"
@@ -9,7 +10,7 @@ const secondary =
   "border border-outline-border text-outline-foreground hover:border-outline-border-hover hover:bg-outline-hover active:border-outline-border-pressed active:bg-outline-pressed disabled:border-outline-border-disabled disabled:bg-transparent disabled:text-outline-foreground-disabled"
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-lg font-bold whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center rounded-lg font-bold whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -50,6 +51,7 @@ export const buttonVariants = cva(
  * Botón de Manteca Colora (Button e IconButton en Figma).
  * Con un tamaño `icon-*` es obligatorio pasar `aria-label`.
  * No envía formularios salvo que se pase `type="submit"`.
+ * Con `loading` el icono pasa a ser un Spinner y no responde, pero conserva el foco. No se aplica con `asChild`.
  */
 export function Button({
   className,
@@ -57,8 +59,27 @@ export function Button({
   size,
   asChild = false,
   type,
+  loading: busy = false,
+  onClick,
+  children,
   ...props
-}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; loading?: boolean }) {
   const Comp = asChild ? Slot.Root : "button"
-  return <Comp type={type ?? (asChild ? undefined : "button")} data-slot="button" data-variant={variant ?? "primary"} className={cn(buttonVariants({ variant, size }), className)} {...props} />
+  const loading = busy && !asChild
+  return (
+    <Comp
+      type={type ?? (asChild ? undefined : "button")}
+      data-slot="button"
+      data-variant={variant ?? "primary"}
+      data-loading={loading || undefined}
+      aria-busy={loading || undefined}
+      aria-disabled={loading || undefined}
+      className={cn(buttonVariants({ variant, size }), className)}
+      // `preventDefault` evita también el envío del formulario con Enter.
+      onClick={loading ? (e) => e.preventDefault() : onClick}
+      {...props}
+    >
+      {asChild ? children : <>{loading && <Spinner role={undefined} aria-label={undefined} aria-hidden />}{children}</>}
+    </Comp>
+  )
 }

@@ -1,10 +1,17 @@
 import * as React from "react"
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
+import { FieldContext, useFieldControl } from "./field-context"
 
-/** Selección única. Dale nombre con `aria-label` o `aria-labelledby`. */
-export function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
-  return <RadioGroupPrimitive.Root data-slot="radio-group" className={cn("grid gap-2", className)} {...props} />
+/** Selección única. Toma el nombre de su Field; si no, usa `aria-label` o `aria-labelledby`. */
+export function RadioGroup(input: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
+  const { className, status, ...props } = useFieldControl(input, { group: true })
+  return (
+    // Las etiquetas de cada opción no son la del Field.
+    <FieldContext.Provider value={null}>
+      <RadioGroupPrimitive.Root data-slot="radio-group" aria-invalid={status === "error" || undefined} className={cn("grid gap-2 aria-invalid:[&_[role=radio][data-state=unchecked]]:border-field-border-error", className)} {...props} />
+    </FieldContext.Provider>
+  )
 }
 export function RadioGroupItem({ className, size = "md", ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item> & { size?: "sm" | "md" }) {
   return (

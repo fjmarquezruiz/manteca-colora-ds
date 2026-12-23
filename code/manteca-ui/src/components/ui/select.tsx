@@ -2,6 +2,7 @@ import * as React from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 import { IconCheck, IconChevronDown, IconChevronUp } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
+import { useFieldControl } from "./field-context"
 import { fieldVariants, type FieldOptions } from "./field-variants"
 import { menuItem, menuPanel, menuSizes } from "./menu-variants"
 
@@ -9,7 +10,8 @@ export const Select = SelectPrimitive.Root
 export const SelectValue = SelectPrimitive.Value
 
 /** Control de Select. Mismos tamaños y estados que Input. */
-export function SelectTrigger({ className, size = "md", status, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger> & FieldOptions) {
+export function SelectTrigger(input: React.ComponentProps<typeof SelectPrimitive.Trigger> & FieldOptions) {
+  const { className, size = "md", status, children, ...props } = useFieldControl(input)
   return (
     <SelectPrimitive.Trigger
       aria-invalid={status === "error" || undefined}

@@ -17,7 +17,7 @@ Caja de una línea. Es solo el control.
 
 ## Accesibilidad
 
-`<label>` asociado o `aria-label`; mensaje enlazado con `aria-describedby`; `aria-invalid` en error.
+Dentro de un [Field](field.md) se enlaza solo con etiqueta, ayuda y error. Fuera, `<label>` asociado o `aria-label`. `aria-invalid` en error.
 
 ## Tokens
 

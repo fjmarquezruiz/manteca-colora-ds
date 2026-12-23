@@ -7,7 +7,7 @@ import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes } from "./
 export const MenubarMenu = Bar.Menu
 
 export function Menubar({ className, ...props }: React.ComponentProps<typeof Bar.Root>) {
-  return <Bar.Root data-slot="menubar" className={cn("flex w-fit items-center gap-1 rounded-lg border bg-popover p-1", className)} {...props} />
+  return <Bar.Root data-slot="menubar" className={cn("flex w-fit items-center gap-1 rounded-lg border bg-background p-1", className)} {...props} />
 }
 export function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Bar.Trigger>) {
   return <Bar.Trigger className={cn("flex h-8 items-center rounded-md px-3 text-sm font-bold text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent", className)} {...props} />

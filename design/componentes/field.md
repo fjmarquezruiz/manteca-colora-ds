@@ -14,11 +14,28 @@ Etiqueta, ayuda, control y mensaje de validación.
 
 - Figma: el control (Input por defecto) se cambia por Textarea, Input Group o Select; `showCounter` y `counter` (solo vertical).
 - Con icono: Field → Input Group.
-- Código: `FieldFooter` y `FieldCounter current max` (enlazar con `aria-describedby`).
+- Código: `status`, `disabled` y `orientation` en `Field`; `FieldFooter` y `FieldCounter current max`.
 
 ## Comportamiento y accesibilidad
 
-Orden: etiqueta, ayuda, control, mensaje. Enlazar con `aria-describedby`; `aria-invalid` en error.
+Orden: etiqueta, ayuda, control, mensaje.
+
+Las piezas se enlazan solas, sin escribir `id`:
+
+```tsx
+<Field>
+  <Label>Correo</Label>
+  <FieldDescription>Lo usaremos para avisarte</FieldDescription>
+  <Input type="email" />
+  {error && <FieldMessage>{error}</FieldMessage>}
+</Field>
+```
+
+- La etiqueta nombra al control; ayuda, mensaje y contador van en `aria-describedby`.
+- `status` y `disabled` del Field llegan al control. Un `FieldMessage` también le pasa su estado (`error` por defecto).
+- Funciona con todos los controles del sistema. Lo que se escriba en el control tiene prioridad.
+- Un control por Field: si hay varios, solo se enlaza el primero. En un Slider de dos valores, usa `thumbLabels`.
+- En un control propio, usa `useFieldControl` de `field-context.ts`.
 
 `FieldCounter` se lee como "N de M caracteres" y avisa solo al superar el límite.
 

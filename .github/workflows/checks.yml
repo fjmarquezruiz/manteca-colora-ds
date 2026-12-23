@@ -1,0 +1,37 @@
+name: Comprobaciones
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Compilación, tokens y accesibilidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: code/manteca-ui
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: code/manteca-ui/package-lock.json
+      - run: npm ci
+      - name: Colores iguales que en Figma
+        run: npm run check:tokens
+      - name: Tipos y compilación
+        run: npm run build
+      - run: npx playwright-core install --with-deps chromium
+      - name: axe, consola y 360 px
+        run: npm run check:a11y

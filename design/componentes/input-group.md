@@ -21,10 +21,10 @@ Input con icono, prefijo, sufijo, acción de texto o uno o dos IconButton.
 
 ```tsx
 <Field>
-  <Label htmlFor="f">Fecha de nacimiento</Label>
+  <Label>Fecha de nacimiento</Label>
   <InputGroup>
     <IconCalendar aria-hidden />
-    <InputGroupInput id="f" placeholder="dd/mm/aaaa" />
+    <InputGroupInput placeholder="dd/mm/aaaa" />
   </InputGroup>
 </Field>
 ```
@@ -33,7 +33,9 @@ Input con icono, prefijo, sufijo, acción de texto o uno o dos IconButton.
 
 Piezas: `InputGroup`, `InputGroupInput`, `InputGroupText`, `InputGroupButton`. Enlazar prefijo y sufijo con `aria-describedby`.
 
-`status="error"` pone `aria-invalid` en `InputGroupInput`. Enlaza el mensaje con `aria-describedby`.
+`status="error"` pone `aria-invalid` en `InputGroupInput`. Dentro de un Field, el mensaje se enlaza solo.
+
+En readonly el placeholder usa `text/form/secondary`: `text/form/placeholder` se queda en 4,35:1 sobre ese fondo.
 
 ## Botones dentro del campo
 

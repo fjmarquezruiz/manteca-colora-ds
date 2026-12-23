@@ -4,18 +4,19 @@
 
 Dispara una acción. Etiquetas cortas que empiecen por verbo.
 
-## Variantes (90)
+## Variantes (108)
 
 | Propiedad | Valores |
 | --- | --- |
 | type (`variant`) | primary, secondary, ghost, link, destructive |
 | size | sm 32, md 40, lg 48 px |
 | size en campo | field-sm 26, field-md 34, field-lg 42 px, solo ghost |
-| state | default, hover, pressed, focus, disabled |
+| state | default, hover, pressed, focus, disabled, loading |
 
 - Figma: `label`, `showIconLeft`, `showIconRight`, `iconLeft`, `iconRight`.
 - Código: `default` y `outline` son alias de `primary` y `secondary`. Admite `asChild`.
 - `link` (sm, md, lg) deja 4 px a cada lado: no tiene fondo.
+- `loading` (código: `loading`): un Spinner ocupa el sitio del icono. Conserva el color, no responde ni envía el formulario y mantiene el foco. Cambia el texto: «Guardando…». No se aplica con `asChild`.
 - Texto `sm/bold`, `base/bold`, `lg/bold`. Iconos de 16, 20 y 24 px.
 
 ## Uso

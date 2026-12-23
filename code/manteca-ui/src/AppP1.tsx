@@ -39,10 +39,10 @@ export default function AppP1() {
             <div className="flex gap-4"><Link href="#">Ver detalles</Link><Link href="#" variant="neutral">Ayuda</Link><Link href="#" variant="danger">Eliminar cuenta</Link><Spinner /></div>
             <AvatarGroup><Avatar><AvatarFallback>AG</AvatarFallback></Avatar><Avatar><AvatarFallback>JM</AvatarFallback></Avatar></AvatarGroup>
             <Field className="w-80">
-              <Label htmlFor="n">Nombre</Label>
-              <FieldDescription id="nd">Como en tu DNI</FieldDescription>
-              <Input id="n" aria-invalid aria-describedby="nd ne" />
-              <FieldMessage id="ne">Escribe tu nombre</FieldMessage>
+              <Label>Nombre</Label>
+              <FieldDescription>Como en tu DNI</FieldDescription>
+              <Input />
+              <FieldMessage>Escribe tu nombre</FieldMessage>
             </Field>
             <InputGroup className="w-80"><IconSearch aria-hidden /><InputGroupInput placeholder="Buscar…" aria-label="Buscar" /></InputGroup>
             <InputGroup className="w-80"><InputGroupText>https://</InputGroupText><InputGroupInput defaultValue="manteca" aria-label="Web" /><Button variant="ghost" size="field-md">Copiar</Button></InputGroup>
@@ -61,11 +61,11 @@ export default function AppP1() {
             <InputGroup className="w-80"><InputGroupInput readOnly defaultValue="solo lectura" aria-label="solo lectura" /><IconCalendar aria-hidden /></InputGroup>
             {[0, 214].map((n) => (
               <Field key={n} className="w-80">
-                <Label htmlFor={`c${n}`}>Comentario</Label>
-                <Textarea id={`c${n}`} aria-describedby={`m${n} k${n}`} aria-invalid={n > 200 || undefined} />
+                <Label>Comentario</Label>
+                <Textarea />
                 <FieldFooter>
-                  {n > 200 && <FieldMessage id={`m${n}`}>Acorta el texto</FieldMessage>}
-                  <FieldCounter id={`k${n}`} current={n} max={200} />
+                  {n > 200 && <FieldMessage>Acorta el texto</FieldMessage>}
+                  <FieldCounter current={n} max={200} />
                 </FieldFooter>
               </Field>
             ))}

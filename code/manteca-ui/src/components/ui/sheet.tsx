@@ -23,7 +23,7 @@ export function SheetContent({ className, side = "right", children, ...props }: 
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className={cn("fixed inset-0 z-50 bg-overlay fade-in-0 data-[state=closed]:fade-out-0", motion)} />
-      <DialogPrimitive.Content className={cn("fixed z-50 flex flex-col gap-4 bg-background p-6 shadow-xl outline-none", motion, sides[side], className)} {...props}>
+      <DialogPrimitive.Content className={cn("fixed z-50 flex flex-col gap-4 bg-popover p-6 shadow-xl outline-none", motion, sides[side], className)} {...props}>
         {children}
         <DialogPrimitive.Close asChild>
           <Button variant="ghost" size="icon-sm" aria-label="Cerrar" className="absolute top-5 right-5">

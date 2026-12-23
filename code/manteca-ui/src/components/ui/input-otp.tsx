@@ -1,6 +1,7 @@
 import * as React from "react"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { cn } from "@/lib/utils"
+import { useFieldControl } from "./field-context"
 
 const sizes = { sm: "size-8 text-sm", md: "size-10 text-base" }
 const Ctx = React.createContext<{ size: keyof typeof sizes; invalid: boolean; disabled: boolean }>({ size: "md", invalid: false, disabled: false })
@@ -10,7 +11,9 @@ const Ctx = React.createContext<{ size: keyof typeof sizes; invalid: boolean; di
 type OmitSize<T> = T extends unknown ? Omit<T, "size"> : never
 export type InputOTPProps = OmitSize<React.ComponentProps<typeof OTPInput>> & { size?: keyof typeof sizes }
 
-export function InputOTP({ size = "md", containerClassName, className, ...props }: InputOTPProps) {
+export function InputOTP({ size = "md", containerClassName, className, ...own }: InputOTPProps) {
+  const { status, ...linked } = useFieldControl(own)
+  const props = { ...linked, "aria-invalid": own["aria-invalid"] ?? (status === "error" || undefined) }
   // input-otp siempre pasa `value` al input: `defaultValue` se resuelve aquí para no mezclar ambos.
   const { defaultValue, value, onChange, ...rest } = props
   const [inner, setInner] = React.useState(String(defaultValue ?? ""))

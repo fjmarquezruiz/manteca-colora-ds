@@ -10,6 +10,22 @@ Aviso temporal.
 | --- | --- |
 | type (`variant`) | default, info, success, warning, danger |
 
+## Uso en código
+
+Pon `<Toaster />` una vez, en la raíz, y llama a `toast()` desde cualquier parte:
+
+```tsx
+toast.success("Cambios guardados", { description: "Tu perfil está actualizado." })
+
+const id = toast.info("Subiendo…", { duration: Infinity })
+toast.success("Informe subido", { id }) // actualiza el mismo aviso
+toast.dismiss(id)                       // sin id, cierra todos
+```
+
+- Tipos: `toast()`, `.info`, `.success`, `.warning`, `.danger`.
+- Se ven tres a la vez; los demás esperan su turno.
+- `Toast`, `ToastProvider` y `ToastViewport` siguen disponibles para montarlo a mano.
+
 ## Comportamiento y accesibilidad
 
 Radix Toast (`ToastProvider`, `ToastViewport`). 5 s; con acción o danger no desaparece solo.
@@ -24,7 +40,7 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
-`shadow/lg`, `icon/*` por tipo.
+`background/default/floating`, `shadow/lg`, `icon/*` por tipo.
 
 ## Pendientes
 

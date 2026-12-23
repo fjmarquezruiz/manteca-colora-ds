@@ -4,14 +4,14 @@
 
 Acción conocida y repetida (cerrar, editar) cuando hay poco espacio.
 
-## Variantes (90)
+## Variantes (108)
 
 | Propiedad | Valores |
 | --- | --- |
 | type (`variant`) | primary, secondary, ghost, link, destructive |
 | size | sm 32, md 40, lg 48 px (`icon-sm`, `icon-md`, `icon-lg`) |
 | size en campo | field-sm 26, field-md 34, field-lg 42 px (`icon-field-*`), solo ghost |
-| state | default, hover, pressed, focus, disabled |
+| state | default, hover, pressed, focus, disabled, loading |
 | icon | intercambio de instancia |
 
 ## Dentro de un campo
@@ -24,6 +24,7 @@ En `field-*`, hover usa `background/ghost/pressed` y pressed `background/default
 
 - `aria-label` obligatorio.
 - En un formulario no envía, salvo con `type="submit"`.
+- En `loading` el Spinner sustituye al icono; `aria-label` no cambia.
 - [Tooltip](tooltip.md) si el icono no es evidente.
 - En móvil, preferir md o lg.
 

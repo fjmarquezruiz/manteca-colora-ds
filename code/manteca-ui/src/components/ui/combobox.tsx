@@ -1,6 +1,7 @@
 import * as React from "react"
 import { IconCheck, IconChevronDown } from "@tabler/icons-react"
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
+import { useFieldControl } from "@/components/ui/field-context"
 import { fieldVariants, type FieldOptions } from "@/components/ui/field-variants"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
@@ -25,9 +26,7 @@ export function Combobox({
   searchPlaceholder = "Buscar…",
   emptyText = "Sin resultados",
   size = "md",
-  status = "default",
-  className,
-  ...props
+  ...rest
 }: Omit<React.ComponentProps<"button">, "value" | "defaultValue"> &
   FieldOptions & {
     options: ComboboxOption[]
@@ -38,6 +37,7 @@ export function Combobox({
     searchPlaceholder?: string
     emptyText?: string
   }) {
+  const { status = "default", className, ...props } = useFieldControl(rest)
   const [open, setOpen] = React.useState(false)
   const [inner, setInner] = React.useState(defaultValue)
   const listId = React.useId()

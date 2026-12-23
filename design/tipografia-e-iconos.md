@@ -10,6 +10,7 @@
 
 - Pesos: solo `regular` y `bold` (`font-normal`, `font-bold`).
 - Estilos de texto: `{xs, sm, base, lg, xl, 2xl … 9xl}/{regular, bold}`. Usan `font/size/*` y `font/line-height/*`, equivalentes a `text-*` de Tailwind.
+- En código, Google Sans Code y Noto Serif se cargan con `@fontsource` (400 y 700). Arial es del sistema.
 - Código: `mono/sm/regular` (`font-mono text-sm`). Lo usa Code Block.
 
 ## Iconos

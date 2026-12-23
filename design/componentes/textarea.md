@@ -17,7 +17,7 @@ Caja de texto largo. Es solo el control. Altura mínima 80, 96 y 112 px.
 
 ## Accesibilidad
 
-`<label>` asociado o `aria-label`; mensaje enlazado con `aria-describedby`; `aria-invalid` en error.
+Dentro de un [Field](field.md) se enlaza solo con etiqueta, ayuda y error. Fuera, `<label>` asociado o `aria-label`. `aria-invalid` en error.
 
 ## Redimensionado (Figma)
 

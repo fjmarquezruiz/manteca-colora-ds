@@ -19,4 +19,4 @@ Piezas: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`.
 
 ## Tokens
 
-`background/form/*`, `border/form/*`, `shadow/md`.
+`background/form/*`, `border/form/*`; lista: `background/default/floating`, `shadow/md`.

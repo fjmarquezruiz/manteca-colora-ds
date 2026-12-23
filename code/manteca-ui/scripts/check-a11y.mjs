@@ -1,0 +1,50 @@
+/**
+ * Abre cada demo en Chromium y falla si hay errores de axe, avisos en la consola o desbordamiento a 360 px.
+ * Necesita la compilación (`npm run build`). `npm run check:a11y -- field toast` revisa solo esas demos.
+ * CHROMIUM_PATH indica un navegador ya instalado.
+ */
+import { readdirSync } from "node:fs"
+import AxeBuilder from "@axe-core/playwright"
+import { chromium } from "playwright-core"
+import { preview } from "vite"
+
+const only = process.argv.slice(2)
+const all = [...readdirSync("src/demos").map((f) => `c=${f.replace(".tsx", "")}`), "p1", "inicio"]
+const pages = only.length ? all.filter((p) => only.includes(p.replace("c=", ""))) : all
+if (!pages.length) throw new Error(`No hay demos con ese nombre: ${only.join(", ")}`)
+
+// Reglas de página completa: las demos son piezas sueltas.
+const ignored = ["region", "landmark-one-main", "landmark-unique", "page-has-heading-one", "heading-order"]
+
+const server = await preview({ preview: { port: 0 }, logLevel: "error" })
+const base = server.resolvedUrls.local[0]
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+const failures = []
+
+async function check(name) {
+  for (const dark of [false, true]) {
+    const where = `${name}${dark ? " (oscuro)" : ""}`
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" })
+    const page = await context.newPage()
+    page.on("console", (m) => ["error", "warning"].includes(m.type()) && failures.push(`${where}: consola: ${m.text().slice(0, 200)}`))
+    page.on("pageerror", (e) => failures.push(`${where}: error: ${e.message.slice(0, 200)}`))
+    await page.goto(`${base}?${name}${dark ? "&dark" : ""}`, { waitUntil: "networkidle" })
+    const { violations } = await new AxeBuilder({ page }).disableRules(ignored).analyze()
+    for (const v of violations) failures.push(`${where}: axe ${v.id} (${v.impact}) ×${v.nodes.length}: ${v.nodes[0].html.slice(0, 160)}`)
+    if (!dark) {
+      await page.setViewportSize({ width: 360, height: 740 })
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      if (extra > 0) failures.push(`${where}: sobresale ${extra} px a 360 px`)
+    }
+    await context.close()
+  }
+}
+
+const queue = [...pages]
+await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await check(queue.shift()) }))
+await browser.close()
+await server.close()
+
+for (const f of failures) console.error(`✗ ${f}`)
+console.log(failures.length ? `${failures.length} fallos en ${pages.length} páginas.` : `Sin fallos en ${pages.length} páginas, en claro y oscuro.`)
+process.exit(failures.length ? 1 : 0)

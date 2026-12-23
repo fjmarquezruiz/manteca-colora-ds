@@ -1,6 +1,6 @@
 # Tokens
 
-Fuente de verdad: variables de Figma. En código: [globals.css](../code/globals.css).
+Fuente de verdad: variables de Figma. En código: [globals.css](../code/manteca-ui/src/styles/globals.css).
 
 ## Colecciones en Figma
 
@@ -18,7 +18,8 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 
 | Variable CSS | Token en Figma |
 | --- | --- |
-| `--background`, `--card`, `--popover` | `background/default/layer-01` |
+| `--background`, `--card` | `background/default/layer-01` |
+| `--popover` | `background/default/floating`: blanco en claro, `#171717` en oscuro |
 | `--layer-01…05`, `--inverse-layer-01…05` | `background/default/layer-*`, `inverse-layer-*` |
 | `--secondary`, `--muted` | `background/default/layer-03` |
 | `--badge`, `--secondary-hover` | `background/default/layer-04`, `layer-05` |
@@ -40,6 +41,8 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | `--overlay` | `overlay/default` |
 
 - Texto secundario (descripciones, celdas, atajos, títulos de grupo): `text/default/text-03`. Texto auxiliar (ayudas, Kbd, Item, Empty): `text-04`. El contenido principal va en `text-01`.
+- Paneles flotantes (menús, listas, Popover, Command, Dialog, Sheet, Drawer y Toast): `background/default/floating`. Card, Alert y la barra de Menubar van en `layer-01`.
+- Placeholder: `text/form/placeholder`; en campos de solo lectura, `text/form/secondary`.
 - Iconos dentro de un campo: `text/form/secondary`.
 - En Dev Mode, cada variable de color muestra su nombre de `globals.css`. No tienen equivalente en código `text/default/text-02`, `icon/default/icon-02`, `text/form/text-02`, `text/form/text-03` ni `shadow/color-*`.
 - `primary`: acciones y estados seleccionados. `brand`: elementos de identidad, nunca botones ni controles.
@@ -70,6 +73,7 @@ En la colección `tokens`. Figma no permite enlazarlos a los prototipos: se apli
 
 - Popover, Tooltip, Dropdown Menu y Select: `fast`. Select no anima la salida (Radix lo desmonta).
 - Dialog y Alert Dialog: `base`. Toast: entra con `slow`, sale con `base`.
+- Drawer: `slow`.
 - Con movimiento reducido no hay animación.
 
 ## Estilos

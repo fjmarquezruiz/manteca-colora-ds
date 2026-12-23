@@ -5,6 +5,7 @@ import { es } from "date-fns/locale"
 import type { DateRange, Matcher } from "react-day-picker"
 import { cn } from "@/lib/utils"
 import { Calendar } from "./calendar"
+import { useFieldControl } from "./field-context"
 import { fieldVariants, type FieldOptions } from "./field-variants"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 
@@ -34,7 +35,8 @@ function label(value: Date | DateRange | undefined) {
  * Campo de fecha que abre un Calendar. `mode="range"` elige un intervalo.
  * Necesita nombre: `aria-label` o una etiqueta asociada por `id`.
  */
-export function DatePicker({ mode = "single", value, defaultValue, onValueChange, placeholder = "Elige una fecha", disabledDays, size = "md", status, className, ...props }: DatePickerProps) {
+export function DatePicker({ mode = "single", value, defaultValue, onValueChange, placeholder = "Elige una fecha", disabledDays, size = "md", ...rest }: DatePickerProps) {
+  const { status, className, ...props } = useFieldControl(rest)
   const [open, setOpen] = React.useState(false)
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(defaultValue)
   const current = value !== undefined ? value : inner
@@ -47,7 +49,7 @@ export function DatePicker({ mode = "single", value, defaultValue, onValueChange
     ;(onValueChange as ((v: typeof next) => void) | undefined)?.(next)
   }
   const month = current instanceof Date ? current : current?.from
-  const calendar = { className: "border-0", autoFocus: true, defaultMonth: month, disabled: disabledDays }
+  const calendar = { className: "border-0 bg-transparent", autoFocus: true, defaultMonth: month, disabled: disabledDays }
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
