@@ -1,16 +1,17 @@
 /**
- * Abre cada demo en Chromium y falla si hay errores de axe, avisos en la consola o desbordamiento a 360 px.
+ * Abre cada demo y las páginas principales del catálogo en Chromium y falla si hay errores de axe, avisos en la consola o desbordamiento a 360 px.
  * Necesita la compilación (`npm run build`). `npm run check:a11y -- field toast` revisa solo esas demos.
  * CHROMIUM_PATH indica un navegador ya instalado.
  */
-import { readdirSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import AxeBuilder from "@axe-core/playwright"
 import { chromium } from "playwright-core"
 import { preview } from "vite"
 
 const only = process.argv.slice(2)
-const all = [...readdirSync("src/demos").map((f) => `c=${f.replace(".tsx", "")}`), "p1", "inicio"]
-const pages = only.length ? all.filter((p) => only.includes(p.replace("c=", ""))) : all
+const catalog = ["", "fundamentos/colores", "fundamentos/medidas", "fundamentos/tipografia-e-iconos", "guias/sistema", "guias/contribuir", "guias/inventario", "guias/codigo", "componentes/button", "componentes/toast"]
+const all = [...readdirSync("src/demos").map((f) => `c=${f.replace(".tsx", "")}`), "p1", "inicio", ...catalog.map((path) => `catalogo#/${path}`)]
+const pages = only.length ? all.filter((p) => only.includes(p.replace(/^c=|#.*/g, ""))) : all
 if (!pages.length) throw new Error(`No hay demos con ese nombre: ${only.join(", ")}`)
 
 // Reglas de página completa: las demos son piezas sueltas.
@@ -21,6 +22,13 @@ const base = server.resolvedUrls.local[0]
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
 const failures = []
 
+// Cada ficha tiene su demo y cada demo, su player.
+for (const sheet of readdirSync("../../design/componentes")) {
+  const demo = `src/demos/${sheet.replace(".md", ".tsx")}`
+  if (!existsSync(demo)) failures.push(`${sheet}: falta ${demo}`)
+  else if (!readFileSync(demo, "utf8").includes("<Playground")) failures.push(`${demo}: falta el Playground`)
+}
+
 async function check(name) {
   for (const dark of [false, true]) {
     const where = `${name}${dark ? " (oscuro)" : ""}`
@@ -28,7 +36,8 @@ async function check(name) {
     const page = await context.newPage()
     page.on("console", (m) => ["error", "warning"].includes(m.type()) && failures.push(`${where}: consola: ${m.text().slice(0, 200)}`))
     page.on("pageerror", (e) => failures.push(`${where}: error: ${e.message.slice(0, 200)}`))
-    await page.goto(`${base}?${name}${dark ? "&dark" : ""}`, { waitUntil: "networkidle" })
+    const [query, hash] = name.split("#")
+    await page.goto(`${base}?${query}${dark ? "&dark" : ""}${hash ? `#${hash}` : ""}`, { waitUntil: "networkidle" })
     const { violations } = await new AxeBuilder({ page }).disableRules(ignored).analyze()
     for (const v of violations) failures.push(`${where}: axe ${v.id} (${v.impact}) ×${v.nodes.length}: ${v.nodes[0].html.slice(0, 160)}`)
     if (!dark) {

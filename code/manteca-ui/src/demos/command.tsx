@@ -3,6 +3,7 @@ import { IconSettings } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
+import { Playground } from "@/docs/playground"
 
 function Body({ onSelect }: { onSelect: (v: string) => void }) {
   return (
@@ -21,7 +22,7 @@ function Body({ onSelect }: { onSelect: (v: string) => void }) {
   )
 }
 
-export default function Demo() {
+function Examples() {
   const [last, setLast] = React.useState("")
   const [open, setOpen] = React.useState(false)
   return (
@@ -31,5 +32,22 @@ export default function Demo() {
       <CommandDialog open={open} onOpenChange={setOpen}><Body onSelect={(v) => { setLast(v); setOpen(false) }} /></CommandDialog>
       <output>{last}</output>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Command"
+        fixed='label="Comandos"'
+        controls={{ size: { options: ["sm", "md"], value: "md" } }}
+        body={'<CommandInput />\n  <CommandList>…</CommandList>'}
+        render={(args) => (
+        <Command className="max-w-sm" label="Comandos de ejemplo" {...args}><Body onSelect={() => {}} /></Command>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

@@ -1,0 +1,60 @@
+import * as React from "react"
+import { IconExternalLink } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
+import { CodeBlock } from "@/components/ui/code-block"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { cn } from "@/lib/utils"
+
+const sources = import.meta.glob<string>("../demos/*.tsx", { query: "?raw", import: "default" })
+
+const widths = { full: ["Completo", "w-full"], tablet: ["768 px", "w-3xl"], mobile: ["360 px", "w-90"] } as const
+
+/**
+ * Demo de un componente en su propio marco: así responde al ancho elegido y sus capas y atajos no afectan al catálogo.
+ * El alto sigue al contenido, con un mínimo para que quepan menús y diálogos.
+ */
+export function Preview({ demo, title, dark }: { demo: string; title: string; dark: boolean }) {
+  const [width, setWidth] = React.useState<keyof typeof widths>("full")
+  const [height, setHeight] = React.useState(0)
+  const [code, setCode] = React.useState("")
+  const frame = React.useRef<HTMLIFrameElement>(null)
+  const observer = React.useRef<ResizeObserver>(undefined)
+  // La dirección no cambia con el modo: recargar borraría lo que se haya hecho en la demo.
+  const [src] = React.useState(`?c=${demo}&embed${dark ? "&dark" : ""}`)
+
+  const applyMode = () => frame.current?.contentDocument?.documentElement.classList.toggle("dark", dark)
+  React.useEffect(() => void applyMode(), [dark])
+  React.useEffect(() => () => observer.current?.disconnect(), [])
+
+  const onLoad = () => {
+    applyMode()
+    const root = frame.current!.contentDocument!.getElementById("root")!
+    observer.current?.disconnect()
+    observer.current = new ResizeObserver(() => setHeight(root.offsetHeight))
+    observer.current.observe(root)
+  }
+
+  return (
+    <section aria-labelledby="ejemplo" className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="ejemplo" className="text-xl font-bold">Ejemplo</h2>
+        <div className="flex items-center gap-2">
+          <ToggleGroup type="single" size="sm" variant="outline" aria-label="Ancho del ejemplo" value={width} onValueChange={(v) => v && setWidth(v as typeof width)}>
+            {Object.entries(widths).map(([key, [label]]) => <ToggleGroupItem key={key} value={key}>{label}</ToggleGroupItem>)}
+          </ToggleGroup>
+          <Button asChild variant="ghost" size="icon-sm" aria-label="Abrir el ejemplo en otra pestaña">
+            <a href={`?c=${demo}${dark ? "&dark" : ""}`} target="_blank" rel="noreferrer"><IconExternalLink aria-hidden /></a>
+          </Button>
+        </div>
+      </div>
+      <div className="overflow-x-auto rounded-xl border bg-layer-03">
+        <iframe ref={frame} src={src} title={`Ejemplo de ${title}`} onLoad={onLoad} style={{ height }} className={cn("mx-auto block min-h-96 bg-background", widths[width][1])} />
+      </div>
+      <Collapsible onOpenChange={(open) => open && !code && sources[`../demos/${demo}.tsx`]().then(setCode)}>
+        <CollapsibleTrigger>Código del ejemplo</CollapsibleTrigger>
+        <CollapsibleContent className="border-0 p-0">{code && <CodeBlock code={code.trimEnd()} language="tsx" title={`${demo}.tsx`} />}</CollapsibleContent>
+      </Collapsible>
+    </section>
+  )
+}

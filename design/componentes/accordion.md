@@ -20,7 +20,7 @@ Muestra y oculta contenido secundario relacionado. No usar para información que
 
 ## Tokens
 
-default: ghost/* y separador `border/default/default`. outline: `background/outline/*` y `border/outline/*`.
+default: ghost/\* y separador `border/default/default`. outline: `background/outline/*` y `border/outline/*`.
 
 ## Comportamiento y accesibilidad
 

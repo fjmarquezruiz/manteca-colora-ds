@@ -1,8 +1,9 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Playground } from "@/docs/playground"
 
 const rows = [["Ana Ruiz", "Pagado", "120,00 €"], ["Luis Gil", "Pendiente", "75,50 €"], ["Eva Soto", "Pagado", "310,00 €"]]
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-[640px] max-w-full flex-col gap-8">
       {(["sm", "md"] as const).map((size) => (
@@ -21,5 +22,22 @@ export default function Demo() {
         <TableBody><TableRow>{["F-0001", "Ana Ruiz", "Calle Mayor 1", "Bizum", "22/12/2026", "120,00 €"].map((h) => <TableCell key={h} className="whitespace-nowrap">{h}</TableCell>)}</TableRow></TableBody>
       </Table>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Table"
+        fixed='label="Panes"'
+        controls={{ size: { options: ["sm", "md"], value: "md" } }}
+        body={'<TableHeader>…</TableHeader>\n  <TableBody>…</TableBody>'}
+        render={(args) => (
+        <Table label="Tabla de ejemplo" {...args}><TableHeader><TableRow><TableHead>Pan</TableHead><TableHead>Precio</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Mollete</TableCell><TableCell>1,20 €</TableCell></TableRow><TableRow><TableCell>Viena</TableCell><TableCell>1,00 €</TableCell></TableRow></TableBody></Table>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

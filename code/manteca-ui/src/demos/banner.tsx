@@ -1,7 +1,8 @@
 import * as React from "react"
 import { Banner, bannerActionClass } from "@/components/ui/banner"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [closed, setClosed] = React.useState<string[]>([])
   return (
     <div className="flex w-full max-w-3xl flex-col gap-2">
@@ -16,5 +17,21 @@ export default function Demo() {
         )
       )}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Banner"
+        fixed='onDismiss={cerrar}'
+        controls={{ variant: { options: ["default", "info", "success", "warning", "danger"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, showIcon: true, children: "Mantenimiento programado el sábado." }}
+        render={(args) => (
+        <Banner aria-label="Aviso de ejemplo" onDismiss={() => {}} {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

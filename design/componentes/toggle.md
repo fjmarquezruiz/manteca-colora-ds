@@ -21,4 +21,4 @@ Figma: `label`, `showIcon`, `showLabel`, `icon`.
 
 ## Tokens
 
-Sin activar: ghost/*, border/outline/*. Activado: primary/* (contraste claro del estado).
+Sin activar: ghost/\*, border/outline/\*. Activado: primary/\* (contraste claro del estado).

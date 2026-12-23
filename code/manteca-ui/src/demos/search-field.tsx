@@ -1,7 +1,8 @@
 import * as React from "react"
 import { SearchField } from "@/components/ui/search-field"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [q, setQ] = React.useState("")
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
@@ -14,5 +15,21 @@ export default function Demo() {
       <SearchField aria-label="Desactivado" disabled />
       <output>{q}</output>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="SearchField"
+        fixed='aria-label="Buscar"'
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false, placeholder: "Buscar…" }}
+        render={(args) => (
+        <SearchField className="max-w-sm" aria-label="Buscar en el ejemplo" {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

@@ -1,0 +1,24 @@
+import { Textarea } from "@/components/ui/textarea"
+import { Playground } from "@/docs/playground"
+
+const sizes = ["sm", "md", "lg"] as const
+const statuses = ["default", "error", "success", "warning"] as const
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Textarea"
+        fixed='aria-label="Ejemplo"'
+        controls={{ size: { options: sizes, value: "md" }, status: { options: statuses, value: "default" }, placeholder: "Escribe una descripción…", readOnly: false, disabled: false }}
+        render={(args) => <Textarea aria-label="Ejemplo" className="max-w-sm" {...args} />}
+      />
+      <div className="grid w-full max-w-3xl grid-cols-1 gap-4 md:grid-cols-2">
+        {sizes.map((s) => <Textarea key={s} size={s} placeholder={`Tamaño ${s}`} aria-label={`Tamaño ${s}`} />)}
+        {statuses.map((s) => <Textarea key={s} status={s} defaultValue={`Estado ${s}`} aria-label={`Estado ${s}`} />)}
+        <Textarea readOnly defaultValue="Solo lectura" aria-label="Solo lectura" />
+        <Textarea disabled placeholder="Desactivado" aria-label="Desactivado" />
+      </div>
+    </>
+  )
+}

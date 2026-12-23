@@ -1,6 +1,7 @@
 import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/bubble"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-[480px] max-w-full flex-col gap-3">
       <Bubble variant="muted">
@@ -12,5 +13,21 @@ export default function Demo() {
       <Bubble variant="ghost"><BubbleContent>Las ventas suben un 12 % respecto al trimestre anterior, con la web como canal principal.</BubbleContent></Bubble>
       <Bubble variant="danger" align="end"><BubbleContent>No se pudo enviar. Reinténtalo.</BubbleContent></Bubble>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Bubble"
+        controls={{ variant: { options: ["default", "muted", "outline", "ghost", "danger"], value: "default" }, align: { options: ["start", "end"], value: "start" } }}
+        body={'<BubbleContent>¿Lo quieres con más pimentón?</BubbleContent>'}
+        render={(args) => (
+        <div className="flex w-full max-w-sm flex-col"><Bubble {...args}><BubbleContent>¿Lo quieres con más pimentón?</BubbleContent></Bubble></div>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

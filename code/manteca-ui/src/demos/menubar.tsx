@@ -1,7 +1,8 @@
 import * as React from "react"
 import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@/components/ui/menubar"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [ruler, setRuler] = React.useState(true)
   const [zoom, setZoom] = React.useState("100")
   return (
@@ -37,5 +38,20 @@ export default function Demo() {
         </MenubarMenu>
       </Menubar>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="MenubarItem"
+        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, children: "Guardar" }}
+        render={(args) => (
+        <Menubar aria-label="Menú de ejemplo"><MenubarMenu><MenubarTrigger>Archivo</MenubarTrigger><MenubarContent><MenubarItem {...args} /></MenubarContent></MenubarMenu></Menubar>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

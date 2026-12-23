@@ -27,7 +27,8 @@
 - Los manejadores propios del componente se encadenan con los que recibe (`onBlur?.(e)`); `{...props}` no puede anularlos.
 - Un control de formulario nuevo usa `useFieldControl`, para enlazarse solo con su Field.
 - Antes del PR: `npm run build`, `npm run check:tokens` y `npm run check:a11y`. GitHub los repite en cada PR.
-- Cada componente nuevo lleva una demo en `src/demos/`: es lo que revisa `check:a11y`.
+- Cada componente nuevo lleva una demo en `src/demos/`, con el nombre de su ficha: es lo que muestra el catálogo y revisa `check:a11y`. Empieza con un `Playground` (`src/docs/playground.tsx`) con sus props.
+- El catálogo toma nombre, grupo y ficha de las tablas de `design.md` y del inventario: al añadir ahí el componente, aparece solo.
 - Foco: `outline-none` con anillo `ring`. Con contraste forzado, `globals.css` pone un contorno del sistema.
 
 ## Actualizar siempre
@@ -37,7 +38,7 @@
 | Un componente | Su ficha en `design/componentes/` y la tabla de `design.md` |
 | El estado de un componente | `inventario/componentes.md` y la página Inventario de Figma |
 | Un token | Figma, `code/manteca-ui/src/styles/globals.css`, `code/tokens.figma.json` y `design/tokens.md` |
-| Tipografía o iconos | `design/tipografia-e-iconos.md` |
+| Tipografía o iconos | `design/tipografia-e-iconos.md`; un icono nuevo, también `src/docs/foundations.tsx` |
 | Un pendiente | La lista de `design.md` |
 
 `tokens.figma.json` es la copia de los colores de Figma con la que se compara el código. Se actualiza a mano a la vez que Figma: la comprobación no lee Figma.
@@ -46,4 +47,4 @@ La fecha de `design.md` se actualiza en cada cambio.
 
 ## Ficha de un componente nuevo
 
-Título, enlace a Figma y código, uso, variantes, comportamiento y accesibilidad, tokens y pendientes.
+Título, enlace a Figma y código, uso en un párrafo (el catálogo lee estos tres por orden), variantes, comportamiento y accesibilidad, tokens y pendientes.

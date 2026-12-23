@@ -1,8 +1,9 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-10">
       {(["horizontal", "vertical"] as const).map((orientation) =>
@@ -20,5 +21,21 @@ export default function Demo() {
         )
       )}
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="DescriptionList"
+        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, variant: { options: ["default", "divided"], value: "default" }, size: { options: ["sm", "md"], value: "md" } }}
+        body={'<DescriptionItem term="Nombre">Ana García</DescriptionItem>'}
+        render={(args) => (
+        <DescriptionList className="w-full max-w-md" {...args}><DescriptionItem term="Nombre">Ana García</DescriptionItem><DescriptionItem term="Ciudad">Málaga</DescriptionItem></DescriptionList>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

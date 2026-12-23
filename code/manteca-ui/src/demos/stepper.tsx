@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Stepper } from "@/components/ui/stepper"
+import { Playground } from "@/docs/playground"
 
 const steps = [
   { label: "Cuenta", description: "Tus datos" },
@@ -8,7 +9,7 @@ const steps = [
   { label: "Resumen", description: "Confirma el pedido" },
 ]
 
-export default function Demo() {
+function Examples() {
   const [current, setCurrent] = React.useState(2)
   return (
     <div className="flex max-w-3xl flex-col gap-8">
@@ -16,5 +17,21 @@ export default function Demo() {
       <Stepper aria-label="Pedido con error" steps={steps.map((s, i) => (i === 2 ? { ...s, description: "Revisa la tarjeta", error: true } : s))} current={2} />
       <Stepper aria-label="Pedido vertical" orientation="vertical" steps={steps} current={1} />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Stepper"
+        fixed='steps={pasos}'
+        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, current: { value: 1, min: 0, max: 3 } }}
+        render={(args) => (
+        <Stepper className="w-full max-w-2xl" aria-label="Pasos de ejemplo" steps={steps} {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

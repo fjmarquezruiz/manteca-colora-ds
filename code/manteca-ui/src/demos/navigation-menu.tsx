@@ -1,6 +1,7 @@
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuPanelLink, NavigationMenuTrigger } from "@/components/ui/navigation-menu"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="min-h-64">
       <NavigationMenu aria-label="Principal">
@@ -19,5 +20,21 @@ export default function Demo() {
         </NavigationMenuList>
       </NavigationMenu>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="NavigationMenuLink"
+        fixed='href="#ejemplo"'
+        controls={{ active: false, children: "Precios" }}
+        render={(args) => (
+        <NavigationMenu aria-label="Navegación de ejemplo"><NavigationMenuList><NavigationMenuItem><NavigationMenuLink href="#ejemplo" {...args} /></NavigationMenuItem></NavigationMenuList></NavigationMenu>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

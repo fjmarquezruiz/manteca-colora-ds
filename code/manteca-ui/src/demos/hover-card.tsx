@@ -1,8 +1,9 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { Link } from "@/components/ui/link"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="min-h-56">
       <p className="text-base">
@@ -21,5 +22,21 @@ export default function Demo() {
         .
       </p>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="HoverCardContent"
+        controls={{ size: { options: ["sm", "md"], value: "md" }, side: { options: ["bottom", "right", "top", "left"], value: "bottom" }, align: { options: ["start", "center", "end"], value: "center" } }}
+        body={'<p>Luis Gil, desarrollo</p>'}
+        render={(args) => (
+        <HoverCard openDelay={200}><HoverCardTrigger asChild><Link href="#luis">Luis Gil</Link></HoverCardTrigger><HoverCardContent {...args}><p className="font-bold">Luis Gil, desarrollo</p></HoverCardContent></HoverCard>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

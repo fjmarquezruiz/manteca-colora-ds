@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/ui/button-group"
+import { Playground } from "@/docs/playground"
 
 const actions = ["Copiar", "Editar", "Archivar"]
 
-export default function Demo() {
+function Examples() {
   return (
     <>
       {(["secondary", "primary"] as const).map((v) =>
@@ -26,6 +27,23 @@ export default function Demo() {
         <ButtonGroupText>https://</ButtonGroupText>
         <Button variant="secondary">Copiar</Button>
       </ButtonGroup>
+    </>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="ButtonGroup"
+        fixed='aria-label="Acciones"'
+        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" } }}
+        body={'<Button variant="secondary">Copiar</Button>\n  <Button variant="secondary">Editar</Button>'}
+        render={(args) => (
+        <ButtonGroup aria-label="Acciones de ejemplo" {...args}>{actions.map((a) => <Button key={a} variant="secondary">{a}</Button>)}</ButtonGroup>
+        )}
+      />
+      <Examples />
     </>
   )
 }

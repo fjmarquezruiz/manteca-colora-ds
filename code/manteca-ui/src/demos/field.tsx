@@ -18,9 +18,10 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { TimePicker } from "@/components/ui/time-picker"
+import { Playground } from "@/docs/playground"
 
 /** Cada control, en su Field y sin `id`. El botón muestra y quita los errores. */
-export default function Demo() {
+function Examples() {
   const [error, setError] = React.useState(true)
   const [text, setText] = React.useState("")
   const controls: [string, React.ReactNode][] = [
@@ -73,5 +74,21 @@ export default function Demo() {
         <Field><Label>Solo lectura</Label><Input readOnly placeholder="Sin datos" /></Field>
       </div>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Field"
+        controls={{ orientation: { options: ["vertical", "horizontal"], value: "vertical" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false }}
+        body={'<Label>Correo</Label>\n  <Input />\n  <FieldDescription>No lo compartimos.</FieldDescription>'}
+        render={(args) => (
+        <Field className="w-full max-w-sm" {...args}><Label>Correo de ejemplo</Label><Input placeholder="nombre@ejemplo.com" />{args.orientation === "vertical" && <FieldDescription>No lo compartimos.</FieldDescription>}</Field>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

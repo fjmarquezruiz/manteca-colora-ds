@@ -1,4 +1,5 @@
 import { NativeSelect } from "@/components/ui/native-select"
+import { Playground } from "@/docs/playground"
 
 const options = (
   <>
@@ -8,7 +9,7 @@ const options = (
   </>
 )
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-60 flex-col gap-4">
       {(["sm", "md", "lg"] as const).map((s) => <NativeSelect key={s} size={s} aria-label={`País ${s}`}>{options}</NativeSelect>)}
@@ -18,5 +19,22 @@ export default function Demo() {
       <NativeSelect aria-label="País desactivado" disabled>{options}</NativeSelect>
       <NativeSelect aria-label="País desactivado con valor" disabled defaultValue="pt">{options}</NativeSelect>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="NativeSelect"
+        fixed='aria-label="País"'
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false }}
+        body={'<option value="es">España</option>'}
+        render={(args) => (
+        <NativeSelect className="max-w-xs" aria-label="País de ejemplo" {...args}>{options}</NativeSelect>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

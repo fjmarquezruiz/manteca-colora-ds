@@ -1,0 +1,168 @@
+import {
+  IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPaperclip, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
+} from "@tabler/icons-react"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import tokens from "../../../tokens.figma.json"
+import { read, sections, type Page } from "./content"
+import { Markdown } from "./markdown"
+
+const colors = Object.entries(tokens.colors).map(([token, [name, light, dark]]) => ({ token, name, light, dark }))
+/** Colores semánticos, para el buscador. */
+export const colorNames = colors.map(({ token, name }) => ({ token, name }))
+
+const titles: Record<string, string> = { background: "Fondos", text: "Textos", border: "Bordes", icon: "Iconos", chart: "Gráficos", syntax: "Sintaxis", overlay: "Capa de fondo" }
+const byKind = [...Map.groupBy(colors, (c) => c.token.split("/")[0])]
+
+const heading = "scroll-mt-20 text-xl font-bold"
+
+/** `#0C0C0D/0.5` separa la opacidad del color. */
+function Swatch({ value }: { value: string }) {
+  const [color, opacity] = value.split("/")
+  return (
+    <span className="flex items-center gap-2">
+      <span aria-hidden className="size-8 shrink-0 rounded-md border" style={{ background: opacity ? `rgb(from ${color} r g b / ${opacity})` : color }} />
+      <span className="font-mono">{value}</span>
+    </span>
+  )
+}
+
+function Colors({ page }: { page: Page }) {
+  const isColor = (title: string) => /^(Colecciones|Color|Gráficos|Sintaxis)/.test(title)
+  return (
+    <>
+      {byKind.map(([kind, list]) => (
+        <section key={kind} aria-labelledby={kind} className="flex flex-col gap-4">
+          <h2 id={kind} className={heading}>{titles[kind] ?? kind}</h2>
+          <Table label={titles[kind] ?? kind}>
+            <TableHeader>
+              <TableRow><TableHead>Token en Figma</TableHead><TableHead>Variable CSS</TableHead><TableHead>Claro</TableHead><TableHead>Oscuro</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
+              {list.map((c) => (
+                <TableRow key={c.token} id={c.token} className="scroll-mt-20">
+                  <TableCell className="text-foreground">{c.token}</TableCell>
+                  <TableCell className="font-mono whitespace-nowrap">{c.name}</TableCell>
+                  <TableCell><Swatch value={c.light} /></TableCell>
+                  <TableCell><Swatch value={c.dark} /></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </section>
+      ))}
+      <Markdown file={page.file}>{sections(read(page).body, isColor)}</Markdown>
+    </>
+  )
+}
+
+const radii = [["xs", "rounded-xs"], ["sm", "rounded-sm"], ["md", "rounded-md"], ["lg", "rounded-lg"], ["xl", "rounded-xl"], ["2xl", "rounded-2xl"], ["3xl", "rounded-3xl"], ["4xl", "rounded-4xl"], ["full", "rounded-full"]]
+const shadows = [["2xs", "shadow-2xs"], ["xs", "shadow-xs"], ["sm", "shadow-sm"], ["md", "shadow-md"], ["lg", "shadow-lg"], ["xl", "shadow-xl"], ["2xl", "shadow-2xl"]]
+const borders = [["1", "border"], ["2", "border-2"], ["4", "border-4"], ["6", "border-6"], ["8", "border-8"]]
+const spaces = [["0,5", "2 px", "w-0.5"], ["1", "4 px", "w-1"], ["2", "8 px", "w-2"], ["3", "12 px", "w-3"], ["4", "16 px", "w-4"], ["6", "24 px", "w-6"], ["8", "32 px", "w-8"], ["12", "48 px", "w-12"], ["16", "64 px", "w-16"], ["24", "96 px", "w-24"], ["48", "192 px", "w-48"]]
+
+function Samples({ id, title, token, list, className }: { id: string; title: string; token: string; list: string[][]; className: string }) {
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-4">
+      <h2 id={id} className={heading}>{title}</h2>
+      <ul className="flex flex-wrap gap-6">
+        {list.map(([name, sample]) => (
+          <li key={name} className="flex flex-col items-center gap-2 text-sm">
+            <span aria-hidden className={`size-20 ${className} ${sample}`} />
+            <span className="font-bold">{token}{name}</span>
+            <span className="font-mono text-foreground-subtle">{sample}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function Measures({ page }: { page: Page }) {
+  const isMeasure = (title: string) => /^(Medidas|Animación|Estilos)/.test(title)
+  return (
+    <>
+      <section aria-labelledby="espaciado" className="flex flex-col gap-4">
+        <h2 id="espaciado" className={heading}>Espaciado</h2>
+        <ul className="flex flex-col gap-2 text-sm">
+          {spaces.map(([name, px, sample]) => (
+            <li key={name} className="flex items-center gap-4">
+              <span className="w-20 font-bold">space/{name}</span>
+              <span className="w-14 text-foreground-subtle">{px}</span>
+              <span aria-hidden className={`h-4 bg-primary ${sample}`} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Samples id="radios" title="Radios" token="" list={radii} className="border border-outline-border bg-layer-03" />
+      <Samples id="bordes" title="Bordes" token="" list={borders} className="border-outline-border" />
+      <Samples id="sombras" title="Sombras" token="" list={shadows} className="rounded-lg border bg-popover" />
+      <Markdown file={page.file}>{sections(read(page).body, isMeasure)}</Markdown>
+    </>
+  )
+}
+
+const families = [["Sans", "font-sans"], ["Serif", "font-serif"], ["Mono", "font-mono"]]
+const sizes = [["xs", "text-xs"], ["sm", "text-sm"], ["base", "text-base"], ["lg", "text-lg"], ["xl", "text-xl"], ["2xl", "text-2xl"], ["3xl", "text-3xl"], ["4xl", "text-4xl"], ["5xl", "text-5xl"], ["6xl", "text-6xl"], ["7xl", "text-7xl"], ["8xl", "text-8xl"], ["9xl", "text-9xl"]]
+
+const catalog = {
+  IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPaperclip, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
+}
+/** `arrow-narrow-left` pasa a `IconArrowNarrowLeft`. */
+const component = (name: string) => `Icon${name.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase())}`
+
+function Typography({ page }: { page: Page }) {
+  const { body } = read(page)
+  // La lista de iconos es la de la documentación. El aviso hace fallar `check:a11y` si aquí falta alguno.
+  const names = body.match(/página `icons`[^:]*: ([^.]+)\./)?.[1].split(", ") ?? []
+  const missing = names.filter((n) => !(component(n) in catalog))
+  if (!names.length || missing.length) console.warn(`Iconos sin mostrar en el catálogo: ${missing.join(", ") || "todos"}`)
+  return (
+    <>
+      <section aria-labelledby="familias" className="flex flex-col gap-4">
+        <h2 id="familias" className={heading}>Familias</h2>
+        <ul className="grid gap-4 sm:grid-cols-3">
+          {families.map(([name, sample]) => (
+            <li key={name} className="flex flex-col gap-2 rounded-xl border p-6">
+              <span aria-hidden className={`text-4xl ${sample}`}>Aa <strong className="font-bold">Aa</strong></span>
+              <span className="text-sm font-bold">{name}</span>
+              <span className="font-mono text-sm text-foreground-subtle">{sample}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="estilos" className="flex flex-col gap-4">
+        <h2 id="estilos" className={heading}>Estilos de texto</h2>
+        <ul className="flex flex-col">
+          {sizes.map(([name, sample]) => (
+            <li key={name} className="flex min-w-0 items-baseline gap-4 border-b py-3">
+              <span className="w-12 shrink-0 text-sm text-foreground-subtle">{name}</span>
+              <span className={`truncate ${sample}`}>Texto <strong className="font-bold">Texto</strong></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="catalogo-iconos" className="flex flex-col gap-4">
+        <h2 id="catalogo-iconos" className={heading}>Iconos en Figma ({names.length})</h2>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+          {names.map((name) => {
+            const Icon = catalog[component(name) as keyof typeof catalog]
+            return (
+              <li key={name} className="flex min-w-0 flex-col items-center gap-2 rounded-lg border p-4 text-center text-xs text-foreground-subtle">
+                {Icon && <Icon aria-hidden className="size-6 text-foreground" />}
+                <span className="max-w-full wrap-break-word">{name}</span>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      <Markdown file={page.file}>{body}</Markdown>
+    </>
+  )
+}
+
+/** Muestras de cada página de fundamentos, seguidas de su documentación. */
+export const foundationViews: Record<string, React.ComponentType<{ page: Page }>> = {
+  "fundamentos/colores": Colors,
+  "fundamentos/medidas": Measures,
+  "fundamentos/tipografia-e-iconos": Typography,
+}

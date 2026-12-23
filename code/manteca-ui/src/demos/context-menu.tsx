@@ -1,8 +1,9 @@
 import * as React from "react"
 import { IconCopy } from "@tabler/icons-react"
 import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/ui/context-menu"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [last, setLast] = React.useState("")
   const [pinned, setPinned] = React.useState(true)
   return (
@@ -29,5 +30,23 @@ export default function Demo() {
       </ContextMenu>
       <p role="status" className="text-sm">{last}</p>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="ContextMenuItem"
+        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, children: "Duplicar" }}
+        render={(args) => (
+        <ContextMenu>
+          <ContextMenuTrigger tabIndex={0} className="flex h-24 w-64 max-w-full items-center justify-center rounded-lg border border-dashed border-input text-sm text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-ring">Clic derecho aquí</ContextMenuTrigger>
+          <ContextMenuContent aria-label="Opciones de ejemplo"><ContextMenuItem {...args} /></ContextMenuContent>
+        </ContextMenu>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

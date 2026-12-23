@@ -1,6 +1,7 @@
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <>
       {(["default", "outline"] as const).map((v) =>
@@ -12,6 +13,21 @@ export default function Demo() {
           </div>
         ))
       )}
+    </>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Kbd"
+        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, children: "Esc" }}
+        render={(args) => (
+        <Kbd {...args} />
+        )}
+      />
+      <Examples />
     </>
   )
 }

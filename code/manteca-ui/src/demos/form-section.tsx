@@ -5,6 +5,7 @@ import { ErrorSummary, FormActions, FormSection, type FormError } from "@/compon
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Playground } from "@/docs/playground"
 
 const required = [
   { field: "nombre", message: "Escribe tu nombre" },
@@ -12,7 +13,7 @@ const required = [
   { field: "envio", message: "Elige cómo quieres recibirlo" },
 ]
 
-export default function Demo() {
+function Examples() {
   const [errors, setErrors] = React.useState<FormError[]>(required)
   const [attempt, setAttempt] = React.useState(0)
   const error = (field: string) => errors.find((e) => e.field === field)?.message
@@ -54,5 +55,21 @@ export default function Demo() {
       </FormSection>
       <FormActions><Button type="submit">Guardar</Button><Button variant="ghost">Cancelar</Button></FormActions>
     </form>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="FormSection"
+        controls={{ layout: { options: ["stacked", "aside"], value: "stacked" }, divider: false, title: "Facturación", description: "Aparece en tus facturas." }}
+        body={'<Field>…</Field>'}
+        render={(args) => (
+        <FormSection className="w-full" {...args}><Field className="max-w-sm"><Label>NIF</Label><Input /></Field></FormSection>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

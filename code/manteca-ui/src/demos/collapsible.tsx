@@ -1,6 +1,7 @@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex w-80 flex-col gap-4">
       {[false, true].map((open) => (
@@ -14,5 +15,21 @@ export default function Demo() {
         <CollapsibleContent>Nada</CollapsibleContent>
       </Collapsible>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Collapsible"
+        controls={{ open: false, disabled: false }}
+        body={'<CollapsibleTrigger>Más detalles</CollapsibleTrigger>\n  <CollapsibleContent>…</CollapsibleContent>'}
+        render={(args) => (
+        <Collapsible className="w-72 max-w-full" {...args}><CollapsibleTrigger>Más detalles</CollapsibleTrigger><CollapsibleContent>Se abre con el control `open`.</CollapsibleContent></Collapsible>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

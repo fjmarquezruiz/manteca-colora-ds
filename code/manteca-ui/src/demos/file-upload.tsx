@@ -1,7 +1,8 @@
 import * as React from "react"
 import { FileUpload, FileUploadItem } from "@/components/ui/file-upload"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   const [files, setFiles] = React.useState<string[]>([])
   const [error, setError] = React.useState("")
   return (
@@ -20,5 +21,20 @@ export default function Demo() {
       </ul>
       <output>{error}</output>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="FileUpload"
+        controls={{ size: { options: ["sm", "md"], value: "md" }, invalid: false, disabled: false, hint: "PDF de hasta 10 MB" }}
+        render={(args) => (
+        <div className="w-full max-w-sm"><FileUpload {...args} /></div>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

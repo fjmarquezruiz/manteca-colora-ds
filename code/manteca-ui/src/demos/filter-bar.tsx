@@ -4,10 +4,11 @@ import { DatePicker } from "@/components/ui/date-picker"
 import { FilterBar, type ActiveFilter } from "@/components/ui/filter-bar"
 import { SearchField } from "@/components/ui/search-field"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Playground } from "@/docs/playground"
 
 const day = (d: Date) => d.toLocaleDateString("es-ES", { day: "numeric", month: "short" })
 
-export default function Demo() {
+function Examples() {
   const [query, setQuery] = React.useState("")
   const [status, setStatus] = React.useState("Pagado")
   const [dates, setDates] = React.useState<DateRange | undefined>({ from: new Date(2026, 11, 1), to: new Date(2026, 11, 23) })
@@ -34,5 +35,21 @@ export default function Demo() {
       </FilterBar>
       <FilterBar aria-label="Filtrar clientes" results="1 resultado"><SearchField size="sm" className="sm:w-64" aria-label="Buscar clientes" /></FilterBar>
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="FilterBar"
+        controls={{ results: "24 resultados", filters: { value: 2, min: 0, max: 3 } }}
+        code={({ results, filters }) => `<FilterBar results=${JSON.stringify(results)}${filters ? " filters={filtros} onClear={limpiar}" : ""}>\n  <SearchField aria-label="Buscar" />\n</FilterBar>`}
+        render={(args) => (
+        <FilterBar className="w-full" aria-label="Filtros de ejemplo" results={args.results} filters={["Estado: Pagado", "Mes: Diciembre", "Canal: Web"].slice(0, args.filters).map((label) => ({ id: label, label, onRemove: () => {} }))} onClear={() => {}}><SearchField className="sm:w-64" aria-label="Buscar en el ejemplo" /></FilterBar>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

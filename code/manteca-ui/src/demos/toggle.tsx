@@ -1,7 +1,8 @@
 import { IconHeart } from "@tabler/icons-react"
 import { Toggle } from "@/components/ui/toggle"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <>
       {(["default", "outline"] as const).map((v) =>
@@ -15,6 +16,21 @@ export default function Demo() {
           </div>
         ))
       )}
+    </>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Toggle"
+        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false, children: "Favorito" }}
+        render={(args) => (
+        <Toggle {...args} />
+        )}
+      />
+      <Examples />
     </>
   )
 }

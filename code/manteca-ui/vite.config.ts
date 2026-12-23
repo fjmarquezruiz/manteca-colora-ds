@@ -6,4 +6,6 @@ import tailwindcss from "@tailwindcss/vite"
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
+  // El catálogo lee la documentación de la raíz del repositorio.
+  server: { fs: { allow: [path.resolve(import.meta.dirname, "../..")] } },
 })

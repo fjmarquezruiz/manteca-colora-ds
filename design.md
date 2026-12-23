@@ -29,6 +29,7 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 | [globals.css](code/manteca-ui/src/styles/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
 | [code/tokens.figma.json](code/tokens.figma.json) | Colores de Figma, para comprobar que el código coincide |
 | [code/manteca-ui/](code/manteca-ui/README.md) | Proyecto React con los componentes en código |
+| [Catálogo](code/manteca-ui/README.md#catálogo) | App para ver tokens, componentes y esta documentación (`npm run dev`) |
 
 ## Componentes
 

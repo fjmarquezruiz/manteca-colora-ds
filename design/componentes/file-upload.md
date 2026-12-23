@@ -24,4 +24,4 @@ Quitar (en File Upload Item) es un IconButton ghost sm.
 
 ## Tokens
 
-form/*, border/focus, Progress. Añadido el icono `upload` (Tabler), que no existía.
+form/\*, border/focus, Progress. Añadido el icono `upload` (Tabler), que no existía.

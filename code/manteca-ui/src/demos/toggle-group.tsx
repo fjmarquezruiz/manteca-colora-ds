@@ -1,9 +1,10 @@
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Playground } from "@/docs/playground"
 
 const items = ["Día", "Semana", "Mes"]
 const list = items.map((i) => <ToggleGroupItem key={i} value={i}>{i}</ToggleGroupItem>)
 
-export default function Demo() {
+function Examples() {
   return (
     <>
       {(["outline", "default"] as const).map((v) =>
@@ -14,6 +15,23 @@ export default function Demo() {
       <ToggleGroup type="multiple" variant="outline" orientation="vertical" defaultValue={["Día", "Mes"]} aria-label="Periodos">{list}</ToggleGroup>
       <ToggleGroup type="single" variant="outline" disabled defaultValue="Semana" aria-label="Desactivado">{list}</ToggleGroup>
       <ToggleGroup type="multiple" variant="outline" defaultValue={["Día", "Semana"]} aria-label="Varios">{list}</ToggleGroup>
+    </>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="ToggleGroup"
+        fixed='type="single" defaultValue="Día" aria-label="Vista"'
+        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, disabled: false }}
+        body={'<ToggleGroupItem value="Día">Día</ToggleGroupItem>'}
+        render={(args) => (
+        <ToggleGroup type="single" defaultValue="Día" aria-label="Vista de ejemplo" {...args}>{list}</ToggleGroup>
+        )}
+      />
+      <Examples />
     </>
   )
 }

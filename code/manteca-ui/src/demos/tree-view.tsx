@@ -1,5 +1,6 @@
 import { IconBraces, IconFileText, IconMarkdown } from "@tabler/icons-react"
 import { TreeView } from "@/components/ui/tree-view"
+import { Playground } from "@/docs/playground"
 
 const nodes = [
   { id: "p", label: "Proyectos", children: [
@@ -9,11 +10,27 @@ const nodes = [
   { id: "n", label: "notas.txt", icon: <IconFileText /> },
 ]
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-wrap gap-8">
       <TreeView aria-label="Archivos" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} />
       <TreeView aria-label="Archivos con ramas" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="TreeView"
+        fixed='aria-label="Archivos" nodes={nodos}'
+        controls={{ lines: false, icons: true }}
+        render={(args) => (
+        <TreeView aria-label="Árbol de ejemplo" className="w-72 max-w-full" nodes={nodes} defaultExpanded={["p"]} {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

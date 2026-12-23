@@ -3,8 +3,9 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "@/components/ui/message"
+import { Playground } from "@/docs/playground"
 
-export default function Demo() {
+function Examples() {
   return (
     <MessageGroup className="w-[480px] max-w-full">
       <Message align="end">
@@ -26,5 +27,24 @@ export default function Demo() {
         </MessageContent>
       </Message>
     </MessageGroup>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="Message"
+        controls={{ align: { options: ["start", "end"], value: "start" } }}
+        body={'<MessageAvatar>…</MessageAvatar>\n  <MessageContent>…</MessageContent>'}
+        render={(args) => (
+        <Message className="w-full max-w-md" {...args}>
+          <MessageAvatar><Avatar size="sm" aria-label="Ana García"><AvatarFallback>AG</AvatarFallback></Avatar></MessageAvatar>
+          <MessageContent><MessageHeader><span>Ana García</span><time>9:30</time></MessageHeader><Bubble variant="muted" align={args.align}><BubbleContent>¿Desayunamos?</BubbleContent></Bubble></MessageContent>
+        </Message>
+        )}
+      />
+      <Examples />
+    </>
   )
 }

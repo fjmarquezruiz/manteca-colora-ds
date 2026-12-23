@@ -1,4 +1,5 @@
 import { InputOTP, type InputOTPProps, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp"
+import { Playground } from "@/docs/playground"
 
 function Code(props: Partial<Pick<InputOTPProps, "aria-label" | "aria-invalid" | "aria-describedby" | "defaultValue" | "disabled" | "size">>) {
   return (
@@ -10,7 +11,7 @@ function Code(props: Partial<Pick<InputOTPProps, "aria-label" | "aria-invalid" |
   )
 }
 
-export default function Demo() {
+function Examples() {
   return (
     <div className="flex flex-col gap-4">
       <Code aria-label="Código sm" size="sm" />
@@ -19,5 +20,22 @@ export default function Demo() {
       <p id="otp-error" className="text-sm text-danger-link">El código no es correcto.</p>
       <Code aria-label="Código desactivado" disabled defaultValue="481920" />
     </div>
+  )
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Playground
+        name="InputOTP"
+        fixed='maxLength={6} aria-label="Código"'
+        controls={{ size: { options: ["sm", "md"], value: "md" }, disabled: false, "aria-invalid": false }}
+        body={'<InputOTPGroup>…</InputOTPGroup>'}
+        render={(args) => (
+        <Code aria-label="Código de ejemplo" {...args} />
+        )}
+      />
+      <Examples />
+    </>
   )
 }

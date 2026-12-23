@@ -1,0 +1,68 @@
+import * as React from "react"
+import { CodeBlock } from "@/components/ui/code-block"
+import { Field } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { NativeSelect } from "@/components/ui/native-select"
+import { NumberInput } from "@/components/ui/number-input"
+import { Switch } from "@/components/ui/switch"
+
+/** Interruptor, texto, número o lista, según el valor inicial. */
+type Control = boolean | string | { value: number; min: number; max: number } | { options: readonly string[]; value: string }
+type Args<C> = {
+  [K in keyof C]: C[K] extends { options: readonly (infer O)[] } ? O : C[K] extends { value: number } ? number : C[K] extends boolean ? boolean : string
+}
+
+const initial = (control: Control) => (typeof control === "object" ? control.value : control)
+
+/**
+ * Prueba las props de un componente y copia el resultado.
+ * En listas e interruptores, el valor inicial es el que ya trae el componente y no aparece en el código; textos y números, siempre.
+ * `children` va como contenido. Si un control no es una prop tal cual, escribe el resultado con `code`.
+ */
+export function Playground<const C extends Record<string, Control>>({ name, controls, fixed = "", body, code: custom, render }: {
+  /** Etiqueta JSX del componente. */
+  name: string
+  controls: C
+  /** Props que el ejemplo siempre lleva, tal como se escriben. */
+  fixed?: string
+  /** Contenido que se muestra en el código cuando no hay control `children`. */
+  body?: string
+  code?: (args: Args<C>) => string
+  render: (args: Args<C>) => React.ReactNode
+}) {
+  const [args, setArgs] = React.useState<Record<string, string | number | boolean>>(() => Object.fromEntries(Object.entries(controls).map(([k, c]) => [k, initial(c)])))
+  const set = (key: string, value: string | number | boolean) => setArgs((a) => ({ ...a, [key]: value }))
+
+  const props = Object.entries(args)
+    .filter(([k, v]) => k !== "children" && v !== "" && (v !== initial(controls[k]) || typeof controls[k] === "string" || typeof v === "number"))
+    .map(([k, v]) => (v === true ? ` ${k}` : typeof v === "string" ? ` ${k}=${JSON.stringify(v)}` : ` ${k}={${v}}`))
+    .join("")
+  const open = `<${name}${fixed && ` ${fixed}`}${props}`
+  const code = custom ? custom(args as Args<C>) : args.children ? `${open}>${args.children}</${name}>` : body ? `${open}>\n  ${body}\n</${name}>` : `${open} />`
+
+  return (
+    <div className="flex w-full flex-col rounded-xl border">
+      <div className="flex min-h-32 items-center justify-center p-6">{render(args as Args<C>)}</div>
+      <div className="grid gap-4 border-t p-4 sm:grid-cols-2 lg:grid-cols-4">
+        {Object.entries(controls).map(([key, control]) => (
+          <Field key={key}>
+            <Label>{key}</Label>
+            {typeof control === "object" && "min" in control ? (
+              <NumberInput size="sm" min={control.min} max={control.max} value={Number(args[key])} onValueChange={(v) => set(key, v)} />
+            ) : typeof control === "object" ? (
+              <NativeSelect size="sm" value={String(args[key])} onChange={(e) => set(key, e.target.value)}>
+                {control.options.map((o) => <option key={o}>{o}</option>)}
+              </NativeSelect>
+            ) : typeof control === "boolean" ? (
+              <div className="flex h-8 items-center"><Switch checked={Boolean(args[key])} onCheckedChange={(v) => set(key, v)} /></div>
+            ) : (
+              <Input size="sm" value={String(args[key])} onChange={(e) => set(key, e.target.value)} />
+            )}
+          </Field>
+        ))}
+      </div>
+      <CodeBlock code={code} language="tsx" className="rounded-t-none border-x-0 border-b-0" />
+    </div>
+  )
+}
