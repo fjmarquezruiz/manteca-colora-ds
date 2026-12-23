@@ -24,6 +24,10 @@ Calendar Day (16): size sm/md × state default, hover, focus, selected, today, r
 
 Las semanas reparten el ancho disponible.
 
+## Composición
+
+Las flechas son IconButton ghost sm.
+
 ## Tokens
 
 `background/default/base`, `muted`, `primary`, `outline/border`, `ring`, radios y espaciados existentes. Sin tokens nuevos.

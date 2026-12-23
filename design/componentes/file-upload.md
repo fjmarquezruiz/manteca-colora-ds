@@ -18,6 +18,10 @@ Código: `FileUpload` (`accept`, `multiple`, `maxSize`, `invalid`, `hint`, `onFi
 
 La zona es un botón (Enter/Espacio). Errores con `role="alert"`. Quitar nombra el archivo. Validar también en servidor.
 
+## Composición
+
+Quitar (en File Upload Item) es un IconButton ghost sm.
+
 ## Tokens
 
 form/*, border/focus, Progress. Añadido el icono `upload` (Tabler), que no existía.

@@ -22,6 +22,10 @@ Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `lab
 
 Las opciones llenan el ancho al expandir.
 
+## Composición
+
+El botón de plegar es un IconButton ghost sm.
+
 ## Tokens
 
 `layer-02`, `border`, `accent`, `ghost-foreground`, `ring`. No necesita tokens propios.

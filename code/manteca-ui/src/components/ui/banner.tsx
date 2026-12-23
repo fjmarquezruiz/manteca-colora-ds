@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { IconAlertTriangle, IconCircleCheck, IconCircleX, IconInfoCircle, IconX } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export const bannerVariants = cva("flex w-full items-center gap-3 pr-2 pl-4", {
@@ -59,15 +60,16 @@ export function Banner({
         {action}
       </div>
       {onDismiss && (
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="icon-sm"
           data-slot="banner-dismiss"
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className="flex size-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-inset"
+          className="text-inherit focus-visible:ring-current"
         >
-          <IconX aria-hidden className="size-4" />
-        </button>
+          <IconX aria-hidden />
+        </Button>
       )}
     </div>
   )

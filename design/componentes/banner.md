@@ -17,6 +17,10 @@ Figma: `message`, `actionLabel`, `showIcon`, `showAction`, `dismissible`. Códig
 
 `region` con nombre; danger es `alert`. Anillo del color del texto. Cerrar 32 px.
 
+## Composición
+
+Cerrar es un IconButton ghost sm, con el color del texto en código.
+
 ## Tokens
 
 info/success/warning/danger (background, hover, text, icon), layer-03.

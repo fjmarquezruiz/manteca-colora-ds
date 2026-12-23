@@ -1,6 +1,7 @@
 import * as React from "react"
 import { IconCircleCheck, IconCircleX, IconLoader2, IconUpload, IconX } from "@tabler/icons-react"
 import { Progress } from "@/components/ui/progress"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 /** Comprueba el archivo contra la lista `accept` del input. */
@@ -145,14 +146,9 @@ export function FileUploadItem({
         {uploading && <Progress size="sm" value={progress} aria-label={`Subiendo ${name}`} />}
       </div>
       {onRemove && (
-        <button
-          type="button"
-          aria-label={`Quitar ${name}`}
-          onClick={onRemove}
-          className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-        >
-          <IconX aria-hidden className="size-4" />
-        </button>
+        <Button variant="ghost" size="icon-sm" aria-label={`Quitar ${name}`} onClick={onRemove}>
+          <IconX aria-hidden />
+        </Button>
       )}
     </li>
   )

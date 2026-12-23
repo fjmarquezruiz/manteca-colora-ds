@@ -16,6 +16,10 @@ position: end, scrolled.
 
 El contenido sigue el ancho.
 
+## Composición
+
+«Ir al final» es un IconButton secondary sm, redondo y con sombra.
+
 ## Tokens
 
 `outline-border`, `shadow-md`. Sin tokens nuevos. Icono nuevo: arrow-down.

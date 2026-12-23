@@ -1,6 +1,6 @@
 # Manteca Colora · Inventario de componentes
 
-Actualizado: 2026-12-22. Stack: React, Tailwind, shadcn/ui.
+Actualizado: 2026-12-23. Stack: React, Tailwind, shadcn/ui.
 Figma: https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459
 
 Total 74 · Existen 74 · Faltan 0
@@ -144,6 +144,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-23: botones de icono, divisores y spinner hechos a mano sustituidos por IconButton, Separator y Spinner (ver «Composición» en cada ficha).
 - Accordion (default, outline; sm, md, lg) y Tag (equivale a Badge) rehechos el 2026-12-22. Versiones antiguas en `_temporal`.
 - Input y Textarea rehechos desde cero el 2026-12-22 (antes `Forms/textInput` y `Forms/textarea`, ahora en `_temporal`).
 - Direction y Typography de shadcn no se listan: son utilidad y estilos de texto.

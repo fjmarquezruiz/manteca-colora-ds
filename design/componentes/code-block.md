@@ -16,6 +16,10 @@ Zona enfocable con nombre; «Código copiado» anunciado; los números no se cop
 
 Sigue ancho y alto: título y líneas siguen el ancho (se recortan) y el área de código llena el alto.
 
+## Composición
+
+Copiar es un IconButton ghost sm.
+
 ## Tokens
 
 `layer-02`, `border`, `font-mono`, `syntax-keyword`, `syntax-string`, `syntax-number`, `syntax-function`, `foreground-subtle` (comentarios).

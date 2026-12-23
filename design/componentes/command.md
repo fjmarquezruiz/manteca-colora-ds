@@ -17,6 +17,10 @@ Paleta de comandos con búsqueda, en línea o en `CommandDialog`.
 
 combobox + listbox; flechas, Enter, Escape. `label` obligatorio. `CommandDialog` devuelve el foco a quien lo abrió. El foco de la búsqueda es un anillo interior (solo en código).
 
+## Composición
+
+En Figma, los divisores son instancias de Separator. En código, el separador de cmdk.
+
 ## Tokens
 
 layer-01, border/default, ghost/hover, shadow/md, `border/radius/lg` y `md`.

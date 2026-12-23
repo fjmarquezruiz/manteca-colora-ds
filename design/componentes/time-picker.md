@@ -20,6 +20,10 @@ Textos: `placeholder`, `value`. En código hay además `readOnly`.
 - Necesita `aria-label` o una etiqueta con `htmlFor`.
 - 12 o 24 horas según el idioma del navegador. El resaltado del segmento activo es el del navegador.
 
+## Composición
+
+Excepción: el botón de reloj mide 24 px y no usa IconButton, que empieza en 32 (no cabe en el campo sm).
+
 ## Tokens
 
 Los de campo (`field-*`). Sin tokens nuevos.
