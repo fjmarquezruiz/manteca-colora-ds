@@ -2,6 +2,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 /* Fuentes: solo regular y bold. El navegador descarga únicamente las que se usan. */
+@import "@fontsource/geist/400.css";
+@import "@fontsource/geist/700.css";
 @import "@fontsource/google-sans-code/400.css";
 @import "@fontsource/google-sans-code/700.css";
 @import "@fontsource/noto-serif/400.css";
@@ -14,7 +16,7 @@
 /* Espaciado, radios, texto, sombras y blur coinciden con los valores por defecto de Tailwind.
    Tipografía: usar solo font-normal y font-bold. */
 @theme {
-  --font-sans: Arial, Arimo, sans-serif;
+  --font-sans: Geist, sans-serif;
   --font-serif: "Noto Serif", serif;
   --font-mono: "Google Sans Code", monospace;
 

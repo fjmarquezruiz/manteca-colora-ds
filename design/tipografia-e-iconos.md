@@ -4,13 +4,14 @@
 
 | Token | Figma | Código |
 | --- | --- | --- |
-| `font/family/sans` | Arimo (el MCP de Figma no puede cargar Arial) | `Arial, Arimo, sans-serif` |
+| `font/family/sans` | Geist | `font-sans` |
 | `font/family/serif` | Noto Serif | `font-serif` |
 | `font/family/mono` | Google Sans Code | `font-mono` |
 
 - Pesos: solo `regular` y `bold` (`font-normal`, `font-bold`).
 - Estilos de texto: `{xs, sm, base, lg, xl, 2xl … 9xl}/{regular, bold}`. Usan `font/size/*` y `font/line-height/*`, equivalentes a `text-*` de Tailwind.
-- En código, Google Sans Code y Noto Serif se cargan con `@fontsource` (400 y 700). Arial es del sistema.
+- En código, las tres familias se cargan con `@fontsource` desde `globals.css` (400 y 700).
+- Geist no tiene ⌘ ⇧ ⌥ ← → ✓: se dibujan con otra fuente. Para flechas y marcas, usa un icono.
 - Código: `mono/sm/regular` (`font-mono text-sm`). Lo usa Code Block.
 
 ## Iconos
