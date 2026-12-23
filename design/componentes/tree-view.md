@@ -6,13 +6,13 @@ Jerarquía desplegable con selección única. Recibe `nodes` `{id, label, icon, 
 
 ## Variantes
 
-- Tree View (2): `lines` false, true. En código, prop `lines`.
+- Tree View (4): `lines` false, true × `icons` true, false. En código, props `lines` e `icons`.
 - Tree Item (12): type closed, open, leaf × state default, hover, focus, selected.
 - Tree Branch (5): type line, tee, elbow, tee-leaf, elbow-leaf. Pieza de Tree View.
 
 ## Iconos
 
-Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la propiedad `icon visible` de Tree Item.
+Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la propiedad `icons` de Tree View (o `icon visible` en un Tree Item suelto).
 
 - Carpetas: `folder-filled` y `folder-open-filled` en `text-link` (`icon/link`).
 - Archivos: `file` por defecto, o el de su tipo (`braces`, `markdown`, `file-text`) con `icon`, en `muted-foreground` (`icon/default/icon-04`).
@@ -20,7 +20,7 @@ Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la pr
 
 ## Ramas
 
-Con `lines`, unas líneas de 1 px, con el último codo redondeado (radio `md`), unen cada carpeta con su contenido; el primer nivel no lleva. En las filas no hay separación para que la línea sea continua. Son decorativas (`aria-hidden`): la jerarquía ya la da `aria-level`.
+Con `lines`, unas líneas de 1 px, con el último codo redondeado (radio `md`), unen cada carpeta con su contenido; el primer nivel no lleva. Las filas van sin separación, con y sin ramas, para que la línea sea continua y la altura no cambie. Son decorativas (`aria-hidden`): la jerarquía ya la da `aria-level`.
 
 ## Accesibilidad
 

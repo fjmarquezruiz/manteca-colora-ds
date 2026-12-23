@@ -74,7 +74,7 @@ export function TreeView({
   }
 
   return (
-    <ul role="tree" data-slot="tree-view" className={cn("flex w-full flex-col", !lines && "gap-0.5", className)} {...props}>
+    <ul role="tree" data-slot="tree-view" className={cn("flex w-full flex-col", className)} {...props}>
       {rows.map(({ node, level, index, size, open, trail }, i) => (
         <li
           key={node.id}
