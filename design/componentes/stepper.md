@@ -19,4 +19,4 @@ Step: orientation × status complete, current, upcoming, error; `complete` añad
 
 ## Tokens
 
-`primary`, `border`, `input`, `field-border-error`, `danger-link`, `ring`. Sin tokens nuevos.
+`primary`, `border`, `input`, `field-border-error`, `field-helper-error`, `ring`. Sin tokens nuevos.

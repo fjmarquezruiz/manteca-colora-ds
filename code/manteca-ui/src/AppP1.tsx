@@ -36,7 +36,7 @@ export default function AppP1() {
           <section className="flex flex-col items-start gap-4">
             <div className="flex gap-4"><Label>Nombre</Label><Label optional>Teléfono</Label></div>
             <Separator>o</Separator>
-            <div className="flex gap-4"><Link href="#">Ver detalles</Link><Link href="#" variant="danger">Eliminar cuenta</Link><Spinner /></div>
+            <div className="flex gap-4"><Link href="#">Ver detalles</Link><Link href="#" variant="neutral">Ayuda</Link><Link href="#" variant="danger">Eliminar cuenta</Link><Spinner /></div>
             <AvatarGroup><Avatar><AvatarFallback>AG</AvatarFallback></Avatar><Avatar><AvatarFallback>JM</AvatarFallback></Avatar></AvatarGroup>
             <Field className="w-80">
               <Label htmlFor="n">Nombre</Label>

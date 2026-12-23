@@ -22,11 +22,12 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | `--badge`, `--secondary-hover` | `background/default/layer-04`, `layer-05` |
 | `--foreground` | `text/default/text-01` |
 | `--foreground-subtle`, `--muted-foreground` | `text/default/text-03`, `text-04` |
+| `--foreground-danger` | `text/default/danger` |
 | `--accent`, `--accent-pressed` | `background/ghost/hover`, `pressed` |
 | `--primary-*`, `--primary-foreground-*` | `background/primary/*`, `text/primary/*` |
 | `--brand-*`, `--brand-foreground-*` | `background/brand/*`, `text/brand/*` |
 | `--destructive-*`, `--destructive-foreground-*` | `background/danger/*`, `text/danger/*` |
-| `--link-*`, `--danger-link-*` | `text/brand link/*`, `text/danger link/*` |
+| `--link-*`, `--danger-link-*` | `text/link/*`, `text/danger link/*` |
 | `--outline-foreground-*` | `text/outline/*` |
 | `--outline-border-*` | `border/outline/*` |
 | `--outline-hover`, `--outline-pressed` | `background/outline/*` |
@@ -36,6 +37,8 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | `--border`, `--input`, `--ring` | `border/default/default`, `border/form/default`, `border/focus` |
 | `--overlay` | `overlay/default` |
 
+- `primary`: acciones y estados seleccionados. `brand`: elementos de identidad, nunca botones ni controles.
+- Los enlaces usan `link`, no `brand`.
 - Los tokens `icon/*` no tienen variable CSS: el icono hereda el color del texto.
 - `shadow/color-*` se usa desde los estilos de sombra.
 
