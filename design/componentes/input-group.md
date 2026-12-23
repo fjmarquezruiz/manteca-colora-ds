@@ -49,6 +49,8 @@ Llenan el alto con 2 px hasta el borde (26, 34 y 42 px) y radio `border/radius/m
 
 `InputGroupButton` toma el tamaño del campo y exige `aria-label`.
 
+El botón con texto usa `Button` `size="field-*"`.
+
 ## Tokens
 
 `background/form/*`, `border/form/*`, radio `lg`.

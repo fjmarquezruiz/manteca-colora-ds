@@ -45,7 +45,7 @@ export default function AppP1() {
               <FieldMessage id="ne">Escribe tu nombre</FieldMessage>
             </Field>
             <InputGroup className="w-80"><IconSearch aria-hidden /><InputGroupInput placeholder="Buscar…" aria-label="Buscar" /></InputGroup>
-            <InputGroup className="w-80"><InputGroupText>https://</InputGroupText><InputGroupInput defaultValue="manteca" aria-label="Web" /><Button variant="ghost" size="sm">Copiar</Button></InputGroup>
+            <InputGroup className="w-80"><InputGroupText>https://</InputGroupText><InputGroupInput defaultValue="manteca" aria-label="Web" /><Button variant="ghost" size="field-md">Copiar</Button></InputGroup>
             {(["sm", "md", "lg"] as const).map((s) => (
               <InputGroup key={s} size={s} className="w-80">
                 <IconSearch aria-hidden />

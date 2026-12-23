@@ -31,6 +31,9 @@ export const buttonVariants = cva(
         "icon-sm": "size-8 [&_svg]:size-4",
         "icon-md": "size-10 [&_svg]:size-5",
         "icon-lg": "size-12 [&_svg]:size-6",
+        "field-sm": "h-6.5 gap-1.5 rounded-md px-3 text-sm [&_svg]:size-4",
+        "field-md": "h-8.5 gap-2 rounded-md px-4 text-base [&_svg]:size-5",
+        "field-lg": "h-10.5 gap-2 rounded-md px-5 text-lg [&_svg]:size-6",
         // Dentro de un campo: su alto menos 1 px de borde y 2 px de margen por lado.
         "icon-field-sm": "size-6.5 rounded-md [&_svg]:size-4",
         "icon-field-md": "size-8.5 rounded-md [&_svg]:size-5",
