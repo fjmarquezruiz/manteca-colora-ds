@@ -14,6 +14,7 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 - Un botón dentro de un campo deja 2 px hasta el borde y usa radio `md` (ver [icon-button.md](design/componentes/icon-button.md#dentro-de-un-campo)).
 - Si una pieza ya existe como componente (IconButton, Separator, Spinner…), se usa una instancia; no se redibuja.
 - Cada componente nuevo o rehecho lleva documentación en Figma, en español.
+- La documentación, en Figma y en el repositorio, siempre está actualizada con cada cambio.
 - Antes de borrar estilos, variables, componentes o páginas: comprobar usos y pedir confirmación.
 - Verificar cada cambio visual con capturas e indicar lo que no se ha comprobado.
 
