@@ -49,7 +49,7 @@ export function DatePicker({ mode = "single", value, defaultValue, onValueChange
     ;(onValueChange as ((v: typeof next) => void) | undefined)?.(next)
   }
   const month = current instanceof Date ? current : current?.from
-  const calendar = { className: "border-0", autoFocus: true, defaultMonth: month, disabled: disabledDays }
+  const calendar = { className: "border-0 bg-transparent", autoFocus: true, defaultMonth: month, disabled: disabledDays }
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

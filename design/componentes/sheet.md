@@ -20,4 +20,4 @@ Propiedades: `title`, `description`, `showFooter`.
 
 ## Tokens
 
-`background`, `border`, `overlay`, `shadow-xl`, `rounded-xl`. Sin tokens nuevos.
+`background/default/floating` (`popover`), `border`, `overlay`, `shadow-xl`, `rounded-xl`. Sin tokens nuevos.

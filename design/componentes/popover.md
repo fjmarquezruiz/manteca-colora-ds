@@ -21,4 +21,4 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
-`background/default/layer-01`, `border/default/default`, `shadow/md`.
+`background/default/floating`, `border/default/default`, `shadow/md`.

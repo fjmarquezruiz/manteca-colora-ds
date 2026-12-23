@@ -40,7 +40,7 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
-`shadow/lg`, `icon/*` por tipo.
+`background/default/floating`, `shadow/lg`, `icon/*` por tipo.
 
 ## Pendientes
 

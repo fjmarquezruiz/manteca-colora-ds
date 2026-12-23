@@ -18,7 +18,8 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 
 | Variable CSS | Token en Figma |
 | --- | --- |
-| `--background`, `--card`, `--popover` | `background/default/layer-01` |
+| `--background`, `--card` | `background/default/layer-01` |
+| `--popover` | `background/default/floating`: blanco en claro, `#171717` en oscuro |
 | `--layer-01…05`, `--inverse-layer-01…05` | `background/default/layer-*`, `inverse-layer-*` |
 | `--secondary`, `--muted` | `background/default/layer-03` |
 | `--badge`, `--secondary-hover` | `background/default/layer-04`, `layer-05` |
@@ -40,6 +41,7 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | `--overlay` | `overlay/default` |
 
 - Texto secundario (descripciones, celdas, atajos, títulos de grupo): `text/default/text-03`. Texto auxiliar (ayudas, Kbd, Item, Empty): `text-04`. El contenido principal va en `text-01`.
+- Paneles flotantes (menús, listas, Popover, Command, Dialog, Sheet, Drawer y Toast): `background/default/floating`. Card, Alert y la barra de Menubar van en `layer-01`.
 - Placeholder: `text/form/placeholder`; en campos de solo lectura, `text/form/secondary`.
 - Iconos dentro de un campo: `text/form/secondary`.
 - En Dev Mode, cada variable de color muestra su nombre de `globals.css`. No tienen equivalente en código `text/default/text-02`, `icon/default/icon-02`, `text/form/text-02`, `text/form/text-03` ni `shadow/color-*`.

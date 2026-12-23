@@ -34,7 +34,7 @@ export function DrawerContent({ className, children, ...props }: Omit<React.Comp
       <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex items-end">
         <DrawerPrimitive.Popup
           className={cn(
-            "flex max-h-[calc(100%-3rem)] w-full translate-y-(--drawer-swipe-movement-y,0px) touch-none flex-col gap-4 rounded-t-xl border-t bg-background p-4 shadow-xl outline-none transition-transform duration-slow ease-enter data-ending-style:translate-y-full data-ending-style:ease-exit data-starting-style:translate-y-full data-swiping:select-none data-swiping:duration-0 motion-reduce:transition-none",
+            "flex max-h-[calc(100%-3rem)] w-full translate-y-(--drawer-swipe-movement-y,0px) touch-none flex-col gap-4 rounded-t-xl border-t bg-popover p-4 shadow-xl outline-none transition-transform duration-slow ease-enter data-ending-style:translate-y-full data-ending-style:ease-exit data-starting-style:translate-y-full data-swiping:select-none data-swiping:duration-0 motion-reduce:transition-none",
             className
           )}
           {...props}
