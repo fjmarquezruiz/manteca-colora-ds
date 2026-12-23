@@ -7,8 +7,10 @@ import { Button } from "./button"
 /**
  * Carrusel (Embla), una diapositiva por vista, sin avance automático.
  * Cada hijo es una diapositiva. Las que no se ven quedan `inert`.
+ *
+ * @param indicator `counter` muestra «1 de 3»; `bullets`, un botón por diapositiva (7 o menos).
  */
-export function Carousel({ className, children, "aria-label": label, ...props }: React.ComponentProps<"section"> & { "aria-label": string }) {
+export function Carousel({ className, children, "aria-label": label, indicator = "counter", ...props }: React.ComponentProps<"section"> & { "aria-label": string; indicator?: "counter" | "bullets" }) {
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const [ref, api] = useEmblaCarousel({ duration: reduced ? 0 : 25 })
   const [index, setIndex] = React.useState(0)
@@ -52,9 +54,26 @@ export function Carousel({ className, children, "aria-label": label, ...props }:
         <Button variant="ghost" size="icon-sm" aria-label="Anterior" aria-disabled={index === 0} className="aria-disabled:text-ghost-foreground-disabled aria-disabled:hover:bg-transparent" onClick={() => go(-1)}>
           <IconArrowLeft aria-hidden />
         </Button>
-        <p aria-live="polite" className="text-sm text-foreground-subtle">
+        {/* Con bullets el texto sigue presente, oculto, para anunciar la posición */}
+        <p aria-live="polite" className={indicator === "bullets" ? "sr-only" : "text-sm text-foreground-subtle"}>
           {index + 1} de {slides.length}
         </p>
+        {indicator === "bullets" && (
+          <div className="flex flex-wrap justify-center">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Ir a la diapositiva ${i + 1}`}
+                aria-current={i === index ? "step" : undefined}
+                className="group flex size-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                onClick={() => api?.scrollTo(i)}
+              >
+                <span aria-hidden className="h-2 w-2 rounded-full bg-input transition-all duration-fast group-hover:bg-field-border-hover group-aria-[current]:w-4 group-aria-[current]:bg-primary motion-reduce:transition-none" />
+              </button>
+            ))}
+          </div>
+        )}
         <Button variant="ghost" size="icon-sm" aria-label="Siguiente" aria-disabled={index === slides.length - 1} className="aria-disabled:text-ghost-foreground-disabled aria-disabled:hover:bg-transparent" onClick={() => go(1)}>
           <IconArrowRight aria-hidden />
         </Button>

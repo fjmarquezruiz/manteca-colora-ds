@@ -6,12 +6,16 @@ Una diapositiva por vista, con flechas, deslizamiento y posición. Sin avance au
 
 ## Variantes
 
-position: first, middle, last (3).
+- indicator: counter (por defecto), bullets.
+- position: first, middle, last.
+
+`indicator="bullets"` sustituye «1 de 3» por un punto por diapositiva. Úsalo con 7 o menos; con más, `counter`.
 
 ## Accesibilidad
 
 - `aria-roledescription` carrusel y diapositiva; necesita `aria-label`.
 - Flechas izquierda y derecha; posición anunciada.
+- Cada bullet es un botón de 24 px («Ir a la diapositiva n»); el actual lleva `aria-current` y es más ancho, no solo de otro color.
 - Diapositivas ocultas `inert`; botones `aria-disabled` para no perder el foco.
 - Sin animación con movimiento reducido.
 
@@ -21,8 +25,8 @@ La diapositiva llena ancho y alto.
 
 ## Composición
 
-Las flechas son IconButton ghost sm.
+Las flechas son IconButton ghost sm. Los puntos son `Carousel Bullet` (state: default, hover, active, focus).
 
 ## Tokens
 
-`layer-02`, `border`, `rounded-lg`. Sin tokens nuevos.
+`layer-02`, `border`, `rounded-lg`. Bullets: `bg-input` (`border/form/default`), `bg-field-border-hover`, `bg-primary`, `ring`, `rounded-full`, `size-6`, `h-2`, `w-2`/`w-4`. Sin tokens nuevos.
