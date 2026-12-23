@@ -1,0 +1,38 @@
+import * as React from "react"
+import type { DateRange } from "react-day-picker"
+import { DatePicker } from "@/components/ui/date-picker"
+import { FilterBar, type ActiveFilter } from "@/components/ui/filter-bar"
+import { SearchField } from "@/components/ui/search-field"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+
+const day = (d: Date) => d.toLocaleDateString("es-ES", { day: "numeric", month: "short" })
+
+export default function Demo() {
+  const [query, setQuery] = React.useState("")
+  const [status, setStatus] = React.useState("Pagado")
+  const [dates, setDates] = React.useState<DateRange | undefined>({ from: new Date(2026, 11, 1), to: new Date(2026, 11, 23) })
+  const filters: ActiveFilter[] = []
+  if (status) filters.push({ id: "status", label: `Estado: ${status}`, onRemove: () => setStatus("") })
+  if (dates?.from) filters.push({ id: "dates", label: `Fecha: ${day(dates.from)}${dates.to ? ` – ${day(dates.to)}` : ""}`, onRemove: () => setDates(undefined) })
+  return (
+    <div className="flex w-full max-w-4xl flex-col gap-12">
+      <FilterBar
+        aria-label="Filtrar facturas"
+        results={`${24 - filters.length * 6} resultados`}
+        filters={filters}
+        onClear={() => {
+          setStatus("")
+          setDates(undefined)
+        }}
+      >
+        <SearchField className="sm:w-64" aria-label="Buscar facturas" value={query} onValueChange={setQuery} />
+        <Select value={status} onValueChange={setStatus}>
+          <SelectTrigger className="sm:w-44" aria-label="Estado"><SelectValue placeholder="Estado" /></SelectTrigger>
+          <SelectContent><SelectItem value="Pagado">Pagado</SelectItem><SelectItem value="Pendiente">Pendiente</SelectItem></SelectContent>
+        </Select>
+        <DatePicker className="sm:w-72" aria-label="Fecha" mode="range" placeholder="Fecha" value={dates ?? { from: undefined }} onValueChange={setDates} />
+      </FilterBar>
+      <FilterBar aria-label="Filtrar clientes" results="1 resultado"><SearchField size="sm" className="sm:w-64" aria-label="Buscar clientes" /></FilterBar>
+    </div>
+  )
+}

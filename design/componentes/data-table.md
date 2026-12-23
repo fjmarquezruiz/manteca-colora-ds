@@ -14,6 +14,10 @@ Table con filtro, orden, selección y paginación, sobre TanStack Table v8. Sin 
 - `empty`: Empty `sm` con icono de búsqueda, «Sin resultados» y «Prueba con otro filtro.».
 - En los dos, la casilla general está desactivada.
 
+## Acciones en bloque
+
+`bulkActions={(rows, clear) => …}`: al seleccionar filas, [Bulk Action Bar](bulk-action-bar.md) sustituye al filtro. Seleccionar todo incluye las demás páginas del filtro. El pie muestra entonces los resultados, no la selección.
+
 ## Accesibilidad
 
 - Cabeceras ordenables como botones con `aria-sort` e icono.
@@ -26,4 +30,4 @@ Tabla y filas llenan el ancho; crecen las columnas de texto.
 
 ## Tokens
 
-Los de Table, Checkbox, Search Field, Pagination, Skeleton y Empty. Sin tokens nuevos.
+Los de Table, Bulk Action Bar, Checkbox, Search Field, Pagination, Skeleton y Empty. Sin tokens nuevos.

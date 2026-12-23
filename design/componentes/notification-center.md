@@ -1,0 +1,29 @@
+# Notification Center
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-7763) · [Código](../../code/manteca-ui/src/components/ui/notification-center.tsx) · shadcn no lo tiene
+
+Campana con las notificaciones sin leer y panel con la lista. Para un aviso que debe verse ya, [Toast](toast.md).
+
+## Variantes
+
+| Componente | Propiedad | Valores |
+| --- | --- | --- |
+| Notification Trigger (8) | unread | false, true |
+| | state | default, hover, focus, open |
+| Notification Item (6) | unread | false, true |
+| | state | default, hover, focus |
+| Notification Center (2) | state | default, empty |
+
+- `notifications`: `{ id, title, description, time, unread, media, href }`. Con `href` la fila es un enlace.
+- `onSelect` y `onReadAll` actualizan los datos: el componente no guarda estado.
+
+## Comportamiento y accesibilidad
+
+- El botón dice cuántas hay sin leer. Por encima de 99, el número es «99+».
+- Sin leer: negrita, punto y texto para lector de pantalla; no depende del color.
+- Al marcar todas, el foco pasa al título del panel. Escape cierra.
+- La lista hace scroll dentro del panel. Si no hay ninguna, Empty.
+
+## Tokens
+
+`accent`, `background`, `info-border` y los de Popover, Tabs, Item, Badge y Empty. Sin tokens nuevos.

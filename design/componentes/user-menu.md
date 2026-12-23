@@ -1,0 +1,26 @@
+# User Menu
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-5170) · [Código](../../code/manteca-ui/src/components/ui/user-menu.tsx) · shadcn no lo tiene
+
+Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
+
+## Variantes
+
+| Componente | Propiedad | Valores |
+| --- | --- | --- |
+| User Menu (8) | type (código: `variant`) | avatar para [App Header](app-header.md), full para el pie de [Sidebar](sidebar.md) |
+| | state | default, hover, focus, open |
+| User Menu Content (2) | type | avatar (con nombre y detalle arriba), full |
+
+- `children`: `DropdownMenuItem` con icono. `onSignOut` añade «Cerrar sesión» al final.
+- Sin `image`, muestra las iniciales de la primera y la última palabra.
+
+## Comportamiento y accesibilidad
+
+- Teclado de Dropdown Menu: flechas, Inicio, Fin y Escape.
+- Con `avatar`, el botón se llama «Cuenta de Ana García». Zona táctil de 40 px.
+- Nombre y detalle largos se cortan con puntos suspensivos.
+
+## Tokens
+
+`accent`, `ring` y los de Avatar, Item y Dropdown Menu. Sin tokens nuevos.

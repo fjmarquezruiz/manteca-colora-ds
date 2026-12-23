@@ -12,6 +12,8 @@ Navegación principal de un sitio. Partes: Trigger, Content, Link y PanelLink. E
 
 Item: type trigger, link × state default, hover, focus, open o active. Link de panel: state default, hover, focus.
 
+`NavigationMenuLink` y `NavigationMenuPanelLink` admiten `asChild` para el enlace del router; en el segundo, el hijo es la descripción.
+
 ## Accesibilidad
 
 - Enter o Espacio abren; Tab entra en el panel; Escape cierra y devuelve el foco; flechas entre elementos.
