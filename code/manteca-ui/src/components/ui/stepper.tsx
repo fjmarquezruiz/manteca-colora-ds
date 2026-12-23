@@ -53,18 +53,18 @@ export function Stepper({
                   status === "complete" && "bg-primary text-primary-foreground group-hover:group-[button]:bg-primary-hover",
                   status === "current" && "border-2 border-primary font-bold",
                   status === "upcoming" && "border border-input text-foreground-subtle",
-                  status === "error" && "border-2 border-field-border-error text-danger-link",
+                  status === "error" && "border-2 border-field-border-error text-field-helper-error",
                   "group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-0"
                 )}
               >
                 {status === "complete" ? <IconCheck className="size-4" /> : status === "error" ? <IconAlertTriangle className="size-4" /> : i + 1}
               </span>
               <span className="flex min-w-0 flex-col gap-0.5">
-                <span className={cn(status === "current" && "font-bold", status === "upcoming" && "text-foreground-subtle", status === "error" && "text-danger-link", clickable && "group-hover:underline")}>
+                <span className={cn(status === "current" && "font-bold", status === "upcoming" && "text-foreground-subtle", status === "error" && "text-field-helper-error", clickable && "group-hover:underline")}>
                   {step.label}
                   <span className="sr-only">{status === "complete" ? ", completado" : status === "error" ? ", con error" : ""}</span>
                 </span>
-                {step.description && <span className={cn("text-sm", status === "error" ? "text-danger-link" : "text-foreground-subtle")}>{step.description}</span>}
+                {step.description && <span className={cn("text-sm", status === "error" ? "text-field-helper-error" : "text-foreground-subtle")}>{step.description}</span>}
               </span>
             </Body>
           </li>
