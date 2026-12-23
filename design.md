@@ -6,6 +6,7 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 
 ## Reglas
 
+- Código y Figma siempre sincronizados: cada cambio se aplica en los dos.
 - Solo variables, estilos y tokens que ya existan. Si falta uno, se propone antes de crearlo.
 - Tipografía: solo regular y bold.
 - Iconos: [Tabler Icons](https://tabler.io/icons).
