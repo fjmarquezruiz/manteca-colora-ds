@@ -6,7 +6,7 @@ Fila de conversación: avatar, autor, Bubble y pie.
 
 ## Variantes (2)
 
-align: start, end. Propiedades `header` y `footer`.
+align: start, end. Propiedades `header` y `showFooter`.
 
 ## Accesibilidad
 

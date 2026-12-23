@@ -6,7 +6,7 @@ Archivo adjunto en mensajes o en el cuadro de escritura. Para seleccionar archiv
 
 ## Variantes (6)
 
-size: sm, md × state: done, uploading, error. Propiedades `name` y `removable`. Solo horizontal.
+size: sm, md × state: done, uploading, error. Propiedades `name` y `showRemove`. Solo horizontal.
 
 ## Accesibilidad
 

@@ -14,12 +14,8 @@ Ventana modal para una tarea corta.
 
 Foco atrapado, Esc y pulsar fuera cierran. Siempre con `DialogTitle`.
 
-Con movimiento reducido no hay animación de entrada ni de salida.
+Entra y sale con `motion/duration/base`. Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
 `overlay/default`, `shadow/xl`, radio `xl`.
-
-## Pendientes
-
-- Sin animación de salida (faltan tokens de movimiento).

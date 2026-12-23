@@ -6,13 +6,13 @@ Jerarquía desplegable con selección única. Recibe `nodes` `{id, label, icon, 
 
 ## Variantes
 
-- Tree View (4): `lines` false, true × `icons` true, false. En código, props `lines` e `icons`.
+- Tree View (4): `showLines` false, true × `showIcons` true, false. En código, props `lines` e `icons`.
 - Tree Item (12): type closed, open, leaf × state default, hover, focus, selected.
 - Tree Branch (5): type line, tee, elbow, tee-leaf, elbow-leaf. Pieza de Tree View.
 
 ## Iconos
 
-Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la propiedad `icons` de Tree View (o `icon visible` en un Tree Item suelto).
+Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la propiedad `showIcons` de Tree View (o `showIcon` en un Tree Item suelto).
 
 - Carpetas: `folder-filled` y `folder-open-filled` en `text-link` (`icon/link`).
 - Archivos: `file` por defecto, o el de su tipo (`braces`, `markdown`, `file-text`) con `icon`, en `muted-foreground` (`icon/default/icon-04`).

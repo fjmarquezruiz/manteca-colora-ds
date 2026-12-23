@@ -14,7 +14,7 @@ Elegir una opción entre pocas.
 
 ## Comportamiento y accesibilidad
 
-Set `RadioGroupItem` y componente `RadioGroup`. Flechas para mover; el grupo necesita nombre.
+Set «Radio Group Item» y componente «Radio Group». Flechas para mover; el grupo necesita nombre.
 
 En código, el área táctil mide al menos 24 px de alto y ancho (`size-6` / `h-6` invisible); no cambia el diseño.
 

@@ -8,7 +8,7 @@ Una diapositiva por vista, con deslizamiento, posición (contador o bullets) y f
 
 - indicator: counter (por defecto), bullets.
 - position: first, middle, last.
-- arrows: true (por defecto), false. Booleano.
+- showArrows (`arrows`): true (por defecto), false. Booleano.
 
 `indicator="bullets"` sustituye «1 de 3» por un punto por diapositiva. Úsalo con 7 o menos; con más, `counter`.
 

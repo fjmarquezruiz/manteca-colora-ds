@@ -140,4 +140,4 @@ Revisados en Chrome (22-12-2026): teclado, foco, axe (claro y oscuro), árbol de
 - Hallazgos de axe aceptados: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
 - Chart admite hasta 5 series. Code Block colorea la sintaxis si recibe `language`.
 - Figma, Dropdown Menu: el atajo «⌘,» se ve como «,» porque Arimo no tiene ese glifo.
-- Las versiones antiguas siguen en la página `_temporal` de Figma.
+- Las versiones antiguas siguen en la página `_temporal` de Figma. `_Header`, la cabecera de la documentación, está en `_interno`.

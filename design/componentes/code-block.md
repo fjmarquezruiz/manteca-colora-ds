@@ -6,7 +6,7 @@ Código con copiar y sintaxis coloreada. Pasa `language` (`ts`, `python`, `bash`
 
 ## Variantes (8)
 
-header: true, false × lineNumbers: false, true × highlight: false, true.
+showHeader: true, false × showLineNumbers: false, true × showHighlight: false, true.
 
 ## Accesibilidad
 

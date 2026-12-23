@@ -4,13 +4,13 @@
 
 Menú de acciones.
 
-## Variantes (2 (+16 de MenuItem))
+## Variantes (2 (+16 de Menu Item))
 
 | Propiedad | Valores |
 | --- | --- |
 | size | sm, md |
-| MenuItem type | default, destructive |
-| MenuItem state | default, hover, focus, disabled |
+| Menu Item type | default, destructive |
+| Menu Item state | default, hover, focus, disabled |
 
 ## Comportamiento y accesibilidad
 
@@ -20,7 +20,7 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Opciones con marca
 
-- Figma: `showCheck` en MenuItem.
+- Figma: `showCheck` en Menu Item.
 - Código: `DropdownMenuCheckboxItem` (`checked`, `onCheckedChange`) y `DropdownMenuRadioItem` dentro de `DropdownMenuRadioGroup` (`value`, `onValueChange`, `aria-label`).
 - Al elegir se cierra el menú; para evitarlo, `onSelect={(e) => e.preventDefault()}`.
 

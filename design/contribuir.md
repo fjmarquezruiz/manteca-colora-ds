@@ -9,7 +9,13 @@
 ## En Figma
 
 - Variantes de tipo, tamaño y estado, en grid dentro del set.
-- Todo enlazado a variables y estilos.
+- Nombres:
+  - Sets con espacios y mayúscula inicial en cada palabra: `Menu Item`, no `MenuItem`. Los internos empiezan por `_` y viven en la página `_interno`.
+  - `type` para el aspecto (en código, `variant`), `size` y `state`.
+  - Lo que se muestra u oculta empieza por `show`: `showIcon`, `showClose`. Los estados propios no: `checked`, `selected`, `open`, `collapsed`, `filled`.
+- Cada set lleva una descripción de una frase: qué es y cuándo usarlo.
+- La página termina con «Propiedades» y «Tokens».
+- Todo enlazado a variables y estilos, también el grosor de los bordes (`border/width/*`).
 - Lo que ya existe como componente entra como instancia (ver «Composición» en cada ficha).
 - Documentación en español junto al componente.
 - Capturas en claro y oscuro.

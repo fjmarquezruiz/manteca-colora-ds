@@ -4,7 +4,7 @@
 
 Elegir una opción de una lista. Es solo el control: etiqueta y mensaje con [Field](field.md).
 
-## Variantes (21 (+2 de SelectContent))
+## Variantes (21 (+2 de Select Content))
 
 | Propiedad | Valores |
 | --- | --- |

@@ -4,7 +4,7 @@
 
 Cambia entre vistas del mismo contexto.
 
-## Variantes (4 (+20 de TabsTrigger))
+## Variantes (4 (+20 de Tabs Trigger))
 
 | Propiedad | Valores |
 | --- | --- |
