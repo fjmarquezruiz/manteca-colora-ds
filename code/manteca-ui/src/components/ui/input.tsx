@@ -1,9 +1,11 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { useFieldControl } from "./field-context"
 import { fieldVariants, type FieldOptions } from "./field-variants"
 
 /** Campo de texto de una línea. `aria-invalid` activa el estado de error. */
-export function Input({ className, size = "md", status, ...props }: Omit<React.ComponentProps<"input">, "size"> & FieldOptions) {
+export function Input(input: Omit<React.ComponentProps<"input">, "size"> & FieldOptions) {
+  const { className, size = "md", status, ...props } = useFieldControl(input)
   return (
     <input
       data-slot="input"

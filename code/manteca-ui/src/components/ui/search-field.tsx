@@ -1,6 +1,7 @@
 import * as React from "react"
 import { IconSearch, IconX } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
+import { useFieldState } from "@/components/ui/field-context"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
 
@@ -17,7 +18,7 @@ export function SearchField({
   onSearch,
   placeholder = "Buscar…",
   clearLabel = "Limpiar búsqueda",
-  disabled,
+  disabled: ownDisabled,
   onChange,
   onKeyDown,
   ...props
@@ -29,6 +30,8 @@ export function SearchField({
   onSearch?: (value: string) => void
   clearLabel?: string
 }) {
+  const field = useFieldState()
+  const disabled = ownDisabled ?? field.disabled
   const [inner, setInner] = React.useState(defaultValue)
   const ref = React.useRef<HTMLInputElement>(null)
   const current = value ?? inner

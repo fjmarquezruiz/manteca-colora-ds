@@ -1,6 +1,7 @@
 import * as React from "react"
 import { IconMinus, IconPlus } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
+import { useFieldState } from "@/components/ui/field-context"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
 
@@ -37,7 +38,7 @@ export function NumberInput({
   max = Infinity,
   step = 1,
   locale = "es-ES",
-  disabled,
+  disabled: ownDisabled,
   readOnly,
   onChange,
   onBlur,
@@ -57,6 +58,8 @@ export function NumberInput({
   decrementLabel?: string
   incrementLabel?: string
 }) {
+  const field = useFieldState()
+  const disabled = ownDisabled ?? field.disabled
   const [inner, setInner] = React.useState(defaultValue)
   const [draft, setDraft] = React.useState<string | null>(null)
   const current = value ?? inner

@@ -144,6 +144,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-23: Button e IconButton ganan `loading`; Field enlaza solo sus piezas; Toast tiene `toast()` y `<Toaster />`; Drawer pasa de `vaul` a Base UI.
 - 2026-12-23: Figma ordenado: nombres unificados (`type`, `showX`, sets con espacios), descripción en cada set y secciones «Propiedades» y «Tokens» en todas las páginas. Reglas en `design/contribuir.md`.
 - 2026-12-23: Toast alinea icono y cerrar con el título y pone la acción bajo el texto; Alert separa la acción 12 px; Banner baja la acción en estrecho también en Figma.
 - 2026-12-23: Input Group admite uno o dos IconButton (`addon=icon-button`, `InputGroupButton`).

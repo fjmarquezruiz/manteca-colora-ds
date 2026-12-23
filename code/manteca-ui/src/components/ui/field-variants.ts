@@ -5,7 +5,7 @@ import { cva } from "class-variance-authority"
  * El foco suma un anillo interior de 1 px al borde (2 px visibles) y conserva el color del tipo.
  */
 export const fieldVariants = cva(
-  "w-full min-w-0 rounded-lg border bg-field text-field-foreground outline-none transition-colors placeholder:text-field-placeholder hover:bg-field-hover focus-visible:ring-1 focus-visible:ring-inset read-only:bg-field-readonly disabled:pointer-events-none disabled:border-field-border-disabled disabled:bg-field-disabled disabled:text-field-foreground-disabled disabled:placeholder:text-field-foreground-disabled",
+  "w-full min-w-0 rounded-lg border bg-field text-field-foreground outline-none transition-colors placeholder:text-field-placeholder hover:bg-field-hover focus-visible:ring-1 focus-visible:ring-inset read-only:bg-field-readonly read-only:placeholder:text-field-foreground-secondary disabled:pointer-events-none disabled:border-field-border-disabled disabled:bg-field-disabled disabled:text-field-foreground-disabled disabled:placeholder:text-field-foreground-disabled",
   {
     variants: {
       status: {

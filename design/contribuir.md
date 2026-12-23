@@ -25,6 +25,9 @@
 - Componente en [manteca-ui](../code/manteca-ui/README.md)`/src/components/ui/`, con `cva` y JSDoc.
 - Sin valores sueltos; probar en claro y oscuro.
 - Los manejadores propios del componente se encadenan con los que recibe (`onBlur?.(e)`); `{...props}` no puede anularlos.
+- Un control de formulario nuevo usa `useFieldControl`, para enlazarse solo con su Field.
+- Antes del PR: `npm run build`, `npm run check:tokens` y `npm run check:a11y`. GitHub los repite en cada PR.
+- Cada componente nuevo lleva una demo en `src/demos/`: es lo que revisa `check:a11y`.
 - Foco: `outline-none` con anillo `ring`. Con contraste forzado, `globals.css` pone un contorno del sistema.
 
 ## Actualizar siempre
@@ -33,9 +36,11 @@
 | --- | --- |
 | Un componente | Su ficha en `design/componentes/` y la tabla de `design.md` |
 | El estado de un componente | `inventario/componentes.md` y la página Inventario de Figma |
-| Un token | `code/globals.css`, su copia en `code/manteca-ui/src/styles/` y `design/tokens.md` |
+| Un token | Figma, `code/manteca-ui/src/styles/globals.css`, `code/tokens.figma.json` y `design/tokens.md` |
 | Tipografía o iconos | `design/tipografia-e-iconos.md` |
 | Un pendiente | La lista de `design.md` |
+
+`tokens.figma.json` es la copia de los colores de Figma con la que se compara el código. Se actualiza a mano a la vez que Figma: la comprobación no lee Figma.
 
 La fecha de `design.md` se actualiza en cada cambio.
 

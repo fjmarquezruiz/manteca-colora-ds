@@ -1,6 +1,11 @@
 /* Manteca Colora · Tailwind v4 + shadcn. Generado desde las variables de Figma (22/12/2026). */
 @import "tailwindcss";
 @import "tw-animate-css";
+/* Fuentes: solo regular y bold. El navegador descarga únicamente las que se usan. */
+@import "@fontsource/google-sans-code/400.css";
+@import "@fontsource/google-sans-code/700.css";
+@import "@fontsource/noto-serif/400.css";
+@import "@fontsource/noto-serif/700.css";
 
 @custom-variant dark (&:is(.dark *));
 /* Elementos pulsables: enlace, botón o contenedor con botón (tag eliminable). */

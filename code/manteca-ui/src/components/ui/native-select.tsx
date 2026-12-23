@@ -1,10 +1,12 @@
 import * as React from "react"
 import { IconChevronDown } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
+import { useFieldControl } from "./field-context"
 import { fieldVariants, type FieldOptions } from "./field-variants"
 
 /** `<select>` del sistema con el aspecto de Input. Usa `<option>` y `<optgroup>` como hijos. */
-export function NativeSelect({ className, size = "md", status, children, ...props }: Omit<React.ComponentProps<"select">, "size"> & FieldOptions) {
+export function NativeSelect(input: Omit<React.ComponentProps<"select">, "size"> & FieldOptions) {
+  const { className, size = "md", status, children, ...props } = useFieldControl(input)
   return (
     <div className={cn("relative w-full", className)}>
       <select

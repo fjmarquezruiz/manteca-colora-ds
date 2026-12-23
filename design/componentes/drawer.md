@@ -1,8 +1,8 @@
 # Drawer
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2086-32) · [Código](../../code/manteca-ui/src/components/ui/drawer.tsx) · [shadcn](https://ui.shadcn.com/docs/components/drawer)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2086-32) · [Código](../../code/manteca-ui/src/components/ui/drawer.tsx) · [shadcn](https://ui.shadcn.com/docs/components/base/drawer)
 
-Panel inferior arrastrable, para móvil. Usa `vaul`, como shadcn. Para formularios largos o paneles laterales, usa Sheet.
+Panel inferior arrastrable, para móvil. Usa Base UI (`@base-ui/react`), como la versión actual de shadcn: `vaul` ya no se mantiene. Para formularios largos o paneles laterales, usa Sheet.
 
 ## Variantes (2)
 
@@ -12,9 +12,16 @@ Panel inferior arrastrable, para móvil. Usa `vaul`, como shadcn. Para formulari
 
 Propiedades: `title`, `description`, `showFooter`.
 
+## Código
+
+- `asChild` funciona igual que en el resto del sistema.
+- Es la única pieza sobre Base UI. Cambian las props propias de `vaul`: `direction` es `swipeDirection` y `dismissible={false}` es `disablePointerDismissal`.
+- Entra y sale con `motion/duration/slow`.
+
 ## Accesibilidad
 
 - Foco atrapado; Escape, velo o botón cierran y devuelven el foco.
+- Con una lista o un menú abierto dentro, Escape cierra primero la lista. Un clic en el velo cierra los dos.
 - El arrastre nunca es la única vía: incluye «Cancelar».
 - Sin transición con movimiento reducido.
 

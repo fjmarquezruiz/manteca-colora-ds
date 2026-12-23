@@ -2,6 +2,7 @@ import * as React from "react"
 import { IconClock } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
+import { useFieldState } from "./field-context"
 import { InputGroup, InputGroupInput } from "./input-group"
 
 /**
@@ -15,11 +16,13 @@ export function TimePicker({
   value,
   defaultValue = "",
   onChange,
-  disabled,
+  disabled: ownDisabled,
   readOnly,
   buttonLabel = "Abrir selector de hora",
   ...props
 }: Omit<React.ComponentProps<"input">, "size" | "type"> & Pick<React.ComponentProps<typeof InputGroup>, "size" | "status"> & { buttonLabel?: string }) {
+  const field = useFieldState()
+  const disabled = ownDisabled ?? field.disabled
   const [inner, setInner] = React.useState(defaultValue)
   const ref = React.useRef<HTMLInputElement>(null)
   const empty = !(value ?? inner)

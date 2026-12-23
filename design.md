@@ -26,7 +26,8 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 | [design/tipografia-e-iconos.md](design/tipografia-e-iconos.md) | Fuentes, estilos de texto e iconos |
 | [design/contribuir.md](design/contribuir.md) | Cómo crear o modificar y qué actualizar |
 | [inventario/componentes.md](inventario/componentes.md) | Componentes existentes y pendientes, con prioridad y referencias |
-| [code/globals.css](code/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
+| [globals.css](code/manteca-ui/src/styles/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
+| [code/tokens.figma.json](code/tokens.figma.json) | Colores de Figma, para comprobar que el código coincide |
 | [code/manteca-ui/](code/manteca-ui/README.md) | Proyecto React con los componentes en código |
 
 ## Componentes
@@ -118,7 +119,11 @@ Todo componente debe seguir el tamaño de la instancia: hijos en **Fill** (auto 
 
 ## Primitivas
 
-shadcn/ui sobre **Radix** (paquete `radix-ui`).
+shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-ui/react`).
+
+## Comprobaciones
+
+Cada PR pasa compilación, colores contra Figma, axe, consola y 360 px. Ver [contribuir.md](design/contribuir.md#en-código).
 
 ## Accesibilidad de los P1
 
@@ -140,4 +145,5 @@ Revisados en Chrome (22-12-2026): teclado, foco, axe (claro y oscuro), árbol de
 - Hallazgos de axe aceptados: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
 - Chart admite hasta 5 series. Code Block colorea la sintaxis si recibe `language`.
 - Figma, Dropdown Menu: el atajo «⌘,» se ve como «,» porque Arimo no tiene ese glifo.
+- En oscuro, los paneles flotantes tienen el mismo color que el fondo (M6 de la revisión, pendiente de decisión).
 - Las versiones antiguas siguen en la página `_temporal` de Figma. `_Header`, la cabecera de la documentación, está en `_interno`.

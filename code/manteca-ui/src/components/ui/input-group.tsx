@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useFieldControl, useFieldState } from "./field-context"
 
 // Dentro del campo, ghost usa fondos más marcados para distinguirse del hover del campo.
 // Los botones hijos dejan 2 px hasta el borde y usan radio `md`, concéntrico con el `lg` del campo.
@@ -24,9 +25,11 @@ const SizeContext = React.createContext<keyof typeof sizes>("md")
 export function InputGroup({
   className,
   size = "md",
-  status = "default",
+  status: ownStatus,
   ...props
 }: Omit<React.ComponentProps<"div">, "size"> & { size?: keyof typeof sizes; status?: keyof typeof statuses }) {
+  const field = useFieldState()
+  const status = ownStatus ?? field.status ?? "default"
   return (
     <SizeContext.Provider value={size}>
       <InvalidContext.Provider value={status === "error"}>
@@ -44,9 +47,10 @@ export function InputGroup({
     </SizeContext.Provider>
   )
 }
-export function InputGroupInput({ className, ...props }: React.ComponentProps<"input">) {
+export function InputGroupInput(input: React.ComponentProps<"input">) {
+  const { className, status: _, ...props } = useFieldControl(input)
   const invalid = React.useContext(InvalidContext)
-  return <input aria-invalid={invalid || undefined} className={cn("h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-field-placeholder disabled:placeholder:text-field-foreground-disabled", className)} {...props} />
+  return <input aria-invalid={invalid || undefined} className={cn("h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-field-placeholder read-only:placeholder:text-field-foreground-secondary disabled:placeholder:text-field-foreground-disabled", className)} {...props} />
 }
 /** Prefijo o sufijo de texto. */
 export function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {

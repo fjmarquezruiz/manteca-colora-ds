@@ -3,6 +3,7 @@ import { IconCircleCheck, IconCircleX, IconLoader2, IconUpload, IconX } from "@t
 import { Progress } from "@/components/ui/progress"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useFieldControl } from "./field-context"
 
 /** Comprueba el archivo contra la lista `accept` del input. */
 function accepts(file: File, accept?: string) {
@@ -25,8 +26,7 @@ export function FileUpload({
   accept,
   multiple,
   maxSize,
-  disabled,
-  invalid,
+  invalid: ownInvalid,
   hint,
   onFiles,
   onReject,
@@ -34,7 +34,7 @@ export function FileUpload({
   onDragOver,
   onDragLeave,
   children = "Arrastra archivos o selecciónalos",
-  ...props
+  ...rest
 }: Omit<React.ComponentProps<"button">, "onDrop"> & {
   size?: "sm" | "md"
   accept?: string
@@ -45,6 +45,8 @@ export function FileUpload({
   onFiles?: (files: File[]) => void
   onReject?: (files: File[], reason: "type" | "size" | "count") => void
 }) {
+  const { status, disabled, "aria-describedby": describedBy, ...props } = useFieldControl(rest)
+  const invalid = ownInvalid ?? status === "error"
   const input = React.useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = React.useState(false)
   const hintId = React.useId()
@@ -70,7 +72,7 @@ export function FileUpload({
         data-slot="file-upload"
         data-dragging={dragging || undefined}
         data-invalid={invalid || undefined}
-        aria-describedby={hint ? hintId : undefined}
+        aria-describedby={[describedBy, hint && hintId].filter(Boolean).join(" ") || undefined}
         disabled={disabled}
         onClick={(e) => {
           onClick?.(e)

@@ -4,11 +4,13 @@ import { IconAlertTriangle, IconCircleCheck, IconCircleX, IconInfoCircle, IconX 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
 
-export const ToastProvider = ToastPrimitive.Provider
+export function ToastProvider(props: React.ComponentProps<typeof ToastPrimitive.Provider>) {
+  return <ToastPrimitive.Provider label="Aviso" {...props} />
+}
 
 /** Zona donde se apilan los avisos. */
 export function ToastViewport({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Viewport>) {
-  return <ToastPrimitive.Viewport className={cn("fixed right-0 bottom-0 z-50 flex w-full max-w-[26rem] flex-col gap-2 p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", className)} {...props} />
+  return <ToastPrimitive.Viewport label="Avisos ({hotkey})" className={cn("fixed right-0 bottom-0 z-50 flex w-full max-w-[26rem] flex-col gap-2 p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", className)} {...props} />
 }
 
 const icons = {
@@ -49,5 +51,69 @@ export function Toast({ className, variant = "default", title, description, acti
         <Button variant="ghost" size="icon-sm" aria-label="Cerrar" className="-my-1.5"><IconX aria-hidden /></Button>
       </ToastPrimitive.Close>
     </ToastPrimitive.Root>
+  )
+}
+
+type ToastOptions = Pick<ToastProps, "variant" | "description" | "action" | "duration"> & {
+  /** Repite un `id` para actualizar un aviso en vez de añadir otro. */
+  id?: string
+}
+type Entry = ToastOptions & { id: string; title: React.ReactNode; open: boolean }
+
+/** Avisos visibles a la vez; el resto espera su turno. */
+const LIMIT = 3
+/** Margen para que termine la animación de salida antes de quitar el aviso. */
+const EXIT = 300
+
+let entries: Entry[] = []
+let count = 0
+const listeners = new Set<() => void>()
+const update = (next: Entry[]) => {
+  entries = next
+  listeners.forEach((l) => l())
+}
+const subscribe = (l: () => void) => {
+  listeners.add(l)
+  return () => void listeners.delete(l)
+}
+const snapshot = () => entries
+
+function show(title: React.ReactNode, { id = `toast-${++count}`, ...options }: ToastOptions = {}) {
+  const entry: Entry = { ...options, id, title, open: true }
+  update(entries.some((e) => e.id === id && e.open) ? entries.map((e) => (e.id === id ? entry : e)) : [...entries.filter((e) => e.id !== id), entry])
+  return id
+}
+
+/** Cierra un aviso o, sin `id`, todos. */
+function dismiss(id?: string) {
+  const closes = (e: Entry) => id === undefined || e.id === id
+  update(entries.map((e) => (closes(e) ? { ...e, open: false } : e)))
+  setTimeout(() => update(entries.filter((e) => e.open || !closes(e))), EXIT)
+}
+
+type Shortcut = (title: React.ReactNode, options?: Omit<ToastOptions, "variant">) => string
+
+/**
+ * Muestra un aviso desde cualquier parte y devuelve su `id`. Necesita un `<Toaster />` en la aplicación.
+ * `toast.success("Cambios guardados", { description: "…" })`
+ */
+export const toast = Object.assign(show, {
+  info: ((title, options) => show(title, { ...options, variant: "info" })) as Shortcut,
+  success: ((title, options) => show(title, { ...options, variant: "success" })) as Shortcut,
+  warning: ((title, options) => show(title, { ...options, variant: "warning" })) as Shortcut,
+  danger: ((title, options) => show(title, { ...options, variant: "danger" })) as Shortcut,
+  dismiss,
+})
+
+/** Pinta los avisos de `toast()`. Ponlo una sola vez, en la raíz de la aplicación. */
+export function Toaster(props: React.ComponentProps<typeof ToastViewport>) {
+  const list = React.useSyncExternalStore(subscribe, snapshot, snapshot)
+  return (
+    <ToastProvider>
+      {list.slice(0, LIMIT).map(({ id, ...entry }) => (
+        <Toast key={id} {...entry} onOpenChange={(open) => !open && dismiss(id)} />
+      ))}
+      <ToastViewport {...props} />
+    </ToastProvider>
   )
 }
