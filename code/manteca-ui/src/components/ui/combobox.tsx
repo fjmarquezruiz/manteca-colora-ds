@@ -4,12 +4,9 @@ import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@
 import { useFieldControl } from "@/components/ui/field-context"
 import { fieldVariants, type FieldOptions } from "@/components/ui/field-variants"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
+import { cn, plain } from "@/lib/utils"
 
 const heights = { sm: "h-8", md: "h-10", lg: "h-12" }
-
-/** Minúsculas y sin acentos, para que "malaga" encuentre "Málaga". */
-const plain = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
 
 export type ComboboxOption = { value: string; label: string; disabled?: boolean }
 

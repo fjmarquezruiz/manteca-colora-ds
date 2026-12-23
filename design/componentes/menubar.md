@@ -23,6 +23,12 @@ Menubar Trigger: default, hover, focus, open.
 - Código: `MenubarCheckboxItem` (`checked`, `onCheckedChange`) y `MenubarRadioItem` dentro de `MenubarRadioGroup` (`value`, `onValueChange`, `aria-label`).
 - Al elegir se cierra el menú; para evitarlo, `onSelect={(e) => e.preventDefault()}`.
 
+## Submenús
+
+- Figma: `showSubmenu` en Menu Item; con el submenú abierto, el ítem va en `hover`.
+- Código: `MenubarSub`, `MenubarSubTrigger` y `MenubarSubContent`. Un solo nivel.
+- Flecha derecha abre y flecha izquierda cierra. Por debajo de 480 px se superpone, debajo del ítem que lo abre.
+
 ## Redimensionado (Figma)
 
 La barra llena el ancho.

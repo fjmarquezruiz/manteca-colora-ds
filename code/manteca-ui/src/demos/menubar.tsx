@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarTrigger } from "@/components/ui/menubar"
+import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@/components/ui/menubar"
 
 export default function Demo() {
   const [ruler, setRuler] = React.useState(true)
@@ -21,6 +21,13 @@ export default function Demo() {
         <MenubarMenu>
           <MenubarTrigger>Opciones</MenubarTrigger>
           <MenubarContent>
+            <MenubarSub>
+              <MenubarSubTrigger>Exportar</MenubarSubTrigger>
+              <MenubarSubContent>
+                <MenubarItem>PDF</MenubarItem>
+                <MenubarItem>PNG</MenubarItem>
+              </MenubarSubContent>
+            </MenubarSub>
             <MenubarCheckboxItem checked={ruler} onCheckedChange={setRuler}>Mostrar regla<MenubarShortcut>Ctrl R</MenubarShortcut></MenubarCheckboxItem>
             <MenubarSeparator />
             <MenubarRadioGroup aria-label="Zoom" value={zoom} onValueChange={setZoom}>

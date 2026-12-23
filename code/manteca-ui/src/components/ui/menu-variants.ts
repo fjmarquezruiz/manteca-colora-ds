@@ -6,3 +6,10 @@ export const menuItem =
 export const menuCheckItem = `${menuItem} pr-8`
 export const menuIndicator = "absolute right-2 flex"
 export const menuSizes = { sm: "h-8 text-sm", md: "h-10 text-base" }
+/** Ítem que abre un submenú; sigue resaltado mientras está abierto. */
+export const menuSubTrigger = `${menuItem} data-[state=open]:bg-accent`
+/**
+ * Posición del submenú: al lado, con su primer ítem a la altura del que lo abre (4 px de margen y 1 px de borde).
+ * Por debajo de 480 px no caben dos menús: se superpone, dejando a la vista el ítem que lo abre.
+ */
+export const menuSubOffset = () => (window.innerWidth < 480 ? { sideOffset: -216, alignOffset: 40 } : { sideOffset: 4, alignOffset: -5 })

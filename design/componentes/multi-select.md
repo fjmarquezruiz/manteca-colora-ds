@@ -1,0 +1,32 @@
+# Multi Select
+
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2168-10021) · [Código](../../code/manteca-ui/src/components/ui/multi-select.tsx) · shadcn no lo tiene
+
+Elegir varios valores de una lista con búsqueda; cada uno queda como un Tag. Para un solo valor, [Combobox](combobox.md); con menos de cinco opciones siempre visibles, un grupo de Checkbox.
+
+## Variantes (30)
+
+| Propiedad | Valores |
+| --- | --- |
+| size | sm 32, md 40, lg 48 px con una fila de Tag |
+| filled | false, true |
+| state | default, hover, focus, error, disabled |
+
+- Figma: `placeholder`; 6 Tag anidados, 2 visibles.
+- Código: `options`, `value`, `defaultValue`, `onValueChange` (listas de valores), `status`, `name`, `placeholder`, `searchPlaceholder`, `emptyText`.
+
+## Comportamiento y accesibilidad
+
+- El panel sigue abierto al elegir. Escape cierra y devuelve el foco.
+- El botón `combobox` ocupa el campo por debajo de los Tag, para no meter botones dentro de otro. Tab llega a cada botón «Quitar …»; al quitar, el foco vuelve al campo.
+- La descripción enumera los valores elegidos y cada cambio se anuncia.
+- Se enlaza solo con su Field. Con `name`, envía un valor por opción.
+- El campo crece en alto si los Tag no caben; un Tag largo se trunca (solo en código).
+
+## Composición
+
+Popover, Command, Tag (`secondary`; `sm` en `sm`, `md` en el resto).
+
+## Tokens
+
+`form/*`, los de Command y los de Tag. En `disabled`, el Tag usa `layer-04`. Sin tokens nuevos.

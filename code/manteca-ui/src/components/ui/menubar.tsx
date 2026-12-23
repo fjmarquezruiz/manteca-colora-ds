@@ -1,8 +1,8 @@
 import * as React from "react"
 import { Menubar as Bar } from "radix-ui"
-import { IconCheck } from "@tabler/icons-react"
+import { IconCheck, IconChevronRight } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
-import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes } from "./menu-variants"
+import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes, menuSubOffset, menuSubTrigger } from "./menu-variants"
 
 export const MenubarMenu = Bar.Menu
 
@@ -39,6 +39,23 @@ export function MenubarRadioItem({ className, size = "sm", children, ...props }:
       {children}
       <Bar.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Bar.ItemIndicator>
     </Bar.RadioItem>
+  )
+}
+/** Submenú: `MenubarSubTrigger` y `MenubarSubContent`. Un solo nivel. */
+export const MenubarSub = Bar.Sub
+export function MenubarSubTrigger({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Bar.SubTrigger> & { size?: keyof typeof menuSizes }) {
+  return (
+    <Bar.SubTrigger className={cn(menuSubTrigger, menuSizes[size], className)} {...props}>
+      {children}
+      <IconChevronRight aria-hidden className="ml-auto" />
+    </Bar.SubTrigger>
+  )
+}
+export function MenubarSubContent({ className, ...props }: React.ComponentProps<typeof Bar.SubContent>) {
+  return (
+    <Bar.Portal>
+      <Bar.SubContent {...menuSubOffset()} collisionPadding={8} className={cn(menuPanel, "max-h-(--radix-menubar-content-available-height)", className)} {...props} />
+    </Bar.Portal>
   )
 }
 export function MenubarShortcut({ className, ...props }: React.ComponentProps<"span">) {

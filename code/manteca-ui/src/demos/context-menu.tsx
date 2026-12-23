@@ -1,6 +1,6 @@
 import * as React from "react"
 import { IconCopy } from "@tabler/icons-react"
-import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "@/components/ui/context-menu"
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/ui/context-menu"
 
 export default function Demo() {
   const [last, setLast] = React.useState("")
@@ -16,6 +16,13 @@ export default function Demo() {
           <ContextMenuItem onSelect={() => setLast("copiar")}><IconCopy aria-hidden />Copiar<ContextMenuShortcut>Ctrl C</ContextMenuShortcut></ContextMenuItem>
           <ContextMenuItem disabled>Pegar</ContextMenuItem>
           <ContextMenuCheckboxItem checked={pinned} onCheckedChange={setPinned}>Fijado</ContextMenuCheckboxItem>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>Mover a</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <ContextMenuItem onSelect={() => setLast("mover a Proyectos")}>Proyectos</ContextMenuItem>
+              <ContextMenuItem onSelect={() => setLast("mover a Archivo")}>Archivo</ContextMenuItem>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
           <ContextMenuSeparator />
           <ContextMenuItem variant="destructive" onSelect={() => setLast("borrar")}>Eliminar</ContextMenuItem>
         </ContextMenuContent>

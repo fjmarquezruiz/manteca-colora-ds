@@ -44,7 +44,7 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 - Paneles flotantes (menús, listas, Popover, Command, Dialog, Sheet, Drawer y Toast): `background/default/floating`. Card, Alert y la barra de Menubar van en `layer-01`.
 - Placeholder: `text/form/placeholder`; en campos de solo lectura, `text/form/secondary`.
 - Iconos dentro de un campo: `text/form/secondary`.
-- En Dev Mode, cada variable de color muestra su nombre de `globals.css`. No tienen equivalente en código `text/default/text-02`, `icon/default/icon-02`, `text/form/text-02`, `text/form/text-03` ni `shadow/color-*`.
+- En Dev Mode, cada variable de color muestra su nombre de `globals.css`. No tienen equivalente en código `text/default/text-02`, `icon/default/icon-02` ni `shadow/color-*`.
 - `primary`: acciones y estados seleccionados. `brand`: elementos de identidad, nunca botones ni controles.
 - Los enlaces usan `link`, no `brand`.
 - Los tokens `icon/*` no tienen variable CSS propia: el icono hereda el color del texto, y Dev Mode muestra esa variable.

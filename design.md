@@ -107,6 +107,10 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 | Questionnaire | `Questionnaire` | `questionnaire.tsx` | [questionnaire.md](design/componentes/questionnaire.md) |
 | Code Block | `Code Block` | `code-block.tsx` | [code-block.md](design/componentes/code-block.md) |
 | Trace | `Trace` | `trace.tsx` | [trace.md](design/componentes/trace.md) |
+| Toolbar | `Toolbar` | `toolbar.tsx` | [toolbar.md](design/componentes/toolbar.md) |
+| Multi Select | `Multi Select` | `multi-select.tsx` | [multi-select.md](design/componentes/multi-select.md) |
+| Description List | `Description List` | `description-list.tsx` | [description-list.md](design/componentes/description-list.md) |
+| Timeline | `Timeline` | `timeline.tsx` | [timeline.md](design/componentes/timeline.md) |
 | Icon | `icons` | `@tabler/icons-react` | [tipografia-e-iconos.md](design/tipografia-e-iconos.md#iconos) |
 
 ## Organización de Figma
@@ -141,8 +145,7 @@ Revisados en Chrome (22-12-2026): teclado, foco, axe (claro y oscuro), árbol de
 - `icon/*` no tiene variables CSS.
 - Input, Textarea y Select son solo el control (Figma y código): etiqueta, mensaje y contador con Field; iconos y acciones con Input Group.
 - La versión de Select con etiqueta y ayuda está en `_temporal` («Select (con etiqueta y ayuda)»).
-- P2 y P3 completos (inventario: 74 de 74). Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real ni móvil físico.
+- Inventario completo: 78 de 78. Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real ni móvil físico.
 - Hallazgos de axe aceptados: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
 - Chart admite hasta 5 series. Code Block colorea la sintaxis si recibe `language`.
-- Figma, Dropdown Menu: el atajo «⌘,» se ve como «,» porque Arimo no tiene ese glifo.
 - Las versiones antiguas siguen en la página `_temporal` de Figma. `_Header`, la cabecera de la documentación, está en `_interno`.

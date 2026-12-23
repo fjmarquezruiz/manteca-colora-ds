@@ -83,7 +83,7 @@ export default function AppP1() {
                 <DropdownMenuTrigger asChild><Button variant="secondary">Menú</Button></DropdownMenuTrigger>
                 <DropdownMenuContent>
                   <DropdownMenuLabel>Mi cuenta</DropdownMenuLabel>
-                  <DropdownMenuItem>Ajustes<DropdownMenuShortcut>⌘,</DropdownMenuShortcut></DropdownMenuItem>
+                  <DropdownMenuItem>Ajustes<DropdownMenuShortcut>Ctrl ,</DropdownMenuShortcut></DropdownMenuItem>
                   <DropdownMenuCheckboxItem checked>Avisos</DropdownMenuCheckboxItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive">Cerrar sesión</DropdownMenuItem>

@@ -3,7 +3,7 @@
 Actualizado: 2026-12-23. Stack: React, Tailwind, shadcn/ui.
 Figma: https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459
 
-Total 74 · Existen 74 · Faltan 0
+Total 78 · Existen 78 · Faltan 0
 
 Prioridad: P1 imprescindible, P2 habitual, P3 según producto. `—` en prioridad = ya existe.
 Si cambia el estado de un componente, actualizar este archivo y la página Inventario de Figma.
@@ -18,6 +18,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | Link | Existe | — | — | Navegar dentro del texto | GOV.UK: estilos de enlace y foco visible |
 | Toggle | Existe | — | [Toggle](https://ui.shadcn.com/docs/components/toggle) | Activar o desactivar una opción | Spectrum: estado seleccionado |
 | Toggle Group | Existe | — | [Toggle Group](https://ui.shadcn.com/docs/components/toggle-group) | Elegir entre opciones visibles | Material: segmented buttons, selección única y múltiple |
+| Toolbar | Existe | — | — | Agrupar acciones de un contenido | Radix Toolbar: teclado y grupos |
 
 ## Formularios
 
@@ -34,6 +35,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | Select | Existe | — | [Select](https://ui.shadcn.com/docs/components/select) | Elegir de una lista | Spectrum: teclado y comportamiento de la lista |
 | Native Select | Existe | — | [Native Select](https://ui.shadcn.com/docs/components/native-select) | Select nativo del sistema | GOV.UK: cuándo evitar un select |
 | Combobox | Existe | — | [Combobox](https://ui.shadcn.com/docs/components/combobox) | Lista con búsqueda | Spectrum: filtrado, teclado y sin resultados |
+| Multi Select | Existe | — | — | Elegir varios de una lista | Spectrum: tags y teclado |
 | Search Field | Existe | — | — | Buscar contenido | Spectrum: limpiar y enviar |
 | Number Input | Existe | — | — | Cantidades | Spectrum: incrementos, límites y formato local |
 | Slider | Existe | — | [Slider](https://ui.shadcn.com/docs/components/slider) | Valor dentro de un rango | Spectrum: rango, teclado y valor visible |
@@ -95,11 +97,13 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | Table | Existe | — | [Table](https://ui.shadcn.com/docs/components/table) | Datos tabulares | Carbon: densidad, alineación y orden |
 | Data Table | Existe | — | [Data Table](https://ui.shadcn.com/docs/components/data-table) | Tabla con orden y filtros | Ant: filtros, selección, paginación y columnas fijas |
 | Item | Existe | — | [Item](https://ui.shadcn.com/docs/components/item) | Fila de lista | Primer: action list con texto secundario |
+| Description List | Existe | — | — | Pares de dato y valor | GOV.UK: summary list con acciones |
 | Collapsible | Existe | — | [Collapsible](https://ui.shadcn.com/docs/components/collapsible) | Mostrar u ocultar un bloque | Primer: disclosure |
 | Chart | Existe | — | [Chart](https://ui.shadcn.com/docs/components/chart) | Gráficos | Carbon: color y accesibilidad en gráficos |
 | Carousel | Existe | — | [Carousel](https://ui.shadcn.com/docs/components/carousel) | Secuencia deslizable | Material: carousel |
 | Kbd | Existe | — | [Kbd](https://ui.shadcn.com/docs/components/kbd) | Atajos de teclado | Primer: atajos de teclado |
 | Tree View | Existe | — | — | Jerarquías, con o sin ramas | Primer: tree view, teclado y carga diferida |
+| Timeline | Existe | — | — | Historial de actividad | Primer: timeline |
 
 ## Layout
 
@@ -144,6 +148,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-23: nuevos Multi Select, Description List, Timeline y Toolbar. Submenús en Dropdown Menu, Context Menu y Menubar. Retiradas de Figma `text/form/text-02` y `text/form/text-03`, sin uso.
 - 2026-12-23: Button e IconButton ganan `loading`; Field enlaza solo sus piezas; Toast tiene `toast()` y `<Toaster />`; Drawer pasa de `vaul` a Base UI; los paneles flotantes usan `background/default/floating`.
 - 2026-12-23: Figma ordenado: nombres unificados (`type`, `showX`, sets con espacios), descripción en cada set y secciones «Propiedades» y «Tokens» en todas las páginas. Reglas en `design/contribuir.md`.
 - 2026-12-23: Toast alinea icono y cerrar con el título y pone la acción bajo el texto; Alert separa la acción 12 px; Banner baja la acción en estrecho también en Figma.

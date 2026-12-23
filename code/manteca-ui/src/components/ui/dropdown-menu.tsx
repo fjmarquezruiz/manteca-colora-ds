@@ -1,8 +1,8 @@
 import * as React from "react"
 import { DropdownMenu as Menu } from "radix-ui"
-import { IconCheck } from "@tabler/icons-react"
+import { IconCheck, IconChevronRight } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
-import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes } from "./menu-variants"
+import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes, menuSubOffset, menuSubTrigger } from "./menu-variants"
 
 export const DropdownMenu = Menu.Root
 export const DropdownMenuTrigger = Menu.Trigger
@@ -38,6 +38,23 @@ export function DropdownMenuRadioItem({ className, size = "sm", children, ...pro
       {children}
       <Menu.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Menu.ItemIndicator>
     </Menu.RadioItem>
+  )
+}
+/** Submenú: `DropdownMenuSubTrigger` y `DropdownMenuSubContent`. Un solo nivel. */
+export const DropdownMenuSub = Menu.Sub
+export function DropdownMenuSubTrigger({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.SubTrigger> & { size?: keyof typeof menuSizes }) {
+  return (
+    <Menu.SubTrigger className={cn(menuSubTrigger, menuSizes[size], className)} {...props}>
+      {children}
+      <IconChevronRight aria-hidden className="ml-auto" />
+    </Menu.SubTrigger>
+  )
+}
+export function DropdownMenuSubContent({ className, ...props }: React.ComponentProps<typeof Menu.SubContent>) {
+  return (
+    <Menu.Portal>
+      <Menu.SubContent {...menuSubOffset()} collisionPadding={8} className={cn(menuPanel, "max-h-(--radix-dropdown-menu-content-available-height)", className)} {...props} />
+    </Menu.Portal>
   )
 }
 export function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
