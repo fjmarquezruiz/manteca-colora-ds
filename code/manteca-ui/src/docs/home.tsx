@@ -51,15 +51,16 @@ export function Home() {
           <div className="flex justify-end lg:col-span-2"><Breakfast /></div>
         </div>
         {groups.map(([group, list], i) => (
-          <section key={group} aria-label={group} className="grid gap-4 border-t border-foreground py-4 lg:grid-cols-4">
-            <div className="flex items-baseline gap-3 text-sm">
+          <section key={group} aria-label={group} className="grid gap-4 border-t border-outline-border-hover py-4 lg:grid-cols-4">
+            <div className="flex items-baseline gap-3 self-start text-sm lg:pt-2">
               <span className="font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               <h2 className="font-medium">{group}</h2>
               <span className="text-muted-foreground">{list.length}</span>
             </div>
-            <ul className="grid gap-x-4 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
+            {/* Cada fila pinta una línea a todo el ancho; el recorte quita la de la primera y lo que sobra por los lados. */}
+            <ul className="-ml-1 grid gap-x-4 overflow-clip pl-1 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
               {list.map((p) => (
-                <li key={p.path} className="border-b py-2"><a href={`#/${p.path}`} className="block text-sm hover:underline">{p.title}</a></li>
+                <li key={p.path} className="relative py-2 before:absolute before:-top-px before:left-0 before:h-px before:w-screen before:bg-border"><a href={`#/${p.path}`} className="mr-1 block text-sm hover:underline">{p.title}</a></li>
               ))}
             </ul>
           </section>
