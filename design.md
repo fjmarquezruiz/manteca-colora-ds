@@ -1,24 +1,457 @@
+---
+# Generado desde code/manteca-ui/src/styles/globals.css con `npm run design:tokens`. No editar a mano.
+version: alpha
+name: Manteca Colora
+description: "Sistema de diseño sencillo, personalizable y fácil de aplicar. React, Tailwind v4 y shadcn/ui."
+colors:
+  primary: "#0A0A0A"
+  light:
+    success-hover: "#CDFC9A"
+    warning-hover: "#FFE787"
+    info-hover: "#C2E1FB"
+    secondary-hover: "#D4D4D4"
+    badge: "#E5E5E5"
+    foreground-subtle: "#404040"
+    background: "#FFFFFF"
+    chart-1: "#2E7AE2"
+    chart-2: "#DF7500"
+    chart-3: "#34650F"
+    chart-4: "#6D28D9"
+    chart-5: "#DB2777"
+    syntax-keyword: "#B81F1D"
+    syntax-string: "#34650F"
+    syntax-number: "#963E0A"
+    syntax-function: "#2565D0"
+    foreground: "#0A0A0A"
+    foreground-danger: "#B81F1D"
+    card: "#FFFFFF"
+    card-foreground: "#0A0A0A"
+    popover: "#FFFFFF"
+    popover-foreground: "#0A0A0A"
+    primary: "#0A0A0A"
+    primary-hover: "#262626"
+    primary-pressed: "#404040"
+    primary-disabled: "#F5F5F5"
+    primary-foreground: "#FAFAFA"
+    primary-foreground-hover: "#FAFAFA"
+    primary-foreground-pressed: "#FAFAFA"
+    primary-foreground-disabled: "#A3A3A3"
+    secondary: "#F5F5F5"
+    secondary-foreground: "#0A0A0A"
+    muted: "#F5F5F5"
+    muted-foreground: "#525252"
+    accent: "#F5F5F5"
+    accent-pressed: "#E5E5E5"
+    accent-foreground: "#0A0A0A"
+    destructive: "#FEF2F2"
+    destructive-hover: "#FECBCA"
+    destructive-pressed: "#FCA6A5"
+    destructive-disabled: "#F5F5F5"
+    destructive-foreground: "#B81F1D"
+    destructive-foreground-hover: "#981D1C"
+    destructive-foreground-pressed: "#7F1E1D"
+    destructive-foreground-disabled: "#A3A3A3"
+    brand: "#2565D0"
+    brand-hover: "#2452A9"
+    brand-pressed: "#234785"
+    brand-disabled: "#F5F5F5"
+    brand-foreground: "#FAFAFA"
+    brand-foreground-hover: "#FAFAFA"
+    brand-foreground-pressed: "#FAFAFA"
+    brand-foreground-disabled: "#A3A3A3"
+    link: "#2565D0"
+    link-hover: "#2452A9"
+    link-pressed: "#234785"
+    link-disabled: "#A3A3A3"
+    danger-link: "#B81F1D"
+    danger-link-hover: "#981D1C"
+    danger-link-pressed: "#7F1E1D"
+    danger-link-disabled: "#A3A3A3"
+    outline-foreground: "#0A0A0A"
+    outline-foreground-hover: "#0A0A0A"
+    outline-foreground-pressed: "#0A0A0A"
+    outline-foreground-disabled: "#A3A3A3"
+    outline-border: "#737373"
+    outline-border-hover: "#404040"
+    outline-border-pressed: "#171717"
+    outline-border-disabled: "#E5E5E5"
+    outline-hover: "#F5F5F5"
+    outline-pressed: "#E5E5E5"
+    ghost-foreground: "#0A0A0A"
+    ghost-foreground-hover: "#0A0A0A"
+    ghost-foreground-pressed: "#0A0A0A"
+    ghost-foreground-disabled: "#A3A3A3"
+    border: "#E5E5E5"
+    input: "#737373"
+    ring: "#2E7AE2"
+    success: "#F4FFE6"
+    success-foreground: "#34650F"
+    success-border: "#3F800B"
+    warning: "#FFFBEA"
+    warning-foreground: "#963E0A"
+    warning-border: "#B95104"
+    info: "#F0F8FE"
+    info-foreground: "#2452A9"
+    info-border: "#2E7AE2"
+    field: "#FFFFFF"
+    field-hover: "#FAFAFA"
+    field-pressed: "#F5F5F5"
+    field-disabled: "#F5F5F5"
+    field-readonly: "#F5F5F5"
+    field-foreground: "#0A0A0A"
+    field-foreground-secondary: "#525252"
+    field-foreground-disabled: "#A3A3A3"
+    field-placeholder: "#737373"
+    field-border-hover: "#404040"
+    field-border-pressed: "#171717"
+    field-border-disabled: "#E5E5E5"
+    field-border-focus: "#2E7AE2"
+    field-border-error: "#DB2927"
+    field-border-success: "#3F800B"
+    field-border-warning: "#B95104"
+    field-helper: "#525252"
+    field-helper-error: "#B81F1D"
+    field-helper-success: "#3F800B"
+    field-helper-warning: "#B95104"
+    field-helper-disabled: "#A3A3A3"
+    layer-01: "#FFFFFF"
+    layer-02: "#FAFAFA"
+    layer-03: "#F5F5F5"
+    layer-04: "#E5E5E5"
+    layer-05: "#D4D4D4"
+    inverse-layer-01: "#0C0C0D"
+    inverse-layer-02: "#171717"
+    inverse-layer-03: "#262626"
+    inverse-layer-04: "#404040"
+    inverse-layer-05: "#525252"
+    overlay: "rgb(12 12 13 / 0.5)"
+  dark:
+    success-hover: "#34650F"
+    warning-hover: "#963E0A"
+    info-hover: "#2452A9"
+    secondary-hover: "#525252"
+    badge: "#404040"
+    foreground-subtle: "#E5E5E5"
+    background: "#0C0C0D"
+    chart-1: "#4397EE"
+    chart-2: "#B95104"
+    chart-3: "#51A808"
+    chart-4: "#7C3AED"
+    chart-5: "#DB2777"
+    syntax-keyword: "#FCA6A5"
+    syntax-string: "#ABF75F"
+    syntax-number: "#FFD548"
+    syntax-function: "#98D0F8"
+    foreground: "#FAFAFA"
+    foreground-danger: "#F77472"
+    card: "#0C0C0D"
+    card-foreground: "#FAFAFA"
+    popover: "#171717"
+    popover-foreground: "#FAFAFA"
+    primary: "#FAFAFA"
+    primary-hover: "#E5E5E5"
+    primary-pressed: "#D4D4D4"
+    primary-disabled: "#262626"
+    primary-foreground: "#0A0A0A"
+    primary-foreground-hover: "#0A0A0A"
+    primary-foreground-pressed: "#0A0A0A"
+    primary-foreground-disabled: "#737373"
+    secondary: "#262626"
+    secondary-foreground: "#FAFAFA"
+    muted: "#262626"
+    muted-foreground: "#D4D4D4"
+    accent: "#262626"
+    accent-pressed: "#404040"
+    accent-foreground: "#FAFAFA"
+    destructive: "#981D1C"
+    destructive-hover: "#7F1E1D"
+    destructive-pressed: "#B81F1D"
+    destructive-disabled: "#262626"
+    destructive-foreground: "#FEF2F2"
+    destructive-foreground-hover: "#FEF2F2"
+    destructive-foreground-pressed: "#FEF2F2"
+    destructive-foreground-disabled: "#737373"
+    brand: "#2452A9"
+    brand-hover: "#234785"
+    brand-pressed: "#2565D0"
+    brand-disabled: "#262626"
+    brand-foreground: "#FAFAFA"
+    brand-foreground-hover: "#FAFAFA"
+    brand-foreground-pressed: "#FAFAFA"
+    brand-foreground-disabled: "#737373"
+    link: "#67B6F3"
+    link-hover: "#98D0F8"
+    link-pressed: "#C2E1FB"
+    link-disabled: "#737373"
+    danger-link: "#F77472"
+    danger-link-hover: "#FCA6A5"
+    danger-link-pressed: "#FECBCA"
+    danger-link-disabled: "#737373"
+    outline-foreground: "#FAFAFA"
+    outline-foreground-hover: "#FAFAFA"
+    outline-foreground-pressed: "#FAFAFA"
+    outline-foreground-disabled: "#737373"
+    outline-border: "#737373"
+    outline-border-hover: "#D4D4D4"
+    outline-border-pressed: "#F5F5F5"
+    outline-border-disabled: "#262626"
+    outline-hover: "#262626"
+    outline-pressed: "#404040"
+    ghost-foreground: "#FAFAFA"
+    ghost-foreground-hover: "#FAFAFA"
+    ghost-foreground-pressed: "#FAFAFA"
+    ghost-foreground-disabled: "#737373"
+    border: "#262626"
+    input: "#737373"
+    ring: "#67B6F3"
+    success: "#2D5512"
+    success-foreground: "#E6FEC9"
+    success-border: "#97EE43"
+    warning: "#7B330C"
+    warning-foreground: "#FFF4C5"
+    warning-border: "#FFD548"
+    info: "#234785"
+    info-foreground: "#DDEDFC"
+    info-border: "#67B6F3"
+    field: "#171717"
+    field-hover: "#262626"
+    field-pressed: "#404040"
+    field-disabled: "#262626"
+    field-readonly: "#262626"
+    field-foreground: "#FAFAFA"
+    field-foreground-secondary: "#D4D4D4"
+    field-foreground-disabled: "#737373"
+    field-placeholder: "#A3A3A3"
+    field-border-hover: "#D4D4D4"
+    field-border-pressed: "#F5F5F5"
+    field-border-disabled: "#262626"
+    field-border-focus: "#67B6F3"
+    field-border-error: "#F77472"
+    field-border-success: "#97EE43"
+    field-border-warning: "#FFD548"
+    field-helper: "#D4D4D4"
+    field-helper-error: "#F77472"
+    field-helper-success: "#97EE43"
+    field-helper-warning: "#FFD548"
+    field-helper-disabled: "#737373"
+    layer-01: "#0C0C0D"
+    layer-02: "#171717"
+    layer-03: "#262626"
+    layer-04: "#404040"
+    layer-05: "#525252"
+    inverse-layer-01: "#FFFFFF"
+    inverse-layer-02: "#FAFAFA"
+    inverse-layer-03: "#F5F5F5"
+    inverse-layer-04: "#E5E5E5"
+    inverse-layer-05: "#D4D4D4"
+    overlay: "rgb(12 12 13 / 0.7)"
+typography:
+  body-xs:
+    fontFamily: "Geist"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.333
+  body-sm:
+    fontFamily: "Geist"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.429
+  body-md:
+    fontFamily: "Geist"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.5
+  body-lg:
+    fontFamily: "Geist"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.556
+  label-sm:
+    fontFamily: "Geist"
+    fontSize: "14px"
+    fontWeight: 500
+    lineHeight: 1.429
+  label-md:
+    fontFamily: "Geist"
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: 1.5
+  label-lg:
+    fontFamily: "Geist"
+    fontSize: "18px"
+    fontWeight: 500
+    lineHeight: 1.556
+  title-lg:
+    fontFamily: "Geist"
+    fontSize: "18px"
+    fontWeight: 700
+    lineHeight: 1.556
+  title-xl:
+    fontFamily: "Geist"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.4
+  title-2xl:
+    fontFamily: "Geist"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.333
+  title-3xl:
+    fontFamily: "Geist"
+    fontSize: "30px"
+    fontWeight: 700
+    lineHeight: 1.2
+  title-4xl:
+    fontFamily: "Geist"
+    fontSize: "36px"
+    fontWeight: 700
+    lineHeight: 1.111
+rounded:
+  none: "0px"
+  xs: "2px"
+  sm: "4px"
+  md: "6px"
+  lg: "8px"
+  xl: "12px"
+  2xl: "16px"
+  3xl: "24px"
+  4xl: "32px"
+  full: "9999px"
+spacing:
+  "0.5": "2px"
+  "1": "4px"
+  "1.5": "6px"
+  "2": "8px"
+  "2.5": "10px"
+  "3": "12px"
+  "4": "16px"
+  "5": "20px"
+  "6": "24px"
+  "8": "32px"
+  "10": "40px"
+  "12": "48px"
+  "16": "64px"
+  "20": "80px"
+  "24": "96px"
+motion:
+  fast:
+    duration: 150ms
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  base:
+    duration: 200ms
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  slow:
+    duration: 300ms
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  enter:
+    duration: 300ms
+    timingFunction: "cubic-bezier(0, 0, 0.2, 1)"
+  exit:
+    duration: 200ms
+    timingFunction: "cubic-bezier(0.4, 0, 1, 1)"
+components:
+  button-primary:
+    backgroundColor: "{colors.light.primary}"
+    textColor: "{colors.light.primary-foreground}"
+    rounded: "{rounded.lg}"
+    typography: "{typography.label-md}"
+    height: "40px"
+  button-primary-hover:
+    backgroundColor: "{colors.light.primary-hover}"
+    textColor: "{colors.light.primary-foreground-hover}"
+    rounded: "{rounded.lg}"
+  button-destructive:
+    backgroundColor: "{colors.light.destructive}"
+    textColor: "{colors.light.destructive-foreground}"
+    rounded: "{rounded.lg}"
+    typography: "{typography.label-md}"
+    height: "40px"
+  input:
+    backgroundColor: "{colors.light.field}"
+    textColor: "{colors.light.field-foreground}"
+    rounded: "{rounded.lg}"
+    height: "40px"
+  card:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
+    rounded: "{rounded.xl}"
+  popover:
+    backgroundColor: "{colors.light.popover}"
+    textColor: "{colors.light.popover-foreground}"
+    rounded: "{rounded.lg}"
+  tag-success:
+    backgroundColor: "{colors.light.success}"
+    textColor: "{colors.light.success-foreground}"
+    rounded: "{rounded.full}"
+  tag-warning:
+    backgroundColor: "{colors.light.warning}"
+    textColor: "{colors.light.warning-foreground}"
+    rounded: "{rounded.full}"
+  tag-info:
+    backgroundColor: "{colors.light.info}"
+    textColor: "{colors.light.info-foreground}"
+    rounded: "{rounded.full}"
+  button-primary-dark:
+    backgroundColor: "{colors.dark.primary}"
+    textColor: "{colors.dark.primary-foreground}"
+    rounded: "{rounded.lg}"
+    typography: "{typography.label-md}"
+    height: "40px"
+  button-primary-hover-dark:
+    backgroundColor: "{colors.dark.primary-hover}"
+    textColor: "{colors.dark.primary-foreground-hover}"
+    rounded: "{rounded.lg}"
+  button-destructive-dark:
+    backgroundColor: "{colors.dark.destructive}"
+    textColor: "{colors.dark.destructive-foreground}"
+    rounded: "{rounded.lg}"
+    typography: "{typography.label-md}"
+    height: "40px"
+  input-dark:
+    backgroundColor: "{colors.dark.field}"
+    textColor: "{colors.dark.field-foreground}"
+    rounded: "{rounded.lg}"
+    height: "40px"
+  card-dark:
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
+    rounded: "{rounded.xl}"
+  popover-dark:
+    backgroundColor: "{colors.dark.popover}"
+    textColor: "{colors.dark.popover-foreground}"
+    rounded: "{rounded.lg}"
+  tag-success-dark:
+    backgroundColor: "{colors.dark.success}"
+    textColor: "{colors.dark.success-foreground}"
+    rounded: "{rounded.full}"
+  tag-warning-dark:
+    backgroundColor: "{colors.dark.warning}"
+    textColor: "{colors.dark.warning-foreground}"
+    rounded: "{rounded.full}"
+  tag-info-dark:
+    backgroundColor: "{colors.dark.info}"
+    textColor: "{colors.dark.info-foreground}"
+    rounded: "{rounded.full}"
+---
 # Manteca Colora · Sistema de diseño
 
 Actualizado: 2026-12-24 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
 
 Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo después.
 
-## Reglas
+Los tokens van en el YAML inicial del archivo; el texto explica cuándo y cómo usarlos.
 
-- Código y Figma siempre sincronizados: cada cambio se aplica en los dos.
-- Solo variables, estilos y tokens que ya existan. Si falta uno, se propone antes de crearlo.
-- Tipografía: Geist, solo regular (400), medium (500) y bold (700). Cuándo usar cada peso: [tipografia-e-iconos.md](design/tipografia-e-iconos.md#pesos).
-- Iconos: [Tabler Icons](https://tabler.io/icons).
-- Componentes con variantes de tipo, tamaño y estado, en grid dentro del set. Button e IconButton son la referencia.
-- Un botón dentro de un campo deja 2 px hasta el borde y usa radio `md` (ver [icon-button.md](design/componentes/icon-button.md#dentro-de-un-campo)).
-- Si una pieza ya existe como componente (IconButton, Separator, Spinner…), se usa una instancia; no se redibuja.
-- Cada componente nuevo o rehecho lleva documentación en Figma, en español.
-- La documentación, en Figma y en el repositorio, siempre está actualizada con cada cambio.
-- Antes de borrar estilos, variables, componentes o páginas: comprobar usos y pedir confirmación.
-- Verificar cada cambio visual con capturas e indicar lo que no se ha comprobado.
+## Overview
 
-## Documentación
+Manteca Colora es un sistema **sencillo, personalizable y fácil de aplicar**.
+
+- **Sencillo:** pocas variantes y con nombres claros. Base neutra, sin adornos: el contenido manda.
+- **Personalizable:** todo color, medida y texto es un token. Se cambia el valor, no el componente.
+- **Fácil de usar y aplicar:** props como las de shadcn/ui, valores por defecto útiles y un ejemplo en cada ficha.
+
+Ante una duda que no resuelva este archivo, elige la opción con menos piezas y menos decisiones para quien la usa.
+
+### Documentación
 
 | Archivo | Contenido |
 | --- | --- |
@@ -31,7 +464,54 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 | [code/manteca-ui/](code/manteca-ui/README.md) | Proyecto React con los componentes en código |
 | [Catálogo](code/manteca-ui/README.md#catálogo) | App para ver tokens, componentes y esta documentación (`npm run dev`) |
 
-## Componentes
+## Colors
+
+Semánticos, en claro y oscuro (`colors.light.*`, `colors.dark.*`; en CSS, `--nombre` y la clase `.dark`). Detalle: `@design/tokens.md`.
+
+- `primary`: acciones y estados seleccionados. Es neutro.
+- `brand`: identidad, nunca botones ni controles. Los enlaces usan `link`.
+- `destructive`, `success`, `warning`, `info`: estados. El color nunca va solo.
+- Superficies: `background` y `card`; paneles flotantes, `popover`.
+- Texto: `foreground`; secundario, `foreground-subtle`; auxiliar, `muted-foreground`.
+
+## Typography
+
+Geist, solo regular (400), medium (500) y bold (700). Cuerpo en 400; controles y etiquetas en 500; títulos y cifras en 700. Código en Google Sans Code. Detalle: `@design/tipografia-e-iconos.md`.
+
+## Layout
+
+- Espaciado con la escala de Tailwind (4 px).
+- Breakpoints: 2xs 360, xs 480, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 4xl 1920. Todo debe funcionar a 360 px.
+- Grids de Figma: 4, 8 y 12 columnas. Contenedores de Tailwind, más `8xl` y `9xl`.
+
+### Redimensionado
+
+Todo componente debe seguir el tamaño de la instancia: hijos en **Fill** (auto layout) o con restricciones. Probarlo estirando una instancia antes de darlo por hecho. Los controles de texto corto (Button, Toggle, Label, Checkbox, Radio, Switch) y los grupos horizontales se ajustan a su contenido a propósito.
+
+## Elevation & Depth
+
+La jerarquía sale primero del color de superficie y del borde; la sombra, solo en lo que flota (`shadow-md` en listas, `shadow-lg` en Toast, `shadow-xl` en Dialog). En oscuro, los paneles flotantes usan `popover`, más claro que el fondo.
+
+## Shapes
+
+Radio `lg` (8 px) en controles; `md` en botones dentro de un campo; `xl` en Card y Dialog; `full` en Tag y Avatar. Bordes de `border/width/*`.
+
+## Motion & Micro-interaction
+
+Breve y funcional: `fast` en menús y tooltips, `base` en diálogos, `slow` en lo que entra desde un borde. Con movimiento reducido no hay animación.
+
+## Voice & Content Strategy
+
+- **Tono:** claro, directo y cercano. Frases cortas, sin jerga ni exclamaciones.
+- **Tratamiento:** de tú.
+- **Mayúsculas:** solo la inicial de la frase, también en botones y títulos. Los nombres de componentes van como en Figma.
+- **Botones:** verbo y objeto («Guardar cambios», «Borrar proyecto»), no «Aceptar» ni «OK».
+- **Errores:** qué ha pasado y cómo arreglarlo, sin culpar.
+- **Estados vacíos:** qué falta y el siguiente paso.
+- **Carga:** gerundio con puntos suspensivos («Guardando…»).
+- **Fechas y números:** formato `es-ES`.
+
+## Components
 
 | Componente | Página de Figma | Código | Ficha |
 | --- | --- | --- | --- |
@@ -124,17 +604,34 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 | User Menu | `User Menu` | `user-menu.tsx` | [user-menu.md](design/componentes/user-menu.md) |
 | Icon | `icons` | `@tabler/icons-react` | [tipografia-e-iconos.md](design/tipografia-e-iconos.md#iconos) |
 
-## Organización de Figma
+### Organización de Figma
 
 Una página por componente, agrupadas con separadores `----`: Acciones, Formularios, Feedback, Overlays, Navegación, Datos y contenido, Layout, Chat e IA y Moléculas (orden alfabético en cada grupo).
 
-## Redimensionado
-
-Todo componente debe seguir el tamaño de la instancia: hijos en **Fill** (auto layout) o con restricciones. Probarlo estirando una instancia antes de darlo por hecho. Los controles de texto corto (Button, Toggle, Label, Checkbox, Radio, Switch) y los grupos horizontales se ajustan a su contenido a propósito.
-
-## Primitivas
+### Primitivas
 
 shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-ui/react`).
+
+## Do's and Don'ts
+
+**Sí**
+
+- Mantener código y Figma sincronizados: cada cambio se aplica en los dos.
+- Usar solo variables, estilos y tokens que ya existan. Si falta uno, proponerlo antes de crearlo.
+- Usar [Tabler Icons](https://tabler.io/icons).
+- Dar a los componentes variantes de tipo, tamaño y estado, en grid dentro del set. Button e IconButton son la referencia.
+- Usar una instancia cuando la pieza ya existe (IconButton, Separator, Spinner…).
+- Dejar 2 px y radio `md` en un botón dentro de un campo (ver [icon-button.md](design/componentes/icon-button.md#dentro-de-un-campo)).
+- Documentar en Figma, en español, cada componente nuevo o rehecho, y actualizar la documentación con cada cambio.
+- Verificar cada cambio visual con capturas e indicar lo que no se ha comprobado.
+
+**No**
+
+- No poner valores sueltos ni usar primitivos de color en componentes.
+- No usar otros pesos que 400, 500 y 700.
+- No redibujar una pieza que ya existe.
+- No borrar estilos, variables, componentes o páginas sin comprobar usos y pedir confirmación.
+- No usar `brand` en botones ni controles.
 
 ## Comprobaciones
 

@@ -78,7 +78,8 @@ export const groups = [...Map.groupBy(pages, (p) => p.group)]
 
 /** Bloques de una ficha: enlaces, resumen y resto. Las demás guías solo pierden el título. */
 export function read(page: Page) {
-  const blocks = docs[page.file].trim().split(/\n{2,}/)
+  // El YAML inicial de `design.md` es para agentes: el catálogo no lo muestra.
+  const blocks = docs[page.file].replace(/^---\n[\s\S]*?\n---\n/, "").trim().split(/\n{2,}/)
   if (!page.demo) return { body: blocks.slice(1).join("\n\n") }
   return { links: blocks[1], lead: blocks[2], body: blocks.slice(3).join("\n\n") }
 }

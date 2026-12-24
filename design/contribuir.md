@@ -37,13 +37,15 @@
 | --- | --- |
 | Un componente | Su ficha en `design/componentes/` y la tabla de `design.md` |
 | El estado de un componente | `inventario/componentes.md` y la página Inventario de Figma |
-| Un token | Figma, `code/manteca-ui/src/styles/globals.css`, `code/tokens.figma.json` y `design/tokens.md` |
+| Un token | Figma, `code/manteca-ui/src/styles/globals.css`, `code/tokens.figma.json` y `design/tokens.md`; después, `npm run design:tokens` |
 | Tipografía o iconos | `design/tipografia-e-iconos.md`; un icono nuevo, también `src/docs/foundations.tsx` |
 | Un pendiente | La lista de `design.md` |
 
 `tokens.figma.json` es la copia de los colores de Figma con la que se compara el código. Se actualiza a mano a la vez que Figma: la comprobación no lee Figma.
 
 La fecha de `design.md` se actualiza en cada cambio.
+
+`design.md` sigue el formato [DESIGN.md](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (alpha): el YAML inicial se genera y las secciones estándar van en inglés y en ese orden. Se valida con `npx @google/design.md lint design.md`.
 
 ## Plantilla de ficha
 
