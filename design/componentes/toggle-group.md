@@ -13,7 +13,7 @@ Opciones siempre visibles, selección `single` o `multiple` (2 a 5).
 | size | sm, md, lg |
 | state | default, disabled |
 
-Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En `outline` los elementos comparten borde y el activado pasa por delante.
+Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En `outline` usan `type=joined` de Toggle: comparten borde, de un solo color en todos los estados. Hover y pressed cambian el fondo; el activado añade fondo `background/ghost/pressed` y una barra inferior `border/outline/pressed` (14:1 en claro, 9,5:1 en oscuro).
 
 ## Uso
 
