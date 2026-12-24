@@ -15,7 +15,6 @@ import { Home } from "./home"
 import { Markdown } from "./markdown"
 import { Preview } from "./preview"
 import { useRoute } from "./router"
-import { ToneProvider, useTone } from "./tone"
 
 const contentId = "contenido"
 
@@ -64,7 +63,6 @@ function Search({ open, onOpenChange }: { open: boolean; onOpenChange: (open: bo
 
 function Header({ dark, onToggleDark, onSearch }: { dark: boolean; onToggleDark: () => void; onSearch: () => void }) {
   const { mobile } = useSidebar()
-  const { band } = useTone()
   return (
     <AppHeader
       contentId={contentId}
@@ -72,7 +70,7 @@ function Header({ dark, onToggleDark, onSearch }: { dark: boolean; onToggleDark:
         <div className="flex items-center gap-2">
           {mobile && <SidebarTrigger className="-ml-1" />}
           <a href="#/" className="flex items-center gap-2 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <span aria-hidden className={cn("flex size-8 items-center justify-center rounded-lg text-sm tracking-tighter", band)}>MC</span>
+            <span aria-hidden className="size-3 rounded-full bg-brand" />
             Manteca Colora
           </a>
         </div>
@@ -96,15 +94,17 @@ function Header({ dark, onToggleDark, onSearch }: { dark: boolean; onToggleDark:
 /** Deja a la vista la página actual al abrir el menú. */
 const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest" })
 
+/** Página actual del menú: un punto de marca, sin pintar la fila. */
+const current = "relative font-medium before:absolute before:left-2 before:size-2 before:rounded-full before:bg-brand"
+
 function Navigation({ path }: { path: string }) {
-  const { item } = useTone()
   return (
     <Sidebar label="Catálogo" className="top-14 h-[calc(100svh-(--spacing(14)))]">
       <SidebarContent>
         {groups.map(([group, list]) => (
           <SidebarGroup key={group} label={group}>
             {list.map((p) => (
-              <SidebarItem key={p.path} ref={p.path === path ? reveal : undefined} href={`#/${p.path}`} icon={null} label={p.title} active={p.path === path} className={cn("h-8", p.path === path && item)} />
+              <SidebarItem key={p.path} ref={p.path === path ? reveal : undefined} href={`#/${p.path}`} icon={null} label={p.title} active={p.path === path} className={cn("h-8", p.path === path && current)} />
             ))}
           </SidebarGroup>
         ))}
@@ -113,15 +113,12 @@ function Navigation({ path }: { path: string }) {
   )
 }
 
-/** Los enlaces de la banda toman su color: `link` no contrasta en todos los tonos. */
-const bandLinks = "[&_a]:text-inherit [&_a]:hover:text-inherit [&_a]:active:text-inherit [&_a]:focus-visible:ring-current"
-
 /** Página anterior y siguiente, para recorrer el sistema seguido. */
 function Pager({ page }: { page: Page }) {
   const i = pages.indexOf(page)
   const around = [["Anterior", pages[i - 1]], ["Siguiente", pages[i + 1]]] as const
   return (
-    <nav aria-label="Páginas contiguas" className="mt-8 grid gap-4 border-t-2 border-foreground pt-4 sm:grid-cols-2">
+    <nav aria-label="Páginas contiguas" className="mt-8 grid gap-4 border-t border-foreground pt-4 sm:grid-cols-2">
       {around.map(([label, to]) => to && (
         <Item key={label} asChild className={label === "Siguiente" ? "text-right sm:col-start-2" : undefined}>
           <a href={`#/${to.path}`}><ItemContent><ItemDescription>{label}</ItemDescription><ItemTitle className="text-2xl">{to.title}</ItemTitle></ItemContent></a>
@@ -133,13 +130,12 @@ function Pager({ page }: { page: Page }) {
 
 function Document({ page, dark }: { page: Page; dark: boolean }) {
   const { links, lead, body } = read(page)
-  const { band } = useTone()
   const Foundation = foundationViews[page.path]
   return (
     <>
-      <div className={cn("py-6", bandLinks, band)}>
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 md:px-8">
         <PageHeader
-          className="mx-auto max-w-6xl border-b-0 px-4 pb-0 md:px-8 [&_h1]:text-4xl [&_h1]:tracking-tight [&_p]:text-inherit"
+          className="px-0 pb-6 [&_h1]:text-2xl [&_h1]:font-medium"
           title={page.title}
           description={
             lead ? (
@@ -201,7 +197,7 @@ export default function Catalog() {
   }, [])
 
   return (
-    <ToneProvider>
+    <>
       {/* Sin iconos en el menú no tiene sentido plegarlo. */}
       <SidebarProvider collapsed={false} className="flex-col">
         <Header dark={dark} onToggleDark={toggleDark} onSearch={() => setSearching(true)} />
@@ -215,6 +211,6 @@ export default function Catalog() {
         </div>
         <Search open={searching} onOpenChange={setSearching} />
       </SidebarProvider>
-    </ToneProvider>
+    </>
   )
 }
