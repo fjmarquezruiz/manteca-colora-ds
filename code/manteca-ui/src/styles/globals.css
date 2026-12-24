@@ -7,8 +7,6 @@
 @import "@fontsource/geist/700.css";
 @import "@fontsource/google-sans-code/400.css";
 @import "@fontsource/google-sans-code/700.css";
-@import "@fontsource/noto-serif/400.css";
-@import "@fontsource/noto-serif/700.css";
 
 @custom-variant dark (&:is(.dark *));
 /* Elementos pulsables: enlace, botón o contenedor con botón (tag eliminable). */
@@ -18,7 +16,6 @@
    Tipografía: usar solo font-normal, font-medium y font-bold. */
 @theme {
   --font-sans: Geist, sans-serif;
-  --font-serif: "Noto Serif", serif;
   --font-mono: "Google Sans Code", monospace;
 
   --breakpoint-2xs: 22.5rem;

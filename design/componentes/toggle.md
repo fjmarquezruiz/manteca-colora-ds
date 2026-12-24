@@ -35,4 +35,4 @@ import { Toggle } from "@/components/ui/toggle"
 
 ## Tokens
 
-Sin activar: ghost/\*, border/outline/\*. Activado: primary/\* (contraste claro del estado).
+Sin activar: ghost/\*, border/outline/\*. Activado: fondo `background/ghost/pressed` y borde `border/outline/pressed`, con texto ghost: se distingue de la acción principal.

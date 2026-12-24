@@ -5,11 +5,10 @@
 | Token | Figma | Código |
 | --- | --- | --- |
 | `font/family/sans` | Geist | `font-sans` |
-| `font/family/serif` | Noto Serif | `font-serif` |
 | `font/family/mono` | Google Sans Code | `font-mono` |
 
 - Estilos de texto: `{xs, sm, base, lg, xl, 2xl … 9xl}/{regular, medium, bold}`. Usan `font/size/*` y `font/line-height/*`, equivalentes a `text-*` de Tailwind.
-- En código, las tres familias se cargan con `@fontsource` desde `globals.css`: Geist en 400, 500 y 700; las otras dos en 400 y 700.
+- En código, las dos familias se cargan con `@fontsource` desde `globals.css`: Geist en 400, 500 y 700; Google Sans Code en 400 y 700.
 - Geist no tiene ⌘ ⇧ ⌥ ← → ✓: se dibujan con otra fuente. Para flechas y marcas, usa un icono.
 - Código: `mono/sm/regular` (`font-mono text-sm`). Lo usa Code Block.
 

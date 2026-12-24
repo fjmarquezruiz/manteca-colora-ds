@@ -15,7 +15,7 @@ const columns: ColumnDef<Invoice>[] = [
 
 const rowActions = (r: Invoice) => (
   <>
-    <Button variant="outline" size="sm">Ver</Button>
+    <Button variant="secondary" size="sm">Ver</Button>
     <Button variant="ghost" size="icon-sm" aria-label={`Más acciones de ${r.client}`}><IconDots /></Button>
   </>
 )

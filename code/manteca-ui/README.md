@@ -14,7 +14,7 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 - La documentación se lee de `design.md`, `design/`, `inventario/` y este archivo. No hay copias: al editarlos, cambia el catálogo.
 - Cada componente muestra su demo de `src/demos/` en un marco, con ancho completo, de 768 o de 360 px, y su código.
 - Todos los componentes empiezan con un player (`Playground`): cambia sus props y copia el código.
-- La portada permite elegir el color del catálogo entre seis parejas de tokens (`src/docs/tone.tsx`). Se recuerda en el navegador.
+- La portada permite elegir el color del catálogo entre dos parejas de tokens, Manteca y Tinta, (`src/docs/tone.tsx`). Se recuerda en el navegador.
 - Ctrl K (o Cmd K) busca componentes, guías y tokens de color.
 - Las direcciones usan `#/`, así que `dist` funciona en la raíz de cualquier servidor estático. No está publicado.
 - Páginas sueltas: `?c=<nombre>` una demo, `?p1` e `?inicio` las de prueba, `&dark` el modo oscuro.
@@ -22,9 +22,9 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 ## Proyecto
 
 - Tokens: `src/styles/globals.css`, el único archivo. `../globals.css` solo lo importa.
-- Fuentes: Geist, Google Sans Code y Noto Serif vienen de `@fontsource` y se cargan desde `globals.css`.
+- Fuentes: Geist y Google Sans Code vienen de `@fontsource` y se cargan desde `globals.css`.
 - Base: Radix, salvo Drawer, que usa Base UI.
-- Variantes de Button: nombres de Figma; `default` y `outline` son alias de `primary` y `secondary`.
+- Variantes de Button: solo los nombres de Figma (`primary`, `secondary`, `ghost`, `link`, `destructive`).
 - Comprobaciones, también en cada PR (`.github/workflows/checks.yml`):
   - `npm run build`: tipos y compilación.
   - `npm run check:tokens`: colores de `globals.css` contra `../tokens.figma.json` y colores sueltos en componentes.

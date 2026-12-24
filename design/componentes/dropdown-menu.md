@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
 <DropdownMenu>
-  <DropdownMenuTrigger asChild><Button variant="outline">Acciones</Button></DropdownMenuTrigger>
+  <DropdownMenuTrigger asChild><Button variant="secondary">Acciones</Button></DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuItem>Duplicar</DropdownMenuItem>
     <DropdownMenuItem variant="destructive">Borrar</DropdownMenuItem>

@@ -27,7 +27,7 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 
 <Sheet>
-  <SheetTrigger asChild><Button variant="outline">Ver detalle</Button></SheetTrigger>
+  <SheetTrigger asChild><Button variant="secondary">Ver detalle</Button></SheetTrigger>
   <SheetContent side="right">
     <SheetTitle>Pedido 1042</SheetTitle>
     <SheetDescription>Enviado ayer.</SheetDescription>

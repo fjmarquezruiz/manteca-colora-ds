@@ -28,8 +28,8 @@ import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
 
 <ButtonGroup aria-label="Historial">
-  <Button variant="outline">Deshacer</Button>
-  <Button variant="outline">Rehacer</Button>
+  <Button variant="secondary">Deshacer</Button>
+  <Button variant="secondary">Rehacer</Button>
 </ButtonGroup>
 ```
 

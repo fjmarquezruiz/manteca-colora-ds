@@ -15,7 +15,7 @@ function Examples() {
           ))}
         </div>
       </MessageScroller>
-      <Button variant="outline" onClick={() => setItems((x) => [...x, `Mensaje ${x.length + 1}`])}>Añadir mensaje</Button>
+      <Button variant="secondary" onClick={() => setItems((x) => [...x, `Mensaje ${x.length + 1}`])}>Añadir mensaje</Button>
     </div>
   )
 }
