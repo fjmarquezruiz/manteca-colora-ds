@@ -36,7 +36,7 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
   }
 
   return (
-    <section aria-labelledby="ejemplo" className="flex flex-col gap-4">
+    <section aria-labelledby="demo" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="demo" className="text-xl font-bold">Demo</h2>
         <div className="flex items-center gap-2">
