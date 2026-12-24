@@ -13,7 +13,7 @@ Opciones siempre visibles, selección `single` o `multiple` (2 a 5).
 | size | sm, md, lg |
 | state | default, disabled |
 
-Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En `outline` un marco `border/outline` rodea el grupo, con 2 px de margen y de separación; el activado va por dentro, con radio `md`.
+Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En `outline` los elementos comparten borde y el activado pasa por delante.
 
 ## Uso
 
@@ -41,4 +41,4 @@ En vertical, las opciones llenan el ancho. En horizontal conserva el ancho de su
 
 ## Tokens
 
-Los de Toggle; `space/1` en default. outline: `border/outline/default` y `disabled` en el marco, `space/0.5` de margen y hueco.
+Los de Toggle; `space/1` en default.
