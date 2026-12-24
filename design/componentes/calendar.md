@@ -4,18 +4,21 @@
 
 Selección de una fecha o un intervalo. Basado en `react-day-picker` y `date-fns`, en español y con la semana en lunes. Para un campo de formulario, usa Date Picker.
 
-## Variantes (4)
+## Variantes (8)
 
 | Propiedad | Valores |
 | --- | --- |
 | size | sm, md |
 | type | single, range |
+| caption (`captionLayout`) | label, dropdown |
+
+Con `captionLayout="dropdown"`, el mes y el año se eligen en dos Native Select sm. El rango va de hace 100 años a dentro de 10; acótalo con `startMonth` y `endMonth`. En sm el mes va abreviado.
 
 Calendar Day (16): size sm/md × state default, hover, focus, selected, today, range, outside, disabled.
 
 ## Accesibilidad
 
-- Flechas mueven por días y semanas; Av Pág y Re Pág cambian de mes; Enter selecciona. Los días deshabilitados se saltan.
+- Flechas mueven por días y semanas; Av Pág y Re Pág cambian de mes (con Mayús, de año); Enter selecciona. Los días deshabilitados se saltan.
 - Deshabilitado: color y tachado. Hoy: borde.
 - Si hay varios calendarios en una vista, da a cada uno un nombre con `labels={{ labelNav }}`.
 - El día en sm mide 32 px.
@@ -26,7 +29,7 @@ Las semanas reparten el ancho disponible.
 
 ## Composición
 
-Las flechas son IconButton ghost sm.
+Las flechas son IconButton ghost sm y los desplegables, Native Select sm.
 
 ## Tokens
 

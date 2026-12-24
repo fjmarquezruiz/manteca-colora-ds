@@ -182,3 +182,5 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 - Los 20 componentes P1 y los 47 P2 y P3 se crearon el 2026-12-22.
 - 2026-12-24: tamaño `lg` en Toolbar, Checkbox, Radio Group, Switch, Input OTP y Menubar; `sm` en Stepper; `size` en el set Radio Group. En código, 8 px entre Checkbox, Radio o Switch y su etiqueta, como en Figma.
 - 2026-12-24: tamaños en Collapsible (sm, md, lg) y Tree View (sm, md, lg). Accordion `lg` pasa el contenido a `base`.
+- 2026-12-24: Chart gana barras horizontales, sectores y dónut; Scroll Area, la barra suave y la que aparece al desplazar.
+- 2026-12-24: Calendar gana desplegables de mes y año; Message Scroller usa la barra de Scroll Area; Progress gana info y warning; Toast alinea los colores del icono.
