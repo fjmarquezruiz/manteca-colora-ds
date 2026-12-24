@@ -163,6 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-24: el borde `outline` se suaviza (claro `neutral/300`, oscuro `neutral/700`; hover `neutral/500`) en botones y grupos. Página actual de Pagination y hoy de Calendar usan `border/outline/hover`. Los campos no cambian.
 - 2026-12-24: Accordion `outline` usa `border/default`; Command en línea pierde la sombra (Combobox y Multi Select conservan la del popover). Código y Figma.
 - 2026-12-24: catálogo con composición al estilo Braun, sin tokens nuevos: fuera la banda de color y el selector de tono, índice numerado en la portada y `brand` solo como punto. Figma no cambia.
 - 2026-12-24: las series de Chart entran en 300 ms en vez de 1,5 s. Las carpetas de Tree View pasan de azul de enlace a `muted-foreground`, en código y Figma.

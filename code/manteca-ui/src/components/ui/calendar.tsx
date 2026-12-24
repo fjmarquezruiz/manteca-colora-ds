@@ -33,7 +33,7 @@ function DayButton({ day, modifiers, className, ...props }: DayButtonProps) {
         cell[size],
         !selected && !middle && "hover:bg-accent",
         modifiers.outside && "text-muted-foreground",
-        modifiers.today && !selected && "border border-outline-border",
+        modifiers.today && !selected && "border border-outline-border-hover",
         selected && "bg-primary text-primary-foreground",
         middle && "rounded-none bg-muted",
         className

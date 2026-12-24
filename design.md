@@ -79,8 +79,8 @@ colors:
     outline-foreground-hover: "#0A0A0A"
     outline-foreground-pressed: "#0A0A0A"
     outline-foreground-disabled: "#A3A3A3"
-    outline-border: "#737373"
-    outline-border-hover: "#404040"
+    outline-border: "#D4D4D4"
+    outline-border-hover: "#737373"
     outline-border-pressed: "#171717"
     outline-border-disabled: "#E5E5E5"
     outline-hover: "#F5F5F5"
@@ -207,8 +207,8 @@ colors:
     outline-foreground-hover: "#FAFAFA"
     outline-foreground-pressed: "#FAFAFA"
     outline-foreground-disabled: "#737373"
-    outline-border: "#737373"
-    outline-border-hover: "#D4D4D4"
+    outline-border: "#404040"
+    outline-border-hover: "#737373"
     outline-border-pressed: "#F5F5F5"
     outline-border-disabled: "#262626"
     outline-hover: "#262626"
@@ -511,7 +511,7 @@ La jerarquía sale primero del color de superficie y del borde; la sombra, solo 
 
 ## Shapes
 
-Radio `lg` (8 px) en controles; `md` en botones dentro de un campo; `xl` en Card y Dialog; `full` en Tag y Avatar. Bordes de `border/width/*`.
+Radio `lg` (8 px) en controles; `md` en botones dentro de un campo; `xl` en Card y Dialog; `full` en Tag y Avatar. Bordes de `border/width/*`. El borde `outline` es suave porque el texto o el icono identifican el control; donde el borde marca estado (página actual, hoy) va `border/outline/hover`. Los campos usan `border/form/*`, con 3:1 como mínimo.
 
 ## Motion & Micro-interaction
 
