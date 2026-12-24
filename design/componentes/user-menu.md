@@ -8,8 +8,8 @@ Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
 
 | Componente | Propiedad | Valores |
 | --- | --- | --- |
-| User Menu (8) | type (código: `variant`) | avatar para [App Header](app-header.md), full para el pie de [Sidebar](sidebar.md) |
-| | state | default, hover, focus, open |
+| User Menu (10) | type (código: `variant`) | avatar para [App Header](app-header.md), full para el pie de [Sidebar](sidebar.md) |
+| | state | default, hover, pressed, focus, open |
 | User Menu Content (2) | type | avatar (con nombre y detalle arriba), full |
 
 - `children`: `DropdownMenuItem` con icono. `onSignOut` añade «Cerrar sesión» al final.
@@ -18,9 +18,9 @@ Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
 ## Comportamiento y accesibilidad
 
 - Teclado de Dropdown Menu: flechas, Inicio, Fin y Escape.
-- Con `avatar`, el botón se llama «Cuenta de Ana García». Zona táctil de 40 px.
+- Con `avatar`, el botón se llama «Cuenta de Ana García». Zona táctil de 40 px; hover, pressed y foco son circulares, como el avatar.
 - Nombre y detalle largos se cortan con puntos suspensivos.
 
 ## Tokens
 
-`accent`, `ring` y los de Avatar, Item y Dropdown Menu. Sin tokens nuevos.
+`accent`, `accent-pressed`, `ring`, radio `full` (avatar) y los de Avatar, Item y Dropdown Menu. Sin tokens nuevos.

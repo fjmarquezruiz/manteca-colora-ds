@@ -45,14 +45,14 @@ export function UserMenu({ name, detail, image, variant = "avatar", onSignOut, c
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         {full ? (
-          <Item asChild size="sm" className={cn("gap-2 px-2 data-[state=open]:bg-accent", className)}>
+          <Item asChild size="sm" className={cn("gap-2 px-2 data-[state=open]:bg-accent data-[state=open]:active:bg-accent-pressed", className)}>
             <button type="button" data-slot="user-menu" {...props}>
               {person}
               <IconChevronDown aria-hidden className="size-4 shrink-0" />
             </button>
           </Item>
         ) : (
-          <button type="button" data-slot="user-menu" className={cn("inline-flex size-10 shrink-0 items-center justify-center rounded-lg outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent", className)} {...props}>
+          <button type="button" data-slot="user-menu" className={cn("inline-flex size-10 shrink-0 items-center justify-center rounded-full outline-none hover:bg-accent active:bg-accent-pressed focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent data-[state=open]:active:bg-accent-pressed", className)} {...props}>
             <span aria-hidden className="flex">{avatar}</span>
             <span className="sr-only">Cuenta de {name}</span>
           </button>
