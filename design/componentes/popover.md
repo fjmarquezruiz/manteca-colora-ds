@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
 <Popover>
-  <PopoverTrigger asChild><Button variant="outline">Compartir</Button></PopoverTrigger>
+  <PopoverTrigger asChild><Button variant="secondary">Compartir</Button></PopoverTrigger>
   <PopoverContent aria-label="Compartir">Copia el enlace del proyecto.</PopoverContent>
 </Popover>
 ```

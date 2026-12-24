@@ -13,7 +13,7 @@ Opciones siempre visibles, selección `single` o `multiple` (2 a 5).
 | size | sm, md, lg |
 | state | default, disabled |
 
-Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En código, dos elementos seguidos activados en `outline` se separan con 1 px.
+Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En `outline` los elementos comparten borde y el activado pasa por delante.
 
 ## Uso
 

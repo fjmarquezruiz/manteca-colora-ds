@@ -14,7 +14,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 | state | default, hover, pressed, focus, disabled, loading |
 
 - Figma: `label`, `showIconLeft`, `showIconRight`, `iconLeft`, `iconRight`.
-- Código: `default` y `outline` son alias de `primary` y `secondary`. Admite `asChild`.
+- Código: los mismos nombres que en Figma. Admite `asChild`.
 - `link` (sm, md, lg) deja 4 px a cada lado: no tiene fondo.
 - `loading` (código: `loading`): un Spinner ocupa el sitio del icono. Conserva el color, no responde ni envía el formulario y mantiene el foco. Cambia el texto: «Guardando…». No se aplica con `asChild`.
 - Texto `sm/medium`, `base/medium`, `lg/medium`. Iconos de 16, 20 y 24 px.
@@ -30,7 +30,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 ```tsx
 import { Button } from "@/components/ui/button"
 
-<Button variant="default" size="md" type="submit">Guardar cambios</Button>
+<Button variant="primary" size="md" type="submit">Guardar cambios</Button>
 ```
 
 ## Comportamiento y accesibilidad

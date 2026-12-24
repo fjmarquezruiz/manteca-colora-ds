@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils"
 
 const ToggleGroupContext = React.createContext<VariantProps<typeof toggleVariants>>({})
 
-/** `outline` une los elementos; `default` los separa. */
+/** `outline` une los elementos, que comparten borde; `default` los separa. */
 const joined =
-  "data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:first-child)]:rounded-l-none data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:last-child)]:rounded-r-none data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:first-child)]:border-l-0 data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:first-child)]:rounded-t-none data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:last-child)]:rounded-b-none data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:first-child)]:border-t-0"
+  "data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:first-child)]:rounded-l-none data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:last-child)]:rounded-r-none data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:first-child)]:-ml-px data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:first-child)]:rounded-t-none data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:last-child)]:rounded-b-none data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:first-child)]:-mt-px [&>[data-state=on]]:relative [&>[data-state=on]]:z-[1]"
 
 /**
  * Grupo de opciones visibles, de selección `single` o `multiple`.
@@ -28,7 +28,7 @@ export function ToggleGroup({
       data-variant={variant}
       data-orientation={orientation}
       orientation={orientation}
-      className={cn("flex w-fit data-[orientation=vertical]:flex-col data-[variant=default]:gap-1 data-[orientation=horizontal]:[&>[data-state=on]+[data-state=on]]:border-l! data-[orientation=horizontal]:[&>[data-state=on]+[data-state=on]]:border-l-background! data-[orientation=vertical]:[&>[data-state=on]+[data-state=on]]:border-t! data-[orientation=vertical]:[&>[data-state=on]+[data-state=on]]:border-t-background!", joined, className)}
+      className={cn("flex w-fit data-[orientation=vertical]:flex-col data-[variant=default]:gap-1", joined, className)}
       {...props}
     >
       <ToggleGroupContext.Provider value={{ variant, size }}>{children}</ToggleGroupContext.Provider>

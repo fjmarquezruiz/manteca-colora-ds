@@ -21,9 +21,6 @@ export const buttonVariants = cva(
         link: "text-link hover:text-link-hover active:text-link-pressed disabled:text-link-disabled",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive-hover hover:text-destructive-foreground-hover active:bg-destructive-pressed active:text-destructive-foreground-pressed disabled:bg-destructive-disabled disabled:text-destructive-foreground-disabled",
-        // Alias de shadcn, para los componentes que los importan.
-        default: primary,
-        outline: secondary,
       },
       size: {
         sm: "h-8 gap-1.5 px-3 text-sm [&_svg]:size-4",

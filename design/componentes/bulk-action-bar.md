@@ -25,7 +25,7 @@ import { BulkActionBar } from "@/components/ui/bulk-action-bar"
 import { Button } from "@/components/ui/button"
 
 <BulkActionBar count={2} total={10} onSelectAll={() => {}} onClear={() => {}}>
-  <Button size="sm" variant="outline">Archivar</Button>
+  <Button size="sm" variant="secondary">Archivar</Button>
 </BulkActionBar>
 ```
 

@@ -137,15 +137,15 @@ function Document({ page, dark }: { page: Page; dark: boolean }) {
   const Foundation = foundationViews[page.path]
   return (
     <>
-      <div className={cn("pt-10 pb-8 md:pt-16", bandLinks, band)}>
+      <div className={cn("py-6", bandLinks, band)}>
         <PageHeader
-          className="mx-auto max-w-6xl border-b-0 px-4 pb-0 md:px-8 [&_h1]:text-4xl [&_h1]:tracking-tight [&_p]:text-inherit md:[&_h1]:text-6xl"
+          className="mx-auto max-w-6xl border-b-0 px-4 pb-0 md:px-8 [&_h1]:text-4xl [&_h1]:tracking-tight [&_p]:text-inherit"
           title={page.title}
           description={
             lead ? (
               <>
                 <Markdown inline file={page.file}>{lead}</Markdown>
-                <span className="mt-4 block text-sm"><Markdown inline file={page.file}>{links!}</Markdown></span>
+                <span className="mt-2 block text-sm"><Markdown inline file={page.file}>{links!}</Markdown></span>
               </>
             ) : (
               page.summary

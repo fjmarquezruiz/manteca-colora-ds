@@ -50,7 +50,7 @@ export function MessageScroller({ className, children, variant, visibility, "ari
       </ScrollArea>
       {!atEnd && (
         <Button
-          variant="outline"
+          variant="secondary"
           size="icon-sm"
           aria-label="Ir al final"
           className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-background shadow-md"
