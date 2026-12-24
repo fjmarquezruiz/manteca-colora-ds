@@ -8,7 +8,7 @@ export const progressVariants = cva("relative w-full overflow-hidden rounded-ful
   defaultVariants: { size: "md" },
 })
 
-const indicators = { default: "bg-primary", success: "bg-success-border", danger: "bg-field-border-error" }
+const indicators = { default: "bg-primary", info: "bg-info-border", success: "bg-success-border", warning: "bg-warning-border", danger: "bg-field-border-error" }
 
 /**
  * Barra de avance. Sin `value` es indeterminada.

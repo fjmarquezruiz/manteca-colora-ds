@@ -6,17 +6,20 @@ import { cn } from "@/lib/utils"
  * Zona con barra de desplazamiento propia. La zona recibe foco para moverse con el teclado,
  * por eso `aria-label` es obligatorio.
  */
-export function ScrollArea({ className, children, orientation = "vertical", variant = "default", visibility = "always", "aria-label": label, ...props }: Omit<React.ComponentProps<typeof Primitive.Root>, "type"> & {
+export function ScrollArea({ className, children, orientation = "vertical", variant = "default", visibility = "always", viewportRef, viewportProps, "aria-label": label, ...props }: Omit<React.ComponentProps<typeof Primitive.Root>, "type"> & {
   orientation?: "vertical" | "horizontal" | "both"
   /** `soft`: barra más fina y clara. */
   variant?: "default" | "soft"
   /** `scroll`: la barra solo aparece mientras se desplaza. */
   visibility?: "always" | "scroll"
   "aria-label": string
+  /** La zona que se desplaza, para leer o mover su posición. */
+  viewportRef?: React.Ref<HTMLDivElement>
+  viewportProps?: React.ComponentProps<typeof Primitive.Viewport>
 }) {
   return (
     <Primitive.Root data-slot="scroll-area" type={visibility === "scroll" ? "scroll" : "auto"} className={cn("relative overflow-hidden", className)} {...props}>
-      <Primitive.Viewport tabIndex={0} role="region" aria-label={label} className="size-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+      <Primitive.Viewport ref={viewportRef} tabIndex={0} role="region" aria-label={label} {...viewportProps} className={cn("size-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", viewportProps?.className)}>
         {children}
       </Primitive.Viewport>
       {orientation !== "horizontal" && <ScrollBar orientation="vertical" variant={variant} />}

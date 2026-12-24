@@ -4,7 +4,7 @@ import { Playground } from "@/docs/playground"
 function Examples() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
-      {(["default", "success", "danger"] as const).map((v) =>
+      {(["default", "info", "success", "warning", "danger"] as const).map((v) =>
         (["sm", "md", "lg"] as const).map((s) => (
           <Progress key={v + s} variant={v} size={s} value={60} aria-label={`Subida ${v} ${s}`} />
         ))
@@ -22,7 +22,7 @@ export default function Demo() {
       <Playground
         name="Progress"
         fixed='aria-label="Subida"'
-        controls={{ variant: { options: ["default", "success", "danger"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, value: { value: 60, min: 0, max: 100 } }}
+        controls={{ variant: { options: ["default", "info", "success", "warning", "danger"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, value: { value: 60, min: 0, max: 100 } }}
         render={(args) => (
         <Progress className="max-w-sm" aria-label="Progreso de ejemplo" {...args} />
         )}

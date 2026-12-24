@@ -4,11 +4,11 @@
 
 Avance de una tarea.
 
-## Variantes (18)
+## Variantes (30)
 
 | Propiedad | Valores |
 | --- | --- |
-| type (`variant`) | default, success, danger |
+| type (`variant`) | default, info, success, warning, danger |
 | size | sm 4, md 8, lg 12 px |
 | state | determinate, indeterminate (sin `value`) |
 
@@ -20,4 +20,4 @@ Figma: `label`, `showLabel`. En código la etiqueta y el valor se componen apart
 
 ## Tokens
 
-layer-04, primary, border/success, border/form/error, `border/radius/full`. Animación `progress-indeterminate` (1,5 s, `ease-standard`) en globals.css.
+layer-04, primary, border/info, border/success, border/warning, border/form/error, `border/radius/full`. Animación `progress-indeterminate` (1,5 s, `ease-standard`) en globals.css.

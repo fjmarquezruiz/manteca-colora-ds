@@ -40,8 +40,8 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
-`background/default/floating`, `shadow/lg`, `icon/*` por tipo.
+`background/default/floating`, `shadow/lg`; icono con `text/info`, `success`, `warning` y `danger/default` (default, `icon/default/icon-01`).
 
 ## Pendientes
 
-- En código el color del icono usa `text/*` porque `icon/*` no tiene variable CSS.
+- `icon/*` no tiene modo oscuro ni variable CSS: por eso el icono usa `text/*`.

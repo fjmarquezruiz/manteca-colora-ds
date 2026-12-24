@@ -18,7 +18,7 @@ const icons = {
   info: [IconInfoCircle, "text-info-foreground"],
   success: [IconCircleCheck, "text-success-foreground"],
   warning: [IconAlertTriangle, "text-warning-foreground"],
-  danger: [IconCircleX, "text-destructive-foreground dark:text-field-helper-error"],
+  danger: [IconCircleX, "text-destructive-foreground"],
 } as const
 
 type ToastProps = Omit<React.ComponentProps<typeof ToastPrimitive.Root>, "title"> & {
