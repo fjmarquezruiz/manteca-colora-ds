@@ -13,6 +13,8 @@ export const badgeVariants = cva(
         outline:
           "border border-outline-border text-outline-foreground interactive:hover:border-outline-border-hover interactive:hover:bg-outline-hover disabled:border-outline-border-disabled disabled:bg-transparent disabled:text-outline-foreground-disabled",
         brand: "bg-brand text-brand-foreground interactive:hover:bg-brand-hover",
+        "brand-secondary":
+          "bg-brand-secondary text-brand-secondary-foreground interactive:hover:bg-brand-secondary-hover",
         success: "bg-success text-success-foreground interactive:hover:bg-success-hover",
         warning: "bg-warning text-warning-foreground interactive:hover:bg-warning-hover",
         info: "bg-info text-info-foreground interactive:hover:bg-info-hover",

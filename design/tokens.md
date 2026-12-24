@@ -8,7 +8,7 @@ Fuente de verdad: variables de Figma. En código: [globals.css](../code/manteca-
 | --- | --- | --- |
 | `color` | light, dark | Colores semánticos. Es la que se usa en componentes |
 | `strings` | único | Textos de muestra de las páginas de tipografía. No usar en componentes |
-| `color primitives` | único | Escalas blue, green, neutral, orange, red, white, black. No aplicar directamente |
+| `color primitives` | único | Escalas amber, black, blue, blue-brand, green, manteca, neutral, orange, red, white. No aplicar directamente |
 | `tokens` | Baseline | Espaciado, radios, bordes, tipografía, iconos, blur, breakpoints y contenedores |
 
 ## Color: Figma a CSS
@@ -30,6 +30,7 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | `--accent`, `--accent-pressed` | `background/ghost/hover`, `pressed` |
 | `--primary-*`, `--primary-foreground-*` | `background/primary/*`, `text/primary/*` |
 | `--brand-*`, `--brand-foreground-*` | `background/brand/*`, `text/brand/*` |
+| `--brand-secondary-*`, `--brand-secondary-foreground-*` | `background/brand-secondary/*`, `text/brand-secondary/*` |
 | `--destructive-*`, `--destructive-foreground-*` | `background/danger/*`, `text/danger/*` |
 | `--link-*`, `--danger-link-*` | `text/link/*`, `text/danger link/*` |
 | `--outline-foreground-*` | `text/outline/*` |
@@ -46,10 +47,25 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 - Placeholder: `text/form/placeholder`; en campos de solo lectura, `text/form/secondary`.
 - Iconos dentro de un campo: `text/form/secondary`.
 - En Dev Mode, cada variable de color muestra su nombre de `globals.css`. No tienen equivalente en código `text/default/text-02`, `icon/default/icon-02` ni `shadow/color-*`.
-- `primary`: acciones y estados seleccionados. `brand`: elementos de identidad, nunca botones ni controles.
-- Los enlaces usan `link`, no `brand`.
+- `primary`: acciones y estados seleccionados. `accent` es el gris de hover de shadcn, no un color de acento.
+- `brand` (Untada `#E0742A`, texto oscuro) y `brand-secondary` (`#034CFD`, texto claro): identidad, nunca botones ni controles. Nunca texto de uno sobre el otro.
+- Proporción orientativa: 85 % neutros, 10 % `brand-secondary`, 5 % `brand`.
+- Los enlaces usan `link`, no `brand` ni `brand-secondary`.
 - Los tokens `icon/*` no tienen variable CSS propia: el icono hereda el color del texto, y Dev Mode muestra esa variable.
 - `shadow/color-*` se usa desde los estilos de sombra.
+
+## Marca y estados (24/12/2026)
+
+| Uso | Claro | Oscuro |
+|---|---|---|
+| `brand` default, hover, pressed | manteca/500, 600, 700 | igual |
+| `brand-secondary` default, hover, pressed | blue-brand/500, 600, 700 | igual |
+| `link` default, hover, pressed | blue-brand/500, 600, 700 | blue-brand/400, 300, 200 |
+| `border/focus` | blue-brand/500 | blue-brand/400 |
+| `info` fondo, hover, texto, borde | blue-brand/50, 100, 700, 500 | blue-brand/900, 800, 100, 400 |
+| `warning` fondo, hover, texto, borde | amber/50, 200, 700, 600 | amber/900, 800, 100, 300 |
+
+El aviso usa `amber` para no confundirse con la marca. La escala `blue` queda para `syntax/function`.
 
 ## Medidas
 
@@ -90,8 +106,8 @@ Series en este orden. Alias de primitivos; `violet/600`, `violet/700` y `pink/60
 
 | Variable | CSS | Claro | Oscuro |
 |---|---|---|---|
-| `chart/1` | `--chart-1` | blue/600 | blue/500 |
-| `chart/2` | `--chart-2` | orange/600 | orange/700 |
+| `chart/1` | `--chart-1` | blue-brand/500 | blue-brand/400 |
+| `chart/2` | `--chart-2` | manteca/500 | manteca/600 |
 | `chart/3` | `--chart-3` | green/800 | green/600 |
 | `chart/4` | `--chart-4` | violet/700 | violet/600 |
 | `chart/5` | `--chart-5` | pink/600 | pink/600 |

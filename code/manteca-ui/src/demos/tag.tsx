@@ -3,7 +3,7 @@ import { IconCheck } from "@tabler/icons-react"
 import { Badge } from "@/components/ui/badge"
 import { Playground } from "@/docs/playground"
 
-const variants = ["primary", "secondary", "outline", "brand", "success", "warning", "info", "danger"] as const
+const variants = ["primary", "secondary", "outline", "brand", "brand-secondary", "success", "warning", "info", "danger"] as const
 const sizes = ["sm", "md"] as const
 
 export default function Demo() {
