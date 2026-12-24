@@ -14,14 +14,34 @@ Table Row: size × header, default, hover, selected. Table Cell: size × head, c
 
 En las cabeceras de Figma, `showSort` muestra el icono de orden y `sortIcon` lo cambia: `arrows-sort` (sin orden), `arrow-up` (ascendente) o `arrow-down` (descendente).
 
-## Columna fija
+## Uso
 
-`pinned` en `TableHead` y `TableCell` deja la última columna fija a la derecha. La línea de separación solo aparece si hay scroll, y el scroll reserva su ancho para que no tape el foco. En Figma: `showActions` en Table Row y `showPinned` en la celda `actions`.
+- Para datos en filas y columnas, de solo lectura.
+- Con filtro, orden o selección, [Data Table](data-table.md).
 
-## Accesibilidad
+## Ejemplo
+
+```tsx
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+
+<Table label="Facturas">
+  <TableHeader>
+    <TableRow><TableHead>Factura</TableHead><TableHead>Importe</TableHead></TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow><TableCell>F-102</TableCell><TableCell>40 €</TableCell></TableRow>
+  </TableBody>
+</Table>
+```
+
+## Comportamiento y accesibilidad
 
 - `th scope="col"`, `caption` opcional, números a la derecha.
 - Si no cabe, el contenedor es una región con nombre que se enfoca y hace scroll con flechas.
+
+## Columna fija
+
+`pinned` en `TableHead` y `TableCell` deja la última columna fija a la derecha. La línea de separación solo aparece si hay scroll, y el scroll reserva su ancho para que no tape el foco. En Figma: `showActions` en Table Row y `showPinned` en la celda `actions`.
 
 ## Redimensionado (Figma)
 

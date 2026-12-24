@@ -15,7 +15,20 @@ Comunica estado, categoría o atributo. No sustituye a un botón.
 - Figma: `label`, `showIconLeft`, `showIconRight`, `iconLeft`, `iconRight`.
 - Eliminable: en Figma, icono `x` en `iconRight`; en código, `onRemove` y `removeLabel` (p. ej. «Quitar React»).
 
-## Uso y accesibilidad
+## Uso
+
+- Para estado, categoría o atributo. No sustituye a un botón.
+- Una o dos palabras y, como máximo, tres juntos.
+
+## Ejemplo
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+
+<Badge variant="success">Publicado</Badge>
+```
+
+## Comportamiento y accesibilidad
 
 - hover, focus y disabled solo si es interactivo (enlace, filtro o eliminable).
 - No depender solo del color. Una o dos palabras, máximo tres tags juntos.

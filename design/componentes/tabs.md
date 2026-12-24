@@ -12,6 +12,26 @@ Cambia entre vistas del mismo contexto.
 | size | sm 32, md 40 px |
 | state (trigger) | default, hover, focus, active, disabled |
 
+## Uso
+
+- Para alternar vistas del mismo nivel sin cambiar de página.
+- Para pasos en orden, [Stepper](stepper.md).
+
+## Ejemplo
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+<Tabs defaultValue="general">
+  <TabsList aria-label="Ajustes">
+    <TabsTrigger value="general">General</TabsTrigger>
+    <TabsTrigger value="equipo">Equipo</TabsTrigger>
+  </TabsList>
+  <TabsContent value="general">Nombre e idioma.</TabsContent>
+  <TabsContent value="equipo">Personas y roles.</TabsContent>
+</Tabs>
+```
+
 ## Comportamiento y accesibilidad
 
 `variant` y `size` se definen en la raíz. Flechas para cambiar. La pestaña reserva el ancho del peso medium y no se mueve al activarse (solo el texto directo, no el que va dentro de otro elemento).

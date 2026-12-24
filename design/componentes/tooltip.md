@@ -10,6 +10,28 @@ Texto breve al pasar o enfocar.
 | --- | --- |
 | side | top, bottom, left, right |
 
+## Uso
+
+- Para nombrar un botón de icono o dar una ayuda muy breve.
+- Sin enlaces ni botones dentro: usa [Popover](popover.md).
+
+## Ejemplo
+
+```tsx
+import { IconDownload } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="ghost" size="icon-md" aria-label="Descargar"><IconDownload aria-hidden /></Button>
+    </TooltipTrigger>
+    <TooltipContent>Descargar</TooltipContent>
+  </Tooltip>
+</TooltipProvider>
+```
+
 ## Comportamiento y accesibilidad
 
 Requiere `TooltipProvider`. No poner contenido imprescindible. No sustituye a `aria-label`. Máximo `containers/xs` (320 px) o el ancho de la pantalla; después salta de línea.

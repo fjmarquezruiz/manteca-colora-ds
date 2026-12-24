@@ -14,6 +14,31 @@ Table con filtro, orden, selección, paginación, acciones y edición, sobre Tan
 - `empty`: Empty `sm` con icono de búsqueda, «Sin resultados» y «Prueba con otro filtro.».
 - En los dos, la casilla general está desactivada.
 
+## Uso
+
+- Para listas de datos que se filtran, ordenan, seleccionan o editan.
+- Solo lectura, [Table](table.md).
+
+## Ejemplo
+
+```tsx
+import { DataTable } from "@/components/ui/data-table"
+
+<DataTable
+  label="Personas"
+  rowLabel={(row: { nombre: string }) => row.nombre}
+  columns={[{ accessorKey: "nombre", header: "Nombre" }]}
+  data={[{ nombre: "Ana" }, { nombre: "Luis" }]}
+/>
+```
+
+## Comportamiento y accesibilidad
+
+- Cabeceras ordenables como botones con `aria-sort` e icono: `arrows-sort` (sin orden), `arrow-up` (ascendente) y `arrow-down` (descendente).
+- La celda editable es un botón: su nombre es el valor y «editar {columna} de {fila}». Al cerrar con teclado, el foco vuelve a él.
+- Cada casilla tiene nombre; la general admite estado parcial. Zona táctil de 24 px.
+- El recuento de resultados y selección se anuncia; al cargar dice «Cargando…», con `aria-busy`.
+
 ## Acciones en bloque
 
 `bulkActions={(rows, clear) => …}`: al seleccionar filas, [Bulk Action Bar](bulk-action-bar.md) sustituye al filtro. Seleccionar todo incluye las demás páginas del filtro. El pie muestra entonces los resultados, no la selección.
@@ -25,13 +50,6 @@ Table con filtro, orden, selección, paginación, acciones y edición, sobre Tan
 ## Edición inline
 
 `meta: { editable: true }` en la columna y `onCellEdit={(row, columnId, value) => …}`. Clic o Enter abre un Input `sm` sobre la celda; Enter o salir guarda y Esc cancela. `value` es texto: valídalo y actualiza `data`. Si no es válido, no la actualices y la celda conserva el valor anterior (sin mensaje de error todavía). Al editar no se cambia de página. Solo texto; sin Select ni fecha.
-
-## Accesibilidad
-
-- Cabeceras ordenables como botones con `aria-sort` e icono: `arrows-sort` (sin orden), `arrow-up` (ascendente) y `arrow-down` (descendente).
-- La celda editable es un botón: su nombre es el valor y «editar {columna} de {fila}». Al cerrar con teclado, el foco vuelve a él.
-- Cada casilla tiene nombre; la general admite estado parcial. Zona táctil de 24 px.
-- El recuento de resultados y selección se anuncia; al cargar dice «Cargando…», con `aria-busy`.
 
 ## Redimensionado (Figma)
 

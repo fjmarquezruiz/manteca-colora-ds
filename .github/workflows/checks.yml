@@ -32,6 +32,8 @@ jobs:
         run: npm run check:tokens
       - name: Tipos y compilación
         run: npm run build
+      - name: Fichas y ejemplos
+        run: npm run check:docs
       - run: npx playwright-core install --with-deps chromium
       - name: axe, consola y 360 px
         run: npm run check:a11y

@@ -12,7 +12,22 @@ Desplazamiento propio en paneles y listas acotadas, no en la página.
 | orientation | `orientation` | vertical, horizontal (en código, también both) |
 | showScrollbar | `visibility` | always, scroll (aparece al desplazar y se desvanece) |
 
-## Accesibilidad
+## Uso
+
+- Para una zona con scroll propio y barra del sistema de diseño.
+- La página entera usa el scroll del navegador.
+
+## Ejemplo
+
+```tsx
+import { ScrollArea } from "@/components/ui/scroll-area"
+
+<ScrollArea aria-label="Versiones" className="h-48">
+  <p>v1.0</p>
+</ScrollArea>
+```
+
+## Comportamiento y accesibilidad
 
 Región enfocable con `aria-label` obligatorio; flechas y Av Pág. La barra suave no llega a 3:1: úsala solo donde el recorte del contenido ya indique que hay más. Sin animación con movimiento reducido.
 

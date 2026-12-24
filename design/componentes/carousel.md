@@ -14,7 +14,23 @@ Una diapositiva por vista, con deslizamiento, posición (contador o bullets) y f
 
 `arrows={false}` quita las flechas. Úsalo solo con bullets (móvil o carruseles decorativos): se navega con los puntos, deslizando o con el teclado.
 
-## Accesibilidad
+## Uso
+
+- Para recorrer elementos del mismo tipo, como fotos.
+- No escondas en él contenido imprescindible.
+
+## Ejemplo
+
+```tsx
+import { Carousel } from "@/components/ui/carousel"
+
+<Carousel aria-label="Fotos del producto" indicator="bullets">
+  <img src="/1.jpg" alt="Vista frontal" />
+  <img src="/2.jpg" alt="Vista lateral" />
+</Carousel>
+```
+
+## Comportamiento y accesibilidad
 
 - `aria-roledescription` carrusel y diapositiva; necesita `aria-label`.
 - Teclas de flecha izquierda y derecha; posición anunciada.

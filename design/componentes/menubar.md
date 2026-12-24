@@ -13,7 +13,27 @@ Barra de menús de una aplicación de escritorio. Para navegar, Navigation Menu;
 
 Menubar Trigger: size × default, hover, focus, open. En código, `size` en `Menubar`; por defecto `sm`. Con `md` y `lg`, los ítems del menú pasan a `md`.
 
-## Accesibilidad
+## Uso
+
+- Barra de menús de una aplicación de escritorio, como un editor.
+- Para navegar por un sitio, [Navigation Menu](navigation-menu.md).
+
+## Ejemplo
+
+```tsx
+import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger } from "@/components/ui/menubar"
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>Archivo</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>Nuevo</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+## Comportamiento y accesibilidad
 
 - Una sola parada de Tab; flechas entre menús, abajo abre, Escape devuelve el foco.
 - Si no cabe en pantalla, se limita al espacio libre y se desplaza.

@@ -1,6 +1,6 @@
 # Chat Composer
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-2976) · [Código](../../code/manteca-ui/src/components/ui/chat-composer.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-2815) · [Código](../../code/manteca-ui/src/components/ui/chat-composer.tsx) · shadcn no lo tiene
 
 Escribir y enviar un mensaje a una persona o a un asistente. Va debajo de [Message Scroller](message-scroller.md).
 
@@ -14,6 +14,19 @@ Escribir y enviar un mensaje a una persona o a un asistente. Va debajo de [Messa
 - `streaming`: enviar pasa a ser detener; se puede seguir escribiendo.
 - `onAttach` muestra el botón de adjuntar y acepta archivos pegados. `attachments`: [Attachment](attachment.md) `sm`.
 - `actions`: botones `ghost` `sm` junto a adjuntar. `sendDisabled`: por ejemplo, mientras se sube un archivo.
+
+## Uso
+
+- Para escribir y enviar un mensaje en una conversación o a un asistente.
+- Para texto largo de un formulario, [Textarea](textarea.md).
+
+## Ejemplo
+
+```tsx
+import { ChatComposer } from "@/components/ui/chat-composer"
+
+<ChatComposer onSend={(text) => console.log(text)} />
+```
 
 ## Comportamiento y accesibilidad
 

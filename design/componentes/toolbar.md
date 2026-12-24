@@ -14,6 +14,24 @@ Acciones agrupadas sobre un mismo contenido, como un editor. Para dos o tres bot
 - Figma: IconButton, Toggle, Button y Separator anidados; se ocultan los que no se usen.
 - Código: `Toolbar`, `ToolbarButton`, `ToolbarIconButton`, `ToolbarToggleGroup`, `ToolbarToggleItem`, `ToolbarSeparator`.
 
+## Uso
+
+- Para agrupar las acciones de un contenido, como un editor.
+- Con una o dos acciones, botones sueltos.
+
+## Ejemplo
+
+```tsx
+import { IconCopy } from "@tabler/icons-react"
+import { Toolbar, ToolbarButton, ToolbarIconButton, ToolbarSeparator } from "@/components/ui/toolbar"
+
+<Toolbar aria-label="Documento">
+  <ToolbarIconButton aria-label="Copiar"><IconCopy aria-hidden /></ToolbarIconButton>
+  <ToolbarSeparator />
+  <ToolbarButton>Publicar</ToolbarButton>
+</Toolbar>
+```
+
 ## Comportamiento y accesibilidad
 
 - Una sola parada de Tab; dentro, flechas, Inicio y Fin. Se salta lo desactivado.

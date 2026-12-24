@@ -12,7 +12,30 @@ Navegación lateral de una aplicación. Partes: Provider, Sidebar, Header, Conte
 
 Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `label`, `icon`.
 
-## Accesibilidad
+## Uso
+
+- Navegación lateral de una aplicación con varias secciones.
+- Con tres o cuatro destinos, [App Header](app-header.md) o [Tabs](tabs.md).
+
+## Ejemplo
+
+```tsx
+import { IconHome } from "@tabler/icons-react"
+import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarItem, SidebarProvider } from "@/components/ui/sidebar"
+
+<SidebarProvider>
+  <Sidebar>
+    <SidebarContent>
+      <SidebarGroup label="General">
+        <SidebarItem href="/" icon={<IconHome aria-hidden />} label="Inicio" active />
+      </SidebarGroup>
+    </SidebarContent>
+  </Sidebar>
+  <SidebarInset>Contenido</SidebarInset>
+</SidebarProvider>
+```
+
+## Comportamiento y accesibilidad
 
 - Ctrl o Cmd + B pliega. Plegada, cada icono conserva su nombre y muestra Tooltip.
 - Página actual con `aria-current="page"`, peso medium y fondo.

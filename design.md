@@ -140,24 +140,24 @@ shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-u
 
 Cada PR pasa compilación, colores contra Figma, axe, consola y 360 px. Ver [contribuir.md](design/contribuir.md#en-código).
 
-## Accesibilidad de los P1
+## Accesibilidad
 
-Revisados en Chrome (22-12-2026): teclado, foco, axe (claro y oscuro), árbol de accesibilidad y móvil emulado (360 y 320 px).
+Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real (VoiceOver, NVDA, TalkBack) ni móvil físico.
+
+Hallazgo de axe aceptado: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
 
 ## Pendientes conocidos
 
 - Figma, Field: al cambiar `type`, un control sustituido vuelve a Input (ver [field.md](design/componentes/field.md)).
-- Sin probar con lector de pantalla real (VoiceOver, NVDA, TalkBack) ni en un móvil físico.
+- Probar con lector de pantalla real y en un móvil físico.
 - Los campos `size="sm"` usan 14 px: iOS hace zoom al enfocarlos. En móvil usa `md`.
-
 - Select no tiene animación de salida (limitación de Radix).
 - Quitar (Tag) y «más niveles» (Breadcrumb) miden 24 px y siguen hechos a mano: IconButton no tiene ese tamaño.
 - No existe `border/danger/default` (Alert usa `border/form/error`).
-- `icon/*` no tiene variables CSS.
-- Input, Textarea y Select son solo el control (Figma y código): etiqueta, mensaje y contador con Field; iconos y acciones con Input Group.
+- `icon/*` no tiene variables CSS: en código el icono hereda el color del texto.
 - La versión de Select con etiqueta y ayuda está en `_temporal` («Select (con etiqueta y ayuda)»).
-- Inventario completo: 88 de 88. Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real ni móvil físico.
-- Hallazgos de axe aceptados: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
-- Los tokens `icon/*` valen lo mismo en claro y oscuro: en Toast se usa `text/*`; falta revisar otros componentes.
+
+## Límites y archivo
+
 - Chart admite hasta 5 series o sectores. Code Block colorea la sintaxis si recibe `language`.
 - Las versiones antiguas siguen en la página `_temporal` de Figma. `_Header`, la cabecera de la documentación, está en `_interno`.

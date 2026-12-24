@@ -10,6 +10,19 @@ Mensaje en contexto.
 | --- | --- |
 | type (`variant`) | default, info, success, warning, danger |
 
+## Uso
+
+- Para un mensaje ligado a una parte de la página.
+- Aviso de toda la aplicación: [Banner](banner.md). Confirmación pasajera: [Toast](toast.md).
+
+## Ejemplo
+
+```tsx
+import { Alert } from "@/components/ui/alert"
+
+<Alert variant="warning" title="Tu plan caduca pronto">Renueva antes del 31 de diciembre.</Alert>
+```
+
 ## Comportamiento y accesibilidad
 
 `title`, `children`, `action`, `onClose`. Por defecto `role="status"`; pasar `role="alert"` si es urgente.

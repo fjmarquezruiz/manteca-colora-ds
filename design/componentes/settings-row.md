@@ -1,6 +1,6 @@
 # Settings Row
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-6922) · [Código](../../code/manteca-ui/src/components/ui/settings-row.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-6367) · [Código](../../code/manteca-ui/src/components/ui/settings-row.tsx) · shadcn no lo tiene
 
 Un ajuste con su control, dentro de `SettingsGroup`. Se aplica al momento; si hay que guardar, usa [Form Section](form-section.md).
 
@@ -15,6 +15,24 @@ Un ajuste con su control, dentro de `SettingsGroup`. Se aplica al momento; si ha
 | | size | sm, md |
 
 - `icon`: opcional y decorativo. Select necesita un ancho, por ejemplo `w-44`.
+
+## Uso
+
+- Para un ajuste con su control: nombre a un lado, control al otro.
+- En un formulario que se envía, [Field](field.md).
+
+## Ejemplo
+
+```tsx
+import { SettingsGroup, SettingsRow } from "@/components/ui/settings-row"
+import { Switch } from "@/components/ui/switch"
+
+<SettingsGroup title="Notificaciones">
+  <SettingsRow title="Correo" description="Resumen semanal.">
+    <Switch defaultChecked />
+  </SettingsRow>
+</SettingsGroup>
+```
 
 ## Comportamiento y accesibilidad
 

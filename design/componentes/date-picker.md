@@ -16,7 +16,20 @@ Textos: `placeholder`, `value`.
 
 Margen lateral, también del icono: 12 px; 16 px en `lg`.
 
-## Accesibilidad
+## Uso
+
+- Para una fecha o un rango dentro de un formulario.
+- Para fechas conocidas y lejanas, como un nacimiento, un [Input](input.md) puede ser más rápido.
+
+## Ejemplo
+
+```tsx
+import { DatePicker } from "@/components/ui/date-picker"
+
+<DatePicker aria-label="Fecha de entrega" />
+```
+
+## Comportamiento y accesibilidad
 
 - Enter o Espacio abren con el foco en la fecha elegida; flechas, Av y Re Pág navegan; Enter elige y cierra; Escape cierra. El foco vuelve al campo.
 - Necesita `aria-label` o una etiqueta con `htmlFor`. La fecha se anuncia en el nombre o en la descripción.

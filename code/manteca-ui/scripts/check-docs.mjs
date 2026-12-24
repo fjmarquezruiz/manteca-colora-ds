@@ -1,0 +1,51 @@
+/**
+ * Comprueba las fichas de `design/componentes/`: secciones de la plantilla (ver `design/contribuir.md`)
+ * en su orden y ejemplos `tsx` que compilan contra los componentes reales.
+ */
+import { execFileSync } from "node:child_process"
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+
+const sheets = "../../design/componentes"
+const out = "tmp-docs"
+const required = ["Variantes", "Uso", "Ejemplo", "Comportamiento y accesibilidad", "Tokens"]
+const last = ["Redimensionado (Figma)", "Composición", "Tokens", "Pendientes"]
+/** Posición en la plantilla. Las secciones propias de un componente van en el 4. */
+const rank = (title) => {
+  const start = required.slice(0, 4).indexOf(title.replace(/ \(.*\)$/, ""))
+  return start >= 0 ? start : last.includes(title) ? 5 + last.indexOf(title) : 4
+}
+
+const failures = []
+rmSync(out, { recursive: true, force: true })
+mkdirSync(out)
+
+for (const file of readdirSync(sheets)) {
+  const text = readFileSync(`${sheets}/${file}`, "utf8")
+  const titles = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1])
+  for (const name of required)
+    if (!titles.some((t) => t.replace(/ \(.*\)$/, "") === name)) failures.push(`${file}: falta «## ${name}»`)
+  const ranks = titles.map(rank)
+  if (ranks.some((r, i) => r < ranks[i - 1])) failures.push(`${file}: secciones fuera de orden`)
+
+  const examples = [...text.matchAll(/^```tsx\n([\s\S]*?)^```/gm)].map((m) => m[1])
+  if (!examples.length) failures.push(`${file}: falta un ejemplo tsx`)
+  examples.forEach((code, i) => {
+    const lines = code.split("\n")
+    const imports = lines.filter((l) => l.startsWith("import "))
+    const body = lines.filter((l) => !l.startsWith("import ")).join("\n").trim()
+    const content = body.startsWith("<") ? `return (<>\n${body}\n</>)` : body
+    writeFileSync(`${out}/${file.replace(".md", "")}-${i}.tsx`, `${imports.join("\n")}\n\nexport default function Ejemplo() {\n${content}\n}\n`)
+  })
+}
+
+writeFileSync(`${out}/tsconfig.json`, JSON.stringify({ extends: "../tsconfig.json", compilerOptions: { paths: { "@/*": ["../src/*"] } }, include: ["*.tsx"] }))
+try {
+  execFileSync("npx", ["tsc", "-p", `${out}/tsconfig.json`], { stdio: "pipe" })
+} catch (error) {
+  failures.push(...String(error.stdout).trim().split("\n"))
+}
+
+for (const f of failures) console.error(`✗ ${f}`)
+console.log(failures.length ? `${failures.length} fallos en las fichas.` : "Fichas completas y ejemplos compilados.")
+if (!failures.length) rmSync(out, { recursive: true })
+process.exit(failures.length ? 1 : 0)

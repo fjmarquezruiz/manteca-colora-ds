@@ -1,6 +1,6 @@
 # Stat Card
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-5847) · [Código](../../code/manteca-ui/src/components/ui/stat-card.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-5708) · [Código](../../code/manteca-ui/src/components/ui/stat-card.tsx) · shadcn no lo tiene
 
 Una cifra clave con su cambio. Para leer valores en el tiempo, [Chart](chart.md).
 
@@ -16,7 +16,20 @@ Una cifra clave con su cambio. Para leer valores en el tiempo, [Chart](chart.md)
 - `trend`: `{ value, direction, tone }`. Subir es `success` y bajar `danger`; si es al revés, como en las bajas, cambia `tone`.
 - `series`: línea sin ejes, decorativa.
 
-## Accesibilidad
+## Uso
+
+- Para una cifra clave con su cambio.
+- Varias series o evolución detallada, [Chart](chart.md).
+
+## Ejemplo
+
+```tsx
+import { StatCard } from "@/components/ui/stat-card"
+
+<StatCard label="Ingresos" value="12.400 €" trend={{ value: "8 %", direction: "up", tone: "success" }} />
+```
+
+## Comportamiento y accesibilidad
 
 - El cambio lleva flecha y dice «Sube» o «Baja» al lector de pantalla; no depende del color.
 - La línea se oculta al lector. Al cargar, `aria-busy` y «Cargando», con la misma altura.

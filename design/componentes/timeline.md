@@ -14,7 +14,23 @@ Historial de actividad, del suceso más reciente al más antiguo. Para los pasos
 - Figma, Timeline Item (20): además `type` default, info, success, warning, danger; `title`, `time`, `description`, `showTime`, `showDescription`, `showConnector`. El icono se cambia dentro de la marca.
 - Código: `Timeline` (`size`) y `TimelineItem` (`title`, `time`, `dateTime`, `icon`, `variant`, detalle en `children`). Con `icon`, la marca es un círculo; sin él, un punto. El último no lleva línea.
 
-## Accesibilidad
+## Uso
+
+- Para un historial ordenado en el tiempo.
+- Para pasos pendientes de completar, [Stepper](stepper.md).
+
+## Ejemplo
+
+```tsx
+import { Timeline, TimelineItem } from "@/components/ui/timeline"
+
+<Timeline>
+  <TimelineItem title="Pedido enviado" time="10:32" />
+  <TimelineItem title="Pedido creado" time="Ayer" />
+</Timeline>
+```
+
+## Comportamiento y accesibilidad
 
 - Lista ordenada con `aria-label`; la fecha es un elemento `time`.
 - La marca es decorativa: el título dice qué ha pasado, sin depender del color.

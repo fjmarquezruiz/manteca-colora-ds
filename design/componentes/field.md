@@ -16,20 +16,31 @@ Etiqueta, ayuda, control y mensaje de validación.
 - Con icono: Field → Input Group.
 - Código: `status`, `disabled` y `orientation` en `Field`; `FieldFooter` y `FieldCounter current max`.
 
-## Comportamiento y accesibilidad
+## Uso
 
-Orden: etiqueta, ayuda, control, mensaje.
+- Envuelve cualquier control que lleve etiqueta, ayuda o mensaje.
+- En una fila de ajustes, [Settings Row](settings-row.md).
 
-Las piezas se enlazan solas, sin escribir `id`:
+## Ejemplo
 
 ```tsx
+import { Field, FieldDescription, FieldMessage } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
 <Field>
   <Label>Correo</Label>
   <FieldDescription>Lo usaremos para avisarte</FieldDescription>
   <Input type="email" />
-  {error && <FieldMessage>{error}</FieldMessage>}
+  <FieldMessage>Escribe un correo válido</FieldMessage>
 </Field>
 ```
+
+## Comportamiento y accesibilidad
+
+Orden: etiqueta, ayuda, control, mensaje.
+
+Las piezas se enlazan solas, sin escribir `id`.
 
 - La etiqueta nombra al control; ayuda, mensaje y contador van en `aria-describedby`.
 - `status` y `disabled` del Field llegan al control. Un `FieldMessage` también le pasa su estado (`error` por defecto).
@@ -39,6 +50,10 @@ Las piezas se enlazan solas, sin escribir `id`:
 
 `FieldCounter` se lee como "N de M caracteres" y avisa solo al superar el límite.
 
+## Cambiar el control en Figma
+
+No hay propiedad `control`. Elige `type` y `state` en el Field, selecciona la capa `control`, cambia el componente en el panel derecho (Textarea, Input Group o Select) y ponle el mismo `type` y `state`. Cambiar después el `type` del Field devuelve el control a Input.
+
 ## Tokens
 
 `text/form/*`, `text/form/helper/*`, `space/*`.
@@ -46,7 +61,3 @@ Las piezas se enlazan solas, sin escribir `id`:
 ## Pendientes
 
 - En Figma el mensaje se edita en la capa de texto.
-
-## Cambiar el control en Figma
-
-No hay propiedad `control`. Elige `type` y `state` en el Field, selecciona la capa `control`, cambia el componente en el panel derecho (Textarea, Input Group o Select) y ponle el mismo `type` y `state`. Cambiar después el `type` del Field devuelve el control a Input.

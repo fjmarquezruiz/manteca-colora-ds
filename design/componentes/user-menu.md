@@ -1,6 +1,6 @@
 # User Menu
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-5170) · [Código](../../code/manteca-ui/src/components/ui/user-menu.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-4951) · [Código](../../code/manteca-ui/src/components/ui/user-menu.tsx) · shadcn no lo tiene
 
 Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
 
@@ -14,6 +14,19 @@ Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
 
 - `children`: `DropdownMenuItem` con icono. `onSignOut` añade «Cerrar sesión» al final.
 - Sin `image`, muestra las iniciales de la primera y la última palabra.
+
+## Uso
+
+- Acceso a la cuenta y cierre de sesión, en la cabecera o la barra lateral.
+- Para otras acciones, [Dropdown Menu](dropdown-menu.md).
+
+## Ejemplo
+
+```tsx
+import { UserMenu } from "@/components/ui/user-menu"
+
+<UserMenu name="Ana Ruiz" detail="ana@ejemplo.com" onSignOut={() => {}} />
+```
 
 ## Comportamiento y accesibilidad
 

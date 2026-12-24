@@ -12,6 +12,32 @@ Confirmar acciones importantes.
 | size | sm 384, md 448 px |
 | viewport | desktop, mobile (solo Figma; en código es automático) |
 
+## Uso
+
+- Para confirmar algo que borra o no se puede deshacer.
+- Para una tarea o un formulario, [Dialog](dialog.md).
+
+## Ejemplo
+
+```tsx
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
+import { Button } from "@/components/ui/button"
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="destructive">Borrar proyecto</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>¿Borrar el proyecto?</AlertDialogTitle>
+    <AlertDialogDescription>No se puede deshacer.</AlertDialogDescription>
+    <AlertDialogFooter>
+      <AlertDialogCancel />
+      <AlertDialogAction variant="destructive">Borrar</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
 ## Comportamiento y accesibilidad
 
 Si no cabe en pantalla, se desplaza solo la descripción (también con teclado); título y botones siguen a la vista.

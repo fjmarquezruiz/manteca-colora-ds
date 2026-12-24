@@ -15,7 +15,23 @@ Opciones siempre visibles, selección `single` o `multiple` (2 a 5).
 
 Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En código, dos elementos seguidos activados en `outline` se separan con 1 px.
 
-## Accesibilidad
+## Uso
+
+- Para elegir entre pocas opciones a la vista, como alineación o vista.
+- Para acciones sin estado, [Button Group](button-group.md).
+
+## Ejemplo
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+
+<ToggleGroup type="single" defaultValue="lista" aria-label="Vista">
+  <ToggleGroupItem value="lista">Lista</ToggleGroupItem>
+  <ToggleGroupItem value="tablero">Tablero</ToggleGroupItem>
+</ToggleGroup>
+```
+
+## Comportamiento y accesibilidad
 
 Un solo punto de Tab; flechas, Inicio y Fin; Espacio o Enter. `aria-label` en el grupo.
 

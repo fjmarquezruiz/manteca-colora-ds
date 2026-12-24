@@ -25,6 +25,21 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 - En un formulario solo envía con `type="submit"`: por defecto es `type="button"`. Con `asChild` no se añade `type`.
 - `destructive` solo para acciones que eliminan o no se pueden deshacer.
 
+## Ejemplo
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+<Button variant="default" size="md" type="submit">Guardar cambios</Button>
+```
+
+## Comportamiento y accesibilidad
+
+- Es un `<button>` nativo: Enter y espacio lo activan.
+- El texto es su nombre accesible; empieza por un verbo. Los iconos acompañan y son decorativos.
+- Con `loading` conserva el foco y no responde.
+- `disabled` lo saca del orden de tabulación: si hay que explicar por qué, escríbelo cerca.
+
 ## Dentro de un campo
 
 `field-sm`, `field-md`, `field-lg` (solo ghost, mismo tamaño que el campo): 26, 34 y 42 px de alto, radio `border/radius/md`, hover `background/ghost/pressed` y pressed `background/default/layer-05`. Texto, padding e icono como `sm`, `md` y `lg`. Para solo icono, ver [IconButton](icon-button.md).

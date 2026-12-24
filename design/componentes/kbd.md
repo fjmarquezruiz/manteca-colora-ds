@@ -13,7 +13,23 @@ Tecla o atajo. No es interactivo.
 
 Figma: `label`. Código: `Kbd`, `KbdGroup`. ⌘ ⇧ ⌥ se dibujan con otra fuente, en Figma y en código: Geist no los tiene.
 
-## Accesibilidad
+## Uso
+
+- Para mostrar atajos de teclado.
+- No es un botón ni sirve para resaltar texto.
+
+## Ejemplo
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Comportamiento y accesibilidad
 
 Elemento `kbd`. Texto alternativo si usas símbolos. Ocultar atajos en táctil sin teclado.
 

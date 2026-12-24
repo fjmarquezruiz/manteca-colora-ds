@@ -14,6 +14,26 @@ Campo de hora sobre `<input type="time">`, con valor `"HH:mm"`. Un botón de rel
 
 Textos: `placeholder`, `value`. En código hay además `readOnly`.
 
+## Uso
+
+- Para una hora, escrita o elegida en el panel.
+- Para fecha y hora, combínalo con [Date Picker](date-picker.md).
+
+## Ejemplo
+
+```tsx
+import { TimePicker } from "@/components/ui/time-picker"
+
+<TimePicker aria-label="Hora de inicio" step={15 * 60} />
+```
+
+## Comportamiento y accesibilidad
+
+- Tab pasa por horas, minutos y botón; flechas cambian el valor; se puede teclear.
+- El reloj o Alt + ↓ abre el panel: flechas, Inicio y Fin eligen, Tab cambia de columna, Esc cierra y devuelve el foco al reloj.
+- Necesita `aria-label` o una etiqueta con `htmlFor`.
+- 12 o 24 horas según el idioma del navegador. El resaltado del segmento activo es el del navegador.
+
 ## Panel
 
 | Set en Figma | Propiedad | Valores |
@@ -23,13 +43,6 @@ Textos: `placeholder`, `value`. En código hay además `readOnly`.
 | Time Picker Panel | — | dos columnas con Separator |
 
 El panel usa siempre 24 h. En el campo, pulsar los segmentos en móvil sigue abriendo el selector del dispositivo.
-
-## Accesibilidad
-
-- Tab pasa por horas, minutos y botón; flechas cambian el valor; se puede teclear.
-- El reloj o Alt + ↓ abre el panel: flechas, Inicio y Fin eligen, Tab cambia de columna, Esc cierra y devuelve el foco al reloj.
-- Necesita `aria-label` o una etiqueta con `htmlFor`.
-- 12 o 24 horas según el idioma del navegador. El resaltado del segmento activo es el del navegador.
 
 ## Composición
 

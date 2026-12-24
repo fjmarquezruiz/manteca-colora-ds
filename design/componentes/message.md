@@ -8,7 +8,26 @@ Fila de conversación: avatar, autor, Bubble y pie.
 
 align: start, end. Propiedades `header` y `showFooter`.
 
-## Accesibilidad
+## Uso
+
+- Una fila de conversación con avatar, autor y pie.
+- Solo el globo de texto, [Bubble](bubble.md).
+
+## Ejemplo
+
+```tsx
+import { Bubble, BubbleContent } from "@/components/ui/bubble"
+import { Message, MessageContent, MessageHeader } from "@/components/ui/message"
+
+<Message align="start">
+  <MessageContent>
+    <MessageHeader>Ana</MessageHeader>
+    <Bubble><BubbleContent>¿Lo revisamos?</BubbleContent></Bubble>
+  </MessageContent>
+</Message>
+```
+
+## Comportamiento y accesibilidad
 
 `article` por mensaje; el autor siempre en texto; acciones con nombre.
 

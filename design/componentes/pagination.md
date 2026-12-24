@@ -13,7 +13,20 @@ Paginación controlada: `page`, `pageCount`, `onPageChange`, o `getHref` para en
 
 Pagination Item: size × type page, current, previous, next, ellipsis × state default, hover, focus, disabled.
 
-## Accesibilidad
+## Uso
+
+- Para listas largas divididas en páginas.
+- Si todo cabe en una, no la muestres.
+
+## Ejemplo
+
+```tsx
+import { Pagination } from "@/components/ui/pagination"
+
+<Pagination page={1} pageCount={8} onPageChange={() => {}} />
+```
+
+## Comportamiento y accesibilidad
 
 - `nav` con nombre; botones «Página anterior», «Página siguiente», «Página 3».
 - Página actual con `aria-current="page"`, borde y peso medium.

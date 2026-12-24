@@ -8,7 +8,20 @@ Estado, hito o separador de fecha en una conversación.
 
 type (`variant`): default, separator, border.
 
-## Accesibilidad
+## Uso
+
+- Para marcar un estado o separar tramos de una conversación.
+- Para separar contenido general, [Separator](separator.md).
+
+## Ejemplo
+
+```tsx
+import { Marker } from "@/components/ui/marker"
+
+<Marker variant="separator">Hoy</Marker>
+```
+
+## Comportamiento y accesibilidad
 
 `role="status"` para estados en vivo; icono decorativo.
 

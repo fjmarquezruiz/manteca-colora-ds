@@ -10,11 +10,18 @@ Aviso temporal.
 | --- | --- |
 | type (`variant`) | default, info, success, warning, danger |
 
-## Uso en código
+## Uso
+
+- Confirmación breve de algo que acaba de pasar.
+- Si la persona debe actuar o no puede perderlo, [Alert](alert.md) o [Dialog](dialog.md).
+
+## Ejemplo
 
 Pon `<Toaster />` una vez, en la raíz, y llama a `toast()` desde cualquier parte:
 
 ```tsx
+import { toast } from "@/components/ui/toast"
+
 toast.success("Cambios guardados", { description: "Tu perfil está actualizado." })
 
 const id = toast.info("Subiendo…", { duration: Infinity })
@@ -40,8 +47,4 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
-`background/default/floating`, `shadow/lg`; icono con `text/info`, `success`, `warning` y `danger/default` (default, `icon/default/icon-01`).
-
-## Pendientes
-
-- `icon/*` no tiene modo oscuro ni variable CSS: por eso el icono usa `text/*`.
+`background/default/floating`, `shadow/lg`; icono con `icon/info`, `success`, `warning` y `danger/default` (default, `icon/default/icon-01`). En código, el icono usa `text-*`, con el mismo valor: `icon/*` no tiene variable CSS.

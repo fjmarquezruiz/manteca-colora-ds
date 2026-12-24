@@ -8,7 +8,22 @@ Mantiene una proporción al cambiar el ancho (imágenes, vídeo, mapas).
 
 ratio: 16-9, 4-3, 1-1. En código, cualquier número.
 
-## Accesibilidad
+## Uso
+
+- Para imágenes, vídeos y mapas que deben conservar su proporción.
+- No lo uses con texto: se cortaría al crecer.
+
+## Ejemplo
+
+```tsx
+import { AspectRatio } from "@/components/ui/aspect-ratio"
+
+<AspectRatio ratio={16 / 9}>
+  <img src="/portada.jpg" alt="Portada" className="size-full object-cover" />
+</AspectRatio>
+```
+
+## Comportamiento y accesibilidad
 
 Sin rol ni foco; la pone el contenido (`alt`, subtítulos).
 

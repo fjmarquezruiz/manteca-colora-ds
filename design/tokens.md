@@ -7,6 +7,7 @@ Fuente de verdad: variables de Figma. En código: [globals.css](../code/manteca-
 | Colección | Modos | Contenido |
 | --- | --- | --- |
 | `color` | light, dark | Colores semánticos. Es la que se usa en componentes |
+| `strings` | único | Textos de muestra de las páginas de tipografía. No usar en componentes |
 | `color primitives` | único | Escalas blue, green, neutral, orange, red, white, black. No aplicar directamente |
 | `tokens` | Baseline | Espaciado, radios, bordes, tipografía, iconos, blur, breakpoints y contenedores |
 
@@ -75,6 +76,7 @@ En la colección `tokens`. Figma no permite enlazarlos a los prototipos: se apli
 - Dialog y Alert Dialog: `base`. Toast: entra con `slow`, sale con `base`.
 - Drawer: `slow`.
 - Con movimiento reducido no hay animación.
+- Solo en código: `--animate-progress-indeterminate`, la barra indeterminada de Progress. Se detiene con movimiento reducido.
 
 ## Estilos
 
@@ -102,7 +104,3 @@ Series en este orden. Alias de primitivos; `violet/600`, `violet/700` y `pink/60
 | `syntax/string` | `--syntax-string` | green/800 | green/300 |
 | `syntax/number` | `--syntax-number` | orange/800 | orange/300 |
 | `syntax/function` | `--syntax-function` | blue/700 | blue/300 |
-
-## Animación (solo código)
-
-`--animate-progress-indeterminate`: barra indeterminada de Progress. Se detiene con movimiento reducido.

@@ -12,18 +12,40 @@ Panel inferior arrastrable, para móvil. Usa Base UI (`@base-ui/react`), como la
 
 Propiedades: `title`, `description`, `showFooter`.
 
-## Código
+## Uso
 
-- `asChild` funciona igual que en el resto del sistema.
-- Es la única pieza sobre Base UI. Cambian las props propias de `vaul`: `direction` es `swipeDirection` y `dismissible={false}` es `disablePointerDismissal`.
-- Entra y sale con `motion/duration/slow`.
+- Panel inferior para móvil, que se cierra arrastrando.
+- En escritorio, [Dialog](dialog.md) o [Sheet](sheet.md).
 
-## Accesibilidad
+## Ejemplo
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+
+<Drawer>
+  <DrawerTrigger asChild><Button>Filtrar</Button></DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Filtros</DrawerTitle>
+      <DrawerDescription>Elige qué ver.</DrawerDescription>
+    </DrawerHeader>
+  </DrawerContent>
+</Drawer>
+```
+
+## Comportamiento y accesibilidad
 
 - Foco atrapado; Escape, velo o botón cierran y devuelven el foco.
 - Con una lista o un menú abierto dentro, Escape cierra primero la lista. Un clic en el velo cierra los dos.
 - El arrastre nunca es la única vía: incluye «Cancelar».
 - Sin transición con movimiento reducido.
+
+## Código
+
+- `asChild` funciona igual que en el resto del sistema.
+- Es la única pieza sobre Base UI. Cambian las props propias de `vaul`: `direction` es `swipeDirection` y `dismissible={false}` es `disablePointerDismissal`.
+- Entra y sale con `motion/duration/slow`.
 
 ## Tokens
 

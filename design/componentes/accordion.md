@@ -18,10 +18,28 @@ Muestra y oculta contenido secundario relacionado. No usar para información que
 - Ocupa todo el ancho del contenedor; limita el ancho desde fuera (`className="max-w-xs"`).
 - Título y contenido `sm/regular` (sm, md) y `base/regular` (lg).
 
-## Tokens
+## Uso
 
-default: ghost/\* y separador `border/default/default`. outline: `background/outline/*` y `border/outline/*`.
+- Para secciones largas e independientes, como preguntas frecuentes.
+- Si el contenido es imprescindible, muéstralo sin plegar. Para un solo bloque, [Collapsible](collapsible.md).
+
+## Ejemplo
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+
+<Accordion type="single" collapsible variant="outline">
+  <AccordionItem value="envio">
+    <AccordionTrigger>Envío</AccordionTrigger>
+    <AccordionContent>Llega en 2 o 3 días.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
 
 ## Comportamiento y accesibilidad
 
 Con movimiento reducido no hay animación de entrada ni de salida.
+
+## Tokens
+
+default: ghost/\* y separador `border/default/default`. outline: `background/outline/*` y `border/outline/*`.

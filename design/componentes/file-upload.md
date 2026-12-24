@@ -14,7 +14,25 @@ Seleccionar o arrastrar archivos, con lista de progreso y error.
 
 Código: `FileUpload` (`accept`, `multiple`, `maxSize`, `invalid`, `hint`, `onFiles`, `onReject`), `FileUploadItem` (`progress`, `error`, `onRemove`).
 
-## Accesibilidad
+## Uso
+
+- Para elegir o arrastrar archivos.
+- Para mostrar un archivo ya adjunto, [Attachment](attachment.md).
+
+## Ejemplo
+
+```tsx
+import { FileUpload, FileUploadItem } from "@/components/ui/file-upload"
+
+<>
+  <FileUpload accept=".pdf" hint="PDF de hasta 5 MB" maxSize={5 * 1024 * 1024} />
+  <ul>
+    <FileUploadItem name="informe.pdf" progress={40} onRemove={() => {}} />
+  </ul>
+</>
+```
+
+## Comportamiento y accesibilidad
 
 La zona es un botón (Enter/Espacio). Un `onClick` propio se suma; con `preventDefault()` no se abre el selector. Errores con `role="alert"`. Quitar nombra el archivo. Validar también en servidor.
 

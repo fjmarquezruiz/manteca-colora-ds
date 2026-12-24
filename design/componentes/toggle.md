@@ -15,7 +15,21 @@ Botón activado/desactivado. Para elegir entre opciones, Toggle Group; para un a
 
 Figma: `label`, `showIcon`, `showLabel`, `icon`.
 
-## Accesibilidad
+## Uso
+
+- Para activar una opción de una herramienta, como la negrita.
+- Para un ajuste de la aplicación, [Switch](switch.md).
+
+## Ejemplo
+
+```tsx
+import { IconHeart } from "@tabler/icons-react"
+import { Toggle } from "@/components/ui/toggle"
+
+<Toggle aria-label="Favorito"><IconHeart aria-hidden /></Toggle>
+```
+
+## Comportamiento y accesibilidad
 
 `aria-pressed`; Enter y Espacio. Solo icono: `aria-label`. Anillo interior de 2 px.
 

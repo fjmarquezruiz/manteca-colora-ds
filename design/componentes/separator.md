@@ -11,6 +11,19 @@ Divide grupos de contenido.
 | type | line, label |
 | orientation | horizontal, vertical |
 
+## Uso
+
+- Para dividir grupos de contenido.
+- Si basta con espacio, no lo pongas.
+
+## Ejemplo
+
+```tsx
+import { Separator } from "@/components/ui/separator"
+
+<Separator>o</Separator>
+```
+
 ## Comportamiento y accesibilidad
 
 Decorativo por defecto; `decorative={false}` si separa secciones con significado.

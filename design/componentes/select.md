@@ -13,6 +13,25 @@ Elegir una opción de una lista. Es solo el control: etiqueta y mensaje con [Fie
 
 Margen lateral: 12 px; 16 px en `lg`.
 
+## Uso
+
+- Para elegir una opción entre 5 y 15.
+- Con menos, [Radio Group](radio-group.md). Con muchas, [Combobox](combobox.md).
+
+## Ejemplo
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+
+<Select>
+  <SelectTrigger aria-label="Rol"><SelectValue placeholder="Elige un rol" /></SelectTrigger>
+  <SelectContent>
+    <SelectItem value="admin">Admin</SelectItem>
+    <SelectItem value="editor">Editor</SelectItem>
+  </SelectContent>
+</Select>
+```
+
 ## Comportamiento y accesibilidad
 
 Piezas: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`. Figma: `placeholder`, `value`. `status="error"` añade `aria-invalid`.

@@ -14,19 +14,35 @@ Acción conocida y repetida (cerrar, editar) cuando hay poco espacio.
 | state | default, hover, pressed, focus, disabled, loading |
 | icon | intercambio de instancia |
 
-## Dentro de un campo
+## Uso
 
-Usa `field-*` del mismo tamaño que el campo: 2 px (`space/0,5`) hasta el borde, radio `border/radius/md` (concéntrico con el `lg` del campo) e icono de 16, 20 o 24 px. El lado sale del alto del campo menos borde y margen; no tiene token propio. En Figma el botón llena el alto con la proporción bloqueada. En estados con borde de 2 px el padding baja a `space/px` para que no cambie de tamaño.
+- Para acciones conocidas y repetidas cuando falta espacio.
+- Si el icono no se entiende solo, usa un [Button](button.md) con texto.
 
-En `field-*`, hover usa `background/ghost/pressed` y pressed `background/default/layer-05`, porque el hover ghost normal no se distingue del fondo del campo.
+## Ejemplo
 
-## Accesibilidad
+```tsx
+import { IconX } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
+
+<Button variant="ghost" size="icon-md" aria-label="Cerrar">
+  <IconX aria-hidden />
+</Button>
+```
+
+## Comportamiento y accesibilidad
 
 - `aria-label` obligatorio.
 - En un formulario no envía, salvo con `type="submit"`.
 - En `loading` el Spinner sustituye al icono; `aria-label` no cambia.
 - [Tooltip](tooltip.md) si el icono no es evidente.
 - En móvil, preferir md o lg.
+
+## Dentro de un campo
+
+Usa `field-*` del mismo tamaño que el campo: 2 px (`space/0,5`) hasta el borde, radio `border/radius/md` (concéntrico con el `lg` del campo) e icono de 16, 20 o 24 px. El lado sale del alto del campo menos borde y margen; no tiene token propio. En Figma el botón llena el alto con la proporción bloqueada. En estados con borde de 2 px el padding baja a `space/px` para que no cambie de tamaño.
+
+En `field-*`, hover usa `background/ghost/pressed` y pressed `background/default/layer-05`, porque el hover ghost normal no se distingue del fondo del campo.
 
 ## Tokens
 
