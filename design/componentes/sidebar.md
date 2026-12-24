@@ -15,7 +15,7 @@ Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `lab
 ## Accesibilidad
 
 - Ctrl o Cmd + B pliega. Plegada, cada icono conserva su nombre y muestra Tooltip.
-- Página actual con `aria-current="page"`, negrita y fondo.
+- Página actual con `aria-current="page"`, peso medium y fondo.
 - Por debajo de 768 px es un Sheet izquierdo; al cerrar, el foco vuelve a quien lo abrió.
 
 ## Redimensionado (Figma)

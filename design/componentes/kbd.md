@@ -11,7 +11,7 @@ Tecla o atajo. No es interactivo.
 | type (`variant`) | default, outline |
 | size | sm 20, md 24 px |
 
-Figma: `label`. Código: `Kbd`, `KbdGroup`. En Figma no escribir ⌘ ⇧ ⌥: Arimo no los dibuja.
+Figma: `label`. Código: `Kbd`, `KbdGroup`. ⌘ ⇧ ⌥ se dibujan con otra fuente, en Figma y en código: Geist no los tiene.
 
 ## Accesibilidad
 

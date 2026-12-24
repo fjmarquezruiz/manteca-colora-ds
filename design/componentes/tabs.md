@@ -14,7 +14,7 @@ Cambia entre vistas del mismo contexto.
 
 ## Comportamiento y accesibilidad
 
-`variant` y `size` se definen en la raíz. Flechas para cambiar. La pestaña reserva el ancho de la negrita y no se mueve al activarse (solo el texto directo, no el que va dentro de otro elemento).
+`variant` y `size` se definen en la raíz. Flechas para cambiar. La pestaña reserva el ancho del peso medium y no se mueve al activarse (solo el texto directo, no el que va dentro de otro elemento).
 
 ## Tokens
 

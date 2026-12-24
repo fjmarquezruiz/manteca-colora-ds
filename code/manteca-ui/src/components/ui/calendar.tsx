@@ -57,7 +57,7 @@ export function Calendar({ className, size = "md", classNames, components, ...pr
         classNames={{
           months: "relative flex flex-col gap-4 sm:flex-row",
           month: "flex flex-col gap-1",
-          month_caption: cn("flex h-8 items-center justify-center px-10 font-bold first-letter:uppercase", size === "sm" ? "text-sm" : "text-base"),
+          month_caption: cn("flex h-8 items-center justify-center px-10 font-medium first-letter:uppercase", size === "sm" ? "text-sm" : "text-base"),
           caption_label: "first-letter:uppercase",
           nav: "absolute inset-x-0 top-0 flex justify-between",
           button_previous: nav,

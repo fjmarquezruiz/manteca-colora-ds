@@ -12,7 +12,7 @@ function Examples() {
         <Popover key={size}>
           <PopoverTrigger asChild><Button variant="secondary">Dimensiones ({size})</Button></PopoverTrigger>
           <PopoverContent size={size} align="start" aria-label="Dimensiones">
-            <p className="text-sm font-bold">Dimensiones</p>
+            <p className="text-sm font-medium">Dimensiones</p>
             <Field><Label>Ancho</Label><Input size="sm" defaultValue="320" /></Field>
             <Field><Label>Alto</Label><Input size="sm" defaultValue="240" /></Field>
           </PopoverContent>
@@ -33,7 +33,7 @@ export default function Demo() {
         render={(args) => (
         <Popover>
           <PopoverTrigger asChild><Button variant="secondary">Abrir</Button></PopoverTrigger>
-          <PopoverContent aria-label="Nota" {...args}><p className="text-sm font-bold">Nota</p><p className="text-sm">Se guarda sola mientras escribes.</p></PopoverContent>
+          <PopoverContent aria-label="Nota" {...args}><p className="text-sm font-medium">Nota</p><p className="text-sm">Se guarda sola mientras escribes.</p></PopoverContent>
         </Popover>
         )}
       />

@@ -39,7 +39,7 @@ export function Toast({ className, variant = "default", title, description, acti
     >
       <Icon aria-hidden className={cn("size-5 shrink-0", tone)} />
       <div className="flex flex-1 flex-col gap-0.5">
-        <ToastPrimitive.Title className="text-sm font-bold">{title}</ToastPrimitive.Title>
+        <ToastPrimitive.Title className="text-sm font-medium">{title}</ToastPrimitive.Title>
         {description && <ToastPrimitive.Description className="text-sm text-foreground-subtle">{description}</ToastPrimitive.Description>}
         {action && (
           <ToastPrimitive.Action asChild altText={action.altText}>

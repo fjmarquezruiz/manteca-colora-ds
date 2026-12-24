@@ -76,7 +76,7 @@ export function CodeBlock({ code, language, title, lineNumbers, className, ...pr
     <figure data-slot="code-block" className={cn("relative w-full min-w-0 overflow-hidden rounded-lg border bg-layer-02 text-sm", className)} {...props}>
       {title && (
         <figcaption className="flex items-center justify-between gap-2 border-b py-1 pr-1 pl-4">
-          <span className="truncate font-bold">{title}</span>
+          <span className="truncate font-medium">{title}</span>
           {button}
         </figcaption>
       )}

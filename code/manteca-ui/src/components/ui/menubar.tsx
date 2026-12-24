@@ -10,7 +10,7 @@ export function Menubar({ className, ...props }: React.ComponentProps<typeof Bar
   return <Bar.Root data-slot="menubar" className={cn("flex w-fit items-center gap-1 rounded-lg border bg-background p-1", className)} {...props} />
 }
 export function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Bar.Trigger>) {
-  return <Bar.Trigger className={cn("flex h-8 items-center rounded-md px-3 text-sm font-bold text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent", className)} {...props} />
+  return <Bar.Trigger className={cn("flex h-8 items-center rounded-md px-3 text-sm font-medium text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent", className)} {...props} />
 }
 export function MenubarContent({ className, align = "start", sideOffset = 4, ...props }: React.ComponentProps<typeof Bar.Content>) {
   return (

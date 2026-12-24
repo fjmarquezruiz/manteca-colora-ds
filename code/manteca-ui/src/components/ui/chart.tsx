@@ -33,7 +33,7 @@ export function Chart({ label, type = "bar", data, category, series, className, 
         content={({ active, payload, label: title }) =>
           active && payload?.length ? (
             <div className="rounded-md border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
-              <p className="font-bold">{title}</p>
+              <p className="font-medium">{title}</p>
               {series.map((s, i) => (
                 <p key={s.key} className="flex items-center gap-1">
                   <span aria-hidden className={cn("size-2.5 rounded-sm", swatches[i])} />

@@ -15,7 +15,7 @@ Breadcrumb Item: size × type link, current, ellipsis × state default, hover, f
 
 ## Accesibilidad
 
-- `nav` con nombre y lista ordenada; la página actual lleva `aria-current="page"` y negrita.
+- `nav` con nombre y lista ordenada; la página actual lleva `aria-current="page"` y peso medium.
 - Tab recorre enlaces; Enter abre el menú y Escape lo cierra devolviendo el foco.
 - Alto mínimo 24 px.
 

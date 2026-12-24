@@ -27,7 +27,7 @@ function Breakfast() {
           {["Mollete", "Viena", "Rebanada"].map((b) => <ToggleGroupItem key={b} value={b}>{b}</ToggleGroupItem>)}
         </ToggleGroup>
         <div className="flex flex-col gap-3">
-          <div className="flex justify-between text-sm"><span className="font-bold">Pimentón</span><span className="text-foreground-subtle">{spice(level)}</span></div>
+          <div className="flex justify-between text-sm"><span className="font-medium">Pimentón</span><span className="text-foreground-subtle">{spice(level)}</span></div>
           <Slider value={[level]} onValueChange={([v]) => setLevel(v)} step={10} thumbLabels={["Pimentón"]} getValueText={spice} />
         </div>
         <Field orientation="horizontal">
@@ -53,7 +53,7 @@ export function Home() {
           <h1 className="text-7xl leading-none font-bold tracking-tighter sm:text-8xl xl:text-9xl xl:leading-none">Manteca<br />Colora</h1>
           <p className="max-w-md text-lg">Un sistema de diseño para untar en cualquier producto: {total} componentes, sus tokens y cómo usarlos.</p>
           <div className="flex flex-col gap-2">
-            <span aria-hidden className="text-sm font-bold">Dale color</span>
+            <span aria-hidden className="text-sm font-medium">Dale color</span>
             <TonePicker />
           </div>
         </div>

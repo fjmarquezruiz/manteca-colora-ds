@@ -22,7 +22,7 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 ## Proyecto
 
 - Tokens: `src/styles/globals.css`, el único archivo. `../globals.css` solo lo importa.
-- Fuentes: Google Sans Code y Noto Serif vienen de `@fontsource` y se cargan desde `globals.css`.
+- Fuentes: Geist, Google Sans Code y Noto Serif vienen de `@fontsource` y se cargan desde `globals.css`.
 - Base: Radix, salvo Drawer, que usa Base UI.
 - Variantes de Button: nombres de Figma; `default` y `outline` son alias de `primary` y `secondary`.
 - Comprobaciones, también en cada PR (`.github/workflows/checks.yml`):

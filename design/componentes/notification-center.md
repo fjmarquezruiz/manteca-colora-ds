@@ -20,7 +20,7 @@ Campana con las notificaciones sin leer y panel con la lista. Para un aviso que 
 ## Comportamiento y accesibilidad
 
 - El botón dice cuántas hay sin leer. Por encima de 99, el número es «99+».
-- Sin leer: negrita, punto y texto para lector de pantalla; no depende del color.
+- Sin leer: peso medium, punto y texto para lector de pantalla; no depende del color.
 - Al marcar todas, el foco pasa al título del panel. Escape cierra.
 - La lista hace scroll dentro del panel. Si no hay ninguna, Empty.
 

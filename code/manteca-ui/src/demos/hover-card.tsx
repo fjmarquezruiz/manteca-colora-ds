@@ -13,7 +13,7 @@ function Examples() {
           <HoverCardContent>
             <Avatar><AvatarFallback>AR</AvatarFallback></Avatar>
             <div className="flex flex-col gap-1">
-              <p className="font-bold">Ana Ruiz</p>
+              <p className="font-medium">Ana Ruiz</p>
               <p className="text-foreground-subtle">Diseñadora de producto. Trabaja en el sistema de diseño.</p>
               <p className="text-xs text-foreground-subtle">En el equipo desde 2024</p>
             </div>
@@ -33,7 +33,7 @@ export default function Demo() {
         controls={{ size: { options: ["sm", "md"], value: "md" }, side: { options: ["bottom", "right", "top", "left"], value: "bottom" }, align: { options: ["start", "center", "end"], value: "center" } }}
         body={'<p>Luis Gil, desarrollo</p>'}
         render={(args) => (
-        <HoverCard openDelay={200}><HoverCardTrigger asChild><Link href="#luis">Luis Gil</Link></HoverCardTrigger><HoverCardContent {...args}><p className="font-bold">Luis Gil, desarrollo</p></HoverCardContent></HoverCard>
+        <HoverCard openDelay={200}><HoverCardTrigger asChild><Link href="#luis">Luis Gil</Link></HoverCardTrigger><HoverCardContent {...args}><p className="font-medium">Luis Gil, desarrollo</p></HoverCardContent></HoverCard>
         )}
       />
       <Examples />

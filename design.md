@@ -1,6 +1,6 @@
 # Manteca Colora · Sistema de diseño
 
-Actualizado: 2026-12-23 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
+Actualizado: 2026-12-24 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
 
 Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo después.
 
@@ -8,7 +8,7 @@ Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo desp
 
 - Código y Figma siempre sincronizados: cada cambio se aplica en los dos.
 - Solo variables, estilos y tokens que ya existan. Si falta uno, se propone antes de crearlo.
-- Tipografía: solo regular y bold.
+- Tipografía: Geist, solo regular (400), medium (500) y bold (700). Cuándo usar cada peso: [tipografia-e-iconos.md](design/tipografia-e-iconos.md#pesos).
 - Iconos: [Tabler Icons](https://tabler.io/icons).
 - Componentes con variantes de tipo, tamaño y estado, en grid dentro del set. Button e IconButton son la referencia.
 - Un botón dentro de un campo deja 2 px hasta el borde y usa radio `md` (ver [icon-button.md](design/componentes/icon-button.md#dentro-de-un-campo)).

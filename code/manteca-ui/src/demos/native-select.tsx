@@ -13,7 +13,7 @@ function Examples() {
   return (
     <div className="flex w-60 flex-col gap-4">
       {(["sm", "md", "lg"] as const).map((s) => <NativeSelect key={s} size={s} aria-label={`País ${s}`}>{options}</NativeSelect>)}
-      <label htmlFor="pais" className="text-sm font-bold">País de envío</label>
+      <label htmlFor="pais" className="text-sm font-medium">País de envío</label>
       <NativeSelect id="pais" defaultValue="es">{options}</NativeSelect>
       <NativeSelect aria-label="País con error" aria-invalid>{options}</NativeSelect>
       <NativeSelect aria-label="País desactivado" disabled>{options}</NativeSelect>

@@ -22,7 +22,7 @@ export function BulkActionBar({ className, count, total, onSelectAll, onClear, l
   return (
     <div role="group" aria-label="Acciones de la selección" data-slot="bulk-action-bar" className={cn("flex min-h-10 w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-muted py-1 pr-1 pl-4 [&_[data-variant=ghost]]:hover:bg-accent-pressed [&_[data-variant=ghost]]:active:bg-layer-05", className)} {...props}>
       <Checkbox size="sm" aria-label={`Seleccionar los ${total}`} checked={count >= total ? true : "indeterminate"} onCheckedChange={(v) => (v === true ? onSelectAll() : onClear())} />
-      <p role="status" className="text-sm font-bold">{label ?? `${count} de ${total}`}</p>
+      <p role="status" className="text-sm font-medium">{label ?? `${count} de ${total}`}</p>
       <div className="order-last -ml-3 flex min-w-0 basis-full flex-wrap items-center gap-1 sm:order-none sm:ml-0 sm:flex-1 sm:basis-0">{children}</div>
       <Button variant="ghost" size="icon-sm" aria-label="Quitar la selección" className="ml-auto" onClick={onClear}>
         <IconX aria-hidden />

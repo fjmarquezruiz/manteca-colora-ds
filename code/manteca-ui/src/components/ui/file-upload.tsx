@@ -100,7 +100,7 @@ export function FileUpload({
         {...props}
       >
         <IconUpload aria-hidden className={size === "sm" ? "size-5" : "size-6"} />
-        <span className="font-bold">{dragging ? "Suelta para subir" : children}</span>
+        <span className="font-medium">{dragging ? "Suelta para subir" : children}</span>
         {hint && (
           <span id={hintId} role={invalid ? "alert" : undefined} className={cn(size === "sm" ? "text-xs" : "text-sm", !disabled && (invalid ? "text-field-helper-error" : "text-field-helper"))}>
             {hint}
@@ -147,7 +147,7 @@ export function FileUploadItem({
         className={cn("size-4 shrink-0", error ? "text-field-helper-error" : uploading ? "animate-spin text-muted-foreground motion-reduce:animate-none" : "text-field-helper-success")}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="truncate text-sm font-bold">{name}</span>
+        <span className="truncate text-sm font-medium">{name}</span>
         {error ? (
           <span role="alert" className="text-xs text-field-helper-error">{error}</span>
         ) : (

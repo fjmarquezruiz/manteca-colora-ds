@@ -17,7 +17,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 - Código: `default` y `outline` son alias de `primary` y `secondary`. Admite `asChild`.
 - `link` (sm, md, lg) deja 4 px a cada lado: no tiene fondo.
 - `loading` (código: `loading`): un Spinner ocupa el sitio del icono. Conserva el color, no responde ni envía el formulario y mantiene el foco. Cambia el texto: «Guardando…». No se aplica con `asChild`.
-- Texto `sm/bold`, `base/bold`, `lg/bold`. Iconos de 16, 20 y 24 px.
+- Texto `sm/medium`, `base/medium`, `lg/medium`. Iconos de 16, 20 y 24 px.
 
 ## Uso
 

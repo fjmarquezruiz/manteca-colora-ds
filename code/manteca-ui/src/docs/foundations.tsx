@@ -68,7 +68,7 @@ function Samples({ id, title, token, list, className }: { id: string; title: str
         {list.map(([name, sample]) => (
           <li key={name} className="flex flex-col items-center gap-2 text-sm">
             <span aria-hidden className={`size-20 ${className} ${sample}`} />
-            <span className="font-bold">{token}{name}</span>
+            <span className="font-medium">{token}{name}</span>
             <span className="font-mono text-foreground-subtle">{sample}</span>
           </li>
         ))}
@@ -86,7 +86,7 @@ function Measures({ page }: { page: Page }) {
         <ul className="flex flex-col gap-2 text-sm">
           {spaces.map(([name, px, sample]) => (
             <li key={name} className="flex items-center gap-4">
-              <span className="w-20 font-bold">space/{name}</span>
+              <span className="w-20 font-medium">space/{name}</span>
               <span className="w-14 text-foreground-subtle">{px}</span>
               <span aria-hidden className={`h-4 bg-primary ${sample}`} />
             </li>
@@ -123,8 +123,8 @@ function Typography({ page }: { page: Page }) {
         <ul className="grid gap-4 sm:grid-cols-3">
           {families.map(([name, sample]) => (
             <li key={name} className="flex flex-col gap-2 rounded-xl border p-6">
-              <span aria-hidden className={`text-4xl ${sample}`}>Aa <strong className="font-bold">Aa</strong></span>
-              <span className="text-sm font-bold">{name}</span>
+              <span aria-hidden className={`text-4xl ${sample}`}>Aa {sample === "font-sans" && <span className="font-medium">Aa </span>}<strong className="font-bold">Aa</strong></span>
+              <span className="text-sm font-medium">{name}</span>
               <span className="font-mono text-sm text-foreground-subtle">{sample}</span>
             </li>
           ))}
@@ -136,7 +136,7 @@ function Typography({ page }: { page: Page }) {
           {sizes.map(([name, sample]) => (
             <li key={name} className="flex min-w-0 items-baseline gap-4 border-b py-3">
               <span className="w-12 shrink-0 text-sm text-foreground-subtle">{name}</span>
-              <span className={`truncate ${sample}`}>Texto <strong className="font-bold">Texto</strong></span>
+              <span className={`truncate ${sample}`}>Aa <span className="font-medium">Aa</span> <strong className="font-bold">Aa</strong></span>
             </li>
           ))}
         </ul>
