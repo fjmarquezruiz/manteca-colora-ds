@@ -64,6 +64,7 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | `border/focus` | blue-brand/500 | blue-brand/400 |
 | `info` fondo, hover, texto, borde | blue-brand/50, 100, 700, 500 | blue-brand/900, 800, 100, 400 |
 | `warning` fondo, hover, texto, borde | amber/50, 200, 700, 600 | amber/900, 800, 100, 300 |
+| Campo en aviso: borde, texto de ayuda | amber/600, 700 | amber/300, 300 |
 
 El aviso usa `amber` para no confundirse con la marca. La escala `blue` queda para `syntax/function`.
 

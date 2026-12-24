@@ -120,7 +120,7 @@ colors:
     field-helper: "#525252"
     field-helper-error: "#B81F1D"
     field-helper-success: "#3F800B"
-    field-helper-warning: "#A47704"
+    field-helper-warning: "#775403"
     field-helper-disabled: "#A3A3A3"
     layer-01: "#FFFFFF"
     layer-02: "#FAFAFA"
