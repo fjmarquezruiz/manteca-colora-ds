@@ -47,8 +47,4 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
-`background/default/floating`, `shadow/lg`; icono con `text/info`, `success`, `warning` y `danger/default` (default, `icon/default/icon-01`).
-
-## Pendientes
-
-- En info, success, warning y danger el icono usa `text/*` en lugar de `icon/*`. Hoy valen lo mismo en claro y oscuro; falta decidir si se enlaza a `icon/*`.
+`background/default/floating`, `shadow/lg`; icono con `icon/info`, `success`, `warning` y `danger/default` (default, `icon/default/icon-01`). En código, el icono usa `text-*`, con el mismo valor: `icon/*` no tiene variable CSS.

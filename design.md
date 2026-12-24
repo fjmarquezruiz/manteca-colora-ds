@@ -155,7 +155,6 @@ Hallazgo de axe aceptado: `aria-hidden-focus` en Context Menu y Navigation Menu 
 - Quitar (Tag) y «más niveles» (Breadcrumb) miden 24 px y siguen hechos a mano: IconButton no tiene ese tamaño.
 - No existe `border/danger/default` (Alert usa `border/form/error`).
 - `icon/*` no tiene variables CSS: en código el icono hereda el color del texto.
-- Toast enlaza el icono a `text/*` en vez de `icon/*` (mismo valor); falta decidir si se cambia.
 - La versión de Select con etiqueta y ayuda está en `_temporal` («Select (con etiqueta y ayuda)»).
 
 ## Límites y archivo
