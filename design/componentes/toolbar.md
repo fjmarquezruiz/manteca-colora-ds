@@ -4,12 +4,12 @@
 
 Acciones agrupadas sobre un mismo contenido, como un editor. Para dos o tres botones, [Button Group](button-group.md); para los menús de una aplicación, [Menubar](menubar.md).
 
-## Variantes (4)
+## Variantes (6)
 
 | Propiedad | Valores |
 | --- | --- |
 | orientation | horizontal, vertical |
-| size | sm (32 px por acción), md (40 px) |
+| size | sm (32 px por acción), md (40 px), lg (48 px) |
 
 - Figma: IconButton, Toggle, Button y Separator anidados; se ocultan los que no se usen.
 - Código: `Toolbar`, `ToolbarButton`, `ToolbarIconButton`, `ToolbarToggleGroup`, `ToolbarToggleItem`, `ToolbarSeparator`.

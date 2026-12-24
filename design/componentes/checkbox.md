@@ -4,17 +4,17 @@
 
 Selección múltiple o confirmación.
 
-## Variantes (30)
+## Variantes (45)
 
 | Propiedad | Valores |
 | --- | --- |
 | checked | false, true, indeterminate |
-| size | sm 16, md 20 px |
+| size | sm 16, md 20, lg 24 px |
 | state | default, hover, focus, disabled, error |
 
 ## Comportamiento y accesibilidad
 
-Espacio para marcar. Desactivado se ve gris en los tres valores, también en indeterminate. En grupos, `fieldset` y `legend`. En código, la etiqueta se compone con `Label`.
+Espacio para marcar. Desactivado se ve gris en los tres valores, también en indeterminate. En grupos, `fieldset` y `legend`. En código, la etiqueta se compone con `Label`, que deja 8 px (`space/2`) con la caja y sube el texto a `base` en `lg`.
 
 En código, el área táctil mide al menos 24 px de alto y ancho (`size-6` / `h-6` invisible); no cambia el diseño.
 

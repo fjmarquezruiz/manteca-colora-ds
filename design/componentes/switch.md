@@ -4,12 +4,12 @@
 
 Ajuste con efecto inmediato.
 
-## Variantes (16)
+## Variantes (24)
 
 | Propiedad | Valores |
 | --- | --- |
 | checked | false, true |
-| size | sm 28×16, md 36×20 |
+| size | sm 28×16, md 36×20, lg 44×24 |
 | state | default, hover, focus, disabled |
 
 ## Comportamiento y accesibilidad

@@ -16,6 +16,7 @@ function Examples() {
     <div className="flex flex-col gap-4">
       <Code aria-label="Código sm" size="sm" />
       <Code aria-label="Código" />
+      <Code aria-label="Código lg" size="lg" />
       <Code aria-label="Código con error" aria-invalid aria-describedby="otp-error" defaultValue="481920" />
       <p id="otp-error" className="text-sm text-danger-link">El código no es correcto.</p>
       <Code aria-label="Código desactivado" disabled defaultValue="481920" />
@@ -29,7 +30,7 @@ export default function Demo() {
       <Playground
         name="InputOTP"
         fixed='maxLength={6} aria-label="Código"'
-        controls={{ size: { options: ["sm", "md"], value: "md" }, disabled: false, "aria-invalid": false }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false, "aria-invalid": false }}
         body={'<InputOTPGroup>…</InputOTPGroup>'}
         render={(args) => (
         <Code aria-label="Código de ejemplo" {...args} />
