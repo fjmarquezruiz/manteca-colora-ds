@@ -1,3 +1,6 @@
+import * as React from "react"
+import { IconDots } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
 import { DataTable, type ColumnDef } from "@/components/ui/data-table"
 import { Playground } from "@/docs/playground"
 
@@ -10,11 +13,31 @@ const columns: ColumnDef<Invoice>[] = [
   { accessorKey: "amount", header: "Importe", meta: { align: "right" }, cell: ({ getValue }) => (getValue() as number).toLocaleString("es-ES", { style: "currency", currency: "EUR" }) },
 ]
 
+const rowActions = (r: Invoice) => (
+  <>
+    <Button variant="outline" size="sm">Ver</Button>
+    <Button variant="ghost" size="icon-sm" aria-label={`Más acciones de ${r.client}`}><IconDots /></Button>
+  </>
+)
+
+const editableColumns: ColumnDef<Invoice>[] = columns.map((c) => ({ ...c, meta: { ...c.meta, editable: true } }))
+
+function Editable() {
+  const [rows, setRows] = React.useState(data)
+  const save = (row: Invoice, column: string, value: string) => {
+    const next = column === "amount" ? Number(value.replace(",", ".")) : value.trim()
+    if (next === "" || Number.isNaN(next)) return
+    setRows((all) => all.map((r) => (r === row ? { ...r, [column]: next } : r)))
+  }
+  return <DataTable label="Facturas editables" columns={editableColumns} data={rows} rowLabel={(r) => r.client} filterLabel="Filtrar editables" pageSize={3} onCellEdit={save} rowActions={rowActions} pinActions />
+}
+
 function Examples() {
   return (
     <div className="flex w-[640px] max-w-full flex-col gap-10">
       <DataTable label="Facturas" columns={columns} data={data} rowLabel={(r) => r.client} filterLabel="Filtrar clientes" pageSize={3} />
       <DataTable label="Facturas cargando" columns={columns} data={[]} rowLabel={(r) => r.client} filterLabel="Filtrar cargando" loading />
+      <Editable />
     </div>
   )
 }
@@ -24,10 +47,10 @@ export default function Demo() {
     <>
       <Playground
         name="DataTable"
-        fixed='label="Facturas" columns={columnas} data={datos} rowLabel={(f) => f.cliente}'
-        controls={{ pageSize: { value: 3, min: 1, max: 5 }, loading: false, filterLabel: "Filtrar" }}
+        fixed='label="Facturas" columns={columnas} data={datos} rowLabel={(f) => f.cliente} rowActions={acciones}'
+        controls={{ pageSize: { value: 3, min: 1, max: 5 }, loading: false, filterLabel: "Filtrar", pinActions: false }}
         render={(args) => (
-        <div className="w-full"><DataTable key={args.pageSize} label="Facturas de ejemplo" columns={columns} data={data} rowLabel={(r) => r.client} {...args} /></div>
+        <div className="w-full"><DataTable key={args.pageSize} label="Facturas de ejemplo" columns={columns} data={data} rowLabel={(r) => r.client} rowActions={rowActions} {...args} /></div>
         )}
       />
       <Examples />

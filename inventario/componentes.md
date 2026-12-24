@@ -1,6 +1,6 @@
 # Manteca Colora · Inventario de componentes
 
-Actualizado: 2026-12-23. Stack: React, Tailwind, shadcn/ui.
+Actualizado: 2026-12-24. Stack: React, Tailwind, shadcn/ui.
 Figma: https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459
 
 Total 88 · Existen 88 · Faltan 0
@@ -163,6 +163,8 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-24: Data Table gana `rowActions`, `pinActions` (columna fija opcional) y edición inline (`onCellEdit`); Table gana `pinned` y Table Cell los tipos `edit` y `actions`.
+- 2026-12-24: Data Table ordena con flechas (`arrow-up`, `arrow-down`) y Table Cell gana `sortIcon` en Figma. Table ya no ensancha la página si una columna tiene texto oculto.
 - 2026-12-24: Dialog gana los tamaños `xl` y `fullscreen` y `DialogBody`; en móvil, Dialog, Sheet y Alert Dialog apilan las acciones a todo el ancho (`viewport=mobile` en Figma).
 - 2026-12-23: catálogo del sistema en `code/manteca-ui` (`npm run dev`). Los 22 componentes que solo se veían en las páginas de prueba tienen ya su demo. No es un componente: no cambia el total. Todas las demos tienen player de props y el color del catálogo sale de los tokens semánticos.
 - 2026-12-23: Time Picker cambia el selector del navegador por un panel propio (Time Picker Item y Time Picker Panel en Figma). El foco de la búsqueda de Command pasa de anillo a línea inferior.
