@@ -6,14 +6,14 @@ import { Playground } from "@/docs/playground"
 function Examples() {
   return (
     <div className="flex flex-wrap gap-12">
-      {(["sm", "md"] as const).map((size) => (
+      {(["sm", "md", "lg"] as const).map((size) => (
         <div key={size} className="flex flex-col gap-3">
           <Label><Checkbox size={size} />Sin marcar</Label>
           <Label><Checkbox size={size} defaultChecked />Marcado</Label>
           <Label><Checkbox size={size} checked="indeterminate" />Parcial</Label>
           <Label><Checkbox size={size} aria-invalid />Con error</Label>
-          <Field disabled orientation="horizontal" className="justify-start gap-1"><Checkbox size={size} /><Label>Desactivado</Label></Field>
-          <Field disabled orientation="horizontal" className="justify-start gap-1"><Checkbox size={size} defaultChecked /><Label>Desactivado y marcado</Label></Field>
+          <Field disabled orientation="horizontal" className="justify-start gap-2"><Checkbox size={size} /><Label>Desactivado</Label></Field>
+          <Field disabled orientation="horizontal" className="justify-start gap-2"><Checkbox size={size} defaultChecked /><Label>Desactivado y marcado</Label></Field>
         </div>
       ))}
     </div>
@@ -25,7 +25,7 @@ export default function Demo() {
     <>
       <Playground
         name="Checkbox"
-        controls={{ size: { options: ["sm", "md"], value: "md" }, disabled: false, "aria-invalid": false }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false, "aria-invalid": false }}
         render={(args) => (
         <Label><Checkbox {...args} />Acepto las condiciones</Label>
         )}

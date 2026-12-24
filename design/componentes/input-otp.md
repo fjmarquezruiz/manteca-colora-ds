@@ -4,11 +4,11 @@
 
 Código de verificación de longitud fija, sobre `input-otp`. Partes: Group, Slot, Separator.
 
-## Variantes (10)
+## Variantes (15)
 
 | Propiedad | Valores |
 | --- | --- |
-| size | sm (32 px), md (40 px) |
+| size | sm (32 px), md (40 px), lg (48 px) |
 | state | default, focus, filled, error, disabled |
 
 Input OTP Slot: size × default, filled, focus, error, disabled.

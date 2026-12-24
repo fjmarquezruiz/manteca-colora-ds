@@ -16,7 +16,7 @@ Muestra y oculta contenido secundario relacionado. No usar para información que
 - Figma: `title`, `content`.
 - Código: `variant` y `size` se definen en la raíz. Piezas: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`.
 - Ocupa todo el ancho del contenedor; limita el ancho desde fuera (`className="max-w-xs"`).
-- Título `sm/regular` (sm, md) y `base/regular` (lg).
+- Título y contenido `sm/regular` (sm, md) y `base/regular` (lg).
 
 ## Tokens
 

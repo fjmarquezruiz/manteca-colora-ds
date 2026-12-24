@@ -14,6 +14,8 @@ function Examples() {
   return (
     <div className="flex flex-wrap gap-8">
       <TreeView aria-label="Archivos" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} />
+      <TreeView aria-label="Archivos sm" size="sm" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
+      <TreeView aria-label="Archivos lg" size="lg" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
       <TreeView aria-label="Archivos con ramas" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
     </div>
   )
@@ -25,7 +27,7 @@ export default function Demo() {
       <Playground
         name="TreeView"
         fixed='aria-label="Archivos" nodes={nodos}'
-        controls={{ lines: false, icons: true }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, lines: false, icons: true }}
         render={(args) => (
         <TreeView aria-label="Árbol de ejemplo" className="w-72 max-w-full" nodes={nodes} defaultExpanded={["p"]} {...args} />
         )}

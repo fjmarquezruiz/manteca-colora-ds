@@ -4,6 +4,12 @@ import { Playground } from "@/docs/playground"
 function Examples() {
   return (
     <div className="flex w-80 flex-col gap-4">
+      {(["sm", "lg"] as const).map((size) => (
+        <Collapsible key={size} size={size} defaultOpen>
+          <CollapsibleTrigger>Tamaño {size}</CollapsibleTrigger>
+          <CollapsibleContent>Contenido que se muestra al desplegar.</CollapsibleContent>
+        </Collapsible>
+      ))}
       {[false, true].map((open) => (
         <Collapsible key={String(open)} defaultOpen={open}>
           <CollapsibleTrigger>Opciones avanzadas {open ? "abiertas" : ""}</CollapsibleTrigger>
@@ -23,7 +29,7 @@ export default function Demo() {
     <>
       <Playground
         name="Collapsible"
-        controls={{ open: false, disabled: false }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, open: false, disabled: false }}
         body={'<CollapsibleTrigger>Más detalles</CollapsibleTrigger>\n  <CollapsibleContent>…</CollapsibleContent>'}
         render={(args) => (
         <Collapsible className="w-72 max-w-full" {...args}><CollapsibleTrigger>Más detalles</CollapsibleTrigger><CollapsibleContent>Se abre con el control `open`.</CollapsibleContent></Collapsible>

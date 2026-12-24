@@ -3,7 +3,7 @@ import { OTPInput, OTPInputContext } from "input-otp"
 import { cn } from "@/lib/utils"
 import { useFieldControl } from "./field-context"
 
-const sizes = { sm: "size-8 text-sm", md: "size-10 text-base" }
+const sizes = { sm: "size-8 text-sm", md: "size-10 text-base", lg: "size-12 text-lg" }
 const Ctx = React.createContext<{ size: keyof typeof sizes; invalid: boolean; disabled: boolean }>({ size: "md", invalid: false, disabled: false })
 
 /** Código de verificación. Un único input real; pinta las casillas con InputOTPSlot. */
@@ -56,7 +56,7 @@ export function InputOTPSlot({ index, className, ...props }: React.ComponentProp
       {...props}
     >
       {char}
-      {hasFakeCaret && <span aria-hidden className="absolute h-4 w-px animate-caret-blink bg-field-foreground motion-reduce:animate-none" />}
+      {hasFakeCaret && <span aria-hidden className={cn("absolute w-px animate-caret-blink bg-field-foreground motion-reduce:animate-none", size === "lg" ? "h-5" : "h-4")} />}
     </div>
   )
 }

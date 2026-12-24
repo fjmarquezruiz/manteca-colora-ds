@@ -8,7 +8,7 @@ function Examples() {
   const [last, setLast] = React.useState("")
   return (
     <div className="flex flex-col items-start gap-4">
-      {([["sm", "horizontal"], ["md", "horizontal"], ["sm", "vertical"]] as const).map(([size, orientation]) => (
+      {([["sm", "horizontal"], ["md", "horizontal"], ["lg", "horizontal"], ["sm", "vertical"]] as const).map(([size, orientation]) => (
         <Toolbar key={size + orientation} size={size} orientation={orientation} aria-label={`Formato ${size} ${orientation}`}>
           <ToolbarIconButton aria-label="Deshacer" onClick={() => setLast("deshacer")}><IconArrowBackUp aria-hidden /></ToolbarIconButton>
           <ToolbarIconButton aria-label="Rehacer" disabled><IconArrowForwardUp aria-hidden /></ToolbarIconButton>
@@ -49,7 +49,7 @@ export default function Demo() {
       <Playground
         name="Toolbar"
         fixed='aria-label="Formato"'
-        controls={{ size: { options: ["sm", "md"], value: "sm" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" } }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "sm" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" } }}
         body={'<ToolbarIconButton aria-label="Negrita">…</ToolbarIconButton>'}
         render={(args) => (
         <Toolbar aria-label="Barra de ejemplo" {...args}><ToolbarIconButton aria-label="Negrita"><IconBold aria-hidden /></ToolbarIconButton><ToolbarIconButton aria-label="Cursiva"><IconItalic aria-hidden /></ToolbarIconButton><ToolbarSeparator /><ToolbarButton>Insertar</ToolbarButton></Toolbar>

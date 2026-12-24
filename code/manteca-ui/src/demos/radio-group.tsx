@@ -6,10 +6,10 @@ import { Playground } from "@/docs/playground"
 function Examples() {
   return (
     <div className="flex flex-wrap gap-12">
-      {(["sm", "md"] as const).map((size) => (
-        <RadioGroup key={size} defaultValue="casa" aria-label={`Entrega ${size}`}>
-          <Label><RadioGroupItem size={size} value="casa" />A domicilio</Label>
-          <Label><RadioGroupItem size={size} value="tienda" />En tienda</Label>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <RadioGroup key={size} size={size} defaultValue="casa" aria-label={`Entrega ${size}`}>
+          <Label><RadioGroupItem value="casa" />A domicilio</Label>
+          <Label><RadioGroupItem value="tienda" />En tienda</Label>
         </RadioGroup>
       ))}
       <RadioGroup aria-label="Entrega con error" aria-invalid>
@@ -32,7 +32,7 @@ export default function Demo() {
       <Playground
         name="RadioGroup"
         fixed='defaultValue="casa" aria-label="Recibir el pedido"'
-        controls={{ disabled: false, "aria-invalid": false }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false, "aria-invalid": false }}
         body={'<Label><RadioGroupItem value="casa" />A domicilio</Label>\n  <Label><RadioGroupItem value="tienda" />En tienda</Label>'}
         render={(args) => (
         <RadioGroup defaultValue="casa" aria-label="Recibir el pedido" {...args}>

@@ -6,11 +6,27 @@ import { menuCheckItem, menuIndicator, menuItem, menuPanel, menuSizes, menuSubOf
 
 export const MenubarMenu = Bar.Menu
 
-export function Menubar({ className, ...props }: React.ComponentProps<typeof Bar.Root>) {
-  return <Bar.Root data-slot="menubar" className={cn("flex w-fit items-center gap-1 rounded-lg border bg-background p-1", className)} {...props} />
+type Size = "sm" | "md" | "lg"
+const SizeContext = React.createContext<Size>("sm")
+const triggerSizes = { sm: "h-8 px-3 text-sm", md: "h-10 px-3 text-base", lg: "h-12 px-4 text-lg" }
+
+/** Tamaño de los ítems: el propio o el que corresponde al de la barra. */
+function useItemSize(own?: keyof typeof menuSizes) {
+  const bar = React.useContext(SizeContext)
+  return menuSizes[own ?? (bar === "sm" ? "sm" : "md")]
+}
+
+/** `size` se define en la barra: `sm` (32 px), `md` (40 px) o `lg` (48 px). */
+export function Menubar({ className, size = "sm", ...props }: React.ComponentProps<typeof Bar.Root> & { size?: Size }) {
+  return (
+    <SizeContext.Provider value={size}>
+      <Bar.Root data-slot="menubar" className={cn("flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border bg-background p-1", className)} {...props} />
+    </SizeContext.Provider>
+  )
 }
 export function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Bar.Trigger>) {
-  return <Bar.Trigger className={cn("flex h-8 items-center rounded-md px-3 text-sm font-medium text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent", className)} {...props} />
+  const size = React.useContext(SizeContext)
+  return <Bar.Trigger className={cn(triggerSizes[size], "flex items-center rounded-md font-medium text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent", className)} {...props} />
 }
 export function MenubarContent({ className, align = "start", sideOffset = 4, ...props }: React.ComponentProps<typeof Bar.Content>) {
   return (
@@ -19,13 +35,13 @@ export function MenubarContent({ className, align = "start", sideOffset = 4, ...
     </Bar.Portal>
   )
 }
-export function MenubarItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Bar.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
-  return <Bar.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
+export function MenubarItem({ className, size, variant = "default", ...props }: React.ComponentProps<typeof Bar.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
+  return <Bar.Item className={cn(menuItem, useItemSize(size), variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
 }
 /** Opción que se activa o desactiva. Para no cerrar el menú al elegir: `onSelect={(e) => e.preventDefault()}`. */
-export function MenubarCheckboxItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Bar.CheckboxItem> & { size?: keyof typeof menuSizes }) {
+export function MenubarCheckboxItem({ className, size, children, ...props }: React.ComponentProps<typeof Bar.CheckboxItem> & { size?: keyof typeof menuSizes }) {
   return (
-    <Bar.CheckboxItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
+    <Bar.CheckboxItem className={cn(menuCheckItem, useItemSize(size), className)} {...props}>
       {children}
       <Bar.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Bar.ItemIndicator>
     </Bar.CheckboxItem>
@@ -33,9 +49,9 @@ export function MenubarCheckboxItem({ className, size = "sm", children, ...props
 }
 /** Grupo de opciones excluyentes. Usa `value` y `onValueChange`, y dale `aria-label`. */
 export const MenubarRadioGroup = Bar.RadioGroup
-export function MenubarRadioItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Bar.RadioItem> & { size?: keyof typeof menuSizes }) {
+export function MenubarRadioItem({ className, size, children, ...props }: React.ComponentProps<typeof Bar.RadioItem> & { size?: keyof typeof menuSizes }) {
   return (
-    <Bar.RadioItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
+    <Bar.RadioItem className={cn(menuCheckItem, useItemSize(size), className)} {...props}>
       {children}
       <Bar.ItemIndicator className={menuIndicator}><IconCheck aria-hidden /></Bar.ItemIndicator>
     </Bar.RadioItem>
@@ -43,9 +59,9 @@ export function MenubarRadioItem({ className, size = "sm", children, ...props }:
 }
 /** Submenú: `MenubarSubTrigger` y `MenubarSubContent`. Un solo nivel. */
 export const MenubarSub = Bar.Sub
-export function MenubarSubTrigger({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Bar.SubTrigger> & { size?: keyof typeof menuSizes }) {
+export function MenubarSubTrigger({ className, size, children, ...props }: React.ComponentProps<typeof Bar.SubTrigger> & { size?: keyof typeof menuSizes }) {
   return (
-    <Bar.SubTrigger className={cn(menuSubTrigger, menuSizes[size], className)} {...props}>
+    <Bar.SubTrigger className={cn(menuSubTrigger, useItemSize(size), className)} {...props}>
       {children}
       <IconChevronRight aria-hidden className="ml-auto" />
     </Bar.SubTrigger>

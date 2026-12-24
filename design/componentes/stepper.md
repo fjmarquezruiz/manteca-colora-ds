@@ -2,15 +2,18 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2083-196) · [Código](../../code/manteca-ui/src/components/ui/stepper.tsx) · shadcn no lo tiene
 
-Pasos de un proceso lineal (3 a 5). Props: `steps`, `current`, `orientation`, `onStepClick` (solo vuelve a pasos completados).
+Pasos de un proceso lineal (3 a 5). Props: `steps`, `current`, `size`, `orientation`, `onStepClick` (solo vuelve a pasos completados).
 
-## Variantes (2)
+## Variantes (4)
 
 | Propiedad | Valores |
 | --- | --- |
 | orientation | horizontal, vertical |
+| size | md (indicador de 32 px), sm (24 px) |
 
-Step: orientation × status complete, current, upcoming, error; `complete` añade hover y focus.
+Para una versión simple, `sm` sin `description`.
+
+Step: size × orientation × status complete, current, upcoming, error; `complete` añade hover y focus.
 
 ## Accesibilidad
 

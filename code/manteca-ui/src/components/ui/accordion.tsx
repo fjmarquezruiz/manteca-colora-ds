@@ -65,7 +65,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
 export function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   const { size } = React.useContext(AccordionContext)
   return (
-    <AccordionPrimitive.Content className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none!" {...props}>
+    <AccordionPrimitive.Content className={cn("overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none!", size === "lg" ? "text-base" : "text-sm")} {...props}>
       <div className={cn("text-foreground-subtle", content[size], className)}>{children}</div>
     </AccordionPrimitive.Content>
   )

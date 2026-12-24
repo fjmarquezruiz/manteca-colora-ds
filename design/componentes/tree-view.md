@@ -6,9 +6,9 @@ Jerarquía desplegable con selección única. Recibe `nodes` `{id, label, icon, 
 
 ## Variantes
 
-- Tree View (4): `showLines` false, true × `showIcons` true, false. En código, props `lines` e `icons`.
-- Tree Item (12): type closed, open, leaf × state default, hover, focus, selected.
-- Tree Branch (5): type line, tee, elbow, tee-leaf, elbow-leaf. Pieza de Tree View.
+- Tree View (12): `size` sm, md, lg × `showLines` false, true × `showIcons` true, false. En código, props `size`, `lines` e `icons`.
+- Tree Item (36): size × type closed, open, leaf × state default, hover, focus, selected.
+- Tree Branch (15): size × type line, tee, elbow, tee-leaf, elbow-leaf. Pieza de Tree View.
 
 ## Iconos
 
@@ -26,7 +26,7 @@ Con `lines`, unas líneas de 1 px, con el último codo redondeado (radio `md`), 
 
 - Patrón ARIA tree: una parada de Tab; flechas, Inicio, Fin, Enter y Espacio.
 - `aria-expanded`, `aria-selected`, `aria-level`. Necesita `aria-label`.
-- Filas de 32 px.
+- Filas de 28 (sm), 32 (md) y 40 px (lg). `lg` usa texto `base`.
 
 ## Tokens
 
