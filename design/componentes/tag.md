@@ -4,11 +4,11 @@
 
 Comunica estado, categoría o atributo. No sustituye a un botón.
 
-## Variantes (64)
+## Variantes (72)
 
 | Propiedad | Valores |
 | --- | --- |
-| type (`variant`) | primary, secondary, outline, brand, success, warning, info, danger |
+| type (`variant`) | primary, secondary, outline, brand, brand-secondary, success, warning, info, danger |
 | size | sm 20 px (`xs/regular`, icono 14), md 24 px (`sm/regular`, icono 16) |
 | state | default, hover, focus, disabled |
 
@@ -31,8 +31,9 @@ import { Badge } from "@/components/ui/badge"
 ## Comportamiento y accesibilidad
 
 - hover, focus y disabled solo si es interactivo (enlace, filtro o eliminable).
+- `brand` (Untada, texto oscuro) y `brand-secondary` (azul, texto claro) son de identidad, no de estado.
 - No depender solo del color. Una o dos palabras, máximo tres tags juntos.
 
 ## Tokens
 
-primary, brand, danger: `background/*` y `text/*`. secondary: `layer-04` (hover `layer-05`). outline: `outline/*`. success, warning, info: `background/*/default` y `hover`. Radio `full`.
+primary, brand, brand-secondary, danger: `background/*` y `text/*`. secondary: `layer-04` (hover `layer-05`). outline: `outline/*`. success, warning, info: `background/*/default` y `hover`. Radio `full`.

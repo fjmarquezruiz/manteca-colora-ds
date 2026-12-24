@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 
 const variants = ["primary", "secondary", "ghost", "link", "destructive"] as const
 const sizes = ["sm", "md", "lg"] as const
-const tags = ["primary", "secondary", "outline", "brand", "success", "warning", "info", "danger"] as const
+const tags = ["primary", "secondary", "outline", "brand", "brand-secondary", "success", "warning", "info", "danger"] as const
 const statuses = ["default", "error", "success", "warning"] as const
 
 /** Página de prueba de los componentes. Añade `?dark` a la URL para el modo oscuro. */

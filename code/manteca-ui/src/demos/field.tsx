@@ -62,6 +62,11 @@ function Examples() {
           <Input defaultValue="manteca" />
           <FieldMessage>Está disponible</FieldMessage>
         </Field>
+        <Field status="warning">
+          <Label>Contraseña</Label>
+          <Input type="password" defaultValue="manteca" />
+          <FieldMessage>Es fácil de adivinar</FieldMessage>
+        </Field>
         <Field disabled>
           <Label>Desactivado</Label>
           <FieldDescription>No se puede editar</FieldDescription>

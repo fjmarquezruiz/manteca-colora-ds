@@ -3,15 +3,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 /**
  * Color del catálogo. Cada tono es una pareja de tokens que ya existe, con su contraste en claro y oscuro.
- * En oscuro, Cielo y Azul cambian de token porque `info-hover` y `brand` valen lo mismo.
+ * En oscuro, Cielo usa `info` para distinguirse de Azul.
  * `band` pinta portada, cabeceras y marca; `item`, la página actual en el menú.
  */
 const tones = {
-  manteca: { label: "Manteca", band: "bg-warning-hover text-warning-foreground", item: "bg-warning-hover text-warning-foreground hover:bg-warning-hover" },
+  manteca: { label: "Manteca", band: "bg-brand text-brand-foreground", item: "bg-brand text-brand-foreground hover:bg-brand" },
   lima: { label: "Lima", band: "bg-success-hover text-success-foreground", item: "bg-success-hover text-success-foreground hover:bg-success-hover" },
   cielo: { label: "Cielo", band: "bg-info-hover text-info-foreground dark:bg-info", item: "bg-info-hover text-info-foreground hover:bg-info-hover dark:bg-info dark:hover:bg-info" },
   rosa: { label: "Rosa", band: "bg-destructive-hover text-destructive-foreground-hover", item: "bg-destructive-hover text-destructive-foreground-hover hover:bg-destructive-hover" },
-  azul: { label: "Azul", band: "bg-brand text-brand-foreground dark:bg-brand-pressed", item: "bg-brand text-brand-foreground hover:bg-brand dark:bg-brand-pressed dark:hover:bg-brand-pressed" },
+  azul: { label: "Azul", band: "bg-brand-secondary text-brand-secondary-foreground", item: "bg-brand-secondary text-brand-secondary-foreground hover:bg-brand-secondary" },
   tinta: { label: "Tinta", band: "bg-primary text-primary-foreground", item: "bg-primary text-primary-foreground hover:bg-primary" },
 }
 type Name = keyof typeof tones
