@@ -32,7 +32,7 @@ import { Calendar } from "@/components/ui/calendar"
 ## Comportamiento y accesibilidad
 
 - Flechas mueven por días y semanas; Av Pág y Re Pág cambian de mes (con Mayús, de año); Enter selecciona. Los días deshabilitados se saltan.
-- Deshabilitado: color y tachado. Hoy: borde.
+- Deshabilitado: color y tachado. Hoy: borde `border/outline/hover`.
 - Si hay varios calendarios en una vista, da a cada uno un nombre con `labels={{ labelNav }}`.
 - El día en sm mide 32 px.
 

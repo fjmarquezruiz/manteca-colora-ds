@@ -31,7 +31,7 @@ export function AccordionItem({ className, ...props }: React.ComponentProps<type
         "has-[button:focus-visible]:rounded-lg has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring",
         variant === "default"
           ? "border-b border-border"
-          : "overflow-hidden rounded-lg border border-outline-border has-[button:active]:border-outline-border-pressed has-[button:hover]:border-outline-border-hover data-[disabled]:border-outline-border-disabled",
+          : "overflow-hidden rounded-lg border border-border",
         className
       )}
       {...props}

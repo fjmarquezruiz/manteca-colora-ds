@@ -29,7 +29,7 @@ import { Pagination } from "@/components/ui/pagination"
 ## Comportamiento y accesibilidad
 
 - `nav` con nombre; botones «Página anterior», «Página siguiente», «Página 3».
-- Página actual con `aria-current="page"`, borde y peso medium.
+- Página actual con `aria-current="page"`, borde `border/outline/hover` y peso medium.
 - En los extremos las flechas quedan desactivadas y fuera del tabulador.
 
 ## Tokens
