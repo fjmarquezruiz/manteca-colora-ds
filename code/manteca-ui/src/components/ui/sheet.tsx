@@ -7,7 +7,7 @@ import { Button } from "./button"
 export const Sheet = DialogPrimitive.Root
 export const SheetTrigger = DialogPrimitive.Trigger
 export const SheetClose = DialogPrimitive.Close
-export { DialogDescription as SheetDescription, DialogFooter as SheetFooter, DialogTitle as SheetTitle } from "./dialog"
+export { DialogBody as SheetBody, DialogDescription as SheetDescription, DialogFooter as SheetFooter, DialogTitle as SheetTitle } from "./dialog"
 
 const sides = {
   right: "inset-y-0 right-0 w-96 max-w-[calc(100%-3rem)] rounded-l-xl border-l slide-in-from-right data-[state=closed]:slide-out-to-right",
@@ -33,8 +33,4 @@ export function SheetContent({ className, side = "right", children, ...props }: 
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   )
-}
-/** Contenido con scroll propio entre la cabecera y el pie. */
-export function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("-mx-1 min-h-0 flex-1 overflow-y-auto rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", className)} {...props} />
 }

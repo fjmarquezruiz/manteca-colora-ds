@@ -4,16 +4,19 @@
 
 Confirmar acciones importantes.
 
-## Variantes (4)
+## Variantes (8)
 
 | Propiedad | Valores |
 | --- | --- |
 | type | default, destructive |
 | size | sm 384, md 448 px |
+| viewport | desktop, mobile (solo Figma; en código es automático) |
 
 ## Comportamiento y accesibilidad
 
 Si no cabe en pantalla, se desplaza solo la descripción (también con teclado); título y botones siguen a la vista.
+
+Por debajo de 640 px las acciones se apilan a todo el ancho, con la principal arriba.
 
 No se cierra al pulsar fuera; foco inicial en Cancelar. El tipo se define con `AlertDialogAction variant`.
 
