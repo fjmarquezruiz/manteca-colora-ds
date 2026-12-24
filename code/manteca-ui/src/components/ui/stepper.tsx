@@ -4,7 +4,11 @@ import { cn } from "@/lib/utils"
 
 export type Step = { label: string; description?: string; error?: boolean }
 
-const dot = "flex size-8 shrink-0 items-center justify-center rounded-full text-sm"
+const dot = "flex shrink-0 items-center justify-center rounded-full"
+const sizes = {
+  sm: { dot: "size-6 text-xs", icon: "size-3", line: "top-8 left-[11px]", lineHz: "sm:top-[11px] sm:left-8", label: "text-sm", description: "text-xs" },
+  md: { dot: "size-8 text-sm", icon: "size-4", line: "top-10 left-[15px]", lineHz: "sm:top-[15px] sm:left-10", label: "", description: "text-sm" },
+}
 
 /**
  * Pasos de un proceso lineal. `current` es el índice (desde 0); con `current === steps.length` todo está completado.
@@ -15,9 +19,11 @@ export function Stepper({
   current,
   orientation = "horizontal",
   onStepClick,
+  size = "md",
   className,
   ...props
-}: React.ComponentProps<"ol"> & { steps: Step[]; current: number; orientation?: "horizontal" | "vertical"; onStepClick?: (index: number) => void }) {
+}: React.ComponentProps<"ol"> & { steps: Step[]; current: number; orientation?: "horizontal" | "vertical"; onStepClick?: (index: number) => void; size?: keyof typeof sizes }) {
+  const s = sizes[size]
   const hz = orientation === "horizontal"
   return (
     <ol data-slot="stepper" className={cn("flex w-full flex-col", hz && "sm:flex-row sm:gap-2", className)} {...props}>
@@ -31,8 +37,10 @@ export function Stepper({
               <span
                 aria-hidden
                 className={cn(
-                  "absolute top-10 bottom-2 left-[15px] w-0.5",
-                  hz && "sm:top-[15px] sm:right-0 sm:bottom-auto sm:left-10 sm:h-0.5 sm:w-auto",
+                  "absolute bottom-2 w-0.5",
+                  s.line,
+                  hz && "sm:right-0 sm:bottom-auto sm:h-0.5 sm:w-auto",
+                  hz && s.lineHz,
                   i < current ? "bg-primary" : "bg-border"
                 )}
               />
@@ -50,6 +58,7 @@ export function Stepper({
                 aria-hidden
                 className={cn(
                   dot,
+                  s.dot,
                   status === "complete" && "bg-primary text-primary-foreground group-hover:group-[button]:bg-primary-hover",
                   status === "current" && "border-2 border-primary font-medium",
                   status === "upcoming" && "border border-input text-foreground-subtle",
@@ -57,14 +66,14 @@ export function Stepper({
                   "group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-0"
                 )}
               >
-                {status === "complete" ? <IconCheck className="size-4" /> : status === "error" ? <IconAlertTriangle className="size-4" /> : i + 1}
+                {status === "complete" ? <IconCheck className={s.icon} /> : status === "error" ? <IconAlertTriangle className={s.icon} /> : i + 1}
               </span>
               <span className="flex min-w-0 flex-col gap-0.5">
-                <span className={cn(status === "current" && "font-medium", status === "upcoming" && "text-foreground-subtle", status === "error" && "text-field-helper-error", clickable && "group-hover:underline")}>
+                <span className={cn(s.label, status === "current" && "font-medium", status === "upcoming" && "text-foreground-subtle", status === "error" && "text-field-helper-error", clickable && "group-hover:underline")}>
                   {step.label}
                   <span className="sr-only">{status === "complete" ? ", completado" : status === "error" ? ", con error" : ""}</span>
                 </span>
-                {step.description && <span className={cn("text-sm", status === "error" ? "text-field-helper-error" : "text-foreground-subtle")}>{step.description}</span>}
+                {step.description && <span className={cn(s.description, status === "error" ? "text-field-helper-error" : "text-foreground-subtle")}>{step.description}</span>}
               </span>
             </Body>
           </li>

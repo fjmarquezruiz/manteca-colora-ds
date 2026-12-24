@@ -5,13 +5,13 @@ import { toggleVariants } from "@/components/ui/toggle-variants"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
-const Size = React.createContext<"sm" | "md">("sm")
+const Size = React.createContext<"sm" | "md" | "lg">("sm")
 
 /**
  * Acciones agrupadas sobre un mismo contenido. Una sola parada de Tab; dentro, flechas, Inicio y Fin.
  * Pasa `aria-label` para nombrarla. Si no cabe, salta de línea.
  */
-export function Toolbar({ className, size = "sm", ...props }: React.ComponentProps<typeof Bar.Root> & { size?: "sm" | "md" }) {
+export function Toolbar({ className, size = "sm", ...props }: React.ComponentProps<typeof Bar.Root> & { size?: "sm" | "md" | "lg" }) {
   return (
     <Size.Provider value={size}>
       <TooltipProvider>

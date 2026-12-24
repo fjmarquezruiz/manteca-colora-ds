@@ -2,6 +2,23 @@ import * as React from "react"
 import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@/components/ui/menubar"
 import { Playground } from "@/docs/playground"
 
+function Sizes() {
+  return (
+    <div className="mb-4 flex flex-col items-start gap-4">
+      {(["md", "lg"] as const).map((size) => (
+        <Menubar key={size} size={size} aria-label={`Editor ${size}`}>
+          {["Archivo", "Edición", "Ver"].map((name) => (
+            <MenubarMenu key={name}>
+              <MenubarTrigger>{name}</MenubarTrigger>
+              <MenubarContent><MenubarItem>Nuevo<MenubarShortcut>Ctrl N</MenubarShortcut></MenubarItem></MenubarContent>
+            </MenubarMenu>
+          ))}
+        </Menubar>
+      ))}
+    </div>
+  )
+}
+
 function Examples() {
   const [ruler, setRuler] = React.useState(true)
   const [zoom, setZoom] = React.useState("100")
@@ -45,12 +62,15 @@ export default function Demo() {
   return (
     <>
       <Playground
-        name="MenubarItem"
-        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, children: "Guardar" }}
+        name="Menubar"
+        fixed='aria-label="Menú de ejemplo"'
+        controls={{ size: { options: ["sm", "md", "lg"], value: "sm" } }}
+        body={'<MenubarMenu><MenubarTrigger>Archivo</MenubarTrigger>…</MenubarMenu>'}
         render={(args) => (
-        <Menubar aria-label="Menú de ejemplo"><MenubarMenu><MenubarTrigger>Archivo</MenubarTrigger><MenubarContent><MenubarItem {...args} /></MenubarContent></MenubarMenu></Menubar>
+        <Menubar aria-label="Menú de ejemplo" {...args}><MenubarMenu><MenubarTrigger>Archivo</MenubarTrigger><MenubarContent><MenubarItem>Nuevo</MenubarItem></MenubarContent></MenubarMenu></Menubar>
         )}
       />
+      <Sizes />
       <Examples />
     </>
   )

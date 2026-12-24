@@ -15,6 +15,8 @@ function Examples() {
     <div className="flex max-w-3xl flex-col gap-8">
       <Stepper aria-label="Pedido" steps={steps} current={current} onStepClick={setCurrent} />
       <Stepper aria-label="Pedido con error" steps={steps.map((s, i) => (i === 2 ? { ...s, description: "Revisa la tarjeta", error: true } : s))} current={2} />
+      <Stepper aria-label="Pedido compacto" size="sm" steps={steps} current={2} />
+      <Stepper aria-label="Pedido simple" size="sm" steps={steps.map(({ label }) => ({ label }))} current={1} />
       <Stepper aria-label="Pedido vertical" orientation="vertical" steps={steps} current={1} />
     </div>
   )
@@ -26,7 +28,7 @@ export default function Demo() {
       <Playground
         name="Stepper"
         fixed='steps={pasos}'
-        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, current: { value: 1, min: 0, max: 3 } }}
+        controls={{ size: { options: ["sm", "md"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, current: { value: 1, min: 0, max: 3 } }}
         render={(args) => (
         <Stepper className="w-full max-w-2xl" aria-label="Pasos de ejemplo" steps={steps} {...args} />
         )}

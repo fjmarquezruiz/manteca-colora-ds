@@ -4,13 +4,14 @@
 
 Barra de menús de una aplicación de escritorio. Para navegar, Navigation Menu; para un solo menú, Dropdown Menu. No está adaptada a pantallas estrechas.
 
-## Variantes (2)
+## Variantes (6)
 
 | Propiedad | Valores |
 | --- | --- |
 | state | closed, open |
+| size | sm (32 px), md (40 px), lg (48 px) |
 
-Menubar Trigger: default, hover, focus, open.
+Menubar Trigger: size × default, hover, focus, open. En código, `size` en `Menubar`; por defecto `sm`. Con `md` y `lg`, los ítems del menú pasan a `md`.
 
 ## Accesibilidad
 
