@@ -44,4 +44,4 @@ En Figma, los divisores son instancias de Separator. En código, el separador de
 
 ## Tokens
 
-`background/default/floating`, border/default, border/form/focus, ghost/hover, shadow/md, `border/radius/lg` y `md`.
+`background/default/floating`, border/default, border/form/focus, ghost/hover, `border/radius/lg` y `md`. En línea no lleva sombra: la elevación la pone el diálogo.

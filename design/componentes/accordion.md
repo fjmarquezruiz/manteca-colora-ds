@@ -42,4 +42,4 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
-default: ghost/\* y separador `border/default/default`. outline: `background/outline/*` y `border/outline/*`.
+default: ghost/\* y separador `border/default/default`. outline: `background/outline/*` y `border/default/default`, como Card e Item.

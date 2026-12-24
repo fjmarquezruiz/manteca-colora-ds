@@ -12,7 +12,7 @@ export function Command({ className, size = "md", ...props }: React.ComponentPro
     <CommandContext.Provider value={size}>
       <CommandPrimitive
         data-slot="command"
-        className={cn("flex w-full flex-col overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-md", size === "sm" ? "text-sm" : "text-base", className)}
+        className={cn("flex w-full flex-col overflow-hidden rounded-lg border bg-popover text-popover-foreground", size === "sm" ? "text-sm" : "text-base", className)}
         {...props}
       />
     </CommandContext.Provider>
@@ -87,7 +87,7 @@ export function CommandDialog({
       >
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">{description}</DialogDescription>
-        <Command label={title} className="border-0 shadow-none">{children}</Command>
+        <Command label={title} className="border-0">{children}</Command>
       </DialogContent>
     </Dialog>
   )
