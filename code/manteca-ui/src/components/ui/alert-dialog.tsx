@@ -41,8 +41,9 @@ export function AlertDialogDescription({ className, ref: forwardedRef, ...props 
     />
   )
 }
+/** Acciones: apiladas y a todo el ancho en móvil (la principal arriba), en fila desde `sm`. */
 export function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex flex-wrap justify-end gap-2", className)} {...props} />
+  return <div className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end", className)} {...props} />
 }
 export function AlertDialogCancel({ children = "Cancelar", ...props }: React.ComponentProps<typeof Primitive.Cancel>) {
   return (
