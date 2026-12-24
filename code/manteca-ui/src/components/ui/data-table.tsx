@@ -3,6 +3,7 @@ import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel
 import { IconArrowDown, IconArrowsSort, IconArrowUp, IconSearch } from "@tabler/icons-react"
 import { BulkActionBar } from "./bulk-action-bar"
 import { Checkbox } from "./checkbox"
+import { EditableCell } from "./data-table-cell"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "./empty"
 import { Pagination } from "./pagination"
 import { SearchField } from "./search-field"
@@ -12,17 +13,20 @@ import { cn } from "@/lib/utils"
 
 export type { ColumnDef }
 
-/** `meta.align: "right"` alinea números. */
+/** `meta.align: "right"` alinea números; `meta.editable` permite editar la celda (necesita `onCellEdit`). */
 declare module "@tanstack/react-table" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface ColumnMeta<TData, TValue> {
     align?: "right"
+    editable?: boolean
   }
 }
 
 /**
  * Tabla con filtro, orden, selección y paginación (TanStack Table).
  * `rowLabel` nombra la casilla de cada fila. Con `bulkActions`, al seleccionar aparece Bulk Action Bar en lugar del filtro.
+ * `rowActions` añade una columna de acciones; con `pinActions` queda fija a la derecha.
+ * `onCellEdit` recibe el texto escrito: valídalo y actualiza `data`.
  */
 export function DataTable<T>({
   columns,
@@ -34,6 +38,9 @@ export function DataTable<T>({
   loading = false,
   onSelectionChange,
   bulkActions,
+  rowActions,
+  pinActions = false,
+  onCellEdit,
 }: {
   columns: ColumnDef<T, unknown>[]
   data: T[]
@@ -45,6 +52,10 @@ export function DataTable<T>({
   onSelectionChange?: (rows: T[]) => void
   /** Acciones sobre las filas seleccionadas; `clear` quita la selección al terminar. */
   bulkActions?: (rows: T[], clear: () => void) => React.ReactNode
+  /** Botones de cada fila (Button o IconButton). */
+  rowActions?: (row: T) => React.ReactNode
+  pinActions?: boolean
+  onCellEdit?: (row: T, columnId: string, value: string) => void
 }) {
   const table = useReactTable({
     data,
@@ -54,12 +65,19 @@ export function DataTable<T>({
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     initialState: { pagination: { pageIndex: 0, pageSize } },
+    // Al editar cambia `data`: no hay que volver a la primera página.
+    autoResetPageIndex: false,
   })
   const { rowSelection, pagination, globalFilter } = table.getState()
   const total = table.getFilteredRowModel().rows.length
   const selected = table.getSelectedRowModel().rows.length
   const rows = table.getRowModel().rows
-  const span = columns.length + 1
+  const span = columns.length + (rowActions ? 2 : 1)
+  const pageCount = table.getPageCount()
+
+  React.useEffect(() => {
+    if (pagination.pageIndex > 0 && pagination.pageIndex >= pageCount) table.setPageIndex(Math.max(pageCount - 1, 0))
+  }, [pagination.pageIndex, pageCount, table])
 
   React.useEffect(() => {
     onSelectionChange?.(table.getSelectedRowModel().rows.map((r) => r.original))
@@ -79,7 +97,7 @@ export function DataTable<T>({
           {bulkActions(table.getSelectedRowModel().rows.map((r) => r.original), clear)}
         </BulkActionBar>
       ) : (
-        <SearchField size="sm" className={cn("max-w-56", bulkActions && "py-1")} aria-label={filterLabel} placeholder={`${filterLabel}…`} value={globalFilter ?? ""} onValueChange={(v) => table.setGlobalFilter(v)} />
+        <SearchField size="sm" className={cn("max-w-56", bulkActions && "py-1")} aria-label={filterLabel} placeholder={`${filterLabel}…`} value={globalFilter ?? ""} onValueChange={(v) => { table.setGlobalFilter(v); table.setPageIndex(0) }} />
       )}
       <Table label={label} aria-busy={loading || undefined}>
         <TableHeader>
@@ -104,7 +122,7 @@ export function DataTable<T>({
                 return (
                   <TableHead key={header.id} aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : undefined} className={cn(right && "text-right")}>
                     {header.column.getCanSort() ? (
-                      <button type="button" onClick={header.column.getToggleSortingHandler()} className="inline-flex min-h-6 items-center gap-1 rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+                      <button type="button" onClick={(e) => { header.column.getToggleSortingHandler()?.(e); table.setPageIndex(0) }} className="inline-flex min-h-6 items-center gap-1 rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
                         {content}
                         <Icon aria-hidden className="size-4" />
                       </button>
@@ -114,6 +132,11 @@ export function DataTable<T>({
                   </TableHead>
                 )
               })}
+              {rowActions && (
+                <TableHead pinned={pinActions} className="w-px">
+                  <span className="sr-only">Acciones</span>
+                </TableHead>
+              )}
             </TableRow>
           ))}
         </TableHeader>
@@ -142,11 +165,27 @@ export function DataTable<T>({
                 <TableCell className="w-12">
                   <Checkbox size="sm" className="align-middle" aria-label={`Seleccionar ${rowLabel(row.original)}`} checked={row.getIsSelected()} onCheckedChange={(v) => row.toggleSelected(v === true)} />
                 </TableCell>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className={cn(cell.column.columnDef.meta?.align === "right" && "text-right")}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                {row.getVisibleCells().map((cell) => {
+                  const { header, meta } = cell.column.columnDef
+                  const content = flexRender(cell.column.columnDef.cell, cell.getContext())
+                  const name = typeof header === "string" ? header : cell.column.id
+                  return (
+                    <TableCell key={cell.id} className={cn(meta?.align === "right" && "text-right")}>
+                      {meta?.editable && onCellEdit ? (
+                        <EditableCell value={String(cell.getValue() ?? "")} name={name} rowName={rowLabel(row.original)} align={meta.align} onSave={(v) => onCellEdit(row.original, cell.column.id, v)}>
+                          {content}
+                        </EditableCell>
+                      ) : (
+                        content
+                      )}
+                    </TableCell>
+                  )
+                })}
+                {rowActions && (
+                  <TableCell pinned={pinActions} className="w-px">
+                    <div className="flex items-center justify-end gap-1">{rowActions(row.original)}</div>
                   </TableCell>
-                ))}
+                )}
               </TableRow>
             ))
           )}

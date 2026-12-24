@@ -2,7 +2,7 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2091-305) · [Código](../../code/manteca-ui/src/components/ui/data-table.tsx) · [shadcn](https://ui.shadcn.com/docs/components/data-table)
 
-Table con filtro, orden, selección y paginación, sobre TanStack Table v8. Sin columnas fijas ni filtros por columna todavía. Para datos de solo lectura, usa Table.
+Table con filtro, orden, selección, paginación, acciones y edición, sobre TanStack Table v8. Sin filtros por columna todavía. Para datos de solo lectura, usa Table.
 
 ## Variantes (4)
 
@@ -18,9 +18,18 @@ Table con filtro, orden, selección y paginación, sobre TanStack Table v8. Sin 
 
 `bulkActions={(rows, clear) => …}`: al seleccionar filas, [Bulk Action Bar](bulk-action-bar.md) sustituye al filtro. Seleccionar todo incluye las demás páginas del filtro. El pie muestra entonces los resultados, no la selección.
 
+## Columna de acciones
+
+`rowActions={(row) => …}` añade una última columna con Button o IconButton (`size="sm"`; cada IconButton, con nombre que incluya la fila). `pinActions` la deja fija a la derecha; por defecto se desplaza con el resto.
+
+## Edición inline
+
+`meta: { editable: true }` en la columna y `onCellEdit={(row, columnId, value) => …}`. Clic o Enter abre un Input `sm` sobre la celda; Enter o salir guarda y Esc cancela. `value` es texto: valídalo y actualiza `data`. Si no es válido, no la actualices y la celda conserva el valor anterior (sin mensaje de error todavía). Al editar no se cambia de página. Solo texto; sin Select ni fecha.
+
 ## Accesibilidad
 
 - Cabeceras ordenables como botones con `aria-sort` e icono: `arrows-sort` (sin orden), `arrow-up` (ascendente) y `arrow-down` (descendente).
+- La celda editable es un botón: su nombre es el valor y «editar {columna} de {fila}». Al cerrar con teclado, el foco vuelve a él.
 - Cada casilla tiene nombre; la general admite estado parcial. Zona táctil de 24 px.
 - El recuento de resultados y selección se anuncia; al cargar dice «Cargando…», con `aria-busy`.
 
@@ -30,4 +39,4 @@ Tabla y filas llenan el ancho; crecen las columnas de texto.
 
 ## Tokens
 
-Los de Table, Bulk Action Bar, Checkbox, Search Field, Pagination, Skeleton y Empty. Sin tokens nuevos.
+Los de Table, Button, IconButton, Input, Bulk Action Bar, Checkbox, Search Field, Pagination, Skeleton y Empty. Sin tokens nuevos.
