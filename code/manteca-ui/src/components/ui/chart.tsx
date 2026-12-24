@@ -21,6 +21,9 @@ const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--cha
 const swatches = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5"]
 const tick = { fill: "var(--foreground-subtle)", fontSize: 12 }
 
+/** Entrada de las series: `slow` del sistema (300 ms) con `ease-enter`. Recharts no lee las variables CSS. */
+const motion = { animationDuration: 300, animationBegin: 0, animationEasing: "cubic-bezier(0, 0, 0.2, 1)" } as const
+
 const number = new Intl.NumberFormat("es-ES")
 
 /** Como mucho cinco sectores: con más filas, las cuatro primeras y «Otros». */
@@ -74,7 +77,7 @@ export function Chart({ label, type = "bar", data, category, series, className, 
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 480, height: 224 }}>
           {round ? (
             <PieChart title={label}>
-              <Pie data={slices} dataKey="value" nameKey="name" startAngle={90} endAngle={-270} innerRadius={type === "donut" ? "64%" : 0} outerRadius="96%" stroke="var(--background)" strokeWidth={2} rootTabIndex={-1} isAnimationActive="auto" />
+              <Pie data={slices} dataKey="value" nameKey="name" startAngle={90} endAngle={-270} innerRadius={type === "donut" ? "64%" : 0} outerRadius="96%" stroke="var(--background)" strokeWidth={2} rootTabIndex={-1} isAnimationActive="auto" {...motion} />
               <Tooltip
                 isAnimationActive={false}
                 content={({ active, payload }) =>
@@ -91,14 +94,14 @@ export function Chart({ label, type = "bar", data, category, series, className, 
             <LineChart data={data} title={label}>
               {axes}
               {series.map((s, i) => (
-                <Line key={s.key} dataKey={s.key} name={s.label} stroke={colors[i]} strokeWidth={2} dot={{ r: 4, fill: colors[i], strokeWidth: 0 }} isAnimationActive="auto" />
+                <Line key={s.key} dataKey={s.key} name={s.label} stroke={colors[i]} strokeWidth={2} dot={{ r: 4, fill: colors[i], strokeWidth: 0 }} isAnimationActive="auto" {...motion} />
               ))}
             </LineChart>
           ) : (
             <BarChart data={data} layout={horizontal ? "vertical" : "horizontal"} barGap={2} title={label}>
               {axes}
               {series.map((s, i) => (
-                <Bar key={s.key} dataKey={s.key} name={s.label} fill={colors[i]} radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]} maxBarSize={20} isAnimationActive="auto" />
+                <Bar key={s.key} dataKey={s.key} name={s.label} fill={colors[i]} radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]} maxBarSize={20} isAnimationActive="auto" {...motion} />
               ))}
             </BarChart>
           )}
