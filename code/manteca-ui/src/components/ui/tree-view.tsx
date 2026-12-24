@@ -15,10 +15,13 @@ function visible(nodes: TreeNode[], expanded: Set<string>, level = 1, parent?: s
   })
 }
 
+const sizes = { sm: "h-7 text-sm", md: "h-8 text-sm", lg: "h-10 text-base" }
+
 /**
  * Árbol con selección única (patrón ARIA tree, lista plana con aria-level).
  * Flechas, Inicio, Fin, Enter y Espacio. Necesita `aria-label`.
  * Carpetas y archivos llevan icono (`icons={false}` los oculta); `icon` lo sustituye por nodo.
+ * `size`: filas de 28 (`sm`), 32 (`md`) o 40 px (`lg`).
  * `lines` dibuja las ramas que unen cada carpeta con su contenido.
  */
 export function TreeView({
@@ -28,9 +31,10 @@ export function TreeView({
   onSelect,
   lines = false,
   icons = true,
+  size: rowSize = "md",
   className,
   ...props
-}: Omit<React.ComponentProps<"ul">, "onSelect"> & { nodes: TreeNode[]; defaultExpanded?: string[]; selected?: string; onSelect?: (node: TreeNode) => void; lines?: boolean; icons?: boolean; "aria-label": string }) {
+}: Omit<React.ComponentProps<"ul">, "onSelect"> & { nodes: TreeNode[]; defaultExpanded?: string[]; selected?: string; onSelect?: (node: TreeNode) => void; lines?: boolean; icons?: boolean; size?: keyof typeof sizes; "aria-label": string }) {
   const [expanded, setExpanded] = React.useState(() => new Set(defaultExpanded))
   const [inner, setInner] = React.useState<string>()
   const [active, setActive] = React.useState(nodes[0]?.id)
@@ -97,7 +101,8 @@ export function TreeView({
           }}
           style={{ paddingLeft: `calc(var(--spacing) * ${2 + (level - 1) * 6})` }}
           className={cn(
-            "relative flex h-8 shrink-0 cursor-default items-center gap-2 rounded-md pr-2 text-sm text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+            "relative flex shrink-0 cursor-default items-center gap-2 rounded-md pr-2 text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+            sizes[rowSize],
             current === node.id && "bg-accent font-medium"
           )}
         >

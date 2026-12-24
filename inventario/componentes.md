@@ -178,3 +178,4 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 - Direction y Typography de shadcn no se listan: son utilidad y estilos de texto.
 - Los 20 componentes P1 y los 47 P2 y P3 se crearon el 2026-12-22.
 - 2026-12-24: tamaño `lg` en Toolbar, Checkbox, Radio Group, Switch, Input OTP y Menubar; `sm` en Stepper; `size` en el set Radio Group. En código, 8 px entre Checkbox, Radio o Switch y su etiqueta, como en Figma.
+- 2026-12-24: tamaños en Collapsible (sm, md, lg) y Tree View (sm, md, lg). Accordion `lg` pasa el contenido a `base`.
