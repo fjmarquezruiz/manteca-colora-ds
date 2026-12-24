@@ -16,6 +16,19 @@ Navega a otra página o sección. Para acciones, Button.
 - `neutral`: enlaces secundarios (pies de página, menús).
 - `danger`: lleva a algo destructivo.
 
+## Uso
+
+- Para navegar.
+- Para ejecutar una acción, [Button](button.md).
+
+## Ejemplo
+
+```tsx
+import { Link } from "@/components/ui/link"
+
+<Link href="/ayuda">Centro de ayuda</Link>
+```
+
 ## Comportamiento y accesibilidad
 
 Siempre subrayado (2 px en hover). `aria-disabled` para desactivar. En código no hay prop de icono: se pasa como hijo.

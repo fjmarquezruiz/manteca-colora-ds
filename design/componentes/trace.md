@@ -8,7 +8,23 @@ Pasos de un agente: estado, dato breve y detalle desplegable.
 
 Trace Step: status: done, running, error, pending × expanded: false, true.
 
-## Accesibilidad
+## Uso
+
+- Para mostrar los pasos que sigue un agente o un proceso automático.
+- Para un historial de personas, [Timeline](timeline.md).
+
+## Ejemplo
+
+```tsx
+import { Trace, TraceStep } from "@/components/ui/trace"
+
+<Trace aria-label="Pasos del agente">
+  <TraceStep title="Buscar archivos" status="done" />
+  <TraceStep title="Redactar respuesta" status="running" />
+</Trace>
+```
+
+## Comportamiento y accesibilidad
 
 Lista ordenada; estado leído en texto; filas con detalle son botones.
 

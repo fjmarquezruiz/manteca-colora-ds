@@ -16,7 +16,20 @@ Con `captionLayout="dropdown"`, el mes y el año se eligen en dos Native Select 
 
 Calendar Day (16): size sm/md × state default, hover, focus, selected, today, range, outside, disabled.
 
-## Accesibilidad
+## Uso
+
+- Para elegir fechas a la vista.
+- En un formulario, [Date Picker](date-picker.md).
+
+## Ejemplo
+
+```tsx
+import { Calendar } from "@/components/ui/calendar"
+
+<Calendar mode="single" captionLayout="dropdown" />
+```
+
+## Comportamiento y accesibilidad
 
 - Flechas mueven por días y semanas; Av Pág y Re Pág cambian de mes (con Mayús, de año); Enter selecciona. Los días deshabilitados se saltan.
 - Deshabilitado: color y tachado. Hoy: borde.

@@ -14,7 +14,20 @@ Búsqueda con botón de limpiar.
 
 Código: `value`, `onValueChange`, `onSearch`, `clearLabel`.
 
-## Accesibilidad
+## Uso
+
+- Para buscar contenido, con botón de limpiar.
+- Con filtros, [Filter Bar](filter-bar.md).
+
+## Ejemplo
+
+```tsx
+import { SearchField } from "@/components/ui/search-field"
+
+<SearchField aria-label="Buscar proyectos" onSearch={(value) => console.log(value)} />
+```
+
+## Comportamiento y accesibilidad
 
 `role="search"` con nombre. Enter busca, Escape limpia; limpiar devuelve el foco. `onChange` y `onKeyDown` propios se suman a los del componente. Usa md en móvil.
 

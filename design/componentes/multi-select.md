@@ -15,6 +15,19 @@ Elegir varios valores de una lista con búsqueda; cada uno queda como un Tag. Pa
 - Figma: `placeholder`; 6 Tag anidados, 2 visibles.
 - Código: `options`, `value`, `defaultValue`, `onValueChange` (listas de valores), `status`, `name`, `placeholder`, `searchPlaceholder`, `emptyText`.
 
+## Uso
+
+- Para elegir varios de una lista larga.
+- Con pocas opciones, casillas ([Checkbox](checkbox.md)).
+
+## Ejemplo
+
+```tsx
+import { MultiSelect } from "@/components/ui/multi-select"
+
+<MultiSelect aria-label="Etiquetas" options={[{ value: "ux", label: "UX" }, { value: "ui", label: "UI" }]} />
+```
+
 ## Comportamiento y accesibilidad
 
 - El panel sigue abierto al elegir. Escape cierra y devuelve el foco.

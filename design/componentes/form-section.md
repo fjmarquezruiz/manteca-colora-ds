@@ -1,6 +1,6 @@
 # Form Section
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-2027) · [Código](../../code/manteca-ui/src/components/ui/form-section.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-1809) · [Código](../../code/manteca-ui/src/components/ui/form-section.tsx) · shadcn no lo tiene
 
 Agrupa campos con un título dentro de un formulario y resume sus errores. Cada campo sigue siendo un [Field](field.md).
 
@@ -14,17 +14,38 @@ Agrupa campos con un título dentro de un formulario y resume sus errores. Cada 
 - Código: `FormSection`, `FormActions` y `ErrorSummary`.
 - `divider`: Separator encima, desde la segunda sección.
 
+## Uso
+
+- Para agrupar campos relacionados en un formulario largo.
+- Con uno o dos campos no hace falta.
+
+## Ejemplo
+
+```tsx
+import { Field } from "@/components/ui/field"
+import { FormSection } from "@/components/ui/form-section"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+<FormSection title="Datos de contacto">
+  <Field>
+    <Label>Correo</Label>
+    <Input type="email" />
+  </Field>
+</FormSection>
+```
+
+## Comportamiento y accesibilidad
+
+- Cada sección toma el nombre de su título.
+- Con `autoFocus={false}`, el resumen es `role="alert"`.
+
 ## Resumen de errores
 
 - Se muestra encima del formulario al enviar, no mientras se escribe.
 - Toma el foco al aparecer. Para recuperarlo en cada envío, cambia su `key`.
 - Cada error es un enlace que lleva el foco al control, con la misma frase que el campo.
 - `errors`: `{ field, message }`, donde `field` es el `id` del control.
-
-## Accesibilidad
-
-- Cada sección toma el nombre de su título.
-- Con `autoFocus={false}`, el resumen es `role="alert"`.
 
 ## Tokens
 

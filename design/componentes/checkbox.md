@@ -12,6 +12,23 @@ Selección múltiple o confirmación.
 | size | sm 16, md 20, lg 24 px |
 | state | default, hover, focus, disabled, error |
 
+## Uso
+
+- Para elegir varias opciones o aceptar una condición.
+- Si el cambio se aplica al momento, [Switch](switch.md). Si solo vale una opción, [Radio Group](radio-group.md).
+
+## Ejemplo
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+
+<div className="flex items-center gap-2">
+  <Checkbox id="condiciones" />
+  <Label htmlFor="condiciones">Acepto las condiciones</Label>
+</div>
+```
+
 ## Comportamiento y accesibilidad
 
 Espacio para marcar. Desactivado se ve gris en los tres valores, también en indeterminate. En grupos, `fieldset` y `legend`. En código, la etiqueta se compone con `Label`, que deja 8 px (`space/2`) con la caja y sube el texto a `base` en `lg`.

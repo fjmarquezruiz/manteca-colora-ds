@@ -12,6 +12,26 @@ Menú de acciones.
 | Menu Item type | default, destructive |
 | Menu Item state | default, hover, focus, disabled |
 
+## Uso
+
+- Para acciones secundarias tras un botón.
+- Para elegir un valor de formulario, [Select](select.md).
+
+## Ejemplo
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild><Button variant="outline">Acciones</Button></DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Duplicar</DropdownMenuItem>
+    <DropdownMenuItem variant="destructive">Borrar</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
 ## Comportamiento y accesibilidad
 
 Ítems de 32 o 40 px (`menu-variants.ts`, compartido con Select). Flechas y Esc. Si no cabe en pantalla, se limita al espacio libre y se desplaza.

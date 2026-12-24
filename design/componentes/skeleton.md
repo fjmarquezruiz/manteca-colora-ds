@@ -11,7 +11,22 @@ Marcador de carga con la forma del contenido. Sin forma conocida, Spinner.
 | type (`variant`) | text, circle, block |
 | size | sm, md, lg |
 
-## Accesibilidad
+## Uso
+
+- Mientras carga contenido cuya forma conoces.
+- Para una acción corta, [Spinner](spinner.md).
+
+## Ejemplo
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton"
+
+<div aria-busy="true" aria-label="Cargando">
+  <Skeleton variant="text" />
+</div>
+```
+
+## Comportamiento y accesibilidad
 
 Formas con `aria-hidden`; contenedor `aria-busy` y texto oculto «Cargando». Sin animación con movimiento reducido.
 

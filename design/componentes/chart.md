@@ -10,7 +10,25 @@ type: bar, line, bar-horizontal × series: 1, 2, 3, 4, 5. type: pie, donut × se
 
 En `pie` y `donut`, cada fila de `data` es un sector y solo se usa la primera serie (`series` en Figma es el número de sectores). Con más de cinco filas, se muestran las cuatro primeras y «Otros»; la tabla conserva todas las filas. La leyenda lleva el porcentaje y el dónut, el total en el centro.
 
-## Accesibilidad
+## Uso
+
+- Para comparar cifras o ver su evolución.
+- Para una sola cifra, [Stat Card](stat-card.md). Para valores exactos, [Table](table.md).
+
+## Ejemplo
+
+```tsx
+import { Chart } from "@/components/ui/chart"
+
+<Chart
+  label="Ventas por mes"
+  category="mes"
+  series={[{ key: "ventas", label: "Ventas" }]}
+  data={[{ mes: "Ene", ventas: 120 }, { mes: "Feb", ventas: 180 }]}
+/>
+```
+
+## Comportamiento y accesibilidad
 
 - Flechas recorren los puntos y muestran el tooltip.
 - Leyenda con 2 o más series y tabla en «Ver datos»: el color nunca va solo.

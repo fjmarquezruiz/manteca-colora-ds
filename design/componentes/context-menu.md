@@ -10,7 +10,26 @@ Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener o
 | --- | --- |
 | size | sm, md |
 
-## Accesibilidad
+## Uso
+
+- Atajo con clic derecho sobre un elemento.
+- Nunca como única vía: las mismas acciones deben estar visibles o en un [Dropdown Menu](dropdown-menu.md).
+
+## Ejemplo
+
+```tsx
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu"
+
+<ContextMenu>
+  <ContextMenuTrigger>informe.pdf</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Descargar</ContextMenuItem>
+    <ContextMenuItem variant="destructive">Borrar</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## Comportamiento y accesibilidad
 
 - Con `tabIndex={0}` en el área, Shift + F10 lo abre; flechas, Enter y Escape.
 - Si no cabe en pantalla, se limita al espacio libre y se desplaza.

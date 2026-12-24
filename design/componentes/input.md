@@ -15,7 +15,25 @@ Caja de una línea. Es solo el control.
 - Figma: `placeholder`, `value`. Código: `<input>` con `size` y `status`.
 - Etiqueta, mensaje y contador: [Field](field.md). Iconos y acciones: [Input Group](input-group.md).
 
-## Accesibilidad
+## Uso
+
+- Para texto de una línea.
+- Varias líneas, [Textarea](textarea.md). Cantidades, [Number Input](number-input.md).
+
+## Ejemplo
+
+```tsx
+import { Field } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+<Field>
+  <Label>Nombre</Label>
+  <Input />
+</Field>
+```
+
+## Comportamiento y accesibilidad
 
 Dentro de un [Field](field.md) se enlaza solo con etiqueta, ayuda y error. Fuera, `<label>` asociado o `aria-label`. `aria-invalid` en error.
 

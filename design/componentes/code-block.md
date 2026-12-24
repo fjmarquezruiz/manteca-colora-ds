@@ -8,7 +8,20 @@ Código con copiar y sintaxis coloreada. Pasa `language` (`ts`, `python`, `bash`
 
 showHeader: true, false × showLineNumbers: false, true × showHighlight: false, true.
 
-## Accesibilidad
+## Uso
+
+- Para código o comandos que se leen o se copian.
+- Para una palabra suelta dentro de un texto, basta `font-mono`.
+
+## Ejemplo
+
+```tsx
+import { CodeBlock } from "@/components/ui/code-block"
+
+<CodeBlock language="bash" code="npm run build" />
+```
+
+## Comportamiento y accesibilidad
 
 Zona enfocable con nombre; «Código copiado» anunciado; los números no se copian; colores de sintaxis por encima de 4,5:1.
 

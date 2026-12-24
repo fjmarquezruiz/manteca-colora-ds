@@ -10,6 +10,19 @@ Carga breve de duración desconocida.
 | --- | --- |
 | size | sm 16, md 20, lg 24, xl 32 px |
 
+## Uso
+
+- Para cargas breves sin forma conocida.
+- Dentro de un botón usa `loading`, no un Spinner a mano.
+
+## Ejemplo
+
+```tsx
+import { Spinner } from "@/components/ui/spinner"
+
+<Spinner size="md" />
+```
+
 ## Comportamiento y accesibilidad
 
 `role="status"` con «Cargando»; gira más despacio con movimiento reducido.

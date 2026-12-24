@@ -10,7 +10,24 @@ Vista previa de un enlace al pasar el ratón o enfocarlo. En táctil no aparece:
 | --- | --- |
 | size | sm (256 px), md (320 px) |
 
-## Accesibilidad
+## Uso
+
+- Vista previa al pasar o enfocar un enlace.
+- Nunca para contenido imprescindible: en táctil no se abre.
+
+## Ejemplo
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
+import { Link } from "@/components/ui/link"
+
+<HoverCard>
+  <HoverCardTrigger asChild><Link href="/ana">Ana Ruiz</Link></HoverCardTrigger>
+  <HoverCardContent>Diseñadora de producto.</HoverCardContent>
+</HoverCard>
+```
+
+## Comportamiento y accesibilidad
 
 - Se abre también con foco; Escape cierra.
 - El contenido no se anuncia al lector: debe estar en la página de destino.

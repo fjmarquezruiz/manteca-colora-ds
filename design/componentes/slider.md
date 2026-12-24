@@ -14,7 +14,20 @@ Valor aproximado o intervalo dentro de un rango.
 
 Código: `thumbLabels`, `getValueText`.
 
-## Accesibilidad
+## Uso
+
+- Para un valor aproximado dentro de un rango.
+- Si importa la cifra exacta, [Number Input](number-input.md).
+
+## Ejemplo
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+
+<Slider defaultValue={[40]} thumbLabels={["Volumen"]} />
+```
+
+## Comportamiento y accesibilidad
 
 `slider` con nombre por tirador; flechas, Re/Av Pág, Inicio, Fin. Área táctil 44 px.
 

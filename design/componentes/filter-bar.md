@@ -1,6 +1,6 @@
 # Filter Bar
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-1384) · [Código](../../code/manteca-ui/src/components/ui/filter-bar.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-1231) · [Código](../../code/manteca-ui/src/components/ui/filter-bar.tsx) · shadcn no lo tiene
 
 Búsqueda y filtros de una lista, con los que están aplicados debajo. Para un único filtro de texto, basta [Search Field](search-field.md).
 
@@ -13,6 +13,22 @@ Búsqueda y filtros de una lista, con los que están aplicados debajo. Para un �
 
 - `filters`: `{ id, label, onRemove }`. La etiqueta dice campo y valor: «Estado: Pagado».
 - `onClear` añade «Quitar todos». `results` muestra el recuento.
+
+## Uso
+
+- Sobre una lista: búsqueda, filtros y los que están aplicados.
+- Si solo hay búsqueda, [Search Field](search-field.md).
+
+## Ejemplo
+
+```tsx
+import { FilterBar } from "@/components/ui/filter-bar"
+import { SearchField } from "@/components/ui/search-field"
+
+<FilterBar filters={[{ id: "activo", label: "Activo", onRemove: () => {} }]} onClear={() => {}} results="8 resultados">
+  <SearchField aria-label="Buscar" />
+</FilterBar>
+```
 
 ## Comportamiento y accesibilidad
 

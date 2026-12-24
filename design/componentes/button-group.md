@@ -16,7 +16,24 @@ Agrupa acciones relacionadas. Para elegir u activar opciones, Toggle Group.
 - Cada elemento es una instancia de Button: hover, pressed y focus se cambian en ella.
 - Código: `ButtonGroup`, `ButtonGroupText`, `ButtonGroupSeparator` (en `primary` y `destructive`). Texto fijo solo en código.
 
-## Accesibilidad
+## Uso
+
+- Para acciones relacionadas sobre el mismo objeto.
+- Para elegir una opción, [Toggle Group](toggle-group.md).
+
+## Ejemplo
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { ButtonGroup } from "@/components/ui/button-group"
+
+<ButtonGroup aria-label="Historial">
+  <Button variant="outline">Deshacer</Button>
+  <Button variant="outline">Rehacer</Button>
+</ButtonGroup>
+```
+
+## Comportamiento y accesibilidad
 
 `role="group"` con `aria-label`. Tab recorre cada botón. Anillo interior en el botón enfocado.
 

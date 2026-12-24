@@ -12,6 +12,25 @@ Elegir una opción entre pocas.
 | size | sm 16, md 20, lg 24 px |
 | state | default, hover, focus, disabled, error |
 
+## Uso
+
+- Para elegir una sola opción entre pocas, todas a la vista.
+- Con muchas, [Select](select.md).
+
+## Ejemplo
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+<RadioGroup defaultValue="mensual" aria-label="Pago">
+  <div className="flex items-center gap-2">
+    <RadioGroupItem value="mensual" id="mensual" />
+    <Label htmlFor="mensual">Mensual</Label>
+  </div>
+</RadioGroup>
+```
+
 ## Comportamiento y accesibilidad
 
 Sets «Radio Group Item» y «Radio Group» (`size` sm, md, lg). En código, `size` en `RadioGroup` llega a todas las opciones. `Label` deja 8 px (`space/2`) con el círculo. Flechas para mover; el grupo necesita nombre.

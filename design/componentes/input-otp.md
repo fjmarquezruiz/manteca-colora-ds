@@ -13,7 +13,24 @@ Código de verificación de longitud fija, sobre `input-otp`. Partes: Group, Slo
 
 Input OTP Slot: size × default, filled, focus, error, disabled.
 
-## Accesibilidad
+## Uso
+
+- Para códigos de verificación de longitud fija.
+- No lo uses para contraseñas ni teléfonos.
+
+## Ejemplo
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
+
+<InputOTP maxLength={4} aria-label="Código de verificación">
+  <InputOTPGroup>
+    {[0, 1, 2, 3].map((index) => <InputOTPSlot key={index} index={index} />)}
+  </InputOTPGroup>
+</InputOTP>
+```
+
+## Comportamiento y accesibilidad
 
 - Es un único input: el lector no anuncia seis campos.
 - Permite pegar y autorrellenar (`one-time-code`).

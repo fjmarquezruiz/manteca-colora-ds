@@ -13,7 +13,20 @@ Aviso global a todo el ancho. Para una zona, Alert; breve y temporal, Toast.
 
 Figma: `message`, `actionLabel`, `showIcon`, `showAction`, `showClose`. Código: `action` (usa `bannerActionClass`), `onDismiss`, `dismissLabel`, `showIcon`.
 
-## Accesibilidad
+## Uso
+
+- Para avisos que afectan a toda la aplicación, como un corte o un mantenimiento.
+- Si afecta a una sección, [Alert](alert.md).
+
+## Ejemplo
+
+```tsx
+import { Banner } from "@/components/ui/banner"
+
+<Banner variant="warning" onDismiss={() => {}}>Mantenimiento el sábado a las 22:00.</Banner>
+```
+
+## Comportamiento y accesibilidad
 
 `region` con nombre; danger es `alert`. Anillo del color del texto. Cerrar 32 px.
 

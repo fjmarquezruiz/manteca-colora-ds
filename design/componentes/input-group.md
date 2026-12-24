@@ -17,9 +17,19 @@ Input con icono, prefijo, sufijo, acción de texto o uno o dos IconButton.
 - Código: `status` (default, error, success, warning); readonly sale del atributo del input.
 - En código el icono se pone como hijo, antes o después de `InputGroupInput`.
 
-## Ejemplo: campo de fecha
+## Uso
+
+- Para un campo con prefijo, sufijo, icono o botón dentro.
+- Sin añadidos, [Input](input.md).
+
+## Ejemplo
 
 ```tsx
+import { IconCalendar } from "@tabler/icons-react"
+import { Field } from "@/components/ui/field"
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
+import { Label } from "@/components/ui/label"
+
 <Field>
   <Label>Fecha de nacimiento</Label>
   <InputGroup>
@@ -42,6 +52,9 @@ En readonly el placeholder usa `text/form/secondary`: `text/form/placeholder` se
 Llenan el alto con 2 px hasta el borde (26, 34 y 42 px) y radio `border/radius/md`. Los ghost usan `background/ghost/pressed` en hover y `background/default/layer-05` en pressed. En código lo aplica `InputGroup` a cualquier `Button` hijo directo.
 
 ```tsx
+import { IconCopy, IconX } from "@tabler/icons-react"
+import { InputGroup, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+
 <InputGroup size="md">
   <InputGroupInput aria-label="Enlace" />
   <InputGroupButton aria-label="Copiar"><IconCopy aria-hidden /></InputGroupButton>

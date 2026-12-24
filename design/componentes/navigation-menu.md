@@ -14,7 +14,26 @@ Item: type trigger, link × state default, hover, focus, open o active. Link de 
 
 `NavigationMenuLink` y `NavigationMenuPanelLink` admiten `asChild` para el enlace del router; en el segundo, el hijo es la descripción.
 
-## Accesibilidad
+## Uso
+
+- Navegación principal de un sitio, con paneles de enlaces.
+- Navegación lateral de una aplicación, [Sidebar](sidebar.md).
+
+## Ejemplo
+
+```tsx
+import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu"
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/precios">Precios</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+## Comportamiento y accesibilidad
 
 - Enter o Espacio abren; Tab entra en el panel; Escape cierra y devuelve el foco; flechas entre elementos.
 - La página actual lleva `aria-current="page"` y peso medium.

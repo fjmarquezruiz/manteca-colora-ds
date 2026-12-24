@@ -1,6 +1,6 @@
 # Notification Center
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-7763) · [Código](../../code/manteca-ui/src/components/ui/notification-center.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-7580) · [Código](../../code/manteca-ui/src/components/ui/notification-center.tsx) · shadcn no lo tiene
 
 Campana con las notificaciones sin leer y panel con la lista. Para un aviso que debe verse ya, [Toast](toast.md).
 
@@ -16,6 +16,23 @@ Campana con las notificaciones sin leer y panel con la lista. Para un aviso que 
 
 - `notifications`: `{ id, title, description, time, unread, media, href }`. Con `href` la fila es un enlace.
 - `onSelect` y `onReadAll` actualizan los datos: el componente no guarda estado.
+
+## Uso
+
+- Para consultar avisos pasados y sin leer.
+- Para confirmar algo que acaba de ocurrir, [Toast](toast.md).
+
+## Ejemplo
+
+```tsx
+import { NotificationCenter } from "@/components/ui/notification-center"
+
+<NotificationCenter
+  notifications={[{ id: "1", title: "Informe listo", time: "Hace 5 min", unread: true }]}
+  onSelect={() => {}}
+  onReadAll={() => {}}
+/>
+```
 
 ## Comportamiento y accesibilidad
 

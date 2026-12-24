@@ -15,7 +15,27 @@ Propiedades: `title`, `description`, `showFooter`.
 
 `SheetFooter` y `SheetBody` son los de [Dialog](dialog.md): en móvil las acciones se apilan a todo el ancho, con la principal arriba.
 
-## Accesibilidad
+## Uso
+
+- Panel lateral para detalles, filtros o ediciones sin perder el contexto.
+- Tarea corta y centrada, [Dialog](dialog.md). En móvil, [Drawer](drawer.md).
+
+## Ejemplo
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+
+<Sheet>
+  <SheetTrigger asChild><Button variant="outline">Ver detalle</Button></SheetTrigger>
+  <SheetContent side="right">
+    <SheetTitle>Pedido 1042</SheetTitle>
+    <SheetDescription>Enviado ayer.</SheetDescription>
+  </SheetContent>
+</Sheet>
+```
+
+## Comportamiento y accesibilidad
 
 - Foco atrapado; Escape, «Cerrar» o el velo cierran y devuelven el foco.
 - El título es obligatorio. Si el Body tiene scroll sin controles, dale `tabIndex={0}`, `role="region"` y nombre.

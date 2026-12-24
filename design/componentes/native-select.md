@@ -14,7 +14,23 @@
 
 Margen lateral, también del icono: 12 px; 16 px en `lg`.
 
-## Accesibilidad
+## Uso
+
+- Lista nativa del sistema: la mejor opción en móvil y formularios sencillos.
+- Si las opciones necesitan icono o estilo propio, [Select](select.md).
+
+## Ejemplo
+
+```tsx
+import { NativeSelect } from "@/components/ui/native-select"
+
+<NativeSelect aria-label="Idioma">
+  <option value="es">Español</option>
+  <option value="en">Inglés</option>
+</NativeSelect>
+```
+
+## Comportamiento y accesibilidad
 
 - Teclado y lector nativos. Etiqueta con `htmlFor` o `aria-label`.
 - `status="error"` añade `aria-invalid`.

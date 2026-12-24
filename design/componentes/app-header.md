@@ -1,6 +1,6 @@
 # App Header
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-8301) · [Código](../../code/manteca-ui/src/components/ui/app-header.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-8197) · [Código](../../code/manteca-ui/src/components/ui/app-header.tsx) · shadcn no lo tiene
 
 Cabecera de la aplicación, fija arriba: marca, navegación, búsqueda y cuenta. Con muchas secciones, [Sidebar](sidebar.md).
 
@@ -12,6 +12,19 @@ Cabecera de la aplicación, fija arriba: marca, navegación, búsqueda y cuenta.
 
 - `navigation`: enlaces o paneles con `items`. `linkComponent`: el enlace del router.
 - `search`: un Search Field. `actions`: como mucho tres, como Notification Center y User Menu.
+
+## Uso
+
+- Cabecera única de la aplicación, con marca, navegación y acciones.
+- Para el título de una pantalla, [Page Header](page-header.md).
+
+## Ejemplo
+
+```tsx
+import { AppHeader } from "@/components/ui/app-header"
+
+<AppHeader brand="Manteca" navigation={[{ label: "Inicio", href: "/", active: true }]} />
+```
 
 ## Comportamiento y accesibilidad
 

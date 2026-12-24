@@ -11,6 +11,23 @@ Nombra un control de formulario.
 | size | sm, md, lg |
 | state | default, disabled |
 
+## Uso
+
+- Nombra un control de formulario.
+- Para un título de sección usa un encabezado.
+
+## Ejemplo
+
+```tsx
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+<>
+  <Label htmlFor="empresa" optional>Empresa</Label>
+  <Input id="empresa" />
+</>
+```
+
 ## Comportamiento y accesibilidad
 
 Asociar con `htmlFor`. `optional` añade «(opcional)».

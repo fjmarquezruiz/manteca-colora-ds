@@ -11,6 +11,27 @@ Ventana modal para una tarea corta.
 | size | sm 384, md 448, lg 512, xl 576 px, fullscreen |
 | viewport | desktop, mobile (solo Figma; en código es automático) |
 
+## Uso
+
+- Para una tarea corta sin salir de la página.
+- Confirmar un borrado: [Alert Dialog](alert-dialog.md). Panel largo o de filtros: [Sheet](sheet.md).
+
+## Ejemplo
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+
+<Dialog>
+  <DialogTrigger asChild><Button>Invitar</Button></DialogTrigger>
+  <DialogContent>
+    <DialogTitle>Invitar a una persona</DialogTitle>
+    <DialogDescription>Recibirá un correo.</DialogDescription>
+    <DialogFooter><Button>Enviar invitación</Button></DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
 ## Comportamiento y accesibilidad
 
 Foco atrapado, Esc y pulsar fuera cierran. Siempre con `DialogTitle`.

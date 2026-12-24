@@ -26,7 +26,7 @@
 - Sin valores sueltos; probar en claro y oscuro.
 - Los manejadores propios del componente se encadenan con los que recibe (`onBlur?.(e)`); `{...props}` no puede anularlos.
 - Un control de formulario nuevo usa `useFieldControl`, para enlazarse solo con su Field.
-- Antes del PR: `npm run build`, `npm run check:tokens` y `npm run check:a11y`. GitHub los repite en cada PR.
+- Antes del PR: `npm run build`, `npm run check:tokens`, `npm run check:docs` y `npm run check:a11y`. GitHub los repite en cada PR.
 - Cada componente nuevo lleva una demo en `src/demos/`, con el nombre de su ficha: es lo que muestra el catálogo y revisa `check:a11y`. Empieza con un `Playground` (`src/docs/playground.tsx`) con sus props.
 - El catálogo toma nombre, grupo y ficha de las tablas de `design.md` y del inventario: al añadir ahí el componente, aparece solo.
 - Foco: `outline-none` con anillo `ring`. Con contraste forzado, `globals.css` pone un contorno del sistema.
@@ -45,6 +45,19 @@
 
 La fecha de `design.md` se actualiza en cada cambio.
 
-## Ficha de un componente nuevo
+## Plantilla de ficha
 
-Título, enlace a Figma y código, uso en un párrafo (el catálogo lee estos tres por orden), variantes, comportamiento y accesibilidad, tokens y pendientes.
+Título, enlaces a Figma y código y uso en un párrafo (el catálogo lee los tres por orden). Después, estas secciones en este orden:
+
+| Sección | Contenido | Obligatoria |
+| --- | --- | --- |
+| `## Variantes (N)` | Propiedades y valores | Sí |
+| `## Uso` | Cuándo usarlo y qué usar si no | Sí |
+| `## Ejemplo` | Bloque `tsx` con sus `import`; se compila | Sí |
+| `## Comportamiento y accesibilidad` | Teclado, foco, nombres y estados | Sí |
+| (propias) | Lo específico del componente | No |
+| `## Redimensionado (Figma)`, `## Composición` | | No |
+| `## Tokens` | Variables y estilos | Sí |
+| `## Pendientes` | | No |
+
+El enlace de Figma apunta al set de componentes, no a su documentación. `npm run check:docs` comprueba el orden y compila los ejemplos.

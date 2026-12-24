@@ -12,6 +12,23 @@ Ajuste con efecto inmediato.
 | size | sm 28×16, md 36×20, lg 44×24 |
 | state | default, hover, focus, disabled |
 
+## Uso
+
+- Para activar o desactivar algo que se aplica al momento.
+- Si hay que pulsar «Guardar», [Checkbox](checkbox.md).
+
+## Ejemplo
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+
+<div className="flex items-center gap-2">
+  <Switch id="oscuro" />
+  <Label htmlFor="oscuro">Modo oscuro</Label>
+</div>
+```
+
 ## Comportamiento y accesibilidad
 
 `role="switch"`; la etiqueta no cambia al activarlo.

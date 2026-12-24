@@ -13,7 +13,20 @@ Cantidad con botones de restar y sumar.
 
 Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale` (es-ES).
 
-## Accesibilidad
+## Uso
+
+- Para cantidades que se suben o bajan.
+- Códigos o teléfonos van en [Input](input.md); rangos aproximados, en [Slider](slider.md).
+
+## Ejemplo
+
+```tsx
+import { NumberInput } from "@/components/ui/number-input"
+
+<NumberInput aria-label="Unidades" min={1} max={10} defaultValue={1} />
+```
+
+## Comportamiento y accesibilidad
 
 `spinbutton`: flechas, Re/Av Pág (×10), Inicio y Fin. Botones fuera del Tab; se desactivan en el límite y con `readOnly`.
 

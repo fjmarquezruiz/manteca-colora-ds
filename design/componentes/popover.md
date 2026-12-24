@@ -11,6 +11,23 @@ Panel flotante con contenido interactivo.
 | size | sm 256, md 320 px |
 | state | default, focus |
 
+## Uso
+
+- Contenido interactivo breve junto a su botón.
+- Solo texto de ayuda, [Tooltip](tooltip.md). Una tarea completa, [Dialog](dialog.md).
+
+## Ejemplo
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+
+<Popover>
+  <PopoverTrigger asChild><Button variant="outline">Compartir</Button></PopoverTrigger>
+  <PopoverContent aria-label="Compartir">Copia el enlace del proyecto.</PopoverContent>
+</Popover>
+```
+
 ## Comportamiento y accesibilidad
 
 Esc o pulsar fuera cierra; el foco vuelve al disparador.

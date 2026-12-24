@@ -8,7 +8,20 @@ Archivo adjunto en mensajes o en el cuadro de escritura. Para seleccionar archiv
 
 size: sm, md × state: done, uploading, error. Propiedades `name` y `showRemove`. Solo horizontal.
 
-## Accesibilidad
+## Uso
+
+- Para mostrar un archivo ya elegido o enviado.
+- Para elegir o arrastrar archivos, [File Upload](file-upload.md).
+
+## Ejemplo
+
+```tsx
+import { Attachment } from "@/components/ui/attachment"
+
+<Attachment name="informe.pdf" description="PDF · 240 KB" onRemove={() => {}} />
+```
+
+## Comportamiento y accesibilidad
 
 Error con `role="alert"` y motivo; «Quitar {nombre}»; con `href`, toda la tarjeta es pulsable.
 

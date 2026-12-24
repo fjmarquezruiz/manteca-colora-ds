@@ -8,7 +8,22 @@ Lista de mensajes que sigue al final mientras llega contenido; si subes, ofrece 
 
 position: end, scrolled.
 
-## Accesibilidad
+## Uso
+
+- Para una lista de mensajes que crece y sigue al último.
+- Para otros contenidos con scroll, [Scroll Area](scroll-area.md).
+
+## Ejemplo
+
+```tsx
+import { MessageScroller } from "@/components/ui/message-scroller"
+
+<MessageScroller aria-label="Conversación" className="h-96">
+  <p>Hola</p>
+</MessageScroller>
+```
+
+## Comportamiento y accesibilidad
 
 `role="log"` con `aria-label`, enfocable; sin animación de desplazamiento. No incluye anclaje por turno ni virtualización.
 

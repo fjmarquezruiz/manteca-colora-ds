@@ -8,7 +8,23 @@ Preguntas guiadas, una por paso, para que la IA recoja contexto. Recibe `questio
 
 type: single, multiple × state: default, error. Sin atajos de teclado numéricos.
 
-## Accesibilidad
+## Uso
+
+- Para preguntas guiadas con opciones, de una en una.
+- Para un formulario normal, [Field](field.md) y [Form Section](form-section.md).
+
+## Ejemplo
+
+```tsx
+import { Questionnaire } from "@/components/ui/questionnaire"
+
+<Questionnaire
+  questions={[{ name: "uso", prompt: "¿Para qué lo usarás?", choices: [{ value: "web", label: "Web" }] }]}
+  onSubmit={(answers) => console.log(answers)}
+/>
+```
+
+## Comportamiento y accesibilidad
 
 `fieldset` y `legend`; error con `role="alert"`; foco a la pregunta al cambiar de paso.
 

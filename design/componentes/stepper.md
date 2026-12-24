@@ -15,7 +15,20 @@ Para una versión simple, `sm` sin `description`.
 
 Step: size × orientation × status complete, current, upcoming, error; `complete` añade hover y focus.
 
-## Accesibilidad
+## Uso
+
+- Para procesos de varios pasos en orden.
+- Para secciones sin orden, [Tabs](tabs.md).
+
+## Ejemplo
+
+```tsx
+import { Stepper } from "@/components/ui/stepper"
+
+<Stepper current={1} steps={[{ label: "Datos" }, { label: "Pago" }, { label: "Resumen" }]} />
+```
+
+## Comportamiento y accesibilidad
 
 - Lista ordenada con `aria-current="step"`; «completado» y «con error» se anuncian, además del icono.
 - Horizontal pasa a vertical por debajo de 640 px.

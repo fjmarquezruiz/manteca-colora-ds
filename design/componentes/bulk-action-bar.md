@@ -1,6 +1,6 @@
 # Bulk Action Bar
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-4567) · [Código](../../code/manteca-ui/src/components/ui/bulk-action-bar.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-4295) · [Código](../../code/manteca-ui/src/components/ui/bulk-action-bar.tsx) · shadcn no lo tiene
 
 Acciones sobre varios elementos seleccionados. En [Data Table](data-table.md) sustituye al filtro con `bulkActions`. Para una sola fila, usa Dropdown Menu en la fila.
 
@@ -12,6 +12,22 @@ Acciones sobre varios elementos seleccionados. En [Data Table](data-table.md) su
 
 - `children`: dos o tres botones `ghost` `sm` y un Dropdown Menu para el resto.
 - `label` cambia el recuento: «3 facturas seleccionadas».
+
+## Uso
+
+- Aparece al seleccionar varios elementos.
+- Para acciones sobre uno solo, ponlas en su fila.
+
+## Ejemplo
+
+```tsx
+import { BulkActionBar } from "@/components/ui/bulk-action-bar"
+import { Button } from "@/components/ui/button"
+
+<BulkActionBar count={2} total={10} onSelectAll={() => {}} onClear={() => {}}>
+  <Button size="sm" variant="outline">Archivar</Button>
+</BulkActionBar>
+```
 
 ## Comportamiento y accesibilidad
 

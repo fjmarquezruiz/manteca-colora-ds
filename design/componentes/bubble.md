@@ -10,7 +10,22 @@ type (`variant`): default, muted, outline, ghost, danger × align: start, end. P
 
 Respecto a shadcn: sin `secondary` (igual que muted) ni `tinted` (pedía token nuevo).
 
-## Accesibilidad
+## Uso
+
+- Para el texto de un mensaje de conversación.
+- Con autor y avatar, dentro de [Message](message.md).
+
+## Ejemplo
+
+```tsx
+import { Bubble, BubbleContent } from "@/components/ui/bubble"
+
+<Bubble align="end">
+  <BubbleContent>Listo, lo envío hoy.</BubbleContent>
+</Bubble>
+```
+
+## Comportamiento y accesibilidad
 
 Quién habla no puede depender del color: usa Message con nombre.
 

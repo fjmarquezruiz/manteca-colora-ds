@@ -13,7 +13,25 @@ Estado sin contenido: qué pasa y qué hacer.
 
 Figma: `title`, `description`, `showMedia`, `showDescription`, `showActions`, `icon`. Código: `EmptyMedia`, `EmptyHeader`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`.
 
-## Accesibilidad
+## Uso
+
+- Cuando no hay contenido: di por qué y ofrece el siguiente paso.
+- Mientras carga, [Skeleton](skeleton.md).
+
+## Ejemplo
+
+```tsx
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+
+<Empty>
+  <EmptyHeader>
+    <EmptyTitle>Aún no hay proyectos</EmptyTitle>
+    <EmptyDescription>Crea el primero para empezar.</EmptyDescription>
+  </EmptyHeader>
+</Empty>
+```
+
+## Comportamiento y accesibilidad
 
 Título como encabezado (`as`). Icono decorativo. Tras filtrar, anunciar con `role="status"`.
 

@@ -14,6 +14,25 @@ Agrupa contenido relacionado.
 
 Título: 16 px en `sm` y 18 px en `md`. La descripción va en `text-03` y el contenido en `text-01`.
 
+## Uso
+
+- Para agrupar contenido sobre un mismo tema.
+- No metas una Card dentro de otra: separa con [Separator](separator.md).
+
+## Ejemplo
+
+```tsx
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+
+<Card>
+  <CardHeader>
+    <CardTitle>Plan Pro</CardTitle>
+    <CardDescription>Se renueva en enero.</CardDescription>
+  </CardHeader>
+  <CardContent>Proyectos ilimitados.</CardContent>
+</Card>
+```
+
 ## Comportamiento y accesibilidad
 
 hover y focus solo si toda la tarjeta es un enlace (`asChild`).

@@ -14,7 +14,23 @@ Muestra u oculta un bloque secundario. Para varias secciones relacionadas, usa A
 
 En código, `size` se define en `Collapsible`. El contenido usa `sm` en sm y md, y `base` en lg.
 
-## Accesibilidad
+## Uso
+
+- Para mostrar u ocultar un único bloque secundario.
+- Con varias secciones, [Accordion](accordion.md).
+
+## Ejemplo
+
+```tsx
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+
+<Collapsible>
+  <CollapsibleTrigger>Opciones avanzadas</CollapsibleTrigger>
+  <CollapsibleContent>Zona horaria e idioma.</CollapsibleContent>
+</Collapsible>
+```
+
+## Comportamiento y accesibilidad
 
 - Enter o Espacio; `aria-expanded` en el botón y el chevron cambia; el foco no se mueve.
 - Sin animación con movimiento reducido.

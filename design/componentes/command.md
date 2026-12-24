@@ -13,7 +13,28 @@ Paleta de comandos con búsqueda, en línea o en `CommandDialog`.
 | Command Item (6) | size | sm, md |
 | | state | default, selected, disabled |
 
-## Accesibilidad
+## Uso
+
+- Para buscar y lanzar acciones con el teclado.
+- Para elegir un valor de formulario, [Combobox](combobox.md).
+
+## Ejemplo
+
+```tsx
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
+
+<Command>
+  <CommandInput placeholder="Buscar acción…" />
+  <CommandList>
+    <CommandEmpty>Sin resultados</CommandEmpty>
+    <CommandGroup heading="Acciones">
+      <CommandItem>Crear proyecto</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+## Comportamiento y accesibilidad
 
 combobox + listbox; flechas, Enter, Escape. `label` obligatorio. `CommandDialog` devuelve el foco a quien lo abrió. Con foco, la línea bajo la búsqueda pasa a `ring` (`border/form/focus`).
 

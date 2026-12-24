@@ -11,6 +11,22 @@ Identidad de una persona.
 | type | initials, icon |
 | size | sm 32, md 40, lg 48 px |
 
+## Uso
+
+- Para identificar a una persona.
+- Si hay varias, agrúpalas con `AvatarGroup`. No lo uses como icono decorativo.
+
+## Ejemplo
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
+<Avatar size="md">
+  <AvatarImage src="/ana.jpg" alt="Ana Ruiz" />
+  <AvatarFallback>AR</AvatarFallback>
+</Avatar>
+```
+
 ## Comportamiento y accesibilidad
 
 Piezas: `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup` (solape de 8 px).

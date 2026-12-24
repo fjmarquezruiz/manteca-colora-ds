@@ -8,7 +8,24 @@ Paneles ajustables (lista y detalle, editor y consola). Define mínimos.
 
 orientation: horizontal, vertical × state: default, hover, active, focus.
 
-## Accesibilidad
+## Uso
+
+- Para que la persona reparta el espacio entre paneles.
+- No lo uses en móvil: apila los paneles.
+
+## Ejemplo
+
+```tsx
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
+
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel defaultSize="30%">Lista</ResizablePanel>
+  <ResizableHandle withHandle aria-label="Cambiar el ancho de la lista" />
+  <ResizablePanel>Detalle</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+## Comportamiento y accesibilidad
 
 - Separador enfocable, flechas, Inicio y Fin. Necesita `aria-label`.
 - Zona de agarre de 24 px; línea de 1 px.

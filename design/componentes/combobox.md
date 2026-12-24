@@ -16,7 +16,20 @@ Código: `options`, `value`, `onValueChange`, `status`, `placeholder`, `searchPl
 
 Margen lateral: 12 px; 16 px en `lg`.
 
-## Accesibilidad
+## Uso
+
+- Para elegir uno de una lista larga, escribiendo para filtrar.
+- Con pocas opciones, [Select](select.md). Para varias, [Multi Select](multi-select.md).
+
+## Ejemplo
+
+```tsx
+import { Combobox } from "@/components/ui/combobox"
+
+<Combobox aria-label="País" options={[{ value: "es", label: "España" }, { value: "pt", label: "Portugal" }]} />
+```
+
+## Comportamiento y accesibilidad
 
 `combobox` con `aria-expanded`; filtra sin acentos; Escape o elegir devuelven el foco. «Sin resultados» va fuera del `listbox`.
 

@@ -38,7 +38,7 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
   return (
     <section aria-labelledby="ejemplo" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="ejemplo" className="text-xl font-bold">Ejemplo</h2>
+        <h2 id="demo" className="text-xl font-bold">Demo</h2>
         <div className="flex items-center gap-2">
           <ToggleGroup type="single" size="sm" variant="outline" aria-label="Ancho del ejemplo" value={width} onValueChange={(v) => v && setWidth(v as typeof width)}>
             {Object.entries(widths).map(([key, [label]]) => <ToggleGroupItem key={key} value={key}>{label}</ToggleGroupItem>)}

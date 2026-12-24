@@ -28,6 +28,7 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 - Comprobaciones, también en cada PR (`.github/workflows/checks.yml`):
   - `npm run build`: tipos y compilación.
   - `npm run check:tokens`: colores de `globals.css` contra `../tokens.figma.json` y colores sueltos en componentes.
+  - `npm run check:docs`: secciones de cada ficha, en orden, y sus ejemplos compilados.
   - `npm run check:a11y`: axe en claro y oscuro, avisos de consola y desbordamiento a 360 px en cada demo y en las páginas principales del catálogo. También falla si una ficha no tiene demo o una demo no tiene player. Necesita la compilación; `-- field toast` revisa solo esas demos y `-- catalogo`, el catálogo.
 - Iconos: Tabler (`@tabler/icons-react`).
 - Los componentes se adaptaron del registro `new-york-v4` de shadcn; no se instalaron con su CLI.

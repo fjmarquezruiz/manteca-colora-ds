@@ -15,7 +15,25 @@ Fila de lista: media, título, descripción y acciones.
 - Figma: `title`, `description`, `showMedia`, `showDescription`, `showActions`, `media`.
 - Código: `ItemGroup` (lista), `Item`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`.
 
-## Accesibilidad
+## Uso
+
+- Para filas de lista con icono o avatar, título, descripción y acción.
+- Para datos en columnas, [Table](table.md).
+
+## Ejemplo
+
+```tsx
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item"
+
+<Item variant="outline">
+  <ItemContent>
+    <ItemTitle>Facturación</ItemTitle>
+    <ItemDescription>Tarjeta acabada en 4242</ItemDescription>
+  </ItemContent>
+</Item>
+```
+
+## Comportamiento y accesibilidad
 
 Fila pulsable con `asChild` sobre `a` o `button`, sin controles dentro. Anillo interior de 2 px.
 

@@ -13,7 +13,26 @@ Ruta jerárquica. Para pasos de un proceso, usa Stepper. Los niveles ocultos van
 
 Breadcrumb Item: size × type link, current, ellipsis × state default, hover, focus. Texto `label`.
 
-## Accesibilidad
+## Uso
+
+- Para jerarquías de tres niveles o más.
+- No lo uses como historial ni para pasos de un proceso ([Stepper](stepper.md)).
+
+## Ejemplo
+
+```tsx
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/">Inicio</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>Ajustes</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Comportamiento y accesibilidad
 
 - `nav` con nombre y lista ordenada; la página actual lleva `aria-current="page"` y peso medium.
 - Tab recorre enlaces; Enter abre el menú y Escape lo cierra devolviendo el foco.

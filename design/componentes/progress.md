@@ -14,7 +14,20 @@ Avance de una tarea.
 
 Figma: `label`, `showLabel`. En código la etiqueta y el valor se componen aparte.
 
-## Accesibilidad
+## Uso
+
+- Para el avance de una tarea.
+- Si no sabes cuánto falta y es breve, [Spinner](spinner.md).
+
+## Ejemplo
+
+```tsx
+import { Progress } from "@/components/ui/progress"
+
+<Progress value={40} aria-label="Subiendo archivo" />
+```
+
+## Comportamiento y accesibilidad
 
 `progressbar` con nombre (`aria-label`/`aria-labelledby`). Con movimiento reducido no se mueve.
 

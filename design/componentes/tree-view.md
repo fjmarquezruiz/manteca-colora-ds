@@ -10,6 +10,25 @@ Jerarquía desplegable con selección única. Recibe `nodes` `{id, label, icon, 
 - Tree Item (36): size × type closed, open, leaf × state default, hover, focus, selected.
 - Tree Branch (15): size × type line, tee, elbow, tee-leaf, elbow-leaf. Pieza de Tree View.
 
+## Uso
+
+- Para jerarquías, como carpetas y archivos.
+- Con un solo nivel, una lista de [Item](item.md).
+
+## Ejemplo
+
+```tsx
+import { TreeView } from "@/components/ui/tree-view"
+
+<TreeView aria-label="Archivos" nodes={[{ id: "src", label: "src", children: [{ id: "app", label: "App.tsx" }] }]} />
+```
+
+## Comportamiento y accesibilidad
+
+- Patrón ARIA tree: una parada de Tab; flechas, Inicio, Fin, Enter y Espacio.
+- `aria-expanded`, `aria-selected`, `aria-level`. Necesita `aria-label`.
+- Filas de 28 (sm), 32 (md) y 40 px (lg). `lg` usa texto `base`.
+
 ## Iconos
 
 Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la propiedad `showIcons` de Tree View (o `showIcon` en un Tree Item suelto).
@@ -21,12 +40,6 @@ Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la pr
 ## Ramas
 
 Con `lines`, unas líneas de 1 px, con el último codo redondeado (radio `md`), unen cada carpeta con su contenido; el primer nivel no lleva. Las filas van sin separación, con y sin ramas, para que la línea sea continua y la altura no cambie. Son decorativas (`aria-hidden`): la jerarquía ya la da `aria-level`.
-
-## Accesibilidad
-
-- Patrón ARIA tree: una parada de Tab; flechas, Inicio, Fin, Enter y Espacio.
-- `aria-expanded`, `aria-selected`, `aria-level`. Necesita `aria-label`.
-- Filas de 28 (sm), 32 (md) y 40 px (lg). `lg` usa texto `base`.
 
 ## Tokens
 
