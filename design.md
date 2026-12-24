@@ -158,5 +158,7 @@ Revisados en Chrome (22-12-2026): teclado, foco, axe (claro y oscuro), árbol de
 - La versión de Select con etiqueta y ayuda está en `_temporal` («Select (con etiqueta y ayuda)»).
 - Inventario completo: 88 de 88. Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real ni móvil físico.
 - Hallazgos de axe aceptados: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
-- Chart admite hasta 5 series. Code Block colorea la sintaxis si recibe `language`.
+- Message Scroller usa la barra de desplazamiento del navegador, no la de Scroll Area.
+- Calendar solo cambia de mes con las flechas; el año, con Mayús + Av Pág o Re Pág.
+- Chart admite hasta 5 series o sectores. Code Block colorea la sintaxis si recibe `language`.
 - Las versiones antiguas siguen en la página `_temporal` de Figma. `_Header`, la cabecera de la documentación, está en `_interno`.
