@@ -30,6 +30,7 @@ import { Chart } from "@/components/ui/chart"
 
 ## Comportamiento y accesibilidad
 
+- Las series entran en 300 ms (`slow`); sin animación con movimiento reducido.
 - Flechas recorren los puntos y muestran el tooltip.
 - Leyenda con 2 o más series y tabla en «Ver datos»: el color nunca va solo.
 - Series validadas para daltonismo (vecinas) y 3:1 en claro y oscuro.

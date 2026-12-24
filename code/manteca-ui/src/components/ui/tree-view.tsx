@@ -124,7 +124,7 @@ export function TreeView({
             {node.children && (open ? <IconChevronDown className="size-4" /> : <IconChevronRight className="size-4" />)}
           </span>
           {icons && (
-            <span aria-hidden className={cn("flex size-4 shrink-0 [&_svg]:size-4", node.children ? "text-link" : "text-muted-foreground")}>
+            <span aria-hidden className={cn("flex size-4 shrink-0 [&_svg]:size-4", "text-muted-foreground")}>
               {node.icon ?? (node.children ? open ? <IconFolderOpenFilled /> : <IconFolderFilled /> : <IconFile />)}
             </span>
           )}
