@@ -180,3 +180,5 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 - Input y Textarea rehechos desde cero el 2026-12-22 (antes `Forms/textInput` y `Forms/textarea`, ahora en `_temporal`).
 - Direction y Typography de shadcn no se listan: son utilidad y estilos de texto.
 - Los 20 componentes P1 y los 47 P2 y P3 se crearon el 2026-12-22.
+- 2026-12-24: Chart gana barras horizontales, sectores y dónut; Scroll Area, la barra suave y la que aparece al desplazar.
+- 2026-12-24: Calendar gana desplegables de mes y año; Message Scroller usa la barra de Scroll Area; Progress gana info y warning; Toast alinea los colores del icono.

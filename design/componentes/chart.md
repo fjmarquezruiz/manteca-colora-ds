@@ -2,11 +2,13 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2098-190) · [Código](../../code/manteca-ui/src/components/ui/chart.tsx) · shadcn/Recharts
 
-Barras (comparar) o líneas (evolución). Un eje Y y de una a cinco series; con más, «Otros» o varios gráficos.
+Barras (comparar; horizontales si los nombres son largos), líneas (evolución), y sectores o dónut (reparto de un total). Un eje y de una a cinco series o sectores; con más, «Otros» o varios gráficos.
 
-## Variantes (10)
+## Variantes (23)
 
-type: bar, line × series: 1, 2, 3, 4, 5.
+type: bar, line, bar-horizontal × series: 1, 2, 3, 4, 5. type: pie, donut × series: 2, 3, 4, 5.
+
+En `pie` y `donut`, cada fila de `data` es un sector y solo se usa la primera serie (`series` en Figma es el número de sectores). Con más de cinco filas, se muestran las cuatro primeras y «Otros»; la tabla conserva todas las filas. La leyenda lleva el porcentaje y el dónut, el total en el centro.
 
 ## Accesibilidad
 
@@ -16,8 +18,8 @@ type: bar, line × series: 1, 2, 3, 4, 5.
 
 ## Redimensionado (Figma)
 
-Sigue ancho y alto. Dentro de `plot`, la capa `area` llega hasta la línea base; rejilla, etiquetas del eje Y y puntos van en capas «anchor» (restricción Scale) para no deformarse.
+Sigue ancho y alto; en pie y donut el círculo mantiene su tamaño y se centra. Dentro de `plot`, la capa `area` llega hasta la línea base; rejilla, etiquetas del eje Y y puntos van en capas «anchor» (restricción Scale) para no deformarse.
 
 ## Tokens
 
-`chart-1` a `chart-5` (ver tokens.md).
+`chart-1` a `chart-5` (ver tokens.md). Los sectores se separan con 2 px de `background`.

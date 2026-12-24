@@ -1,8 +1,10 @@
 import * as React from "react"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
-import { DayPicker, type DayButtonProps } from "react-day-picker"
+import { DayPicker, type DayButtonProps, type DropdownProps } from "react-day-picker"
+import { format } from "date-fns"
 import { es } from "react-day-picker/locale"
 import { buttonVariants } from "@/components/ui/button"
+import { NativeSelect } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 
 const cell = { sm: "size-8 text-sm", md: "size-10 text-base" }
@@ -41,11 +43,26 @@ function DayButton({ day, modifiers, className, ...props }: DayButtonProps) {
   )
 }
 
+/** Desplegable de mes o año (`captionLayout="dropdown"`). */
+function Dropdown({ options, value, onChange, disabled, "aria-label": label }: DropdownProps) {
+  return (
+    <NativeSelect size="sm" className="w-auto" value={value} onChange={onChange} disabled={disabled} aria-label={label}>
+      {options?.map((o) => (
+        <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>
+      ))}
+    </NativeSelect>
+  )
+}
+
 /**
  * Calendario (react-day-picker) en español, semana desde el lunes.
  * `mode="single"` o `"range"`; `size` sm (32 px) o md (40 px).
+ * `captionLayout="dropdown"` cambia de mes y año con desplegables, de hace 100 años a dentro de 10
+ * (`startMonth` y `endMonth` lo acotan).
  */
-export function Calendar({ className, size = "md", classNames, components, ...props }: React.ComponentProps<typeof DayPicker> & { size?: keyof typeof cell }) {
+export function Calendar({ className, size = "md", captionLayout = "label", classNames, components, formatters, ...props }: React.ComponentProps<typeof DayPicker> & { size?: keyof typeof cell }) {
+  const dropdowns = captionLayout !== "label"
+  const year = new Date().getFullYear()
   return (
     <SizeContext.Provider value={size}>
       <DayPicker
@@ -53,11 +70,23 @@ export function Calendar({ className, size = "md", classNames, components, ...pr
         showOutsideDays
         fixedWeeks={false}
         data-slot="calendar"
+        captionLayout={captionLayout}
+        startMonth={dropdowns ? new Date(year - 100, 0) : undefined}
+        endMonth={dropdowns ? new Date(year + 10, 11) : undefined}
+        formatters={{
+          // En sm el mes va abreviado: el nombre completo no cabe entre las flechas.
+          formatMonthDropdown: (date) => {
+            const month = format(date, size === "sm" ? "LLL" : "LLLL", { locale: es })
+            return month[0].toUpperCase() + month.slice(1)
+          },
+          ...formatters,
+        }}
         className={cn("w-fit rounded-lg border bg-background p-3", className)}
         classNames={{
           months: "relative flex flex-col gap-4 sm:flex-row",
           month: "flex flex-col gap-1",
-          month_caption: cn("flex h-8 items-center justify-center px-10 font-medium first-letter:uppercase", size === "sm" ? "text-sm" : "text-base"),
+          month_caption: cn("flex h-8 items-center justify-center font-medium first-letter:uppercase", dropdowns ? "px-9" : "px-10", size === "sm" ? "text-sm" : "text-base"),
+          dropdowns: "flex items-center gap-1",
           caption_label: "first-letter:uppercase",
           nav: "absolute inset-x-0 top-0 flex justify-between",
           button_previous: nav,
@@ -70,6 +99,7 @@ export function Calendar({ className, size = "md", classNames, components, ...pr
         }}
         components={{
           DayButton,
+          Dropdown,
           Chevron: ({ orientation }) => {
             const Icon = orientation === "left" ? IconArrowLeft : IconArrowRight
             return <Icon aria-hidden />
