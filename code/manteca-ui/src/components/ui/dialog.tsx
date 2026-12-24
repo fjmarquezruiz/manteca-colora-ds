@@ -8,9 +8,16 @@ export const Dialog = DialogPrimitive.Root
 export const DialogTrigger = DialogPrimitive.Trigger
 export const DialogClose = DialogPrimitive.Close
 
-const sizes = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-lg" }
+const sizes = {
+  sm: "max-w-sm",
+  md: "max-w-md",
+  lg: "max-w-lg",
+  xl: "max-w-xl",
+  // Toda la pantalla: el pie queda abajo aunque no haya DialogBody.
+  fullscreen: "top-0 left-0 h-full max-h-none w-full max-w-none translate-x-0 translate-y-0 rounded-none border-0 [&>[data-slot=dialog-footer]]:mt-auto",
+}
 
-/** Ventana modal. Incluye siempre un DialogTitle. */
+/** Ventana modal. Incluye siempre un DialogTitle. Usa DialogBody si solo debe desplazarse el contenido. */
 export function DialogContent({ className, size = "md", showClose = true, children, ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & { size?: keyof typeof sizes; showClose?: boolean }) {
   return (
     <DialogPrimitive.Portal>
@@ -37,6 +44,11 @@ export function DialogTitle({ className, ...props }: React.ComponentProps<typeof
 export function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return <DialogPrimitive.Description className={cn("text-sm text-foreground-subtle", className)} {...props} />
 }
+/** Contenido con scroll propio entre la cabecera y el pie. */
+export function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
+  return <div className={cn("-mx-1 min-h-0 flex-1 overflow-y-auto rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", className)} {...props} />
+}
+/** Acciones: apiladas y a todo el ancho en móvil (la principal arriba), en fila desde `sm`. */
 export function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex flex-wrap justify-end gap-2", className)} {...props} />
+  return <div data-slot="dialog-footer" className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end", className)} {...props} />
 }

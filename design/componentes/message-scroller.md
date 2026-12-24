@@ -18,8 +18,10 @@ El contenido sigue el ancho.
 
 ## Composición
 
+La barra es la de Scroll Area (`variant` y `visibility` también valen aquí).
+
 «Ir al final» es un IconButton secondary sm, redondo y con sombra.
 
 ## Tokens
 
-`outline-border`, `shadow-md`. Sin tokens nuevos. Icono nuevo: arrow-down.
+`outline-border`, `shadow-md`, y los de Scroll Area. Sin tokens nuevos. Icono nuevo: arrow-down.

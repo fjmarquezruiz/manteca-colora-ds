@@ -8,7 +8,7 @@ import { Playground } from "@/docs/playground"
 function Examples() {
   return (
     <div className="flex flex-wrap gap-3">
-      {(["sm", "md", "lg"] as const).map((size) => (
+      {(["sm", "md", "lg", "xl", "fullscreen"] as const).map((size) => (
         <Dialog key={size}>
           <DialogTrigger asChild><Button variant="secondary">Editar perfil ({size})</Button></DialogTrigger>
           <DialogContent size={size}>
@@ -31,7 +31,7 @@ export default function Demo() {
     <>
       <Playground
         name="DialogContent"
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, showClose: true }}
+        controls={{ size: { options: ["sm", "md", "lg", "xl", "fullscreen"], value: "md" }, showClose: true }}
         body={'<DialogTitle>Invitar al equipo</DialogTitle>\n  …'}
         render={(args) => (
         <Dialog>
@@ -40,7 +40,10 @@ export default function Demo() {
             <DialogTitle>Invitar al equipo</DialogTitle>
             <DialogDescription>Recibirán un correo con el enlace.</DialogDescription>
             <Field><Label>Correo</Label><Input type="email" /></Field>
-            <DialogFooter><DialogClose asChild><Button size="sm">Invitar</Button></DialogClose></DialogFooter>
+            <DialogFooter>
+              <DialogClose asChild><Button size="sm" variant="secondary">Cancelar</Button></DialogClose>
+              <DialogClose asChild><Button size="sm">Invitar</Button></DialogClose>
+            </DialogFooter>
           </DialogContent>
         </Dialog>
         )}

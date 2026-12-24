@@ -12,11 +12,16 @@ const series = [{ key: "web", label: "Web" }, { key: "app", label: "App" }, { ke
 const five = [...series, { key: "tel", label: "Teléfono" }, { key: "otros", label: "Otros" }] as [typeof series[0], typeof series[1], typeof series[2], { key: string; label: string }, { key: string; label: string }]
 const more = data.map((d, i) => ({ ...d, tel: [60, 80, 90, 70][i], otros: [30, 50, 40, 60][i] }))
 
+const share = [{ Canal: "Web", n: 660 }, { Canal: "App", n: 420 }, { Canal: "Tienda", n: 230 }]
+
 function Examples() {
   return (
     <div className="flex w-[480px] max-w-full flex-col gap-8">
       <Chart label="Pedidos por canal" data={data} category="Mes" series={[...series] as [typeof series[0], typeof series[1], typeof series[2]]} />
       <Chart label="Evolución web y app" type="line" data={data} category="Mes" series={[series[0], series[1]]} />
+      <Chart label="Canales en horizontal" type="bar-horizontal" data={data} category="Mes" series={[series[0], series[1]]} />
+      <Chart label="Reparto de pedidos" type="pie" data={share} category="Canal" series={[{ key: "n", label: "Pedidos" }]} />
+      <Chart label="Reparto de pedidos en dónut" type="donut" data={share} category="Canal" series={[{ key: "n", label: "Pedidos" }]} />
       <Chart label="Cinco canales" data={more} category="Mes" series={five} />
     </div>
   )
@@ -27,10 +32,14 @@ export default function Demo() {
     <>
       <Playground
         name="Chart"
-        controls={{ type: { options: ["bar", "line"], value: "bar" }, label: "Pedidos de ejemplo", series: { value: 2, min: 1, max: 5 } }}
-        code={({ type, label, series }) => `<Chart${type === "line" ? ' type="line"' : ""} label=${JSON.stringify(label)} data={datos} category="Mes" series={${JSON.stringify(five.slice(0, series))}} />`}
+        controls={{ type: { options: ["bar", "bar-horizontal", "line", "pie", "donut"], value: "bar" }, label: "Pedidos de ejemplo", series: { value: 2, min: 1, max: 5 } }}
+        code={({ type, label, series }) => `<Chart${type !== "bar" ? ` type="${type}"` : ""} label=${JSON.stringify(label)} data={datos} category="Mes" series={${JSON.stringify(five.slice(0, series))}} />`}
         render={(args) => (
-        <Chart className="w-full max-w-md" data={more} category="Mes" type={args.type} label={args.label} series={five.slice(0, args.series) as unknown as typeof five} />
+        args.type === "pie" || args.type === "donut" ? (
+          <Chart className="w-full max-w-md" data={five.slice(0, Math.max(args.series, 2)).map((s, i) => ({ Canal: s.label, n: [660, 420, 230, 180, 90][i] }))} category="Canal" type={args.type} label={args.label} series={[{ key: "n", label: "Pedidos" }]} />
+        ) : (
+          <Chart className="w-full max-w-md" data={more} category="Mes" type={args.type} label={args.label} series={five.slice(0, args.series) as unknown as typeof five} />
+        )
         )}
       />
       <Examples />

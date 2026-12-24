@@ -4,13 +4,16 @@
 
 Panel modal que entra desde un borde: filtros, detalle o edición rápida. Partes: Title, Description, Body (con scroll), Footer. Para decisiones cortas usa Dialog; en móvil desde abajo, Drawer.
 
-## Variantes (4)
+## Variantes (8)
 
 | Propiedad | Valores |
 | --- | --- |
 | side | right, left, top, bottom |
+| viewport | desktop, mobile (solo Figma; en código es automático) |
 
 Propiedades: `title`, `description`, `showFooter`.
+
+`SheetFooter` y `SheetBody` son los de [Dialog](dialog.md): en móvil las acciones se apilan a todo el ancho, con la principal arriba.
 
 ## Accesibilidad
 

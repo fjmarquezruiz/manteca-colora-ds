@@ -11,6 +11,9 @@ function Examples() {
   return (
     <div className="flex flex-wrap items-start gap-4">
       {(["sm", "md"] as const).map((s) => (
+        <Calendar key={`d${s}`} size={s} captionLayout="dropdown" labels={{ labelNav: () => `Meses, desplegables ${s}` }} mode="single" selected={day} onSelect={setDay} defaultMonth={new Date(2026, 8)} />
+      ))}
+      {(["sm", "md"] as const).map((s) => (
         <React.Fragment key={s}>
           <Calendar size={s} labels={{ labelNav: () => `Meses, fecha ${s}` }} mode="single" selected={day} onSelect={setDay} defaultMonth={month} disabled={new Date(2026, 11, 25)} />
           <Calendar size={s} labels={{ labelNav: () => `Meses, intervalo ${s}` }} mode="range" selected={range} onSelect={setRange} defaultMonth={month} />
@@ -25,8 +28,8 @@ export default function Demo() {
     <>
       <Playground
         name="Calendar"
-        controls={{ size: { options: ["sm", "md"], value: "md" }, mode: { options: ["single", "range"], value: "single" }, showOutsideDays: true }}
-        code={({ mode, size, showOutsideDays }) => `<Calendar mode="${mode}"${size === "sm" ? ' size="sm"' : ""}${showOutsideDays ? "" : " showOutsideDays={false}"} selected={fecha} onSelect={setFecha} />`}
+        controls={{ size: { options: ["sm", "md"], value: "md" }, captionLayout: { options: ["label", "dropdown"], value: "label" }, mode: { options: ["single", "range"], value: "single" }, showOutsideDays: true }}
+        code={({ mode, size, captionLayout, showOutsideDays }) => `<Calendar mode="${mode}"${size === "sm" ? ' size="sm"' : ""}${captionLayout === "dropdown" ? ' captionLayout="dropdown"' : ""}${showOutsideDays ? "" : " showOutsideDays={false}"} selected={fecha} onSelect={setFecha} />`}
         render={(args) => (
         <Calendar key={args.mode} labels={{ labelNav: () => "Meses, ejemplo" }} defaultMonth={month} {...args} required={false} />
         )}

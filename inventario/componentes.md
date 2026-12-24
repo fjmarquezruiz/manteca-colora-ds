@@ -1,6 +1,6 @@
 # Manteca Colora · Inventario de componentes
 
-Actualizado: 2026-12-23. Stack: React, Tailwind, shadcn/ui.
+Actualizado: 2026-12-24. Stack: React, Tailwind, shadcn/ui.
 Figma: https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459
 
 Total 88 · Existen 88 · Faltan 0
@@ -163,6 +163,9 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-24: Data Table gana `rowActions`, `pinActions` (columna fija opcional) y edición inline (`onCellEdit`); Table gana `pinned` y Table Cell los tipos `edit` y `actions`.
+- 2026-12-24: Data Table ordena con flechas (`arrow-up`, `arrow-down`) y Table Cell gana `sortIcon` en Figma. Table ya no ensancha la página si una columna tiene texto oculto.
+- 2026-12-24: Dialog gana los tamaños `xl` y `fullscreen` y `DialogBody`; en móvil, Dialog, Sheet y Alert Dialog apilan las acciones a todo el ancho (`viewport=mobile` en Figma).
 - 2026-12-23: catálogo del sistema en `code/manteca-ui` (`npm run dev`). Los 22 componentes que solo se veían en las páginas de prueba tienen ya su demo. No es un componente: no cambia el total. Todas las demos tienen player de props y el color del catálogo sale de los tokens semánticos.
 - 2026-12-23: Time Picker cambia el selector del navegador por un panel propio (Time Picker Item y Time Picker Panel en Figma). El foco de la búsqueda de Command pasa de anillo a línea inferior.
 - 2026-12-23: diez moléculas nuevas, hechas con los componentes que ya había. Data Table gana `bulkActions`. En Figma, las propiedades de texto e icono de Link, Button, Input Group, Popover, Breadcrumb, Navigation Menu y Pagination funcionan en todas las variantes. Nueve iconos más.
@@ -177,3 +180,5 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 - Input y Textarea rehechos desde cero el 2026-12-22 (antes `Forms/textInput` y `Forms/textarea`, ahora en `_temporal`).
 - Direction y Typography de shadcn no se listan: son utilidad y estilos de texto.
 - Los 20 componentes P1 y los 47 P2 y P3 se crearon el 2026-12-22.
+- 2026-12-24: Chart gana barras horizontales, sectores y dónut; Scroll Area, la barra suave y la que aparece al desplazar.
+- 2026-12-24: Calendar gana desplegables de mes y año; Message Scroller usa la barra de Scroll Area; Progress gana info y warning; Toast alinea los colores del icono.
