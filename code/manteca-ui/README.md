@@ -14,7 +14,7 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 - La documentación se lee de `design.md`, `design/`, `inventario/` y este archivo. No hay copias: al editarlos, cambia el catálogo.
 - Cada componente muestra su demo de `src/demos/` en un marco, con ancho completo, de 768 o de 360 px, y su código.
 - Todos los componentes empiezan con un player (`Playground`): cambia sus props y copia el código.
-- La portada permite elegir el color del catálogo entre dos parejas de tokens, Manteca y Tinta, (`src/docs/tone.tsx`). Se recuerda en el navegador.
+- La portada es un índice numerado por grupos, con un formulario que funciona. El color de marca solo aparece como punto: en el logotipo, el título y la página actual del menú.
 - Ctrl K (o Cmd K) busca componentes, guías y tokens de color.
 - Las direcciones usan `#/`, así que `dist` funciona en la raíz de cualquier servidor estático. No está publicado.
 - Páginas sueltas: `?c=<nombre>` una demo, `?p1` e `?inicio` las de prueba, `&dark` el modo oscuro.

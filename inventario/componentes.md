@@ -163,6 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-24: catálogo con composición al estilo Braun, sin tokens nuevos: fuera la banda de color y el selector de tono, índice numerado en la portada y `brand` solo como punto. Figma no cambia.
 - 2026-12-24: las series de Chart entran en 300 ms en vez de 1,5 s. Las carpetas de Tree View pasan de azul de enlace a `muted-foreground`, en código y Figma.
 - 2026-12-24: auditoría Rams. La opción activada de Toggle (y Toggle Group y Toolbar) pasa a fondo gris y borde oscuro, en código y Figma. Button pierde los alias `default` y `outline`. El catálogo queda con los tonos Manteca y Tinta y una cabecera más baja. Se deja de cargar Noto Serif.
 - 2026-12-24: Data Table gana `rowActions`, `pinActions` (columna fija opcional) y edición inline (`onCellEdit`); Table gana `pinned` y Table Cell los tipos `edit` y `actions`.
