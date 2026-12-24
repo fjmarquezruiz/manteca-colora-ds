@@ -12,6 +12,8 @@ Datos en filas y columnas. Para ordenar, filtrar o seleccionar, usa Data Table. 
 
 Table Row: size × header, default, hover, selected. Table Cell: size × head, cell × left, right.
 
+En las cabeceras de Figma, `showSort` muestra el icono de orden y `sortIcon` lo cambia: `arrows-sort` (sin orden), `arrow-up` (ascendente) o `arrow-down` (descendente).
+
 ## Accesibilidad
 
 - `th scope="col"`, `caption` opcional, números a la derecha.

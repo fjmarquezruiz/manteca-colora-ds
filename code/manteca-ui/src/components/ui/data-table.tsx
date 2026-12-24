@@ -1,6 +1,6 @@
 import * as React from "react"
 import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useReactTable, type ColumnDef } from "@tanstack/react-table"
-import { IconArrowsSort, IconChevronDown, IconChevronUp, IconSearch } from "@tabler/icons-react"
+import { IconArrowDown, IconArrowsSort, IconArrowUp, IconSearch } from "@tabler/icons-react"
 import { BulkActionBar } from "./bulk-action-bar"
 import { Checkbox } from "./checkbox"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "./empty"
@@ -99,7 +99,7 @@ export function DataTable<T>({
               {group.headers.map((header) => {
                 const sort = header.column.getIsSorted()
                 const right = header.column.columnDef.meta?.align === "right"
-                const Icon = sort === "asc" ? IconChevronUp : sort === "desc" ? IconChevronDown : IconArrowsSort
+                const Icon = sort === "asc" ? IconArrowUp : sort === "desc" ? IconArrowDown : IconArrowsSort
                 const content = flexRender(header.column.columnDef.header, header.getContext())
                 return (
                   <TableHead key={header.id} aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : undefined} className={cn(right && "text-right")}>

@@ -20,7 +20,7 @@ Table con filtro, orden, selección y paginación, sobre TanStack Table v8. Sin 
 
 ## Accesibilidad
 
-- Cabeceras ordenables como botones con `aria-sort` e icono.
+- Cabeceras ordenables como botones con `aria-sort` e icono: `arrows-sort` (sin orden), `arrow-up` (ascendente) y `arrow-down` (descendente).
 - Cada casilla tiene nombre; la general admite estado parcial. Zona táctil de 24 px.
 - El recuento de resultados y selección se anuncia; al cargar dice «Cargando…», con `aria-busy`.
 
