@@ -7,15 +7,39 @@ import { cn } from "@/lib/utils"
 
 const Size = React.createContext<"sm" | "md" | "lg">("sm")
 
+/** Oculta el separador que, al saltar de línea, no queda entre dos acciones de la misma fila. */
+function hideLooseSeparators(bar: HTMLElement) {
+  const vertical = bar.dataset.orientation === "vertical"
+  bar.querySelectorAll<HTMLElement>(":scope > [data-slot=toolbar-separator]").forEach((separator) => {
+    const before = separator.previousElementSibling as HTMLElement | null
+    const after = separator.nextElementSibling as HTMLElement | null
+    const loose = !vertical && (!before || !after || after.offsetTop >= before.offsetTop + before.offsetHeight)
+    // `visibility` conserva el hueco: ocultarlo no puede mover las acciones de línea.
+    separator.style.visibility = loose ? "hidden" : ""
+  })
+}
+
 /**
  * Acciones agrupadas sobre un mismo contenido. Una sola parada de Tab; dentro, flechas, Inicio y Fin.
  * Pasa `aria-label` para nombrarla. Si no cabe, salta de línea.
  */
-export function Toolbar({ className, size = "sm", ...props }: React.ComponentProps<typeof Bar.Root> & { size?: "sm" | "md" | "lg" }) {
+export function Toolbar({ className, size = "sm", ref, ...props }: React.ComponentProps<typeof Bar.Root> & { size?: "sm" | "md" | "lg" }) {
+  const [bar, setBar] = React.useState<HTMLDivElement | null>(null)
+  React.useImperativeHandle(ref, () => bar!, [bar])
+  React.useLayoutEffect(() => {
+    if (bar) hideLooseSeparators(bar)
+  })
+  React.useEffect(() => {
+    if (!bar) return
+    const observer = new ResizeObserver(() => hideLooseSeparators(bar))
+    observer.observe(bar)
+    return () => observer.disconnect()
+  }, [bar])
   return (
     <Size.Provider value={size}>
       <TooltipProvider>
         <Bar.Root
+          ref={setBar}
           data-slot="toolbar"
           className={cn("flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border bg-background p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch", className)}
           {...props}
@@ -67,5 +91,5 @@ export function ToolbarToggleItem({ className, ...props }: React.ComponentProps<
 }
 
 export function ToolbarSeparator({ className, ...props }: React.ComponentProps<typeof Bar.Separator>) {
-  return <Bar.Separator className={cn("shrink-0 self-stretch bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:w-px", className)} {...props} />
+  return <Bar.Separator data-slot="toolbar-separator" className={cn("shrink-0 self-stretch bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:w-px", className)} {...props} />
 }

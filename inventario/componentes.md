@@ -163,6 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-25: Calendar gana `showWeekNumber` en Figma; Toolbar oculta en código el separador suelto al saltar de línea.
 - 2026-12-25: revisión de Button Group, Toolbar, Field, Select y Native Select en código: estados desactivados de Field, Label y Select igualados a Figma, y alineación vertical corregida. Figma sin cambios.
 - 2026-12-25: la opción activada de Toggle suelto y Toolbar usa el relleno `primary`, igual que Toggle Group, en código y Figma.
 - 2026-12-25: en Toggle Group la opción activada vuelve al relleno `primary` (sin barra inferior), en código y Figma. Toggle suelto y Toolbar siguen con fondo neutro y borde.
