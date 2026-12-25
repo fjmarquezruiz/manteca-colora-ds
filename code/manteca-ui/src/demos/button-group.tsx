@@ -47,6 +47,7 @@ export default function Demo() {
           return [...(text ? ["<ButtonGroupText>Pedido</ButtonGroupText>"] : []), ...buttons].join("\n  ")
         }}
         render={({ orientation, variant, size, text }) => (
+        <div className="max-w-full overflow-x-auto">
         <ButtonGroup aria-label="Acciones de ejemplo" orientation={orientation}>
           {text && <ButtonGroupText>Pedido</ButtonGroupText>}
           {actions.map((a, i) => (
@@ -56,6 +57,7 @@ export default function Demo() {
             </React.Fragment>
           ))}
         </ButtonGroup>
+        </div>
         )}
       />
       <Examples />

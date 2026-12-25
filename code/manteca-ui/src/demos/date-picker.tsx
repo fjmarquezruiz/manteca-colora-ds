@@ -1,4 +1,6 @@
 import { DatePicker } from "@/components/ui/date-picker"
+import { Field } from "@/components/ui/field"
+import { Label } from "@/components/ui/label"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -8,10 +10,10 @@ function Examples() {
         <DatePicker key={s} size={s} aria-label={`Fecha ${s}`} />
       ))}
       <DatePicker aria-label="Fecha de entrega" defaultValue={new Date(2026, 11, 17)} disabledDays={new Date(2026, 11, 25)} />
-      <label className="flex flex-col gap-1 text-sm font-medium" htmlFor="rango">
-        Estancia
-      </label>
-      <DatePicker id="rango" mode="range" defaultValue={{ from: new Date(2026, 11, 15), to: new Date(2026, 11, 19) }} />
+      <Field>
+        <Label>Estancia</Label>
+        <DatePicker mode="range" defaultValue={{ from: new Date(2026, 11, 15), to: new Date(2026, 11, 19) }} />
+      </Field>
       <DatePicker aria-label="Fecha con error" aria-invalid />
       <DatePicker aria-label="Fecha desactivada" disabled />
       <DatePicker aria-label="Fecha desactivada con valor" disabled defaultValue={new Date(2026, 11, 17)} />

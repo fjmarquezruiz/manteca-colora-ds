@@ -79,7 +79,7 @@ export function DatePicker({ mode = "single", value, defaultValue, onValueChange
           <IconCalendar aria-hidden />
         </button>
       </PopoverTrigger>
-      <PopoverContent aria-label="Calendario" align="start" className="w-auto p-0" onOpenAutoFocus={(e) => e.preventDefault()}>
+      <PopoverContent aria-label="Calendario" align="start" collisionPadding={8} className="max-h-(--radix-popover-content-available-height) w-auto overflow-auto p-0" onOpenAutoFocus={(e) => e.preventDefault()}>
         {mode === "range" ? (
           <Calendar {...calendar} mode="range" min={1} selected={current as DateRange | undefined} onSelect={(range: DateRange | undefined) => {
             change(range)

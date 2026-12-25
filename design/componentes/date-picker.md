@@ -39,6 +39,7 @@ import { DatePicker } from "@/components/ui/date-picker"
 - Necesita `aria-label` o una etiqueta con `htmlFor`. La fecha se anuncia en el nombre o en la descripción.
 - Con `status="error"` (o `aria-invalid`), el lector anuncia «Con error» en la descripción: un botón no admite `aria-invalid`.
 - El intervalo se cierra al elegir las dos fechas.
+- Si el calendario no cabe en la pantalla (dos meses en móvil), el Popover hace scroll.
 
 ## Tokens
 
