@@ -35,4 +35,4 @@ import { Toggle } from "@/components/ui/toggle"
 
 ## Tokens
 
-Sin activar: ghost/\*, border/outline/\*. Activado: fondo `background/ghost/pressed` y borde `border/outline/pressed`, con texto ghost: se distingue de la acción principal. Dentro de Toggle Group, la opción activada usa `primary`; en Figma son `type=grouped` y `type=joined`, y en código lo aplica el grupo.
+Sin activar: ghost/\*, border/outline/\*. Activado: `background/primary/*` y `text/primary/*`, sin borde visible, también en Toggle Group y Toolbar. En Toggle Group `outline` se mantiene `border/outline/default`. En Figma, `type=grouped` y `type=joined` son solo para Toggle Group.

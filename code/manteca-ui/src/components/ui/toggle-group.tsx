@@ -17,10 +17,6 @@ const joined =
 const joinedItem =
   "border-outline-border hover:border-outline-border active:border-outline-border disabled:border-outline-border data-[state=on]:border-outline-border data-[state=on]:disabled:border-outline-border"
 
-/** Opción elegida dentro de un grupo: relleno `primary`. El Toggle suelto usa un fondo neutro. */
-const selectedItem =
-  "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-hover data-[state=on]:active:bg-primary-pressed data-[state=on]:disabled:bg-primary-disabled data-[state=on]:disabled:text-primary-foreground-disabled"
-
 /**
  * Grupo de opciones visibles, de selección `single` o `multiple`.
  * Pasa `aria-label` para nombrar el grupo.
@@ -53,7 +49,7 @@ export function ToggleGroupItem({ className, ...props }: React.ComponentProps<ty
   return (
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
-      className={cn(toggleVariants({ variant, size }), "focus-visible:relative focus-visible:z-10", selectedItem, variant === "outline" ? joinedItem : "data-[state=on]:border-transparent data-[state=on]:disabled:border-transparent", className)}
+      className={cn(toggleVariants({ variant, size }), "focus-visible:relative focus-visible:z-10", variant === "outline" && joinedItem, className)}
       {...props}
     />
   )
