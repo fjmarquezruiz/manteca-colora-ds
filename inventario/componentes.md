@@ -163,6 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-25: la opción activada de Toggle suelto y Toolbar usa el relleno `primary`, igual que Toggle Group, en código y Figma.
 - 2026-12-25: en Toggle Group la opción activada vuelve al relleno `primary` (sin barra inferior), en código y Figma. Toggle suelto y Toolbar siguen con fondo neutro y borde.
 - 2026-12-25: Button Group y Toggle Group `outline` usan un solo color de borde en todos los estados; la opción activada del grupo se marca con fondo y barra inferior. En Figma, Toggle y Button ganan `type=joined`.
 - 2026-12-25: portada del catálogo: título de sección alineado con la primera fila, una línea continua por fila y separadores de sección y paginación en gris (`outline-border-hover`) en vez de casi negro. Figma no cambia.
