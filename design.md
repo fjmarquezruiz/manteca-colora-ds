@@ -476,7 +476,7 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 | [design/contribuir.md](design/contribuir.md) | Cómo crear o modificar y qué actualizar |
 | [design/usar-en-otros-proyectos.md](design/usar-en-otros-proyectos.md) | Instalar y personalizar el sistema en otro proyecto |
 | [registry.json](registry.json) | Registro de shadcn (generado) |
-| [code/manteca-tokens/](code/manteca-tokens/package.json) | Paquete npm de tokens (sin publicar) |
+| [code/manteca-tokens/](code/manteca-tokens/package.json) | Paquete npm de tokens |
 | [inventario/componentes.md](inventario/componentes.md) | Componentes existentes y pendientes, con prioridad y referencias |
 | [globals.css](code/manteca-ui/src/styles/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
 | [code/tokens.figma.json](code/tokens.figma.json) | Colores de Figma, para comprobar que el código coincide |

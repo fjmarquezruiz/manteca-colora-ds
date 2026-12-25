@@ -106,4 +106,14 @@ Publica el archivo como biblioteca (Assets › Library) y actívala en tus archi
 
 - `registry.json` (raíz) se genera con `npm run registry` al añadir, quitar o cambiar imports de un componente. GitHub comprueba que está al día.
 - El paquete se genera desde `globals.css` al empaquetar; no tiene copia propia de los tokens.
-- Para publicarlo: quita `"private": true` en [`code/manteca-tokens/package.json`](../code/manteca-tokens/package.json), sube `version` y ejecuta `npm publish --access public` en esa carpeta.
+
+### Publicar el paquete
+
+La primera vez, crea en [npmjs.com](https://www.npmjs.com/signup) la cuenta `fjmarquezruiz` (el nombre de la cuenta da el prefijo `@fjmarquezruiz`) y activa la verificación en dos pasos. Después, desde `code/manteca-tokens`:
+
+```bash
+npm login
+npm publish
+```
+
+En las siguientes, sube antes la versión (`npm version patch`, o `minor` si añades tokens) y guarda el cambio con un PR.
