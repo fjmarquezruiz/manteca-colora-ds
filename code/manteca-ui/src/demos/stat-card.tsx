@@ -12,7 +12,7 @@ function Examples() {
         <StatCard label="Pedidos" value="–" loading series={sales} />
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard size="sm" variant="elevated" label="Tiempo de respuesta" value="1 h 20 min" trend={{ value: "8 %", direction: "down", tone: "success" }} />
+        <StatCard size="sm" label="Tiempo de respuesta" value="1 h 20 min" trend={{ value: "8 %", direction: "down", tone: "success" }} />
         <StatCard size="sm" label="Pedidos" value="342" description="este mes" />
         <StatCard size="sm" label="Visitas" value="–" loading />
       </div>
@@ -25,7 +25,7 @@ export default function Demo() {
     <>
       <Playground
         name="StatCard"
-        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" }, label: "Desayunos", value: "1.248", description: "frente a ayer", trend: { options: ["up", "down", "none"], value: "up" }, tone: { options: ["auto", "success", "danger", "secondary"], value: "auto" }, series: true, loading: false }}
+        controls={{ size: { options: ["sm", "md"], value: "md" }, label: "Desayunos", value: "1.248", description: "frente a ayer", trend: { options: ["up", "down", "none"], value: "up" }, tone: { options: ["auto", "success", "danger", "secondary"], value: "auto" }, series: true, loading: false }}
         slots={["trend", "tone", "series"]}
         fixed={({ trend, tone, series }) => [trend !== "none" && `trend={{ value: "12 %", direction: "${trend}"${tone === "auto" ? "" : `, tone: "${tone}"`} }}`, series && "series={ventas}"].filter(Boolean).join(" ")}
         render={({ trend, tone, series, ...args }) => (

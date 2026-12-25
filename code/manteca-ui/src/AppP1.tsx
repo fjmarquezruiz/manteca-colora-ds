@@ -94,7 +94,7 @@ export default function AppP1() {
             </div>
           </section>
           <section className="flex flex-col items-start gap-4">
-            <Card className="w-80" variant="elevated"><CardHeader><CardTitle>Título</CardTitle><CardDescription>Descripción breve.</CardDescription></CardHeader><CardContent>Contenido.</CardContent><CardFooter><Button size="sm">Guardar</Button><Button size="sm" variant="ghost">Cancelar</Button></CardFooter></Card>
+            <Card className="w-80"><CardHeader><CardTitle>Título</CardTitle><CardDescription>Descripción breve.</CardDescription></CardHeader><CardContent>Contenido.</CardContent><CardFooter><Button size="sm">Guardar</Button><Button size="sm" variant="ghost">Cancelar</Button></CardFooter></Card>
             {(["default", "line"] as const).map((v) => (
               <Tabs key={v} variant={v} defaultValue="a"><TabsList><TabsTrigger value="a">Cuenta</TabsTrigger><TabsTrigger value="b">Seguridad</TabsTrigger><TabsTrigger value="c" disabled>Avisos</TabsTrigger></TabsList><TabsContent value="a">Contenido.</TabsContent></Tabs>
             ))}

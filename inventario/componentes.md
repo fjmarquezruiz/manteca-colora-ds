@@ -195,3 +195,4 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 - 2026-12-24: tamaños en Collapsible (sm, md, lg) y Tree View (sm, md, lg). Accordion `lg` pasa el contenido a `base`.
 - 2026-12-24: Chart gana barras horizontales, sectores y dónut; Scroll Area, la barra suave y la que aparece al desplazar.
 - 2026-12-24: Calendar gana desplegables de mes y año; Message Scroller usa la barra de Scroll Area; Progress gana info y warning; Toast alinea los colores del icono.
+- 2026-12-25: Card y Stat Card pierden la variante `elevated` y la propiedad `type` (`variant` en código): la sombra queda solo para lo que flota. Código y Figma.

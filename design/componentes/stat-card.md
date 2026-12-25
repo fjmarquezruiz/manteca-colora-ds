@@ -4,11 +4,10 @@
 
 Una cifra clave con su cambio. Para leer valores en el tiempo, [Chart](chart.md).
 
-## Variantes (8)
+## Variantes (4)
 
 | Propiedad | Valores |
 | --- | --- |
-| type (código: `variant`) | outline, elevated |
 | size | sm, md |
 | state | default, loading (código: `loading`) |
 
