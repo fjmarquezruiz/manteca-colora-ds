@@ -1,6 +1,6 @@
 # Manteca Colora · Inventario de componentes
 
-Actualizado: 2026-12-24. Stack: React, Tailwind, shadcn/ui.
+Actualizado: 2026-12-25. Stack: React, Tailwind, shadcn/ui.
 Figma: https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459
 
 Total 88 · Existen 88 · Faltan 0
