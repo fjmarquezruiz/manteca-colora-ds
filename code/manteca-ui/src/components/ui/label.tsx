@@ -25,7 +25,7 @@ export function Label({ className, size, optional, id, htmlFor, children, ...pro
       className={cn(labelVariants({ size }), linked?.disabled && "text-field-foreground-disabled", className)}
       {...props}>
       {children}
-      {optional && <span className="font-normal text-field-foreground-secondary">(opcional)</span>}
+      {optional && <span className={cn("font-normal", linked?.disabled ? "text-field-foreground-disabled" : "text-field-foreground-secondary")}>(opcional)</span>}
     </LabelPrimitive.Root>
   )
 }

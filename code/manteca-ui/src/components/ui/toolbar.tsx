@@ -30,7 +30,7 @@ function Hint({ label, children }: { label?: string; children: React.ReactNode }
   if (!label) return children
   return (
     <Tooltip>
-      <TooltipTrigger asChild><span className="flex">{children}</span></TooltipTrigger>
+      <TooltipTrigger asChild><span className="flex justify-center">{children}</span></TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   )

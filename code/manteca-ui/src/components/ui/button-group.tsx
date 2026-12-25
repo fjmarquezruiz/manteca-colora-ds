@@ -12,7 +12,7 @@ export const buttonGroupVariants = cva(
       horizontal:
         "[&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>[data-slot=button]:not(:first-child)]:border-l-0",
       vertical:
-        "flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>[data-slot=button]:not(:first-child)]:border-t-0",
+        "flex-col [&>[data-slot=button-group-text]]:justify-center [&>[data-slot=button-group-text]]:py-2 [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>[data-slot=button]:not(:first-child)]:border-t-0",
     },
   },
   defaultVariants: { orientation: "horizontal" },

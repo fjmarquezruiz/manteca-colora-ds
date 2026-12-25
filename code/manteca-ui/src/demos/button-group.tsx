@@ -38,18 +38,20 @@ export default function Demo() {
       <Playground
         name="ButtonGroup"
         fixed='aria-label="Acciones"'
-        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, variant: { options: ["secondary", "primary"], value: "secondary" }, size: { options: ["sm", "md", "lg"], value: "md" }, text: false, separator: false }}
-        slots={["variant", "size", "text", "separator"]}
-        body={({ variant, size, text, separator }) => {
+        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, variant: { options: ["secondary", "primary"], value: "secondary" }, size: { options: ["sm", "md", "lg"], value: "md" }, text: false }}
+        slots={["variant", "size", "text"]}
+        body={({ orientation, variant, size, text }) => {
           const button = (label: string) => `<Button${variant === "primary" ? "" : ` variant="${variant}"`}${size === "md" ? "" : ` size="${size}"`}>${label}</Button>`
-          return [text && "<ButtonGroupText>Pedido</ButtonGroupText>", button("Copiar"), separator && "<ButtonGroupSeparator />", button("Editar")].filter(Boolean).join("\n  ")
+          const line = `<ButtonGroupSeparator${orientation === "vertical" ? ' orientation="horizontal"' : ""} />`
+          const buttons = actions.flatMap((a, i) => (variant === "primary" && i > 0 ? [line, button(a)] : [button(a)]))
+          return [...(text ? ["<ButtonGroupText>Pedido</ButtonGroupText>"] : []), ...buttons].join("\n  ")
         }}
-        render={({ orientation, variant, size, text, separator }) => (
+        render={({ orientation, variant, size, text }) => (
         <ButtonGroup aria-label="Acciones de ejemplo" orientation={orientation}>
           {text && <ButtonGroupText>Pedido</ButtonGroupText>}
           {actions.map((a, i) => (
             <React.Fragment key={a}>
-              {separator && i > 0 && <ButtonGroupSeparator orientation={orientation === "vertical" ? "horizontal" : "vertical"} />}
+              {variant === "primary" && i > 0 && <ButtonGroupSeparator orientation={orientation === "vertical" ? "horizontal" : "vertical"} />}
               <Button variant={variant} size={size}>{a}</Button>
             </React.Fragment>
           ))}

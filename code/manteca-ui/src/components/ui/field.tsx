@@ -39,10 +39,11 @@ const tones = { error: "text-field-helper-error", success: "text-field-helper-su
 /** Mensaje de validación. Sin `status` usa el del Field o, si no tiene, `error`. */
 export function FieldMessage({ className, id, status, ...props }: React.ComponentProps<"p"> & { status?: keyof typeof tones }) {
   const auto = React.useId()
-  const inherited = React.useContext(FieldContext)?.status
+  const context = React.useContext(FieldContext)
+  const inherited = context?.status
   const shown = status ?? (inherited && inherited !== "default" ? inherited : "error")
   useFieldPart("message", id ?? auto, { status: shown })
-  return <p id={id ?? auto} role={shown === "error" ? "alert" : "status"} className={cn("text-sm", tones[shown], className)} {...props} />
+  return <p id={id ?? auto} role={shown === "error" ? "alert" : "status"} className={cn("text-sm", context?.disabled ? "text-field-helper-disabled" : tones[shown], className)} {...props} />
 }
 
 /** Fila bajo el control: mensaje a la izquierda y contador a la derecha. */
@@ -57,9 +58,9 @@ export function FieldFooter({ className, ...props }: React.ComponentProps<"div">
 export function FieldCounter({ className, id, current, max, ...props }: React.ComponentProps<"p"> & { current: number; max: number }) {
   const over = current > max
   const auto = React.useId()
-  useFieldPart("counter", id ?? auto)
+  const { field } = useFieldPart("counter", id ?? auto)
   return (
-    <p id={id ?? auto} className={cn("text-sm tabular-nums", over ? "text-field-helper-error" : "text-field-helper", className)} {...props}>
+    <p id={id ?? auto} className={cn("text-sm tabular-nums", field?.disabled ? "text-field-helper-disabled" : over ? "text-field-helper-error" : "text-field-helper", className)} {...props}>
       <span aria-hidden>{current}/{max}</span>
       <span className="sr-only">{current} de {max} caracteres</span>
       <span className="sr-only" aria-live="polite">{over ? ". Has superado el límite" : ""}</span>
