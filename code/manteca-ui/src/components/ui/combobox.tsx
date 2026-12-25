@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { IconCheck, IconChevronDown } from "@tabler/icons-react"
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command"

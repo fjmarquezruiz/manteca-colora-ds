@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Toolbar as Bar } from "radix-ui"
 import { Button } from "@/components/ui/button"

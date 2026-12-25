@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
 import { DayPicker, type DayButtonProps, type DropdownProps } from "react-day-picker"

@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { IconCheck, IconChevronDown } from "@tabler/icons-react"
 import { Badge } from "@/components/ui/badge"

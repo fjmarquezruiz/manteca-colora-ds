@@ -67,6 +67,7 @@ export const foundations: Page[] = [
 ]
 export const guides: Page[] = [
   { path: "guias/sistema", title: "Reglas y estado", file: "design.md", group: "Guías", summary: "Reglas del sistema, organización y pendientes" },
+  { path: "guias/usar-en-otros-proyectos", title: "Usar en otros proyectos", file: "design/usar-en-otros-proyectos.md", group: "Guías", summary: "Instalar y personalizar el sistema" },
   { path: "guias/contribuir", title: "Contribuir", file: "design/contribuir.md", group: "Guías", summary: "Cómo crear o modificar un componente" },
   { path: "guias/inventario", title: "Inventario", file: "inventario/componentes.md", group: "Guías", summary: "Componentes, prioridad y referencias" },
   { path: "guias/codigo", title: "Proyecto en código", file: "code/manteca-ui/README.md", group: "Guías", summary: "Instalación, demos y comprobaciones" },

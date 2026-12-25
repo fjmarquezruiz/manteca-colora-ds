@@ -21,12 +21,14 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 
 ## Proyecto
 
+- Para usarlo en otro proyecto: [Usar en otros proyectos](../../design/usar-en-otros-proyectos.md).
 - Tokens: `src/styles/globals.css`, el único archivo. `../globals.css` solo lo importa.
 - Fuentes: Geist y Google Sans Code vienen de `@fontsource` y se cargan desde `globals.css`.
 - Base: Radix, salvo Drawer, que usa Base UI.
 - Variantes de Button: solo los nombres de Figma (`primary`, `secondary`, `ghost`, `link`, `destructive`).
 - Comprobaciones, también en cada PR (`.github/workflows/checks.yml`):
   - `npm run build`: tipos y compilación.
+  - `npm run check:registry`: `registry.json` al día (se regenera con `npm run registry`).
   - `npm run check:tokens`: colores de `globals.css` contra `../tokens.figma.json` y colores sueltos en componentes.
   - `npm run check:docs`: tokens de `design.md` al día, secciones de cada ficha y ejemplos compilados.
   - `npm run design:tokens`: regenera el YAML de `design.md` desde `globals.css`.

@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Alert } from "@/components/ui/alert"
 import { Link } from "@/components/ui/link"

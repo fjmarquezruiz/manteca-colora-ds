@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Menubar as Bar } from "radix-ui"
 import { IconCheck, IconChevronRight } from "@tabler/icons-react"

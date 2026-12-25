@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import useEmblaCarousel from "embla-carousel-react"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"

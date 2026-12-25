@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { IconCircleCheck, IconCircleX, IconLoader2, IconUpload, IconX } from "@tabler/icons-react"
 import { Progress } from "@/components/ui/progress"

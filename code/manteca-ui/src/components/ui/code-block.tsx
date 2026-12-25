@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { IconCheck, IconCopy } from "@tabler/icons-react"
 import { common, createLowlight } from "lowlight"

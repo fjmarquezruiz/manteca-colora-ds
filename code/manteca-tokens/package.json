@@ -1,0 +1,19 @@
+{
+  "name": "@fjmarquezruiz/manteca-colora-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tokens de Manteca Colora para Tailwind v4: colores (claro y oscuro), fuentes y estilos base.",
+  "type": "module",
+  "files": ["theme.css"],
+  "exports": { ".": "./theme.css", "./theme.css": "./theme.css" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": { "tailwindcss": "^4.3.0" },
+  "dependencies": {
+    "@fontsource/geist": "^5.3.1",
+    "@fontsource/google-sans-code": "^5.3.3",
+    "tw-animate-css": "^1.5.0"
+  }
+}
