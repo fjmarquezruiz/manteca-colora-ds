@@ -38,7 +38,7 @@ import { Toolbar, ToolbarButton, ToolbarIconButton, ToolbarSeparator } from "@/c
 - `aria-label` en la barra, en cada grupo y en cada acción solo con icono, que además lo muestra en un Tooltip.
 - `ToolbarButton` sirve de disparador de Dropdown Menu con `asChild`.
 - En vertical, las acciones van centradas.
-- Si no cabe, salta de línea. Como mucho una acción `primary`, al final.
+- Si no cabe, salta de línea; el separador que queda suelto al final o al principio de una línea se oculta. Como mucho una acción `primary`, al final.
 
 ## Tokens
 
