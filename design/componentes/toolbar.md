@@ -37,6 +37,7 @@ import { Toolbar, ToolbarButton, ToolbarIconButton, ToolbarSeparator } from "@/c
 - Una sola parada de Tab; dentro, flechas, Inicio y Fin. Se salta lo desactivado.
 - `aria-label` en la barra, en cada grupo y en cada acción solo con icono, que además lo muestra en un Tooltip.
 - `ToolbarButton` sirve de disparador de Dropdown Menu con `asChild`.
+- En vertical, las acciones van centradas.
 - Si no cabe, salta de línea. Como mucho una acción `primary`, al final.
 
 ## Tokens

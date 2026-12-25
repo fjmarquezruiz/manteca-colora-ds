@@ -39,7 +39,7 @@ import { ButtonGroup } from "@/components/ui/button-group"
 
 ## Redimensionado (Figma)
 
-En vertical, los botones llenan el ancho. En horizontal conserva el ancho de su contenido.
+En vertical, los botones llenan el ancho y el texto fijo va centrado. En horizontal conserva el ancho de su contenido.
 
 ## Tokens
 

@@ -1,6 +1,6 @@
 # Manteca Colora · Inventario de componentes
 
-Actualizado: 2026-12-24. Stack: React, Tailwind, shadcn/ui.
+Actualizado: 2026-12-25. Stack: React, Tailwind, shadcn/ui.
 Figma: https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459
 
 Total 88 · Existen 88 · Faltan 0
@@ -163,6 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-25: revisión de Button Group, Toolbar, Field, Select y Native Select en código: estados desactivados de Field, Label y Select igualados a Figma, y alineación vertical corregida. Figma sin cambios.
 - 2026-12-25: la opción activada de Toggle suelto y Toolbar usa el relleno `primary`, igual que Toggle Group, en código y Figma.
 - 2026-12-25: en Toggle Group la opción activada vuelve al relleno `primary` (sin barra inferior), en código y Figma. Toggle suelto y Toolbar siguen con fondo neutro y borde.
 - 2026-12-25: Button Group y Toggle Group `outline` usan un solo color de borde en todos los estados; la opción activada del grupo se marca con fondo y barra inferior. En Figma, Toggle y Button ganan `type=joined`.

@@ -94,18 +94,20 @@ export default function Demo() {
           const help = description ? "<FieldDescription>No lo compartimos.</FieldDescription>" : ""
           const error = message ? "<FieldMessage>Revisa el correo</FieldMessage>" : ""
           if (orientation === "horizontal") return `<FieldContent>\n    ${[label, help, error].filter(Boolean).join("\n    ")}\n  </FieldContent>\n  <Switch />`
-          return [label, help, "<Input />", error, counter ? "<FieldFooter><FieldCounter current={0} max={40} /></FieldFooter>" : ""].filter(Boolean).join("\n  ")
+          const count = counter ? "<FieldCounter current={0} max={40} />" : ""
+          const footer = count ? `<FieldFooter>\n    ${[error, count].filter(Boolean).join("\n    ")}\n  </FieldFooter>` : error
+          return [label, help, "<Input />", footer].filter(Boolean).join("\n  ")
         }}
-        render={({ orientation, optional, description, message, counter, ...args }) => {
+        render={({ orientation, optional, description, message, counter, status, ...args }) => {
           const label = <Label optional={optional}>Correo de ejemplo</Label>
           const help = description && <FieldDescription>No lo compartimos.</FieldDescription>
           const error = message && <FieldMessage>Revisa el correo</FieldMessage>
           return (
-            <Field key={orientation} className="w-full max-w-sm" orientation={orientation} {...args}>
+            <Field key={orientation} className="w-full max-w-sm" orientation={orientation} status={status === "default" ? undefined : status} {...args}>
               {orientation === "horizontal" ? (
                 <><FieldContent>{label}{help}{error}</FieldContent><Switch /></>
               ) : (
-                <>{label}{help}<Input placeholder="nombre@ejemplo.com" />{error}{counter && <FieldFooter><FieldCounter current={0} max={40} /></FieldFooter>}</>
+                <>{label}{help}<Input placeholder="nombre@ejemplo.com" />{counter ? <FieldFooter>{error}<FieldCounter current={0} max={40} /></FieldFooter> : error}</>
               )}
             </Field>
           )

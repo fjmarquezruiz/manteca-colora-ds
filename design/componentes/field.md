@@ -48,6 +48,8 @@ Las piezas se enlazan solas, sin escribir `id`.
 - Un control por Field: si hay varios, solo se enlaza el primero. En un Slider de dos valores, usa `thumbLabels`.
 - En un control propio, usa `useFieldControl` de `field-context.ts`.
 
+Con `disabled`, ayuda, mensaje y contador usan `text/form/helper/disabled`.
+
 `FieldCounter` se lee como "N de M caracteres" y avisa solo al superar el límite.
 
 ## Cambiar el control en Figma

@@ -94,6 +94,7 @@ export function Calendar({ className, size = "md", captionLayout = "label", clas
           month_grid: "border-collapse",
           weekday: cn("h-8 text-center text-xs font-normal text-muted-foreground", size === "sm" ? "w-8" : "w-10"),
           day: "p-0 text-center",
+          week_number: cn("p-0 text-center text-xs font-normal text-muted-foreground", size === "sm" ? "w-8" : "w-10"),
           hidden: "invisible",
           ...classNames,
         }}

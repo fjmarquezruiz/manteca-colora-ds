@@ -2,7 +2,11 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2079-159) · [Código](../../code/manteca-ui/src/components/ui/date-picker.tsx) · [shadcn](https://ui.shadcn.com/docs/components/date-picker)
 
-Campo que abre un Calendar en un Popover. `mode="single"` (por defecto) o `"range"`; `disabledDays` bloquea fechas. Si el calendario debe verse siempre, usa Calendar.
+Campo que abre un Calendar en un Popover. `mode="single"` (por defecto) o `"range"`; `disabledDays` bloquea fechas.
+
+Opciones del [Calendar](calendar.md): `calendarSize` (sm, md; `size` es el del campo), `captionLayout` (label, dropdown), `numberOfMonths`, `showOutsideDays`, `showWeekNumber`, `startMonth` y `endMonth`.
+
+Si el calendario debe verse siempre, usa Calendar.
 
 ## Variantes (30)
 
@@ -35,6 +39,7 @@ import { DatePicker } from "@/components/ui/date-picker"
 - Necesita `aria-label` o una etiqueta con `htmlFor`. La fecha se anuncia en el nombre o en la descripción.
 - Con `status="error"` (o `aria-invalid`), el lector anuncia «Con error» en la descripción: un botón no admite `aria-invalid`.
 - El intervalo se cierra al elegir las dos fechas.
+- Si el calendario no cabe en la pantalla (dos meses en móvil), el Popover hace scroll.
 
 ## Tokens
 
