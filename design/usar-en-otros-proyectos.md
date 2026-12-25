@@ -29,7 +29,7 @@ En Next.js, usa `"rsc": true` y `"css": "src/app/globals.css"`.
 
 ## 2. Añadir los tokens
 
-**Con el paquete** (cuando esté publicado):
+**Con el paquete** (recomendado):
 
 ```bash
 npm install @fjmarquezruiz/manteca-colora-tokens
@@ -109,11 +109,9 @@ Publica el archivo como biblioteca (Assets › Library) y actívala en tus archi
 
 ### Publicar el paquete
 
-La primera vez, crea en [npmjs.com](https://www.npmjs.com/signup) la cuenta `fjmarquezruiz` (el nombre de la cuenta da el prefijo `@fjmarquezruiz`) y activa la verificación en dos pasos. Después, desde `code/manteca-tokens`:
+Está en [npm](https://www.npmjs.com/package/@fjmarquezruiz/manteca-colora-tokens), en la cuenta `fjmarquezruiz`, que necesita la verificación en dos pasos. Para publicar un cambio de tokens, sube la versión desde `code/manteca-tokens` (`npm version patch`, o `minor` si añades tokens), guárdala con un PR y, ya en `main`:
 
 ```bash
 npm login
 npm publish
 ```
-
-En las siguientes, sube antes la versión (`npm version patch`, o `minor` si añades tokens) y guarda el cambio con un PR.
