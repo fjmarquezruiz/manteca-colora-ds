@@ -35,6 +35,7 @@ import { Calendar } from "@/components/ui/calendar"
 - Deshabilitado: color y tachado. Hoy: borde `border/outline/hover`.
 - Si hay varios calendarios en una vista, da a cada uno un nombre con `labels={{ labelNav }}`.
 - El día en sm mide 32 px.
+- Con `showWeekNumber`, el número de semana usa `text-xs` y `muted-foreground` (solo en código).
 
 ## Redimensionado (Figma)
 
