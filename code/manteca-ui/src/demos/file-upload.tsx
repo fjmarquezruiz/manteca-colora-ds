@@ -29,7 +29,7 @@ export default function Demo() {
     <>
       <Playground
         name="FileUpload"
-        controls={{ size: { options: ["sm", "md"], value: "md" }, invalid: false, disabled: false, hint: "PDF de hasta 10 MB" }}
+        controls={{ size: { options: ["sm", "md"], value: "md" }, multiple: false, invalid: false, disabled: false, hint: "PDF de hasta 10 MB" }}
         render={(args) => (
         <div className="w-full max-w-sm"><FileUpload {...args} /></div>
         )}

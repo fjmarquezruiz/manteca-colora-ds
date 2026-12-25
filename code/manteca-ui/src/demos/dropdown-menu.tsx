@@ -48,9 +48,16 @@ export default function Demo() {
     <>
       <Playground
         name="DropdownMenuItem"
-        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, children: "Duplicar" }}
-        render={(args) => (
-        <DropdownMenu><DropdownMenuTrigger asChild><Button>Abrir</Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem {...args} /></DropdownMenuContent></DropdownMenu>
+        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, label: "Duplicar", icon: false, shortcut: false }}
+        slots={["label", "icon", "shortcut"]}
+        body={({ label, icon, shortcut }) => [icon && "<IconCopy aria-hidden />", label, shortcut && "<DropdownMenuShortcut>Ctrl D</DropdownMenuShortcut>"].filter(Boolean).join("\n  ")}
+        render={({ label, icon, shortcut, ...args }) => (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild><Button>Abrir</Button></DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem {...args}>{icon && <IconCopy aria-hidden />}{label}{shortcut && <DropdownMenuShortcut>Ctrl D</DropdownMenuShortcut>}</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
         )}
       />
       <Examples />

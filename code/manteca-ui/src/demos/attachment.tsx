@@ -21,10 +21,11 @@ export default function Demo() {
     <>
       <Playground
         name="Attachment"
-        fixed='onRemove={quitar}'
-        controls={{ state: { options: ["done", "uploading", "error"], value: "done" }, size: { options: ["sm", "md"], value: "md" }, name: "acta.pdf", description: "PDF · 40 KB" }}
-        render={(args) => (
-        <Attachment onRemove={() => {}} {...args} />
+        controls={{ state: { options: ["done", "uploading", "error"], value: "done" }, size: { options: ["sm", "md"], value: "md" }, name: "acta.pdf", description: "PDF · 40 KB", link: false, removable: true }}
+        slots={["link", "removable"]}
+        fixed={({ link, removable }) => [link && 'href="/acta.pdf"', removable && "onRemove={quitar}"].filter(Boolean).join(" ")}
+        render={({ link, removable, ...args }) => (
+        <Attachment {...args} href={link ? "#acta" : undefined} onRemove={removable ? () => {} : undefined} />
         )}
       />
       <Examples />

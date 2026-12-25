@@ -35,10 +35,11 @@ export default function Demo() {
     <>
       <Playground
         name="ChatComposer"
-        fixed='onSend={enviar} onAttach={adjuntar}'
-        controls={{ size: { options: ["sm", "md"], value: "md" }, streaming: false, disabled: false, placeholder: "Escribe un mensaje…" }}
-        render={(args) => (
-        <ChatComposer className="w-full max-w-lg" aria-label="Mensaje de ejemplo" onSend={() => {}} onAttach={() => {}} {...args} />
+        controls={{ size: { options: ["sm", "md"], value: "md" }, streaming: false, disabled: false, placeholder: "Escribe un mensaje…", attach: true }}
+        slots={["attach"]}
+        fixed={({ attach }) => `onSend={enviar}${attach ? " onAttach={adjuntar}" : ""}`}
+        render={({ attach, ...args }) => (
+        <ChatComposer className="w-full max-w-lg" aria-label="Mensaje de ejemplo" onSend={() => {}} onAttach={attach ? () => {} : undefined} {...args} />
         )}
       />
       <Examples />

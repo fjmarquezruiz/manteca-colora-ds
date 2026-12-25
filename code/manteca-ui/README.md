@@ -12,7 +12,7 @@ npm run dev   # abre el catálogo
 App para ver el sistema: tokens, componentes y documentación, hecha con los propios componentes (`src/docs/`).
 
 - La documentación se lee de `design.md`, `design/`, `inventario/` y este archivo. No hay copias: al editarlos, cambia el catálogo.
-- Cada componente muestra su demo de `src/demos/` en un marco, con ancho completo, de 768 o de 360 px, y su código.
+- Cada componente muestra su demo de `src/demos/` en un marco, con ancho completo, de 768 o de 360 px, y su código de uso (el archivo sin el player).
 - Todos los componentes empiezan con un player (`Playground`): cambia sus props y copia el código.
 - La portada es un índice numerado por grupos, con un formulario que funciona. El color de marca solo aparece como punto: en el logotipo, el título y la página actual del menú.
 - Ctrl K (o Cmd K) busca componentes, guías y tokens de color.

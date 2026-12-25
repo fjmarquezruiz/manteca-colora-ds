@@ -24,12 +24,16 @@ export default function Demo() {
     <>
       <Playground
         name="ToggleGroup"
-        fixed='type="single" defaultValue="Día" aria-label="Vista"'
-        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, disabled: false }}
-        body={'<ToggleGroupItem value="Día">Día</ToggleGroupItem>'}
-        render={(args) => (
-        <ToggleGroup type="single" defaultValue="Día" aria-label="Vista de ejemplo" {...args}>{list}</ToggleGroup>
-        )}
+        fixed='aria-label="Vista"'
+        controls={{ type: { options: ["single", "multiple"], value: "single" }, variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, disabled: false }}
+        body={'<ToggleGroupItem value="Día">Día</ToggleGroupItem>\n  <ToggleGroupItem value="Semana">Semana</ToggleGroupItem>'}
+        render={({ type, ...args }) =>
+          type === "single" ? (
+            <ToggleGroup key="single" type="single" defaultValue="Día" aria-label="Vista de ejemplo" {...args}>{list}</ToggleGroup>
+          ) : (
+            <ToggleGroup key="multiple" type="multiple" defaultValue={["Día"]} aria-label="Vista de ejemplo" {...args}>{list}</ToggleGroup>
+          )
+        }
       />
       <Examples />
     </>

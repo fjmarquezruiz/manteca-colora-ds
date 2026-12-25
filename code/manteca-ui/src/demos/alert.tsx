@@ -9,8 +9,10 @@ export default function Demo() {
     <>
       <Playground
         name="Alert"
-        controls={{ variant: { options: variants, value: "default" }, title: "Hay una versión nueva", children: "Actualiza para ver los cambios." }}
-        render={(args) => <Alert {...args} />}
+        controls={{ variant: { options: variants, value: "default" }, title: "Hay una versión nueva", children: "Actualiza para ver los cambios.", action: false, closable: false }}
+        slots={["action", "closable"]}
+        fixed={({ action, closable }) => [action && 'action={<Button size="sm" variant="secondary">Actualizar</Button>}', closable && "onClose={cerrar}"].filter(Boolean).join(" ")}
+        render={({ action, closable, ...args }) => <Alert {...args} action={action && <Button size="sm" variant="secondary">Actualizar</Button>} onClose={closable ? () => {} : undefined} />}
       />
       <div className="flex w-full max-w-xl flex-col gap-3">
         {variants.map((v) => <Alert key={v} variant={v} title={`Aviso ${v}`}>Explica qué ha pasado y qué hacer.</Alert>)}

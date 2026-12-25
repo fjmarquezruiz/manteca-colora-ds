@@ -47,10 +47,11 @@ export default function Demo() {
     <>
       <Playground
         name="DataTable"
-        fixed='label="Facturas" columns={columnas} data={datos} rowLabel={(f) => f.cliente} rowActions={acciones}'
-        controls={{ pageSize: { value: 3, min: 1, max: 5 }, loading: false, filterLabel: "Filtrar", pinActions: false }}
-        render={(args) => (
-        <div className="w-full"><DataTable key={args.pageSize} label="Facturas de ejemplo" columns={columns} data={data} rowLabel={(r) => r.client} rowActions={rowActions} {...args} /></div>
+        controls={{ pageSize: { value: 3, min: 1, max: 5 }, loading: false, filterLabel: "Filtrar", pinActions: false, rowActions: true, bulkActions: false, editable: false }}
+        slots={["rowActions", "bulkActions", "editable"]}
+        fixed={({ rowActions, bulkActions, editable }) => ['label="Facturas" columns={columnas} data={datos} rowLabel={(f) => f.cliente}', rowActions && "rowActions={acciones}", bulkActions && "bulkActions={accionesEnLote}", editable && "onCellEdit={guardar}"].filter(Boolean).join(" ")}
+        render={({ rowActions: actions, bulkActions, editable, ...args }) => (
+        <div className="w-full"><DataTable key={`${args.pageSize}${bulkActions}`} label="Facturas de ejemplo" columns={editable ? editableColumns : columns} data={data} rowLabel={(r) => r.client} rowActions={actions ? rowActions : undefined} bulkActions={bulkActions ? () => <Button variant="ghost" size="sm">Exportar</Button> : undefined} onCellEdit={editable ? () => {} : undefined} {...args} /></div>
         )}
       />
       <Examples />

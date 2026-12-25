@@ -27,10 +27,11 @@ export default function Demo() {
     <>
       <Playground
         name="Stepper"
-        fixed='steps={pasos}'
-        controls={{ size: { options: ["sm", "md"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, current: { value: 1, min: 0, max: 3 } }}
-        render={(args) => (
-        <Stepper className="w-full max-w-2xl" aria-label="Pasos de ejemplo" steps={steps} {...args} />
+        fixed={({ clickable }) => `steps={pasos}${clickable ? " onStepClick={irAlPaso}" : ""}`}
+        controls={{ size: { options: ["sm", "md"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, current: { value: 1, min: 0, max: 3 }, clickable: false }}
+        slots={["clickable"]}
+        render={({ clickable, ...args }) => (
+        <Stepper className="w-full max-w-2xl" aria-label="Pasos de ejemplo" steps={steps} onStepClick={clickable ? () => {} : undefined} {...args} />
         )}
       />
       <Examples />

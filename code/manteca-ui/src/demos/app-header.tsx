@@ -34,10 +34,10 @@ export default function Demo() {
     <>
       <Playground
         name="AppHeader"
-        controls={{ brand: "Manteca", search: true }}
-        code={({ brand, search }) => `<AppHeader brand=${JSON.stringify(brand)} navigation={enlaces}${search ? ' search={<SearchField size="sm" aria-label="Buscar" />}' : ""} />`}
+        controls={{ brand: "Manteca", search: true, actions: false }}
+        code={({ brand, search, actions }) => `<AppHeader\n  brand=${JSON.stringify(brand)}\n  navigation={enlaces}${search ? '\n  search={<SearchField size="sm" aria-label="Buscar" />}' : ""}${actions ? '\n  actions={<UserMenu name="Ana García" />}' : ""}\n/>`}
         render={(args) => (
-        <AppHeader aria-label="Cabecera de ejemplo" brand={args.brand} navigation={[{ label: "Inicio", href: "#inicio", active: true }, { label: "Clientes", href: "#clientes" }]} search={args.search && <SearchField size="sm" aria-label="Buscar en el ejemplo" />} />
+        <AppHeader aria-label="Cabecera de ejemplo" brand={args.brand} navigation={[{ label: "Inicio", href: "#inicio", active: true }, { label: "Clientes", href: "#clientes" }]} search={args.search && <SearchField size="sm" aria-label="Buscar en el ejemplo" />} actions={args.actions && <UserMenu name="Ana García" />} />
         )}
       />
       <Examples />

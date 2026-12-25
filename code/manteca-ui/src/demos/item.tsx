@@ -38,10 +38,15 @@ export default function Demo() {
     <>
       <Playground
         name="Item"
-        controls={{ variant: { options: ["default", "outline", "muted"], value: "default" }, size: { options: ["sm", "md"], value: "md" } }}
-        body={'<ItemMedia>…</ItemMedia>\n  <ItemContent>…</ItemContent>'}
-        render={(args) => (
-        <Item className="max-w-sm" {...args}>{body}</Item>
+        controls={{ variant: { options: ["default", "outline", "muted"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, media: true, description: true, actions: false }}
+        slots={["media", "description", "actions"]}
+        body={({ media, description, actions }) => [media && "<ItemMedia><IconHeart aria-hidden /></ItemMedia>", `<ItemContent>\n    <ItemTitle>Pan con manteca</ItemTitle>${description ? "\n    <ItemDescription>Con zurrapa de lomo</ItemDescription>" : ""}\n  </ItemContent>`, actions && '<ItemActions><Button size="sm" variant="secondary">Pedir</Button></ItemActions>'].filter(Boolean).join("\n  ")}
+        render={({ media, description, actions, ...args }) => (
+        <Item className="max-w-sm" {...args}>
+          {media && <ItemMedia><IconHeart aria-hidden /></ItemMedia>}
+          <ItemContent><ItemTitle>Pan con manteca</ItemTitle>{description && <ItemDescription>Con zurrapa de lomo</ItemDescription>}</ItemContent>
+          {actions && <ItemActions><Button size="sm" variant="secondary">Pedir</Button></ItemActions>}
+        </Item>
         )}
       />
       <Examples />

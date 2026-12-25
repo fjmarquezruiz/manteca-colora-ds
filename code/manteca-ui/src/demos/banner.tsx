@@ -25,10 +25,11 @@ export default function Demo() {
     <>
       <Playground
         name="Banner"
-        fixed='onDismiss={cerrar}'
-        controls={{ variant: { options: ["default", "info", "success", "warning", "danger"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, showIcon: true, children: "Mantenimiento programado el sábado." }}
-        render={(args) => (
-        <Banner aria-label="Aviso de ejemplo" onDismiss={() => {}} {...args} />
+        controls={{ variant: { options: ["default", "info", "success", "warning", "danger"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, showIcon: true, children: "Mantenimiento programado el sábado.", action: false, dismissible: true }}
+        slots={["action", "dismissible"]}
+        fixed={({ action, dismissible }) => [action && 'action={<a href="#estado" className={bannerActionClass}>Ver estado</a>}', dismissible && "onDismiss={cerrar}"].filter(Boolean).join(" ")}
+        render={({ action, dismissible, ...args }) => (
+        <Banner aria-label="Aviso de ejemplo" {...args} action={action && <a href="#estado" className={bannerActionClass}>Ver estado</a>} onDismiss={dismissible ? () => {} : undefined} />
         )}
       />
       <Examples />

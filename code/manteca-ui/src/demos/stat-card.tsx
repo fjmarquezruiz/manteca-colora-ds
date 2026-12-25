@@ -25,10 +25,11 @@ export default function Demo() {
     <>
       <Playground
         name="StatCard"
-        fixed='trend={{ value: "12 %", direction: "up" }} series={ventas}'
-        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" }, label: "Desayunos", value: "1.248", description: "frente a ayer", loading: false }}
-        render={(args) => (
-        <StatCard className="w-full max-w-xs" trend={{ value: "12 %", direction: "up" }} series={sales} {...args} />
+        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" }, label: "Desayunos", value: "1.248", description: "frente a ayer", trend: { options: ["up", "down", "none"], value: "up" }, series: true, loading: false }}
+        slots={["trend", "series"]}
+        fixed={({ trend, series }) => [trend !== "none" && `trend={{ value: "12 %", direction: "${trend}" }}`, series && "series={ventas}"].filter(Boolean).join(" ")}
+        render={({ trend, series, ...args }) => (
+        <StatCard className="w-full max-w-xs" trend={trend === "none" ? undefined : { value: "12 %", direction: trend }} series={series ? sales : undefined} {...args} />
         )}
       />
       <Examples />

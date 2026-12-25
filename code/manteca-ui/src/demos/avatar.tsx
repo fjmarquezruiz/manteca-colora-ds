@@ -26,9 +26,11 @@ export default function Demo() {
       <Playground
         name="Avatar"
         fixed='aria-label="Ana García"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, children: "AG" }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, initials: "AG", icon: false }}
+        slots={["initials", "icon"]}
+        body={({ initials, icon }) => `<AvatarFallback>${icon ? "<IconUser aria-hidden />" : initials}</AvatarFallback>`}
         render={(args) => (
-        <Avatar size={args.size} aria-label="Ana García"><AvatarFallback>{args.children}</AvatarFallback></Avatar>
+        <Avatar size={args.size} aria-label="Ana García"><AvatarFallback>{args.icon ? <IconUser aria-hidden /> : args.initials}</AvatarFallback></Avatar>
         )}
       />
       <Examples />

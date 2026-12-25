@@ -30,10 +30,11 @@ export default function Demo() {
     <>
       <Playground
         name="Empty"
-        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md"], value: "md" } }}
-        body={'<EmptyMedia>…</EmptyMedia>\n  <EmptyHeader>…</EmptyHeader>'}
-        render={(args) => (
-        <Empty className="max-w-md" {...args}><EmptyMedia><IconSearch /></EmptyMedia><EmptyHeader><EmptyTitle>Nada por aquí</EmptyTitle><EmptyDescription>Crea tu primer proyecto.</EmptyDescription></EmptyHeader><EmptyContent><Button size={args.size}>Crear proyecto</Button></EmptyContent></Empty>
+        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, media: true, action: true }}
+        slots={["media", "action"]}
+        body={({ size, media, action }) => [media && "<EmptyMedia><IconSearch /></EmptyMedia>", "<EmptyHeader>\n    <EmptyTitle>Nada por aquí</EmptyTitle>\n    <EmptyDescription>Crea tu primer proyecto.</EmptyDescription>\n  </EmptyHeader>", action && `<EmptyContent><Button${size === "sm" ? ' size="sm"' : ""}>Crear proyecto</Button></EmptyContent>`].filter(Boolean).join("\n  ")}
+        render={({ media, action, ...args }) => (
+        <Empty className="max-w-md" {...args}>{media && <EmptyMedia><IconSearch /></EmptyMedia>}<EmptyHeader><EmptyTitle>Nada por aquí</EmptyTitle><EmptyDescription>Crea tu primer proyecto.</EmptyDescription></EmptyHeader>{action && <EmptyContent><Button size={args.size}>Crear proyecto</Button></EmptyContent>}</Empty>
         )}
       />
       <Examples />

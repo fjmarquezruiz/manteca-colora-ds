@@ -24,10 +24,10 @@ import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 <RadioGroup defaultValue="mensual" aria-label="Pago">
-  <div className="flex items-center gap-2">
-    <RadioGroupItem value="mensual" id="mensual" />
-    <Label htmlFor="mensual">Mensual</Label>
-  </div>
+  <Label>
+    <RadioGroupItem value="mensual" />
+    Mensual
+  </Label>
 </RadioGroup>
 ```
 

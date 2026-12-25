@@ -26,13 +26,14 @@ export default function Demo() {
     <>
       <Playground
         name="Card"
-        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" } }}
-        body={'<CardHeader>…</CardHeader>\n  <CardContent>…</CardContent>'}
-        render={(args) => (
+        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" }, description: true, footer: true }}
+        slots={["description", "footer"]}
+        body={({ description, footer }) => `<CardHeader>\n    <CardTitle>Plan Equipo</CardTitle>${description ? "\n    <CardDescription>Hasta diez personas.</CardDescription>" : ""}\n  </CardHeader>\n  <CardContent>Se renueva el 1 de enero.</CardContent>${footer ? '\n  <CardFooter>\n    <Button size="sm">Cambiar plan</Button>\n  </CardFooter>' : ""}`}
+        render={({ description, footer, ...args }) => (
         <Card className="w-full max-w-sm" {...args}>
-          <CardHeader><CardTitle>Plan Equipo</CardTitle><CardDescription>Hasta diez personas.</CardDescription></CardHeader>
+          <CardHeader><CardTitle>Plan Equipo</CardTitle>{description && <CardDescription>Hasta diez personas.</CardDescription>}</CardHeader>
           <CardContent>Se renueva el 1 de enero.</CardContent>
-          <CardFooter><Button size="sm">Cambiar plan</Button></CardFooter>
+          {footer && <CardFooter><Button size="sm">Cambiar plan</Button></CardFooter>}
         </Card>
         )}
       />

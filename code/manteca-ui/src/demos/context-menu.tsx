@@ -38,11 +38,15 @@ export default function Demo() {
     <>
       <Playground
         name="ContextMenuItem"
-        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, children: "Duplicar" }}
-        render={(args) => (
+        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, label: "Duplicar", icon: false, shortcut: false }}
+        slots={["label", "icon", "shortcut"]}
+        body={({ label, icon, shortcut }) => [icon && "<IconCopy aria-hidden />", label, shortcut && "<ContextMenuShortcut>Ctrl D</ContextMenuShortcut>"].filter(Boolean).join("\n  ")}
+        render={({ label, icon, shortcut, ...args }) => (
         <ContextMenu>
           <ContextMenuTrigger tabIndex={0} className="flex h-24 w-64 max-w-full items-center justify-center rounded-lg border border-dashed border-input text-sm text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-ring">Clic derecho aquí</ContextMenuTrigger>
-          <ContextMenuContent aria-label="Opciones de ejemplo"><ContextMenuItem {...args} /></ContextMenuContent>
+          <ContextMenuContent aria-label="Opciones de ejemplo">
+            <ContextMenuItem {...args}>{icon && <IconCopy aria-hidden />}{label}{shortcut && <ContextMenuShortcut>Ctrl D</ContextMenuShortcut>}</ContextMenuItem>
+          </ContextMenuContent>
         </ContextMenu>
         )}
       />

@@ -29,10 +29,11 @@ export default function Demo() {
     <>
       <Playground
         name="DescriptionList"
-        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, variant: { options: ["default", "divided"], value: "default" }, size: { options: ["sm", "md"], value: "md" } }}
-        body={'<DescriptionItem term="Nombre">Ana García</DescriptionItem>'}
-        render={(args) => (
-        <DescriptionList className="w-full max-w-md" {...args}><DescriptionItem term="Nombre">Ana García</DescriptionItem><DescriptionItem term="Ciudad">Málaga</DescriptionItem></DescriptionList>
+        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, variant: { options: ["default", "divided"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, action: false }}
+        slots={["action"]}
+        body={({ action }) => `<DescriptionItem term="Nombre"${action ? ' action={<Button variant="link" size="sm">Cambiar nombre</Button>}' : ""}>Ana García</DescriptionItem>`}
+        render={({ action, ...args }) => (
+        <DescriptionList className="w-full max-w-md" {...args}><DescriptionItem term="Nombre" action={action && <Button variant="link" size="sm">Cambiar nombre</Button>}>Ana García</DescriptionItem><DescriptionItem term="Ciudad">Málaga</DescriptionItem></DescriptionList>
         )}
       />
       <Examples />

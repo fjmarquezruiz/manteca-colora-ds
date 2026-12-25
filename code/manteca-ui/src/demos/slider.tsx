@@ -20,10 +20,11 @@ export default function Demo() {
     <>
       <Playground
         name="Slider"
-        fixed='defaultValue={[40]} thumbLabels={["Nivel"]}'
-        controls={{ size: { options: ["sm", "md"], value: "md" }, step: { value: 1, min: 1, max: 25 }, disabled: false }}
-        render={(args) => (
-        <Slider className="max-w-xs" defaultValue={[40]} thumbLabels={["Nivel de ejemplo"]} {...args} />
+        controls={{ size: { options: ["sm", "md"], value: "md" }, step: { value: 1, min: 1, max: 25 }, range: false, disabled: false }}
+        slots={["range"]}
+        fixed={({ range }) => (range ? 'defaultValue={[20, 60]} thumbLabels={["Mínimo", "Máximo"]}' : 'defaultValue={[40]} thumbLabels={["Nivel"]}')}
+        render={({ range, ...args }) => (
+        <Slider key={String(range)} className="max-w-xs" defaultValue={range ? [20, 60] : [40]} thumbLabels={range ? ["Mínimo de ejemplo", "Máximo de ejemplo"] : ["Nivel de ejemplo"]} {...args} />
         )}
       />
       <Examples />

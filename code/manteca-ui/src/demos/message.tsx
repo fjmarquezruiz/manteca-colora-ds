@@ -35,12 +35,13 @@ export default function Demo() {
     <>
       <Playground
         name="Message"
-        controls={{ align: { options: ["start", "end"], value: "start" } }}
-        body={'<MessageAvatar>…</MessageAvatar>\n  <MessageContent>…</MessageContent>'}
-        render={(args) => (
-        <Message className="w-full max-w-md" {...args}>
-          <MessageAvatar><Avatar size="sm" aria-label="Ana García"><AvatarFallback>AG</AvatarFallback></Avatar></MessageAvatar>
-          <MessageContent><MessageHeader><span>Ana García</span><time>9:30</time></MessageHeader><Bubble variant="muted" align={args.align}><BubbleContent>¿Desayunamos?</BubbleContent></Bubble></MessageContent>
+        controls={{ align: { options: ["start", "end"], value: "start" }, avatar: true, header: true, footer: false }}
+        slots={["avatar", "header", "footer"]}
+        body={({ align, avatar, header, footer }) => [avatar && '<MessageAvatar><Avatar size="sm" aria-label="Ana García"><AvatarFallback>AG</AvatarFallback></Avatar></MessageAvatar>', `<MessageContent>${header ? "\n    <MessageHeader><span>Ana García</span><time>9:30</time></MessageHeader>" : ""}\n    <Bubble variant="muted"${align === "end" ? ' align="end"' : ""}><BubbleContent>¿Desayunamos?</BubbleContent></Bubble>${footer ? "\n    <MessageFooter>Leído</MessageFooter>" : ""}\n  </MessageContent>`].filter(Boolean).join("\n  ")}
+        render={({ align, avatar, header, footer }) => (
+        <Message className="w-full max-w-md" align={align}>
+          {avatar && <MessageAvatar><Avatar size="sm" aria-label="Ana García"><AvatarFallback>AG</AvatarFallback></Avatar></MessageAvatar>}
+          <MessageContent>{header && <MessageHeader><span>Ana García</span><time>9:30</time></MessageHeader>}<Bubble variant="muted" align={align}><BubbleContent>¿Desayunamos?</BubbleContent></Bubble>{footer && <MessageFooter>Leído</MessageFooter>}</MessageContent>
         </Message>
         )}
       />

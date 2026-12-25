@@ -19,18 +19,19 @@ Nombra un control de formulario.
 ## Ejemplo
 
 ```tsx
+import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
-<>
-  <Label htmlFor="empresa" optional>Empresa</Label>
-  <Input id="empresa" />
-</>
+<Field>
+  <Label optional>Empresa</Label>
+  <Input />
+</Field>
 ```
 
 ## Comportamiento y accesibilidad
 
-Asociar con `htmlFor`. `optional` añade «(opcional)».
+Dentro de un [Field](field.md) se enlaza sola; fuera, usa `htmlFor`. `optional` añade «(opcional)».
 
 ## Tokens
 
