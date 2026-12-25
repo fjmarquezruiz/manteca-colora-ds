@@ -12,10 +12,14 @@ const joined =
 
 /**
  * Elemento unido: el borde es de un solo color en todos los estados, porque cada lado lo comparte con el vecino.
- * Hover y pressed se notan por el fondo; la selección, además, por una barra inferior.
+ * Hover y pressed se notan por el fondo.
  */
 const joinedItem =
-  "relative border-outline-border hover:border-outline-border active:border-outline-border disabled:border-outline-border data-[state=on]:border-outline-border data-[state=on]:disabled:border-outline-border data-[state=on]:after:absolute data-[state=on]:after:inset-x-2 data-[state=on]:after:bottom-0.5 data-[state=on]:after:h-0.5 data-[state=on]:after:rounded-full data-[state=on]:after:bg-outline-border-pressed data-[state=on]:disabled:after:bg-ghost-foreground-disabled"
+  "border-outline-border hover:border-outline-border active:border-outline-border disabled:border-outline-border data-[state=on]:border-outline-border data-[state=on]:disabled:border-outline-border"
+
+/** Opción elegida dentro de un grupo: relleno `primary`. El Toggle suelto usa un fondo neutro. */
+const selectedItem =
+  "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-hover data-[state=on]:active:bg-primary-pressed data-[state=on]:disabled:bg-primary-disabled data-[state=on]:disabled:text-primary-foreground-disabled"
 
 /**
  * Grupo de opciones visibles, de selección `single` o `multiple`.
@@ -49,7 +53,7 @@ export function ToggleGroupItem({ className, ...props }: React.ComponentProps<ty
   return (
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
-      className={cn(toggleVariants({ variant, size }), "focus-visible:relative focus-visible:z-10", variant === "outline" && joinedItem, className)}
+      className={cn(toggleVariants({ variant, size }), "focus-visible:relative focus-visible:z-10", selectedItem, variant === "outline" ? joinedItem : "data-[state=on]:border-transparent data-[state=on]:disabled:border-transparent", className)}
       {...props}
     />
   )

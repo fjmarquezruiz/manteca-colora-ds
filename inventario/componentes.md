@@ -163,7 +163,8 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
-- 2026-12-25: Button Group y Toggle Group `outline` usan un solo color de borde en todos los estados; la opción activada del grupo se marca con fondo y barra inferior. En Figma, Toggle gana `type=joined`.
+- 2026-12-25: en Toggle Group la opción activada vuelve al relleno `primary` (sin barra inferior), en código y Figma. Toggle suelto y Toolbar siguen con fondo neutro y borde.
+- 2026-12-25: Button Group y Toggle Group `outline` usan un solo color de borde en todos los estados; la opción activada del grupo se marca con fondo y barra inferior. En Figma, Toggle y Button ganan `type=joined`.
 - 2026-12-25: portada del catálogo: título de sección alineado con la primera fila, una línea continua por fila y separadores de sección y paginación en gris (`outline-border-hover`) en vez de casi negro. Figma no cambia.
 - 2026-12-24: el borde `outline` se suaviza (claro `neutral/300`, oscuro `neutral/700`; hover `neutral/500`) en botones y grupos. Página actual de Pagination y hoy de Calendar usan `border/outline/hover`. Los campos no cambian.
 - 2026-12-24: Accordion `outline` usa `border/default`; Command en línea pierde la sombra (Combobox y Multi Select conservan la del popover). Código y Figma.
