@@ -63,12 +63,35 @@ export default function Demo() {
     <>
       <Playground
         name="Menubar"
-        fixed='aria-label="Menú de ejemplo"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "sm" } }}
-        body={'<MenubarMenu><MenubarTrigger>Archivo</MenubarTrigger>…</MenubarMenu>'}
-        render={(args) => (
-        <Menubar aria-label="Menú de ejemplo" {...args}><MenubarMenu><MenubarTrigger>Archivo</MenubarTrigger><MenubarContent><MenubarItem>Nuevo</MenubarItem></MenubarContent></MenubarMenu></Menubar>
-        )}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "sm" }, item: { options: ["item", "checkbox", "radio", "submenu"], value: "item" }, variant: { options: ["default", "destructive"], value: "default" }, shortcut: false, disabled: false }}
+        slots={["item", "variant", "shortcut", "disabled"]}
+        code={({ item, variant, shortcut, disabled }, props) => {
+          const off = disabled ? " disabled" : ""
+          const key = shortcut ? "<MenubarShortcut>Ctrl N</MenubarShortcut>" : ""
+          const inner = {
+            item: `<MenubarItem${variant === "destructive" ? ' variant="destructive"' : ""}${off}>Nuevo${key}</MenubarItem>`,
+            checkbox: `<MenubarCheckboxItem defaultChecked${off}>Mostrar regla${key}</MenubarCheckboxItem>`,
+            radio: `<MenubarRadioGroup defaultValue="a">\n        <MenubarRadioItem value="a"${off}>Claro</MenubarRadioItem>\n        <MenubarRadioItem value="b"${off}>Oscuro</MenubarRadioItem>\n      </MenubarRadioGroup>`,
+            submenu: `<MenubarSub>\n        <MenubarSubTrigger${off}>Exportar</MenubarSubTrigger>\n        <MenubarSubContent><MenubarItem>PDF</MenubarItem></MenubarSubContent>\n      </MenubarSub>`,
+          }[item]
+          return `<Menubar aria-label="Editor"${props}>\n  <MenubarMenu>\n    <MenubarTrigger>Archivo</MenubarTrigger>\n    <MenubarContent>\n      ${inner}\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>`
+        }}
+        render={({ size, item, variant, shortcut, disabled }) => {
+          const key = shortcut && <MenubarShortcut>Ctrl N</MenubarShortcut>
+          return (
+            <Menubar aria-label="Menú de ejemplo" size={size}>
+              <MenubarMenu>
+                <MenubarTrigger>Archivo</MenubarTrigger>
+                <MenubarContent>
+                  {item === "item" && <MenubarItem variant={variant} disabled={disabled}>Nuevo{key}</MenubarItem>}
+                  {item === "checkbox" && <MenubarCheckboxItem defaultChecked disabled={disabled}>Mostrar regla{key}</MenubarCheckboxItem>}
+                  {item === "radio" && <MenubarRadioGroup defaultValue="a"><MenubarRadioItem value="a" disabled={disabled}>Claro</MenubarRadioItem><MenubarRadioItem value="b" disabled={disabled}>Oscuro</MenubarRadioItem></MenubarRadioGroup>}
+                  {item === "submenu" && <MenubarSub><MenubarSubTrigger disabled={disabled}>Exportar</MenubarSubTrigger><MenubarSubContent><MenubarItem>PDF</MenubarItem></MenubarSubContent></MenubarSub>}
+                </MenubarContent>
+              </MenubarMenu>
+            </Menubar>
+          )
+        }}
       />
       <Sizes />
       <Examples />

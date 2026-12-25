@@ -40,11 +40,19 @@ export default function Demo() {
     <>
       <Playground
         name="Command"
-        fixed='label="Comandos"'
-        controls={{ size: { options: ["sm", "md"], value: "md" } }}
-        body={'<CommandInput />\n  <CommandList>…</CommandList>'}
-        render={(args) => (
-        <Command className="max-w-sm" label="Comandos de ejemplo" {...args}><Body onSelect={() => {}} /></Command>
+        controls={{ size: { options: ["sm", "md"], value: "md" }, heading: true, icon: true, shortcut: true }}
+        slots={["heading", "icon", "shortcut"]}
+        code={({ heading, icon, shortcut }, props) => `<Command label="Comandos"${props}>\n  <CommandInput placeholder="Escribe un comando…" />\n  <CommandEmpty>Sin resultados</CommandEmpty>\n  <CommandList>\n    <CommandGroup${heading ? ' heading="Sugerencias"' : ""}>\n      <CommandItem>${icon ? "<IconSettings aria-hidden />" : ""}Ajustes${shortcut ? '<CommandShortcut><Kbd size="sm">Ctrl ,</Kbd></CommandShortcut>' : ""}</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>`}
+        render={({ size, heading, icon, shortcut }) => (
+        <Command className="max-w-sm" label="Comandos de ejemplo" size={size}>
+          <CommandInput placeholder="Escribe un comando…" />
+          <CommandEmpty>Sin resultados</CommandEmpty>
+          <CommandList>
+            <CommandGroup heading={heading ? "Sugerencias" : undefined}>
+              <CommandItem>{icon && <IconSettings aria-hidden />}Ajustes{shortcut && <CommandShortcut><Kbd size="sm">Ctrl ,</Kbd></CommandShortcut>}</CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
         )}
       />
       <Examples />

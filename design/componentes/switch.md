@@ -23,10 +23,10 @@ Ajuste con efecto inmediato.
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 
-<div className="flex items-center gap-2">
-  <Switch id="oscuro" />
-  <Label htmlFor="oscuro">Modo oscuro</Label>
-</div>
+<Label>
+  <Switch />
+  Modo oscuro
+</Label>
 ```
 
 ## Comportamiento y accesibilidad

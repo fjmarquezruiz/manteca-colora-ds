@@ -27,10 +27,14 @@ export default function Demo() {
     <>
       <Playground
         name="Stepper"
-        fixed='steps={pasos}'
-        controls={{ size: { options: ["sm", "md"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, current: { value: 1, min: 0, max: 3 } }}
-        render={(args) => (
-        <Stepper className="w-full max-w-2xl" aria-label="Pasos de ejemplo" steps={steps} {...args} />
+        fixed={({ clickable, descriptions, error }) => {
+          const list = steps.map((step, i) => [`label: ${JSON.stringify(step.label)}`, descriptions && step.description && `description: ${JSON.stringify(step.description)}`, error && i === 1 && "error: true"].filter(Boolean).join(", "))
+          return `steps={[\n  ${list.map((item) => `{ ${item} }`).join(",\n  ")},\n]}${clickable ? " onStepClick={irAlPaso}" : ""}`
+        }}
+        controls={{ size: { options: ["sm", "md"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, current: { value: 1, min: 0, max: 3 }, clickable: false, descriptions: true, error: false }}
+        slots={["clickable", "descriptions", "error"]}
+        render={({ clickable, descriptions, error, ...args }) => (
+        <Stepper className="w-full max-w-2xl" aria-label="Pasos de ejemplo" steps={steps.map((s, i) => ({ ...s, description: descriptions ? s.description : undefined, error: error && i === 1 }))} onStepClick={clickable ? () => {} : undefined} {...args} />
         )}
       />
       <Examples />

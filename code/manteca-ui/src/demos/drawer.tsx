@@ -37,14 +37,16 @@ export default function Demo() {
     <>
       <Playground
         name="Drawer"
-        controls={{ modal: true }}
-        body={'<DrawerTrigger asChild>…</DrawerTrigger>\n  <DrawerContent>…</DrawerContent>'}
-        render={(args) => (
+        controls={{ modal: true, description: true, body: false, footer: true }}
+        slots={["description", "body", "footer"]}
+        code={({ description, body, footer }, props) => `<Drawer${props}>\n  <DrawerTrigger asChild><Button>Abrir</Button></DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>Ordenar por</DrawerTitle>${description ? "\n      <DrawerDescription>Se aplica a toda la lista.</DrawerDescription>" : ""}\n    </DrawerHeader>${body ? "\n    <DrawerBody>Más recientes primero.</DrawerBody>" : ""}${footer ? '\n    <DrawerFooter>\n      <DrawerClose asChild><Button size="sm">Aplicar</Button></DrawerClose>\n    </DrawerFooter>' : ""}\n  </DrawerContent>\n</Drawer>`}
+        render={({ description, body, footer, ...args }) => (
         <Drawer {...args}>
           <DrawerTrigger asChild><Button>Abrir</Button></DrawerTrigger>
-          <DrawerContent>
-            <DrawerHeader><DrawerTitle>Ordenar por</DrawerTitle><DrawerDescription>Se aplica a toda la lista.</DrawerDescription></DrawerHeader>
-            <DrawerFooter><DrawerClose asChild><Button size="sm">Aplicar</Button></DrawerClose></DrawerFooter>
+          <DrawerContent {...(description ? {} : { "aria-describedby": undefined })}>
+            <DrawerHeader><DrawerTitle>Ordenar por</DrawerTitle>{description && <DrawerDescription>Se aplica a toda la lista.</DrawerDescription>}</DrawerHeader>
+            {body && <DrawerBody>Más recientes primero.</DrawerBody>}
+            {footer && <DrawerFooter><DrawerClose asChild><Button size="sm">Aplicar</Button></DrawerClose></DrawerFooter>}
           </DrawerContent>
         </Drawer>
         )}

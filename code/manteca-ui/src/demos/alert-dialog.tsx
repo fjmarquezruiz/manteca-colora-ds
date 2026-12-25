@@ -30,15 +30,16 @@ export default function Demo() {
     <>
       <Playground
         name="AlertDialogContent"
-        controls={{ size: { options: ["sm", "md"], value: "md" } }}
-        body={'<AlertDialogTitle>¿Salir sin guardar?</AlertDialogTitle>\n  …'}
-        render={(args) => (
+        controls={{ size: { options: ["sm", "md"], value: "md" }, action: { options: ["primary", "destructive"], value: "primary" } }}
+        slots={["action"]}
+        body={({ action }) => `<AlertDialogTitle>¿Salir sin guardar?</AlertDialogTitle>\n  <AlertDialogDescription>Perderás los cambios de esta página.</AlertDialogDescription>\n  <AlertDialogFooter>\n    <AlertDialogCancel />\n    <AlertDialogAction${action === "destructive" ? ' variant="destructive"' : ""}>Salir</AlertDialogAction>\n  </AlertDialogFooter>`}
+        render={({ size, action }) => (
         <AlertDialog>
           <AlertDialogTrigger asChild><Button>Abrir</Button></AlertDialogTrigger>
-          <AlertDialogContent {...args}>
+          <AlertDialogContent size={size}>
             <AlertDialogTitle>¿Salir sin guardar?</AlertDialogTitle>
             <AlertDialogDescription>Perderás los cambios de esta página.</AlertDialogDescription>
-            <AlertDialogFooter><AlertDialogCancel /><AlertDialogAction>Salir</AlertDialogAction></AlertDialogFooter>
+            <AlertDialogFooter><AlertDialogCancel /><AlertDialogAction variant={action}>Salir</AlertDialogAction></AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
         )}

@@ -20,7 +20,7 @@ export default function Demo() {
       <Playground
         name="Combobox"
         fixed='options={ciudades} aria-label="Ciudad"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false, placeholder: "Elige una opción…" }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false, placeholder: "Elige una opción…", searchPlaceholder: "Buscar…", emptyText: "Sin resultados" }}
         render={(args) => (
         <div className="w-72 max-w-full"><Combobox options={cities} aria-label="Ciudad de ejemplo" {...args} /></div>
         )}

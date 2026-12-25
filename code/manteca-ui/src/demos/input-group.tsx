@@ -30,10 +30,16 @@ export default function Demo() {
     <>
       <Playground
         name="InputGroup"
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" } }}
-        body={'<IconSearch aria-hidden />\n  <InputGroupInput aria-label="Buscar" />'}
-        render={(args) => (
-        <InputGroup className="max-w-sm" {...args}><IconSearch aria-hidden /><InputGroupInput placeholder="Buscar…" aria-label="Buscar" /><InputGroupButton aria-label="Limpiar"><IconX aria-hidden /></InputGroupButton></InputGroup>
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, addon: { options: ["icon", "text", "none"], value: "icon" }, button: true, disabled: false }}
+        slots={["addon", "button", "disabled"]}
+        body={({ addon, button, disabled }) => [addon === "icon" && "<IconSearch aria-hidden />", addon === "text" && "<InputGroupText>https://</InputGroupText>", `<InputGroupInput aria-label="Buscar"${disabled ? " disabled" : ""} />`, button && `<InputGroupButton aria-label="Limpiar"${disabled ? " disabled" : ""}><IconX aria-hidden /></InputGroupButton>`].filter(Boolean).join("\n  ")}
+        render={({ addon, button, disabled, ...args }) => (
+        <InputGroup className="max-w-sm" {...args}>
+          {addon === "icon" && <IconSearch aria-hidden />}
+          {addon === "text" && <InputGroupText>https://</InputGroupText>}
+          <InputGroupInput placeholder="Buscar…" aria-label="Buscar" disabled={disabled} />
+          {button && <InputGroupButton aria-label="Limpiar" disabled={disabled}><IconX aria-hidden /></InputGroupButton>}
+        </InputGroup>
         )}
       />
       <Examples />

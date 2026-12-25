@@ -10,6 +10,30 @@ const sources = import.meta.glob<string>("../demos/*.tsx", { query: "?raw", impo
 
 const widths = { full: ["Completo", "w-full"], tablet: ["768 px", "w-3xl"], mobile: ["360 px", "w-90"] } as const
 
+/** El archivo de la demo sin el player del catálogo ni lo que solo él usaba: queda el código de uso. */
+function usage(source: string) {
+  const code = source
+    .replace(/^ *<Playground\n[\s\S]*?\n {6}\/>\n/m, "")
+    .replace(/^import \{ Playground \} from "@\/docs\/playground"\n/m, "")
+    .replace(/<>\n\s*(<\w+ \/>)\n\s*<\/>/, "$1")
+  // Si la demo solo monta `Examples`, esa función es el ejemplo.
+  const alone = /\n*export default function Demo\(\) \{\n  return \(\n\s*<Examples \/>\n  \)\n\}\n?/
+  const flat = alone.test(code) ? code.replace(alone, "\n").replace("function Examples()", "export default function Demo()") : code
+  // Constantes que solo usaba el player.
+  const clean = flat.replace(/^(?:\/\*\*.*\*\/\n)?const (\w+)\b.*(?:\n[ \t\]})].*)*\n\n?/gm, (block, name: string) => (flat.split(new RegExp(`\\b${name}\\b`)).length > 2 ? block : ""))
+  const body = clean.replace(/^import [\s\S]*? from ".*"\n/gm, "")
+  const used = (name: string) => new RegExp(`\\b${name}\\b`).test(body)
+  return clean
+    .replace(/^import \* as React from "react"\n/m, (line) => (used("React") ? line : ""))
+    .replace(/^import \{([^}]*)\} from (".*")\n/gm, (line, names: string, from: string) => {
+      const all = names.split(",").map((n) => n.trim()).filter(Boolean)
+      const kept = all.filter((n) => used(n.replace(/^type /, "")))
+      if (kept.length === all.length) return line
+      return kept.length ? `import { ${kept.join(", ")} } from ${from}\n` : ""
+    })
+    .trim()
+}
+
 /**
  * Demo de un componente en su propio marco: así responde al ancho elegido y sus capas y atajos no afectan al catálogo.
  * El alto sigue al contenido, con un mínimo para que quepan menús y diálogos.
@@ -51,9 +75,9 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
       <div className="overflow-x-auto rounded-xl border bg-layer-03">
         <iframe ref={frame} src={src} title={`Ejemplo de ${title}`} onLoad={onLoad} style={{ height }} className={cn("mx-auto block min-h-96 bg-background", widths[width][1])} />
       </div>
-      <Collapsible onOpenChange={(open) => open && !code && sources[`../demos/${demo}.tsx`]().then(setCode)}>
+      <Collapsible onOpenChange={(open) => open && !code && sources[`../demos/${demo}.tsx`]().then((source) => setCode(usage(source)))}>
         <CollapsibleTrigger>Código del ejemplo</CollapsibleTrigger>
-        <CollapsibleContent className="border-0 p-0">{code && <CodeBlock code={code.trimEnd()} language="tsx" title={`${demo}.tsx`} />}</CollapsibleContent>
+        <CollapsibleContent className="border-0 p-0">{code && <CodeBlock code={code} language="tsx" title={`${demo}.tsx`} />}</CollapsibleContent>
       </Collapsible>
     </section>
   )

@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableFooter } from "@/components/ui/table"
 import { Playground } from "@/docs/playground"
 
 const rows = [["Ana Ruiz", "Pagado", "120,00 €"], ["Luis Gil", "Pendiente", "75,50 €"], ["Eva Soto", "Pagado", "310,00 €"]]
@@ -31,10 +31,16 @@ export default function Demo() {
       <Playground
         name="Table"
         fixed='label="Panes"'
-        controls={{ size: { options: ["sm", "md"], value: "md" } }}
-        body={'<TableHeader>…</TableHeader>\n  <TableBody>…</TableBody>'}
-        render={(args) => (
-        <Table label="Tabla de ejemplo" {...args}><TableHeader><TableRow><TableHead>Pan</TableHead><TableHead>Precio</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Mollete</TableCell><TableCell>1,20 €</TableCell></TableRow><TableRow><TableCell>Viena</TableCell><TableCell>1,00 €</TableCell></TableRow></TableBody></Table>
+        controls={{ size: { options: ["sm", "md"], value: "md" }, caption: false, footer: false }}
+        slots={["caption", "footer"]}
+        body={({ caption, footer }) => [caption && "<TableCaption>Precios de hoy</TableCaption>", "<TableHeader>\n    <TableRow><TableHead>Pan</TableHead><TableHead>Precio</TableHead></TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Mollete</TableCell><TableCell>1,20 €</TableCell></TableRow>\n  </TableBody>", footer && "<TableFooter>\n    <TableRow><TableCell>Total</TableCell><TableCell>1,20 €</TableCell></TableRow>\n  </TableFooter>"].filter(Boolean).join("\n  ")}
+        render={({ size, caption, footer }) => (
+        <Table label="Tabla de ejemplo" size={size}>
+          {caption && <TableCaption>Precios de hoy</TableCaption>}
+          <TableHeader><TableRow><TableHead>Pan</TableHead><TableHead>Precio</TableHead></TableRow></TableHeader>
+          <TableBody><TableRow><TableCell>Mollete</TableCell><TableCell>1,20 €</TableCell></TableRow><TableRow><TableCell>Viena</TableCell><TableCell>1,00 €</TableCell></TableRow></TableBody>
+          {footer && <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>2,20 €</TableCell></TableRow></TableFooter>}
+        </Table>
         )}
       />
       <Examples />

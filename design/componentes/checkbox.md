@@ -23,10 +23,10 @@ Selección múltiple o confirmación.
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 
-<div className="flex items-center gap-2">
-  <Checkbox id="condiciones" />
-  <Label htmlFor="condiciones">Acepto las condiciones</Label>
-</div>
+<Label>
+  <Checkbox />
+  Acepto las condiciones
+</Label>
 ```
 
 ## Comportamiento y accesibilidad

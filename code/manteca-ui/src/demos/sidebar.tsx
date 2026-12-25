@@ -33,11 +33,16 @@ export default function Demo() {
     <>
       <Playground
         name="SidebarProvider"
-        controls={{ collapsed: false }}
-        body={'<Sidebar>…</Sidebar>\n  <SidebarInset>…</SidebarInset>'}
-        render={(args) => (
-        <SidebarProvider className="h-64 min-h-0 w-full max-w-md border" {...args}>
-          <Sidebar className="h-full" label="Menú de ejemplo"><SidebarContent><SidebarGroup label="Gestión"><SidebarItem href="#inicio" icon={<IconHome />} label="Inicio" active /><SidebarItem href="#equipo" icon={<IconUsers />} label="Equipo" /></SidebarGroup></SidebarContent></Sidebar>
+        controls={{ collapsed: false, header: false, footer: false, groupLabel: true }}
+        slots={["header", "footer", "groupLabel"]}
+        code={({ header, footer, groupLabel }, props) => `<SidebarProvider${props}>\n  <Sidebar>${header ? "\n    <SidebarHeader>Manteca</SidebarHeader>" : ""}\n    <SidebarContent>\n      <SidebarGroup${groupLabel ? ' label="Gestión"' : ""}>\n        <SidebarItem href="/inicio" icon={<IconHome />} label="Inicio" active />\n        <SidebarItem href="/equipo" icon={<IconUsers />} label="Equipo" />\n      </SidebarGroup>\n    </SidebarContent>${footer ? '\n    <SidebarFooter>\n      <SidebarGroup>\n        <SidebarItem href="/ajustes" icon={<IconSettings />} label="Ajustes" />\n      </SidebarGroup>\n    </SidebarFooter>' : ""}\n  </Sidebar>\n  <SidebarInset>\n    <SidebarTrigger />\n  </SidebarInset>\n</SidebarProvider>`}
+        render={({ collapsed, header, footer, groupLabel }) => (
+        <SidebarProvider className="h-64 min-h-0 w-full max-w-md border" collapsed={collapsed}>
+          <Sidebar className="h-full" label="Menú de ejemplo">
+            {header && <SidebarHeader>Manteca</SidebarHeader>}
+            <SidebarContent><SidebarGroup label={groupLabel ? "Gestión" : undefined}><SidebarItem href="#inicio" icon={<IconHome />} label="Inicio" active /><SidebarItem href="#equipo" icon={<IconUsers />} label="Equipo" /></SidebarGroup></SidebarContent>
+            {footer && <SidebarFooter><SidebarGroup><SidebarItem href="#ajustes" icon={<IconSettings />} label="Ajustes" /></SidebarGroup></SidebarFooter>}
+          </Sidebar>
           <SidebarInset><Bar /></SidebarInset>
         </SidebarProvider>
         )}

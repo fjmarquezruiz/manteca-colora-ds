@@ -21,10 +21,11 @@ export default function Demo() {
     <>
       <Playground
         name="Bubble"
-        controls={{ variant: { options: ["default", "muted", "outline", "ghost", "danger"], value: "default" }, align: { options: ["start", "end"], value: "start" } }}
-        body={'<BubbleContent>¿Lo quieres con más pimentón?</BubbleContent>'}
-        render={(args) => (
-        <div className="flex w-full max-w-sm flex-col"><Bubble {...args}><BubbleContent>¿Lo quieres con más pimentón?</BubbleContent></Bubble></div>
+        controls={{ variant: { options: ["default", "muted", "outline", "ghost", "danger"], value: "default" }, align: { options: ["start", "end"], value: "start" }, reactions: false }}
+        slots={["reactions"]}
+        body={({ reactions }) => `<BubbleContent>¿Lo quieres con más pimentón?</BubbleContent>${reactions ? "\n  <BubbleReactions>👍 1</BubbleReactions>" : ""}`}
+        render={({ reactions, ...args }) => (
+        <div className="flex w-full max-w-sm flex-col"><Bubble {...args}><BubbleContent>¿Lo quieres con más pimentón?</BubbleContent>{reactions && <BubbleReactions>👍 1</BubbleReactions>}</Bubble></div>
         )}
       />
       <Examples />

@@ -46,8 +46,8 @@ export function Home() {
     <>
       <div className="mx-auto flex max-w-7xl flex-col px-4 md:px-8">
         <div className="grid gap-8 py-12 lg:grid-cols-4">
-          <h1 className="flex items-center gap-2 self-start text-2xl font-medium">Manteca Colora<span aria-hidden className="size-2 rounded-full bg-brand" /></h1>
-          <p className="max-w-sm self-start text-base text-foreground-subtle lg:col-span-1">Un sistema de diseño para untar en cualquier producto: {total} componentes, sus tokens y cómo usarlos.</p>
+          <h1 className="flex items-center gap-2 self-baseline text-2xl font-medium">Manteca Colora<span aria-hidden className="size-2 rounded-full bg-brand" /></h1>
+          <p className="max-w-sm self-baseline text-base text-foreground-subtle lg:col-span-1">Un sistema de diseño para untar en cualquier producto: {total} componentes, sus tokens y cómo usarlos.</p>
           <div className="flex justify-end lg:col-span-2"><Breakfast /></div>
         </div>
         {groups.map(([group, list], i) => (

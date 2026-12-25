@@ -25,9 +25,12 @@ export default function Demo() {
     <>
       <Playground
         name="Toggle"
-        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false, children: "Favorito" }}
-        render={(args) => (
-        <Toggle {...args} />
+        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, pressed: false, disabled: false, label: "Favorito", icon: false }}
+        slots={["pressed", "label", "icon"]}
+        fixed={({ pressed }) => (pressed ? "defaultPressed" : "")}
+        body={({ label, icon }) => [icon && "<IconHeart aria-hidden />", label].filter(Boolean).join("\n  ")}
+        render={({ pressed, label, icon, ...args }) => (
+        <Toggle key={String(pressed)} defaultPressed={pressed} {...args}>{icon && <IconHeart aria-hidden />}{label}</Toggle>
         )}
       />
       <Examples />

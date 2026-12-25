@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconDeviceFloppy, IconUpload } from "@tabler/icons-react"
+import { IconDeviceFloppy, IconUpload, IconArrowRight } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Playground } from "@/docs/playground"
 
@@ -11,8 +11,10 @@ export default function Demo() {
     <div className="flex w-full flex-col items-start gap-4">
       <Playground
         name="Button"
-        controls={{ variant: { options: variants, value: "primary" }, size: { options: ["sm", "md", "lg"], value: "md" }, loading: false, disabled: false, children: "Guardar" }}
-        render={(args) => <Button {...args} />}
+        controls={{ variant: { options: variants, value: "primary" }, size: { options: ["sm", "md", "lg"], value: "md" }, loading: false, disabled: false, label: "Guardar", showIconLeft: false, showIconRight: false }}
+        slots={["label", "showIconLeft", "showIconRight"]}
+        body={({ label, showIconLeft, showIconRight }) => [showIconLeft && "<IconDeviceFloppy aria-hidden />", label, showIconRight && "<IconArrowRight aria-hidden />"].filter(Boolean).join("\n  ")}
+        render={({ label, showIconLeft, showIconRight, ...args }) => <Button {...args}>{showIconLeft && <IconDeviceFloppy aria-hidden />}{label}{showIconRight && <IconArrowRight aria-hidden />}</Button>}
       />
       {variants.map((v) => (
         <div key={v} className="flex flex-wrap items-center gap-3">

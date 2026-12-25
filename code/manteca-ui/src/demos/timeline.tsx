@@ -29,10 +29,13 @@ export default function Demo() {
   return (
     <>
       <Playground
-        name="TimelineItem"
-        controls={{ variant: { options: ["default", "success", "warning", "danger", "info"], value: "default" }, title: "Pedido entregado", time: "Hoy, 10:24", children: "Lo recogió Ana." }}
-        render={(args) => (
-        <Timeline aria-label="Actividad de ejemplo"><TimelineItem {...args} /></Timeline>
+        name="Timeline"
+        fixed='aria-label="Actividad"'
+        controls={{ size: { options: ["sm", "md"], value: "md" }, variant: { options: ["default", "success", "warning", "danger", "info"], value: "default" }, title: "Pedido entregado", time: "Hoy, 10:24", children: "Lo recogió Ana.", icon: false }}
+        slots={["variant", "title", "time", "icon"]}
+        code={({ size, variant, title, time, children, icon }) => `<Timeline aria-label="Actividad"${size === "sm" ? ' size="sm"' : ""}>\n  <TimelineItem${variant === "default" ? "" : ` variant="${variant}"`}${icon ? " icon={<IconCheck aria-hidden />}" : ""} title=${JSON.stringify(title)} time=${JSON.stringify(time)}>${children}</TimelineItem>\n</Timeline>`}
+        render={({ size, icon, ...args }) => (
+        <Timeline aria-label="Actividad de ejemplo" size={size}><TimelineItem icon={icon ? <IconCheck aria-hidden /> : undefined} {...args} /></Timeline>
         )}
       />
       <Examples />

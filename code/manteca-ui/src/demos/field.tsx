@@ -87,11 +87,29 @@ export default function Demo() {
     <>
       <Playground
         name="Field"
-        controls={{ orientation: { options: ["vertical", "horizontal"], value: "vertical" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false }}
-        body={'<Label>Correo</Label>\n  <Input />\n  <FieldDescription>No lo compartimos.</FieldDescription>'}
-        render={(args) => (
-        <Field className="w-full max-w-sm" {...args}><Label>Correo de ejemplo</Label><Input placeholder="nombre@ejemplo.com" />{args.orientation === "vertical" && <FieldDescription>No lo compartimos.</FieldDescription>}</Field>
-        )}
+        controls={{ orientation: { options: ["vertical", "horizontal"], value: "vertical" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false, optional: false, description: true, message: false, counter: false }}
+        slots={["optional", "description", "message", "counter"]}
+        body={({ orientation, optional, description, message, counter }) => {
+          const label = `<Label${optional ? " optional" : ""}>Correo</Label>`
+          const help = description ? "<FieldDescription>No lo compartimos.</FieldDescription>" : ""
+          const error = message ? "<FieldMessage>Revisa el correo</FieldMessage>" : ""
+          if (orientation === "horizontal") return `<FieldContent>\n    ${[label, help, error].filter(Boolean).join("\n    ")}\n  </FieldContent>\n  <Switch />`
+          return [label, help, "<Input />", error, counter ? "<FieldFooter><FieldCounter current={0} max={40} /></FieldFooter>" : ""].filter(Boolean).join("\n  ")
+        }}
+        render={({ orientation, optional, description, message, counter, ...args }) => {
+          const label = <Label optional={optional}>Correo de ejemplo</Label>
+          const help = description && <FieldDescription>No lo compartimos.</FieldDescription>
+          const error = message && <FieldMessage>Revisa el correo</FieldMessage>
+          return (
+            <Field key={orientation} className="w-full max-w-sm" orientation={orientation} {...args}>
+              {orientation === "horizontal" ? (
+                <><FieldContent>{label}{help}{error}</FieldContent><Switch /></>
+              ) : (
+                <>{label}{help}<Input placeholder="nombre@ejemplo.com" />{error}{counter && <FieldFooter><FieldCounter current={0} max={40} /></FieldFooter>}</>
+              )}
+            </Field>
+          )
+        }}
       />
       <Examples />
     </>

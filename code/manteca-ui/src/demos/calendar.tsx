@@ -28,10 +28,10 @@ export default function Demo() {
     <>
       <Playground
         name="Calendar"
-        controls={{ size: { options: ["sm", "md"], value: "md" }, captionLayout: { options: ["label", "dropdown"], value: "label" }, mode: { options: ["single", "range"], value: "single" }, showOutsideDays: true }}
-        code={({ mode, size, captionLayout, showOutsideDays }) => `<Calendar mode="${mode}"${size === "sm" ? ' size="sm"' : ""}${captionLayout === "dropdown" ? ' captionLayout="dropdown"' : ""}${showOutsideDays ? "" : " showOutsideDays={false}"} selected={fecha} onSelect={setFecha} />`}
-        render={(args) => (
-        <Calendar key={args.mode} labels={{ labelNav: () => "Meses, ejemplo" }} defaultMonth={month} {...args} required={false} />
+        controls={{ size: { options: ["sm", "md"], value: "md" }, captionLayout: { options: ["label", "dropdown"], value: "label" }, mode: { options: ["single", "range"], value: "single" }, numberOfMonths: { value: 1, min: 1, max: 2 }, showOutsideDays: true, showWeekNumber: false, disablePast: false }}
+        code={({ mode, size, captionLayout, numberOfMonths, showOutsideDays, showWeekNumber, disablePast }) => `<Calendar mode="${mode}"${size === "sm" ? ' size="sm"' : ""}${captionLayout === "dropdown" ? ' captionLayout="dropdown"' : ""}${numberOfMonths > 1 ? ` numberOfMonths={${numberOfMonths}}` : ""}${showOutsideDays ? "" : " showOutsideDays={false}"}${showWeekNumber ? " showWeekNumber" : ""}${disablePast ? " disabled={{ before: new Date() }}" : ""} selected={fecha} onSelect={setFecha} />`}
+        render={({ disablePast, ...args }) => (
+        <Calendar key={args.mode} labels={{ labelNav: () => "Meses, ejemplo" }} defaultMonth={month} disabled={disablePast ? { before: new Date() } : undefined} {...args} required={false} />
         )}
       />
       <Examples />

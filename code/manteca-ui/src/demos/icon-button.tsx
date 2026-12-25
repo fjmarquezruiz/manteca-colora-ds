@@ -10,9 +10,10 @@ export default function Demo() {
     <>
       <Playground
         name="Button"
-        fixed='size="icon-md" aria-label="Ajustes"'
-        controls={{ variant: { options: variants, value: "primary" }, loading: false, disabled: false }}
-        render={(args) => <Button size="icon-md" aria-label="Ajustes" {...args}><IconSettings aria-hidden /></Button>}
+        fixed='aria-label="Ajustes"'
+        controls={{ variant: { options: variants, value: "primary" }, size: { options: ["icon-sm", "icon-md", "icon-lg"], value: "icon-md" }, loading: false, disabled: false }}
+        code={({ variant, size, loading, disabled }) => `<Button${variant === "primary" ? "" : ` variant="${variant}"`} size="${size}" aria-label="Ajustes"${loading ? " loading" : ""}${disabled ? " disabled" : ""}>\n  <IconSettings aria-hidden />\n</Button>`}
+        render={(args) => <Button aria-label="Ajustes" {...args}><IconSettings aria-hidden /></Button>}
       />
       {variants.map((v) => (
         <div key={v} className="flex flex-wrap items-center gap-3">

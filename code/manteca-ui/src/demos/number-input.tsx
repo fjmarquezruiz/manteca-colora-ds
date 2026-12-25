@@ -18,7 +18,7 @@ export default function Demo() {
       <Playground
         name="NumberInput"
         fixed='aria-label="Cantidad" defaultValue={1}'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, step: { value: 1, min: 1, max: 10 }, "aria-invalid": false, disabled: false }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, step: { value: 1, min: 1, max: 10 }, min: { value: 0, min: -10, max: 10 }, max: { value: 100, min: 11, max: 1000 }, "aria-invalid": false, readOnly: false, disabled: false }}
         render={(args) => (
         <NumberInput aria-label="Cantidad de ejemplo" defaultValue={1} {...args} />
         )}

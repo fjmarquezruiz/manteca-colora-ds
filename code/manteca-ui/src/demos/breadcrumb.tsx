@@ -46,12 +46,14 @@ export default function Demo() {
     <>
       <Playground
         name="Breadcrumb"
-        controls={{ size: { options: ["sm", "md"], value: "md" } }}
-        body={'<BreadcrumbList>…</BreadcrumbList>'}
-        render={(args) => (
-        <Breadcrumb aria-label="Ruta de ejemplo" {...args}>
+        controls={{ size: { options: ["sm", "md"], value: "md" }, ellipsis: false }}
+        slots={["ellipsis"]}
+        body={({ ellipsis }) => `<BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href="/clientes">Clientes</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />${ellipsis ? '\n    <BreadcrumbItem><BreadcrumbEllipsis aria-label="Más niveles" /></BreadcrumbItem>\n    <BreadcrumbSeparator />' : ""}\n    <BreadcrumbItem><BreadcrumbPage>Ana García</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>`}
+        render={({ size, ellipsis }) => (
+        <Breadcrumb aria-label="Ruta de ejemplo" size={size}>
           <BreadcrumbList>
             <BreadcrumbItem><BreadcrumbLink href="#clientes">Clientes</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator />
+            {ellipsis && <><BreadcrumbItem><BreadcrumbEllipsis aria-label="Más niveles" /></BreadcrumbItem><BreadcrumbSeparator /></>}
             <BreadcrumbItem><BreadcrumbPage>Ana García</BreadcrumbPage></BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>

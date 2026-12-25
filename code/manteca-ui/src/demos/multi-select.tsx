@@ -32,7 +32,7 @@ export default function Demo() {
       <Playground
         name="MultiSelect"
         fixed='options={ciudades} aria-label="Ciudades"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false, placeholder: "Elige opciones…" }}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false, placeholder: "Elige opciones…", searchPlaceholder: "Buscar…", emptyText: "Sin resultados" }}
         render={(args) => (
         <div className="w-72 max-w-full"><MultiSelect options={cities} aria-label="Ciudades de ejemplo" {...args} /></div>
         )}

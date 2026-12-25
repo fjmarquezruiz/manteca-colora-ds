@@ -25,9 +25,11 @@ export default function Demo() {
     <>
       <Playground
         name="Checkbox"
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false, "aria-invalid": false }}
-        render={(args) => (
-        <Label><Checkbox {...args} />Acepto las condiciones</Label>
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, checked: { options: ["unchecked", "checked", "indeterminate"], value: "unchecked" }, disabled: false, "aria-invalid": false }}
+        slots={["checked"]}
+        fixed={({ checked }) => (checked === "unchecked" ? "" : checked === "checked" ? "defaultChecked" : 'defaultChecked="indeterminate"')}
+        render={({ checked, ...args }) => (
+        <Label><Checkbox key={checked} defaultChecked={checked === "indeterminate" ? "indeterminate" : checked === "checked"} {...args} />Acepto las condiciones</Label>
         )}
       />
       <Examples />

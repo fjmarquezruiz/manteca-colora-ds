@@ -30,7 +30,7 @@ export default function Demo() {
         name="ScrollArea"
         fixed='aria-label="Notas"'
         controls={{ orientation: { options: ["vertical", "horizontal", "both"], value: "vertical" }, variant: { options: ["default", "soft"], value: "default" }, visibility: { options: ["always", "scroll"], value: "always" } }}
-        body={'<p>…</p>'}
+        body={'{lineas.map((l) => <p key={l}>{l}</p>)}'}
         render={(args) => (
         <ScrollArea aria-label="Ejemplo con desplazamiento" className="h-32 w-64 max-w-full rounded-lg border" {...args}><div className={args.orientation === "vertical" ? "p-4 text-sm" : "w-max p-4 text-sm"}>{Array.from({ length: 12 }, (_, i) => <p key={i}>Línea {i + 1} de un texto que ocupa más que su caja visible</p>)}</div></ScrollArea>
         )}

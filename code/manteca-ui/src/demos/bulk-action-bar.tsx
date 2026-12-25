@@ -55,7 +55,7 @@ export default function Demo() {
       <Playground
         name="BulkActionBar"
         fixed='total={24} onSelectAll={elegirTodo} onClear={limpiar}'
-        controls={{ count: { value: 3, min: 0, max: 24 } }}
+        controls={{ count: { value: 3, min: 0, max: 24 }, label: "" }}
         body={'<Button variant="ghost" size="sm">Exportar</Button>'}
         render={(args) => (
         <BulkActionBar aria-label="Acciones de ejemplo" total={24} onSelectAll={() => {}} onClear={() => {}} {...args}><Button variant="ghost" size="sm">Exportar</Button></BulkActionBar>

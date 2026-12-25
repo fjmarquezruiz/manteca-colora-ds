@@ -30,9 +30,9 @@ export default function Demo() {
       <Playground
         name="Collapsible"
         controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, open: false, disabled: false }}
-        body={'<CollapsibleTrigger>Más detalles</CollapsibleTrigger>\n  <CollapsibleContent>…</CollapsibleContent>'}
+        body={'<CollapsibleTrigger>Más detalles</CollapsibleTrigger>\n  <CollapsibleContent>Contenido que se muestra al abrir.</CollapsibleContent>'}
         render={(args) => (
-        <Collapsible className="w-72 max-w-full" {...args}><CollapsibleTrigger>Más detalles</CollapsibleTrigger><CollapsibleContent>Se abre con el control `open`.</CollapsibleContent></Collapsible>
+        <Collapsible className="w-72 max-w-full" {...args}><CollapsibleTrigger>Más detalles</CollapsibleTrigger><CollapsibleContent>Contenido que se muestra al abrir.</CollapsibleContent></Collapsible>
         )}
       />
       <Examples />

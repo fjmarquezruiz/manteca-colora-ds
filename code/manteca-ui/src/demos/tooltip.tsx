@@ -30,6 +30,7 @@ export default function Demo() {
       <Playground
         name="TooltipContent"
         controls={{ side: { options: ["top", "right", "bottom", "left"], value: "top" }, children: "Guardar cambios" }}
+        code={({ children }, props) => `<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger asChild><Button variant="secondary">Pasa por aquí</Button></TooltipTrigger>\n    <TooltipContent${props}>${children}</TooltipContent>\n  </Tooltip>\n</TooltipProvider>`}
         render={(args) => (
         <TooltipProvider><Tooltip><TooltipTrigger asChild><Button variant="secondary">Pasa por aquí</Button></TooltipTrigger><TooltipContent {...args} /></Tooltip></TooltipProvider>
         )}

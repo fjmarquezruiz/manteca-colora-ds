@@ -22,10 +22,10 @@ export default function Demo() {
     <>
       <Playground
         name="Kbd"
-        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, children: "Esc" }}
-        render={(args) => (
-        <Kbd {...args} />
-        )}
+        controls={{ variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, children: "Esc", group: false }}
+        slots={["group"]}
+        code={({ group, children }, props) => (group ? `<KbdGroup>\n  <Kbd${props}>Ctrl</Kbd>\n  <Kbd${props}>${children}</Kbd>\n</KbdGroup>` : `<Kbd${props}>${children}</Kbd>`)}
+        render={({ group, ...args }) => (group ? <KbdGroup><Kbd variant={args.variant} size={args.size}>Ctrl</Kbd><Kbd {...args} /></KbdGroup> : <Kbd {...args} />)}
       />
       <Examples />
     </>

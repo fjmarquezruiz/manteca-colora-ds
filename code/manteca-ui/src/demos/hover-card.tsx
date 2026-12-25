@@ -31,7 +31,7 @@ export default function Demo() {
       <Playground
         name="HoverCardContent"
         controls={{ size: { options: ["sm", "md"], value: "md" }, side: { options: ["bottom", "right", "top", "left"], value: "bottom" }, align: { options: ["start", "center", "end"], value: "center" } }}
-        body={'<p>Luis Gil, desarrollo</p>'}
+        code={(_, props) => `<HoverCard>\n  <HoverCardTrigger asChild><Link href="/luis">Luis Gil</Link></HoverCardTrigger>\n  <HoverCardContent${props}>\n    <p>Luis Gil, desarrollo</p>\n  </HoverCardContent>\n</HoverCard>`}
         render={(args) => (
         <HoverCard openDelay={200}><HoverCardTrigger asChild><Link href="#luis">Luis Gil</Link></HoverCardTrigger><HoverCardContent {...args}><p className="font-medium">Luis Gil, desarrollo</p></HoverCardContent></HoverCard>
         )}

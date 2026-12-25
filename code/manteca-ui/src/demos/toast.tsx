@@ -29,10 +29,13 @@ export default function Demo() {
     <>
       <Playground
         name="toast"
-        controls={{ variant: { options: ["default", "info", "success", "warning", "danger"], value: "default" }, title: "Cambios guardados", description: "Tu perfil está actualizado." }}
-        code={({ title, variant, description }) => `toast${variant === "default" ? "" : `.${variant}`}(${JSON.stringify(title)}${description && `, { description: ${JSON.stringify(description)} }`})`}
+        controls={{ variant: { options: ["default", "info", "success", "warning", "danger"], value: "default" }, title: "Cambios guardados", description: "Tu perfil está actualizado.", action: false }}
+        code={({ title, variant, description, action }) => {
+          const options = [description && `description: ${JSON.stringify(description)}`, action && 'action: { label: "Deshacer", altText: "Deshacer el cambio", onClick: deshacer }'].filter(Boolean).join(", ")
+          return `toast${variant === "default" ? "" : `.${variant}`}(${JSON.stringify(title)}${options && `, { ${options} }`})`
+        }}
         render={(args) => (
-        <Button onClick={() => toast(args.title, { variant: args.variant, description: args.description })}>Mostrar aviso</Button>
+        <Button onClick={() => toast(args.title, { variant: args.variant, description: args.description, action: args.action ? { label: "Deshacer", altText: "Deshacer el cambio", onClick: () => {} } : undefined })}>Mostrar aviso</Button>
         )}
       />
       <Examples />

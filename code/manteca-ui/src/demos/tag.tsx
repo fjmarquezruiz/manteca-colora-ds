@@ -12,8 +12,10 @@ export default function Demo() {
     <>
       <Playground
         name="Badge"
-        controls={{ variant: { options: variants, value: "primary" }, size: { options: sizes, value: "sm" }, children: "Nuevo" }}
-        render={(args) => <Badge {...args} />}
+        controls={{ variant: { options: variants, value: "primary" }, size: { options: sizes, value: "sm" }, children: "Nuevo", removable: false }}
+        slots={["removable"]}
+        fixed={({ removable, children }) => (removable ? `onRemove={quitar} removeLabel=${JSON.stringify(`Quitar ${children}`)}` : "")}
+        render={({ removable, ...args }) => <Badge {...args} onRemove={removable ? () => {} : undefined} removeLabel={`Quitar ${args.children}`} />}
       />
       {sizes.map((s) => (
         <div key={s} className="flex flex-wrap gap-2">

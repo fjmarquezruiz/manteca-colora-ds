@@ -23,10 +23,11 @@ export default function Demo() {
     <>
       <Playground
         name="Switch"
-        fixed='aria-label="Avisos"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false }}
-        render={(args) => (
-        <Switch aria-label="Avisos" {...args} />
+        fixed={({ checked }) => `aria-label="Avisos"${checked ? " defaultChecked" : ""}`}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, checked: false, disabled: false }}
+        slots={["checked"]}
+        render={({ checked, ...args }) => (
+        <Switch key={String(checked)} defaultChecked={checked} aria-label="Avisos" {...args} />
         )}
       />
       <Examples />

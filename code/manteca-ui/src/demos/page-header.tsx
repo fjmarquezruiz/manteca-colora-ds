@@ -42,10 +42,11 @@ export default function Demo() {
     <>
       <Playground
         name="PageHeader"
-        fixed='actions={<Button size="sm">Añadir</Button>}'
-        controls={{ as: { options: ["h1", "h2"], value: "h1" }, size: { options: ["sm", "md"], value: "md" }, title: "Clientes", description: "Quién te compra y cuánto." }}
-        render={(args) => (
-        <PageHeader actions={<Button size="sm">Añadir</Button>} {...args} />
+        controls={{ as: { options: ["h1", "h2"], value: "h1" }, size: { options: ["sm", "md"], value: "md" }, title: "Clientes", description: "Quién te compra y cuánto.", breadcrumb: false, tag: false, actions: true }}
+        slots={["breadcrumb", "tag", "actions"]}
+        fixed={({ breadcrumb, tag, actions }) => [breadcrumb && "breadcrumb={ruta}", tag && "tag={<Badge>Nuevo</Badge>}", actions && 'actions={<Button size="sm">Añadir</Button>}'].filter(Boolean).join(" ")}
+        render={({ breadcrumb, tag, actions, ...args }) => (
+        <PageHeader {...args} breadcrumb={breadcrumb && trail} tag={tag && <Badge>Nuevo</Badge>} actions={actions && <Button size="sm">Añadir</Button>} />
         )}
       />
       <Examples />

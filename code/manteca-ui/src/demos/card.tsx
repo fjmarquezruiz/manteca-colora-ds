@@ -26,15 +26,21 @@ export default function Demo() {
     <>
       <Playground
         name="Card"
-        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" } }}
-        body={'<CardHeader>…</CardHeader>\n  <CardContent>…</CardContent>'}
-        render={(args) => (
-        <Card className="w-full max-w-sm" {...args}>
-          <CardHeader><CardTitle>Plan Equipo</CardTitle><CardDescription>Hasta diez personas.</CardDescription></CardHeader>
-          <CardContent>Se renueva el 1 de enero.</CardContent>
-          <CardFooter><Button size="sm">Cambiar plan</Button></CardFooter>
-        </Card>
-        )}
+        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" }, description: true, footer: true, link: false }}
+        slots={["description", "footer", "link"]}
+        code={({ description, footer, link }, props) => {
+          const header = `<CardHeader>\n    <CardTitle>Plan Equipo</CardTitle>${description ? "\n    <CardDescription>Hasta diez personas.</CardDescription>" : ""}\n  </CardHeader>\n  <CardContent>Se renueva el 1 de enero.</CardContent>`
+          if (link) return `<Card asChild${props}>\n  <a href="/plan">\n  ${header.replace(/\n/g, "\n  ")}\n  </a>\n</Card>`
+          return `<Card${props}>\n  ${header}${footer ? '\n  <CardFooter>\n    <Button size="sm">Cambiar plan</Button>\n  </CardFooter>' : ""}\n</Card>`
+        }}
+        render={({ description, footer, link, ...args }) => {
+          const header = <><CardHeader><CardTitle>Plan Equipo</CardTitle>{description && <CardDescription>Hasta diez personas.</CardDescription>}</CardHeader><CardContent>Se renueva el 1 de enero.</CardContent></>
+          return link ? (
+            <Card asChild className="w-full max-w-sm" {...args}><a href="#plan">{header}</a></Card>
+          ) : (
+            <Card className="w-full max-w-sm" {...args}>{header}{footer && <CardFooter><Button size="sm">Cambiar plan</Button></CardFooter>}</Card>
+          )
+        }}
       />
       <Examples />
     </>

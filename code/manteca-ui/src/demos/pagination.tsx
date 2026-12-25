@@ -20,10 +20,10 @@ export default function Demo() {
     <>
       <Playground
         name="Pagination"
-        fixed='pageCount={12} onPageChange={cambiar}'
-        controls={{ size: { options: ["sm", "md"], value: "md" }, layout: { options: ["numbers", "compact"], value: "numbers" }, page: { value: 3, min: 1, max: 12 } }}
+        fixed='onPageChange={cambiar}'
+        controls={{ size: { options: ["sm", "md"], value: "md" }, layout: { options: ["numbers", "compact"], value: "numbers" }, page: { value: 3, min: 1, max: 12 }, pageCount: { value: 12, min: 12, max: 99 } }}
         render={(args) => (
-        <Pagination aria-label="Páginas de ejemplo" pageCount={12} {...args} />
+        <Pagination aria-label="Páginas de ejemplo" {...args} />
         )}
       />
       <Examples />

@@ -20,26 +20,32 @@ const initial = (control: Control) => (typeof control === "object" ? control.val
  * En listas e interruptores, el valor inicial es el que ya trae el componente y no aparece en el código; textos y números, siempre.
  * `children` va como contenido. Si un control no es una prop tal cual, escribe el resultado con `code`.
  */
-export function Playground<const C extends Record<string, Control>>({ name, controls, fixed = "", body, code: custom, render }: {
+export function Playground<const C extends Record<string, Control>>({ name, controls, fixed = "", body, slots = [], code: custom, render }: {
   /** Etiqueta JSX del componente. */
   name: string
   controls: C
   /** Props que el ejemplo siempre lleva, tal como se escriben. */
-  fixed?: string
+  fixed?: string | ((args: Args<C>) => string)
   /** Contenido que se muestra en el código cuando no hay control `children`. */
-  body?: string
-  code?: (args: Args<C>) => string
+  body?: string | ((args: Args<C>) => string)
+  /** Controles que no son props: cambian `fixed` o `body`. */
+  slots?: readonly (keyof C & string)[]
+  /** Código completo. `props` son los controles que sí son props, ya escritos. */
+  code?: (args: Args<C>, props: string) => string
   render: (args: Args<C>) => React.ReactNode
 }) {
   const [args, setArgs] = React.useState<Record<string, string | number | boolean>>(() => Object.fromEntries(Object.entries(controls).map(([k, c]) => [k, initial(c)])))
   const set = (key: string, value: string | number | boolean) => setArgs((a) => ({ ...a, [key]: value }))
 
   const props = Object.entries(args)
-    .filter(([k, v]) => k !== "children" && v !== "" && (v !== initial(controls[k]) || typeof controls[k] === "string" || typeof v === "number"))
+    .filter(([k, v]) => k !== "children" && !slots.includes(k) && v !== "" && (v !== initial(controls[k]) || typeof controls[k] === "string" || typeof v === "number"))
     .map(([k, v]) => (v === true ? ` ${k}` : typeof v === "string" ? ` ${k}=${JSON.stringify(v)}` : ` ${k}={${v}}`))
     .join("")
-  const open = `<${name}${fixed && ` ${fixed}`}${props}`
-  const code = custom ? custom(args as Args<C>) : args.children ? `${open}>${args.children}</${name}>` : body ? `${open}>\n  ${body}\n</${name}>` : `${open} />`
+  const resolve = (value?: string | ((args: Args<C>) => string)) => (typeof value === "function" ? value(args as Args<C>) : value)
+  const head = resolve(fixed)
+  const inner = resolve(body)
+  const open = `<${name}${head ? ` ${head}` : ""}${props}`
+  const code = custom ? custom(args as Args<C>, props) : args.children ? `${open}>${args.children}</${name}>` : inner ? `${open}>\n  ${inner}\n</${name}>` : `${open} />`
 
   return (
     <div className="flex w-full flex-col rounded-xl border">

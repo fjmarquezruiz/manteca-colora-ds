@@ -1,3 +1,4 @@
+import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/ui/button-group"
 import { Playground } from "@/docs/playground"
@@ -37,10 +38,22 @@ export default function Demo() {
       <Playground
         name="ButtonGroup"
         fixed='aria-label="Acciones"'
-        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" } }}
-        body={'<Button variant="secondary">Copiar</Button>\n  <Button variant="secondary">Editar</Button>'}
-        render={(args) => (
-        <ButtonGroup aria-label="Acciones de ejemplo" {...args}>{actions.map((a) => <Button key={a} variant="secondary">{a}</Button>)}</ButtonGroup>
+        controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, variant: { options: ["secondary", "primary"], value: "secondary" }, size: { options: ["sm", "md", "lg"], value: "md" }, text: false, separator: false }}
+        slots={["variant", "size", "text", "separator"]}
+        body={({ variant, size, text, separator }) => {
+          const button = (label: string) => `<Button${variant === "primary" ? "" : ` variant="${variant}"`}${size === "md" ? "" : ` size="${size}"`}>${label}</Button>`
+          return [text && "<ButtonGroupText>Pedido</ButtonGroupText>", button("Copiar"), separator && "<ButtonGroupSeparator />", button("Editar")].filter(Boolean).join("\n  ")
+        }}
+        render={({ orientation, variant, size, text, separator }) => (
+        <ButtonGroup aria-label="Acciones de ejemplo" orientation={orientation}>
+          {text && <ButtonGroupText>Pedido</ButtonGroupText>}
+          {actions.map((a, i) => (
+            <React.Fragment key={a}>
+              {separator && i > 0 && <ButtonGroupSeparator orientation={orientation === "vertical" ? "horizontal" : "vertical"} />}
+              <Button variant={variant} size={size}>{a}</Button>
+            </React.Fragment>
+          ))}
+        </ButtonGroup>
         )}
       />
       <Examples />
