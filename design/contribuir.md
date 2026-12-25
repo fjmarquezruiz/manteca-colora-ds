@@ -24,9 +24,10 @@
 
 - Componente en [manteca-ui](../code/manteca-ui/README.md)`/src/components/ui/`, con `cva` y JSDoc.
 - Sin valores sueltos; probar en claro y oscuro.
+- Si usa hooks, contexto o una librería que los crea al cargar, el archivo empieza con `"use client"` (Next.js).
 - Los manejadores propios del componente se encadenan con los que recibe (`onBlur?.(e)`); `{...props}` no puede anularlos.
 - Un control de formulario nuevo usa `useFieldControl`, para enlazarse solo con su Field.
-- Antes del PR: `npm run build`, `npm run check:tokens`, `npm run check:docs` y `npm run check:a11y`. GitHub los repite en cada PR.
+- Antes del PR: `npm run build`, `npm run check:tokens`, `npm run check:docs`, `npm run check:registry` y `npm run check:a11y`. GitHub los repite en cada PR.
 - Cada componente nuevo lleva una demo en `src/demos/`, con el nombre de su ficha: es lo que muestra el catálogo y revisa `check:a11y`. Empieza con un `Playground` (`src/docs/playground.tsx`) con sus props.
 - El catálogo toma nombre, grupo y ficha de las tablas de `design.md` y del inventario: al añadir ahí el componente, aparece solo.
 - Foco: `outline-none` con anillo `ring`. Con contraste forzado, `globals.css` pone un contorno del sistema.
@@ -39,6 +40,7 @@
 | El estado de un componente | `inventario/componentes.md` y la página Inventario de Figma |
 | Un token | Figma, `code/manteca-ui/src/styles/globals.css`, `code/tokens.figma.json` y `design/tokens.md`; después, `npm run design:tokens` |
 | Tipografía o iconos | `design/tipografia-e-iconos.md`; un icono nuevo, también `src/docs/foundations.tsx` |
+| Un archivo de `components/ui` nuevo, quitado o con otros `import` | `npm run registry` |
 | Un pendiente | La lista de `design.md` |
 
 `tokens.figma.json` es la copia de los colores de Figma con la que se compara el código. Se actualiza a mano a la vez que Figma: la comprobación no lee Figma.

@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { IconArrowUp, IconPaperclip, IconPlayerStopFilled } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"

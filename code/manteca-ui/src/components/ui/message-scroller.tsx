@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { IconArrowDown } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
