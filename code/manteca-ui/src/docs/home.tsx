@@ -51,7 +51,7 @@ export function Home() {
           <div className="flex justify-end lg:col-span-2"><Breakfast /></div>
         </div>
         {groups.map(([group, list], i) => (
-          <section key={group} aria-label={group} className="grid gap-4 border-t border-outline-border-hover py-4 lg:grid-cols-4">
+          <section key={group} aria-label={group} className="grid gap-4 border-t py-4 lg:grid-cols-4">
             <div className="flex items-baseline gap-3 self-start text-sm lg:pt-2">
               <span className="font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               <h2 className="font-medium">{group}</h2>

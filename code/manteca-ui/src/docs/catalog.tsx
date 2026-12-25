@@ -118,7 +118,7 @@ function Pager({ page }: { page: Page }) {
   const i = pages.indexOf(page)
   const around = [["Anterior", pages[i - 1]], ["Siguiente", pages[i + 1]]] as const
   return (
-    <nav aria-label="Páginas contiguas" className="mt-8 grid gap-4 border-t border-outline-border-hover pt-4 sm:grid-cols-2">
+    <nav aria-label="Páginas contiguas" className="mt-8 grid gap-4 border-t pt-4 sm:grid-cols-2">
       {around.map(([label, to]) => to && (
         <Item key={label} asChild className={label === "Siguiente" ? "text-right sm:col-start-2" : undefined}>
           <a href={`#/${to.path}`}><ItemContent><ItemDescription>{label}</ItemDescription><ItemTitle className="text-2xl">{to.title}</ItemTitle></ItemContent></a>
