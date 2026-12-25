@@ -1,6 +1,6 @@
 # Stepper
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2083-196) · [Código](../../code/manteca-ui/src/components/ui/stepper.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2083-196) · [Código](../../code/manteca-ui/src/components/ui/stepper.tsx) · shadcn: no tiene
 
 Pasos de un proceso lineal (3 a 5). Props: `steps`, `current`, `size`, `orientation`, `onStepClick` (solo vuelve a pasos completados).
 

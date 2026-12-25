@@ -4,7 +4,7 @@
 
 Paleta de comandos con búsqueda, en línea o en `CommandDialog`.
 
-## Variantes
+## Variantes (6 +6 de Command Item)
 
 | Set | Propiedad | Valores |
 | --- | --- | --- |

@@ -1,12 +1,14 @@
 # Message Scroller
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2105-119) · [Código](../../code/manteca-ui/src/components/ui/message-scroller.tsx) · shadcn (implementación propia, sin `@shadcn/react`)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2105-119) · [Código](../../code/manteca-ui/src/components/ui/message-scroller.tsx) · shadcn: Message Scroller (implementación propia, sin `@shadcn/react`)
 
 Lista de mensajes que sigue al final mientras llega contenido; si subes, ofrece «Ir al final».
 
 ## Variantes (2)
 
-position: end, scrolled.
+| Propiedad | Valores |
+| --- | --- |
+| position | end, scrolled |
 
 ## Uso
 

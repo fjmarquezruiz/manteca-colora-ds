@@ -1,12 +1,17 @@
 # Attachment
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2106-129) · [Código](../../code/manteca-ui/src/components/ui/attachment.tsx) · shadcn
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2106-129) · [Código](../../code/manteca-ui/src/components/ui/attachment.tsx) · shadcn: Attachment
 
 Archivo adjunto en mensajes o en el cuadro de escritura. Para seleccionar archivos, File Upload.
 
 ## Variantes (6)
 
-size: sm, md × state: done, uploading, error. Propiedades `name` y `showRemove`. Solo horizontal.
+| Propiedad | Valores |
+| --- | --- |
+| size | sm, md |
+| state | done, uploading, error |
+
+Propiedades `name` y `showRemove`. Solo horizontal.
 
 ## Uso
 

@@ -1,6 +1,6 @@
 # Filter Bar
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-1231) · [Código](../../code/manteca-ui/src/components/ui/filter-bar.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-1231) · [Código](../../code/manteca-ui/src/components/ui/filter-bar.tsx) · shadcn: no tiene
 
 Búsqueda y filtros de una lista, con los que están aplicados debajo. Para un único filtro de texto, basta [Search Field](search-field.md).
 

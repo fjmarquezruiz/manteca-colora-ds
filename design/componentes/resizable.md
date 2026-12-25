@@ -1,12 +1,15 @@
 # Resizable
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2100-59) · [Código](../../code/manteca-ui/src/components/ui/resizable.tsx) · shadcn/react-resizable-panels
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2100-59) · [Código](../../code/manteca-ui/src/components/ui/resizable.tsx) · shadcn: Resizable (react-resizable-panels)
 
 Paneles ajustables (lista y detalle, editor y consola). Define mínimos.
 
 ## Variantes (8)
 
-orientation: horizontal, vertical × state: default, hover, active, focus.
+| Propiedad | Valores |
+| --- | --- |
+| orientation | horizontal, vertical |
+| state | default, hover, active, focus |
 
 ## Uso
 

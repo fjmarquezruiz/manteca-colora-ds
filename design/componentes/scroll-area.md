@@ -1,6 +1,6 @@
 # Scroll Area
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2101-29) · [Código](../../code/manteca-ui/src/components/ui/scroll-area.tsx) · shadcn/Radix
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2101-29) · [Código](../../code/manteca-ui/src/components/ui/scroll-area.tsx) · shadcn: Scroll Area (Radix)
 
 Desplazamiento propio en paneles y listas acotadas, no en la página.
 

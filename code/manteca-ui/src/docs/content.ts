@@ -77,10 +77,21 @@ export const pages = [...foundations, ...guides, ...components]
 /** Páginas agrupadas, en orden. */
 export const groups = [...Map.groupBy(pages, (p) => p.group)]
 
+const spanish: Record<string, string> = {
+  Overview: "Resumen", Colors: "Color", Typography: "Tipografía", Layout: "Maquetación", "Elevation & Depth": "Elevación",
+  Shapes: "Formas", "Motion & Micro-interaction": "Movimiento", "Voice & Content Strategy": "Voz y contenido",
+  Components: "Componentes", "Do's and Don'ts": "Qué hacer y qué evitar",
+}
+
 /** Bloques de una ficha: enlaces, resumen y resto. Las demás guías solo pierden el título. */
 export function read(page: Page) {
   // El YAML inicial de `design.md` es para agentes: el catálogo no lo muestra.
-  const blocks = docs[page.file].replace(/^---\n[\s\S]*?\n---\n/, "").trim().split(/\n{2,}/)
+  let text = docs[page.file].replace(/^---\n[\s\S]*?\n---\n/, "").trim()
+  // `design.md` usa los títulos en inglés que pide su formato y habla a los agentes: aquí, en español y sin esas notas.
+  if (page.file === "design.md") {
+    text = text.replace(/^## (.+)$/gm, (line, title: string) => (title in spanish ? `## ${spanish[title]}` : line)).replace(/^(Este archivo es el índice|Los tokens van en el YAML).*\n\n/gm, "")
+  }
+  const blocks = text.split(/\n{2,}/)
   if (!page.demo) return { body: blocks.slice(1).join("\n\n") }
   return { links: blocks[1], lead: blocks[2], body: blocks.slice(3).join("\n\n") }
 }

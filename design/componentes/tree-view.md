@@ -1,14 +1,23 @@
 # Tree View
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2135-9499) · [Código](../../code/manteca-ui/src/components/ui/tree-view.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2135-9499) · [Código](../../code/manteca-ui/src/components/ui/tree-view.tsx) · shadcn: no tiene
 
 Jerarquía desplegable con selección única. Recibe `nodes` `{id, label, icon, children}`. Sin casillas ni carga diferida. Para navegación de aplicación, Sidebar.
 
-## Variantes
+## Variantes (12 +36 de Tree Item y 15 de Tree Branch)
 
-- Tree View (12): `size` sm, md, lg × `showLines` false, true × `showIcons` true, false. En código, props `size`, `lines` e `icons`.
-- Tree Item (36): size × type closed, open, leaf × state default, hover, focus, selected.
-- Tree Branch (15): size × type line, tee, elbow, tee-leaf, elbow-leaf. Pieza de Tree View.
+| Componente | Propiedad | Valores |
+| --- | --- | --- |
+| Tree View (12) | size | sm, md, lg |
+| | showLines (`lines`) | false, true |
+| | showIcons (`icons`) | true, false |
+| Tree Item (36) | size | sm, md, lg |
+| | type | closed, open, leaf |
+| | state | default, hover, focus, selected |
+| Tree Branch (15) | size | sm, md, lg |
+| | type | line, tee, elbow, tee-leaf, elbow-leaf |
+
+Tree Branch es una pieza de Tree View.
 
 ## Uso
 

@@ -1,6 +1,6 @@
 # Bulk Action Bar
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-4295) · [Código](../../code/manteca-ui/src/components/ui/bulk-action-bar.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-4295) · [Código](../../code/manteca-ui/src/components/ui/bulk-action-bar.tsx) · shadcn: no tiene
 
 Acciones sobre varios elementos seleccionados. En [Data Table](data-table.md) sustituye al filtro con `bulkActions`. Para una sola fila, usa Dropdown Menu en la fila.
 

@@ -1,6 +1,6 @@
 # Collapsible
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2087-71) · [Código](../../code/manteca-ui/src/components/ui/collapsible.tsx) · [shadcn](https://ui.shadcn.com/docs/components/collapsible)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2087-71) · [Código](../../code/manteca-ui/src/components/ui/collapsible.tsx) · shadcn: [Collapsible](https://ui.shadcn.com/docs/components/collapsible)
 
 Muestra u oculta un bloque secundario. Para varias secciones relacionadas, usa Accordion.
 

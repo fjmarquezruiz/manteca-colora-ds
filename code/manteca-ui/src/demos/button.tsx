@@ -18,6 +18,7 @@ export default function Demo() {
       />
       {variants.map((v) => (
         <div key={v} className="flex flex-wrap items-center gap-3">
+          <span className="w-24 text-sm text-foreground-subtle">{v}</span>
           <Button variant={v}>Guardar</Button>
           {(["sm", "md", "lg"] as const).map((s) => <Button key={s} variant={v} size={s} loading>Guardando…</Button>)}
           <Button variant={v} size="icon-md" loading aria-label="Subir archivo"><IconUpload aria-hidden /></Button>

@@ -58,7 +58,7 @@ export default function Demo() {
         controls={{ count: { value: 3, min: 0, max: 24 }, label: "" }}
         body={'<Button variant="ghost" size="sm">Exportar</Button>'}
         render={(args) => (
-        <BulkActionBar aria-label="Acciones de ejemplo" total={24} onSelectAll={() => {}} onClear={() => {}} {...args}><Button variant="ghost" size="sm">Exportar</Button></BulkActionBar>
+        <BulkActionBar aria-label="Acciones de ejemplo" total={24} onSelectAll={() => {}} onClear={() => {}} {...args} label={args.label || undefined}><Button variant="ghost" size="sm">Exportar</Button></BulkActionBar>
         )}
       />
       <Examples />

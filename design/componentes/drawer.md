@@ -1,6 +1,6 @@
 # Drawer
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2086-32) · [Código](../../code/manteca-ui/src/components/ui/drawer.tsx) · [shadcn](https://ui.shadcn.com/docs/components/base/drawer)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2086-32) · [Código](../../code/manteca-ui/src/components/ui/drawer.tsx) · shadcn: [Drawer](https://ui.shadcn.com/docs/components/base/drawer)
 
 Panel inferior arrastrable, para móvil. Usa Base UI (`@base-ui/react`), como la versión actual de shadcn: `vaul` ya no se mantiene. Para formularios largos o paneles laterales, usa Sheet.
 

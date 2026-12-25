@@ -1,10 +1,10 @@
 # File Upload
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2074-63) · [Código](../../code/manteca-ui/src/components/ui/file-upload.tsx) · sin equivalente en shadcn
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2074-63) · [Código](../../code/manteca-ui/src/components/ui/file-upload.tsx) · shadcn: no tiene
 
 Seleccionar o arrastrar archivos, con lista de progreso y error.
 
-## Variantes
+## Variantes (12 +3 de File Upload Item)
 
 | Set | Propiedad | Valores |
 | --- | --- | --- |

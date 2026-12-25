@@ -1,10 +1,10 @@
 # User Menu
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-4951) · [Código](../../code/manteca-ui/src/components/ui/user-menu.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-4951) · [Código](../../code/manteca-ui/src/components/ui/user-menu.tsx) · shadcn: no tiene
 
 Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
 
-## Variantes
+## Variantes (10 +2 de User Menu Content)
 
 | Componente | Propiedad | Valores |
 | --- | --- | --- |

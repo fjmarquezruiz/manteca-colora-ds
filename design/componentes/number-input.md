@@ -1,6 +1,6 @@
 # Number Input
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2072-245) · [Código](../../code/manteca-ui/src/components/ui/number-input.tsx) · sin equivalente en shadcn
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2072-245) · [Código](../../code/manteca-ui/src/components/ui/number-input.tsx) · shadcn: no tiene
 
 Cantidad con botones de restar y sumar.
 

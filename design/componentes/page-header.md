@@ -1,6 +1,6 @@
 # Page Header
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-308) · [Código](../../code/manteca-ui/src/components/ui/page-header.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-308) · [Código](../../code/manteca-ui/src/components/ui/page-header.tsx) · shadcn: no tiene
 
 Primera pieza del contenido: dónde estás, qué es y qué puedes hacer. Una por página. Para la barra de la aplicación, [App Header](app-header.md).
 

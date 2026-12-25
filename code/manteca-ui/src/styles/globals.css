@@ -437,6 +437,11 @@
   * {
     @apply border-border outline-ring;
   }
+  /* El scroll nativo (tablas, código, listas) se ve como Scroll Area. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--layer-05) transparent;
+  }
   body {
     @apply bg-background text-foreground font-sans;
   }

@@ -1,6 +1,6 @@
 # Context Menu
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2094-109) · [Código](../../code/manteca-ui/src/components/ui/context-menu.tsx) · [shadcn](https://ui.shadcn.com/docs/components/context-menu)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2094-109) · [Código](../../code/manteca-ui/src/components/ui/context-menu.tsx) · shadcn: [Context Menu](https://ui.shadcn.com/docs/components/context-menu)
 
 Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener otra vía. Para un botón visible, usa Dropdown Menu.
 

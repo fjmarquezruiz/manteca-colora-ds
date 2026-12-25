@@ -1,10 +1,10 @@
 # Form Section
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-1809) · [Código](../../code/manteca-ui/src/components/ui/form-section.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-1809) · [Código](../../code/manteca-ui/src/components/ui/form-section.tsx) · shadcn: no tiene
 
 Agrupa campos con un título dentro de un formulario y resume sus errores. Cada campo sigue siendo un [Field](field.md).
 
-## Variantes
+## Variantes (2 +2 de Error Summary)
 
 | Componente | Propiedad | Valores |
 | --- | --- | --- |

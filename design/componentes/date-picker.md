@@ -1,6 +1,6 @@
 # Date Picker
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2079-159) · [Código](../../code/manteca-ui/src/components/ui/date-picker.tsx) · [shadcn](https://ui.shadcn.com/docs/components/date-picker)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2079-159) · [Código](../../code/manteca-ui/src/components/ui/date-picker.tsx) · shadcn: [Date Picker](https://ui.shadcn.com/docs/components/date-picker)
 
 Campo que abre un Calendar en un Popover. `mode="single"` (por defecto) o `"range"`; `disabledDays` bloquea fechas.
 

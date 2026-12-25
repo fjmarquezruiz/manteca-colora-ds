@@ -1,6 +1,6 @@
 # Multi Select
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2168-10021) · [Código](../../code/manteca-ui/src/components/ui/multi-select.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2168-10021) · [Código](../../code/manteca-ui/src/components/ui/multi-select.tsx) · shadcn: no tiene
 
 Elegir varios valores de una lista con búsqueda; cada uno queda como un Tag. Para un solo valor, [Combobox](combobox.md); con menos de cinco opciones siempre visibles, un grupo de Checkbox.
 
