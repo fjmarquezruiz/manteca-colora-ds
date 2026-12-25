@@ -17,7 +17,7 @@ function Breakfast() {
   const [level, setLevel] = React.useState(60)
   const [toasted, setToasted] = React.useState(true)
   return (
-    <Card variant="outline" className="w-full max-w-md">
+    <Card className="w-full max-w-md">
       <CardHeader><CardTitle>Tu desayuno</CardTitle><CardDescription>Todo lo que tocas aquí es del sistema.</CardDescription></CardHeader>
       <CardContent className="flex flex-col gap-6">
         <ToggleGroup type="single" size="sm" variant="outline" aria-label="Pan" value={bread} onValueChange={(v) => v && setBread(v)}>

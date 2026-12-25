@@ -4,11 +4,10 @@
 
 Agrupa contenido relacionado.
 
-## Variantes (12)
+## Variantes (6)
 
 | Propiedad | Valores |
 | --- | --- |
-| type (`variant`) | outline, elevated |
 | size | sm (16), md (24) |
 | state | default, hover, focus |
 
@@ -39,4 +38,4 @@ hover y focus solo si toda la tarjeta es un enlace (`asChild`).
 
 ## Tokens
 
-`border/default/default`, radio `xl`, `shadow/md`.
+`border/default/default`, radio `xl`.
