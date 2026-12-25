@@ -29,9 +29,19 @@ export default function Demo() {
     <>
       <Playground
         name="FileUpload"
-        controls={{ size: { options: ["sm", "md"], value: "md" }, multiple: false, invalid: false, disabled: false, hint: "PDF de hasta 10 MB" }}
-        render={(args) => (
-        <div className="w-full max-w-sm"><FileUpload {...args} /></div>
+        controls={{ size: { options: ["sm", "md"], value: "md" }, multiple: false, invalid: false, disabled: false, hint: "PDF de hasta 10 MB", accept: "", file: { options: ["none", "done", "uploading", "error"], value: "none" } }}
+        slots={["file"]}
+        code={({ file, hint }, props) => {
+          const zone = `<FileUpload${props} />`
+          if (file === "none") return zone
+          const extra = file === "uploading" ? " progress={60}" : file === "error" ? ' error="El archivo pesa demasiado"' : ' detail="40 KB"'
+          return `${zone}\n<ul>\n  <FileUploadItem name="acta.pdf"${extra} onRemove={quitar} />\n</ul>`
+        }}
+        render={({ file, ...args }) => (
+        <div className="flex w-full max-w-sm flex-col gap-2">
+          <FileUpload {...args} />
+          {file !== "none" && <ul><FileUploadItem name="acta.pdf" detail={file === "done" ? "40 KB" : undefined} progress={file === "uploading" ? 60 : undefined} error={file === "error" ? "El archivo pesa demasiado" : undefined} onRemove={() => {}} /></ul>}
+        </div>
         )}
       />
       <Examples />

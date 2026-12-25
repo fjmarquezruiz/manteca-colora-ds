@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger, DialogBody } from "@/components/ui/dialog"
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -31,19 +31,22 @@ export default function Demo() {
     <>
       <Playground
         name="DialogContent"
-        controls={{ size: { options: ["sm", "md", "lg", "xl", "fullscreen"], value: "md" }, showClose: true }}
-        body={'<DialogTitle>Invitar al equipo</DialogTitle>\n  …'}
-        render={(args) => (
+        controls={{ size: { options: ["sm", "md", "lg", "xl", "fullscreen"], value: "md" }, showClose: true, description: true, body: true, footer: true }}
+        slots={["description", "body", "footer"]}
+        code={({ description, body, footer }, props) => `<Dialog>\n  <DialogTrigger asChild><Button>Abrir</Button></DialogTrigger>\n  <DialogContent${props}${description ? "" : " aria-describedby={undefined}"}>\n    <DialogTitle>Invitar al equipo</DialogTitle>${description ? "\n    <DialogDescription>Recibirán un correo con el enlace.</DialogDescription>" : ""}${body ? '\n    <DialogBody>\n      <Field><Label>Correo</Label><Input type="email" /></Field>\n    </DialogBody>' : ""}${footer ? '\n    <DialogFooter>\n      <DialogClose asChild><Button size="sm" variant="secondary">Cancelar</Button></DialogClose>\n      <DialogClose asChild><Button size="sm">Invitar</Button></DialogClose>\n    </DialogFooter>' : ""}\n  </DialogContent>\n</Dialog>`}
+        render={({ description, body, footer, ...args }) => (
         <Dialog>
           <DialogTrigger asChild><Button>Abrir</Button></DialogTrigger>
-          <DialogContent {...args}>
+          <DialogContent {...args} {...(description ? {} : { "aria-describedby": undefined })}>
             <DialogTitle>Invitar al equipo</DialogTitle>
-            <DialogDescription>Recibirán un correo con el enlace.</DialogDescription>
-            <Field><Label>Correo</Label><Input type="email" /></Field>
-            <DialogFooter>
-              <DialogClose asChild><Button size="sm" variant="secondary">Cancelar</Button></DialogClose>
-              <DialogClose asChild><Button size="sm">Invitar</Button></DialogClose>
-            </DialogFooter>
+            {description && <DialogDescription>Recibirán un correo con el enlace.</DialogDescription>}
+            {body && <DialogBody><Field><Label>Correo</Label><Input type="email" /></Field></DialogBody>}
+            {footer && (
+              <DialogFooter>
+                <DialogClose asChild><Button size="sm" variant="secondary">Cancelar</Button></DialogClose>
+                <DialogClose asChild><Button size="sm">Invitar</Button></DialogClose>
+              </DialogFooter>
+            )}
           </DialogContent>
         </Dialog>
         )}

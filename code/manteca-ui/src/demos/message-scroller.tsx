@@ -25,10 +25,11 @@ export default function Demo() {
     <>
       <Playground
         name="MessageScroller"
-        controls={{ messages: { value: 8, min: 1, max: 30 } }}
-        code={() => `<MessageScroller aria-label="Conversación" className="h-48">\n  {mensajes.map((m) => <Bubble key={m.id}>…</Bubble>)}\n</MessageScroller>`}
-        render={(args) => (
-        <MessageScroller aria-label="Conversación de ejemplo" className="h-48 w-72 max-w-full rounded-lg border"><div className="flex flex-col gap-2">{Array.from({ length: args.messages }, (_, i) => <Bubble key={i} variant="muted"><BubbleContent>Mensaje {i + 1}</BubbleContent></Bubble>)}</div></MessageScroller>
+        controls={{ messages: { value: 8, min: 1, max: 30 }, variant: { options: ["default", "soft"], value: "default" }, visibility: { options: ["always", "scroll"], value: "always" } }}
+        slots={["messages"]}
+        code={(_, props) => `<MessageScroller aria-label="Conversación" className="h-48"${props}>\n  {mensajes.map((m) => (\n    <Bubble key={m.id} variant="muted"><BubbleContent>{m.texto}</BubbleContent></Bubble>\n  ))}\n</MessageScroller>`}
+        render={({ messages, ...args }) => (
+        <MessageScroller aria-label="Conversación de ejemplo" className="h-48 w-72 max-w-full rounded-lg border" {...args}><div className="flex flex-col gap-2">{Array.from({ length: messages }, (_, i) => <Bubble key={i} variant="muted"><BubbleContent>Mensaje {i + 1}</BubbleContent></Bubble>)}</div></MessageScroller>
         )}
       />
       <Examples />

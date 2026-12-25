@@ -32,10 +32,10 @@ export default function Demo() {
     <>
       <Playground
         name="NotificationCenter"
-        controls={{ notifications: { value: 3, min: 0, max: 3 } }}
-        code={() => "<NotificationCenter notifications={avisos} onSelect={abrir} onReadAll={leerTodas} />"}
-        render={(args) => (
-        <NotificationCenter notifications={sample.slice(0, args.notifications)} onSelect={() => {}} onReadAll={() => {}} />
+        controls={{ notifications: { value: 3, min: 0, max: 3 }, footer: false }}
+        code={({ footer }) => `<NotificationCenter notifications={avisos} onSelect={abrir} onReadAll={leerTodas}${footer ? ' footer={<Link href="/avisos">Ver todas</Link>}' : ""} />`}
+        render={({ notifications, footer }) => (
+        <NotificationCenter notifications={sample.slice(0, notifications)} onSelect={() => {}} onReadAll={() => {}} footer={footer ? <Link href="#avisos">Ver todas</Link> : undefined} />
         )}
       />
       <Examples />

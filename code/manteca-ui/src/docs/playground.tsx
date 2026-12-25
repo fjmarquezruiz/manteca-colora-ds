@@ -30,7 +30,8 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
   body?: string | ((args: Args<C>) => string)
   /** Controles que no son props: cambian `fixed` o `body`. */
   slots?: readonly (keyof C & string)[]
-  code?: (args: Args<C>) => string
+  /** Código completo. `props` son los controles que sí son props, ya escritos. */
+  code?: (args: Args<C>, props: string) => string
   render: (args: Args<C>) => React.ReactNode
 }) {
   const [args, setArgs] = React.useState<Record<string, string | number | boolean>>(() => Object.fromEntries(Object.entries(controls).map(([k, c]) => [k, initial(c)])))
@@ -44,7 +45,7 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
   const head = resolve(fixed)
   const inner = resolve(body)
   const open = `<${name}${head ? ` ${head}` : ""}${props}`
-  const code = custom ? custom(args as Args<C>) : args.children ? `${open}>${args.children}</${name}>` : inner ? `${open}>\n  ${inner}\n</${name}>` : `${open} />`
+  const code = custom ? custom(args as Args<C>, props) : args.children ? `${open}>${args.children}</${name}>` : inner ? `${open}>\n  ${inner}\n</${name}>` : `${open} />`
 
   return (
     <div className="flex w-full flex-col rounded-xl border">

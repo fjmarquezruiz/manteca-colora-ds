@@ -35,11 +35,11 @@ export default function Demo() {
     <>
       <Playground
         name="ChatComposer"
-        controls={{ size: { options: ["sm", "md"], value: "md" }, streaming: false, disabled: false, placeholder: "Escribe un mensaje…", attach: true }}
-        slots={["attach"]}
-        fixed={({ attach }) => `onSend={enviar}${attach ? " onAttach={adjuntar}" : ""}`}
-        render={({ attach, ...args }) => (
-        <ChatComposer className="w-full max-w-lg" aria-label="Mensaje de ejemplo" onSend={() => {}} onAttach={attach ? () => {} : undefined} {...args} />
+        controls={{ size: { options: ["sm", "md"], value: "md" }, streaming: false, disabled: false, placeholder: "Escribe un mensaje…", sendDisabled: false, attach: true, attachments: false }}
+        slots={["attach", "attachments"]}
+        fixed={({ attach, attachments }) => `onSend={enviar}${attach ? " onAttach={adjuntar}" : ""}${attachments ? ' attachments={<Attachment name="acta.pdf" description="PDF · 40 KB" size="sm" />}' : ""}`}
+        render={({ attach, attachments, ...args }) => (
+        <ChatComposer className="w-full max-w-lg" aria-label="Mensaje de ejemplo" onSend={() => {}} onAttach={attach ? () => {} : undefined} attachments={attachments ? <Attachment name="acta.pdf" description="PDF · 40 KB" size="sm" /> : undefined} {...args} />
         )}
       />
       <Examples />

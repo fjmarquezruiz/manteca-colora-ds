@@ -22,10 +22,10 @@ export default function Demo() {
     <>
       <Playground
         name="Questionnaire"
-        controls={{ multiple: false, required: false, other: "Otro tono" }}
-        code={(args) => `<Questionnaire\n  questions={[${JSON.stringify({ ...questions[0], ...args, other: args.other || undefined }, null, 2).replace(/\n/g, "\n  ")}]}\n  onSubmit={enviar}\n/>`}
+        controls={{ prompt: "¿Qué tono quieres?", description: "", multiple: false, required: false, other: "Otro tono" }}
+        code={(args) => `<Questionnaire\n  questions={[${JSON.stringify({ ...questions[0], ...args, other: args.other || undefined, description: args.description || undefined }, null, 2).replace(/\n/g, "\n  ")}]}\n  onSubmit={enviar}\n/>`}
         render={(args) => (
-        <Questionnaire key={JSON.stringify(args)} className="w-full max-w-md" aria-label="Pregunta de ejemplo" questions={[{ ...questions[0], ...args, name: "ejemplo", other: args.other || undefined }]} onSubmit={() => {}} />
+        <Questionnaire key={JSON.stringify(args)} className="w-full max-w-md" aria-label="Pregunta de ejemplo" questions={[{ ...questions[0], ...args, name: "ejemplo", other: args.other || undefined, description: args.description || undefined }]} onSubmit={() => {}} />
         )}
       />
       <Examples />

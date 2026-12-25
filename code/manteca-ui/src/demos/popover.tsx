@@ -29,7 +29,7 @@ export default function Demo() {
         name="PopoverContent"
         fixed='aria-label="Nota"'
         controls={{ size: { options: ["sm", "md"], value: "md" }, side: { options: ["bottom", "right", "top", "left"], value: "bottom" }, align: { options: ["start", "center", "end"], value: "center" } }}
-        body={'<p>Se guarda sola mientras escribes.</p>'}
+        code={(_, props) => `<Popover>\n  <PopoverTrigger asChild><Button variant="secondary">Abrir</Button></PopoverTrigger>\n  <PopoverContent aria-label="Nota"${props}>\n    <p>Se guarda sola mientras escribes.</p>\n  </PopoverContent>\n</Popover>`}
         render={(args) => (
         <Popover>
           <PopoverTrigger asChild><Button variant="secondary">Abrir</Button></PopoverTrigger>

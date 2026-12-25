@@ -49,10 +49,19 @@ export default function Demo() {
       <Playground
         name="Toolbar"
         fixed='aria-label="Formato"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "sm" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" } }}
-        body={'<ToolbarIconButton aria-label="Negrita">…</ToolbarIconButton>'}
-        render={(args) => (
-        <Toolbar aria-label="Barra de ejemplo" {...args}><ToolbarIconButton aria-label="Negrita"><IconBold aria-hidden /></ToolbarIconButton><ToolbarIconButton aria-label="Cursiva"><IconItalic aria-hidden /></ToolbarIconButton><ToolbarSeparator /><ToolbarButton>Insertar</ToolbarButton></Toolbar>
+        controls={{ size: { options: ["sm", "md", "lg"], value: "sm" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, toggles: false, disabled: false }}
+        slots={["toggles", "disabled"]}
+        body={({ toggles, disabled }) => {
+          const off = disabled ? " disabled" : ""
+          return [`<ToolbarIconButton aria-label="Negrita"${off}><IconBold aria-hidden /></ToolbarIconButton>`, toggles && `<ToolbarToggleGroup type="single" aria-label="Alineación">\n    <ToolbarToggleItem value="izquierda" aria-label="Izquierda"${off}><IconAlignLeft aria-hidden /></ToolbarToggleItem>\n    <ToolbarToggleItem value="centro" aria-label="Centro"${off}><IconAlignCenter aria-hidden /></ToolbarToggleItem>\n  </ToolbarToggleGroup>`, "<ToolbarSeparator />", `<ToolbarButton${off}>Insertar</ToolbarButton>`].filter(Boolean).join("\n  ")
+        }}
+        render={({ toggles, disabled, ...args }) => (
+        <Toolbar aria-label="Barra de ejemplo" {...args}>
+          <ToolbarIconButton aria-label="Negrita" disabled={disabled}><IconBold aria-hidden /></ToolbarIconButton>
+          {toggles && <ToolbarToggleGroup type="single" aria-label="Alineación"><ToolbarToggleItem value="izquierda" aria-label="Izquierda" disabled={disabled}><IconAlignLeft aria-hidden /></ToolbarToggleItem><ToolbarToggleItem value="centro" aria-label="Centro" disabled={disabled}><IconAlignCenter aria-hidden /></ToolbarToggleItem></ToolbarToggleGroup>}
+          <ToolbarSeparator />
+          <ToolbarButton disabled={disabled}>Insertar</ToolbarButton>
+        </Toolbar>
         )}
       />
       <Examples />

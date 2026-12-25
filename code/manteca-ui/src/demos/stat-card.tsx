@@ -25,11 +25,11 @@ export default function Demo() {
     <>
       <Playground
         name="StatCard"
-        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" }, label: "Desayunos", value: "1.248", description: "frente a ayer", trend: { options: ["up", "down", "none"], value: "up" }, series: true, loading: false }}
-        slots={["trend", "series"]}
-        fixed={({ trend, series }) => [trend !== "none" && `trend={{ value: "12 %", direction: "${trend}" }}`, series && "series={ventas}"].filter(Boolean).join(" ")}
-        render={({ trend, series, ...args }) => (
-        <StatCard className="w-full max-w-xs" trend={trend === "none" ? undefined : { value: "12 %", direction: trend }} series={series ? sales : undefined} {...args} />
+        controls={{ variant: { options: ["outline", "elevated"], value: "outline" }, size: { options: ["sm", "md"], value: "md" }, label: "Desayunos", value: "1.248", description: "frente a ayer", trend: { options: ["up", "down", "none"], value: "up" }, tone: { options: ["auto", "success", "danger", "secondary"], value: "auto" }, series: true, loading: false }}
+        slots={["trend", "tone", "series"]}
+        fixed={({ trend, tone, series }) => [trend !== "none" && `trend={{ value: "12 %", direction: "${trend}"${tone === "auto" ? "" : `, tone: "${tone}"`} }}`, series && "series={ventas}"].filter(Boolean).join(" ")}
+        render={({ trend, tone, series, ...args }) => (
+        <StatCard className="w-full max-w-xs" trend={trend === "none" ? undefined : { value: "12 %", direction: trend, tone: tone === "auto" ? undefined : tone }} series={series ? sales : undefined} {...args} />
         )}
       />
       <Examples />

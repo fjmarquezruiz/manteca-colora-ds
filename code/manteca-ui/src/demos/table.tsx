@@ -33,7 +33,7 @@ export default function Demo() {
         fixed='label="Panes"'
         controls={{ size: { options: ["sm", "md"], value: "md" }, caption: false, footer: false }}
         slots={["caption", "footer"]}
-        body={({ caption, footer }) => [caption && "<TableCaption>Precios de hoy</TableCaption>", "<TableHeader>…</TableHeader>\n  <TableBody>…</TableBody>", footer && "<TableFooter>…</TableFooter>"].filter(Boolean).join("\n  ")}
+        body={({ caption, footer }) => [caption && "<TableCaption>Precios de hoy</TableCaption>", "<TableHeader>\n    <TableRow><TableHead>Pan</TableHead><TableHead>Precio</TableHead></TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Mollete</TableCell><TableCell>1,20 €</TableCell></TableRow>\n  </TableBody>", footer && "<TableFooter>\n    <TableRow><TableCell>Total</TableCell><TableCell>1,20 €</TableCell></TableRow>\n  </TableFooter>"].filter(Boolean).join("\n  ")}
         render={({ size, caption, footer }) => (
         <Table label="Tabla de ejemplo" size={size}>
           {caption && <TableCaption>Precios de hoy</TableCaption>}

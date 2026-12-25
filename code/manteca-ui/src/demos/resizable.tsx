@@ -30,7 +30,7 @@ export default function Demo() {
       <Playground
         name="ResizablePanelGroup"
         controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, withHandle: true }}
-        code={({ orientation, withHandle }) => `<ResizablePanelGroup${orientation === "vertical" ? ' orientation="vertical"' : ""}>\n  <ResizablePanel minSize="20">…</ResizablePanel>\n  <ResizableHandle${withHandle ? " withHandle" : ""} aria-label="Tamaño de los paneles" />\n  <ResizablePanel minSize="20">…</ResizablePanel>\n</ResizablePanelGroup>`}
+        code={({ orientation, withHandle }) => `<ResizablePanelGroup${orientation === "vertical" ? ' orientation="vertical"' : ""}>\n  <ResizablePanel minSize="20">Uno</ResizablePanel>\n  <ResizableHandle${withHandle ? " withHandle" : ""} aria-label="Tamaño de los paneles" />\n  <ResizablePanel minSize="20">Dos</ResizablePanel>\n</ResizablePanelGroup>`}
         render={(args) => (
         <div className="h-48 w-full max-w-md rounded-lg border"><ResizablePanelGroup key={args.orientation} orientation={args.orientation}><ResizablePanel minSize="20"><Box t="Uno" /></ResizablePanel><ResizableHandle withHandle={args.withHandle} aria-label="Tamaño de los paneles" /><ResizablePanel minSize="20"><Box t="Dos" /></ResizablePanel></ResizablePanelGroup></div>
         )}

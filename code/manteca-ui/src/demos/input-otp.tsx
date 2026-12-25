@@ -29,12 +29,23 @@ export default function Demo() {
     <>
       <Playground
         name="InputOTP"
-        fixed='maxLength={6} aria-label="Código"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, disabled: false, "aria-invalid": false }}
-        body={'<InputOTPGroup>…</InputOTPGroup>'}
-        render={(args) => (
-        <Code aria-label="Código de ejemplo" {...args} />
-        )}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, maxLength: { options: ["4", "6"], value: "6" }, separator: true, disabled: false, "aria-invalid": false }}
+        slots={["maxLength", "separator"]}
+        code={({ maxLength, separator }, props) => {
+          const n = Number(maxLength)
+          const group = (from: number, to: number) => `  <InputOTPGroup>\n${Array.from({ length: to - from }, (_, i) => `    <InputOTPSlot index={${from + i}} />`).join("\n")}\n  </InputOTPGroup>`
+          const inner = separator ? [group(0, n / 2), "  <InputOTPSeparator />", group(n / 2, n)].join("\n") : group(0, n)
+          return `<InputOTP maxLength={${n}} aria-label="Código"${props}>\n${inner}\n</InputOTP>`
+        }}
+        render={({ maxLength, separator, ...args }) => {
+          const n = Number(maxLength)
+          const group = (from: number, to: number) => <InputOTPGroup>{Array.from({ length: to - from }, (_, i) => <InputOTPSlot key={i} index={from + i} />)}</InputOTPGroup>
+          return (
+            <InputOTP key={`${n}${separator}`} maxLength={n} aria-label="Código de ejemplo" {...args}>
+              {separator ? <>{group(0, n / 2)}<InputOTPSeparator />{group(n / 2, n)}</> : group(0, n)}
+            </InputOTP>
+          )
+        }}
       />
       <Examples />
     </>

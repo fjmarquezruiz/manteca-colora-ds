@@ -18,9 +18,10 @@ export default function Demo() {
     <>
       <Playground
         name="TraceStep"
-        controls={{ status: { options: ["done", "running", "pending", "error"], value: "done" }, title: "Buscó en tus documentos", description: "3 resultados", children: "ventas.pdf" }}
+        controls={{ status: { options: ["done", "running", "pending", "error"], value: "done" }, title: "Buscó en tus documentos", description: "3 resultados", children: "ventas.pdf", defaultOpen: false }}
+        code={({ title, description, children, status, defaultOpen }) => `<Trace aria-label="Pasos">\n  <TraceStep${status === "done" ? "" : ` status="${status}"`} title=${JSON.stringify(title)}${description && ` description=${JSON.stringify(description)}`}${defaultOpen ? " defaultOpen" : ""}${children ? `>${children}</TraceStep>` : " />"}\n</Trace>`}
         render={(args) => (
-        <Trace aria-label="Paso de ejemplo" className="w-full max-w-md"><TraceStep {...args} /></Trace>
+        <Trace aria-label="Paso de ejemplo" className="w-full max-w-md"><TraceStep key={String(args.defaultOpen)} {...args} /></Trace>
         )}
       />
       <Examples />

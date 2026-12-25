@@ -27,12 +27,13 @@ export default function Demo() {
       <Playground
         name="Tabs"
         fixed='defaultValue="cuenta"'
-        controls={{ variant: { options: ["default", "line"], value: "default" }, size: { options: ["sm", "md"], value: "md" } }}
-        body={'<TabsList>…</TabsList>\n  <TabsContent value="cuenta">…</TabsContent>'}
-        render={(args) => (
+        controls={{ variant: { options: ["default", "line"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, disabledTab: false }}
+        slots={["disabledTab"]}
+        body={({ disabledTab }) => `<TabsList aria-label="Ajustes">\n    <TabsTrigger value="cuenta">Cuenta</TabsTrigger>\n    <TabsTrigger value="avisos"${disabledTab ? " disabled" : ""}>Avisos</TabsTrigger>\n  </TabsList>\n  <TabsContent value="cuenta">Nombre, correo e idioma.</TabsContent>\n  <TabsContent value="avisos">Correo y móvil.</TabsContent>`}
+        render={({ disabledTab, ...args }) => (
         <Tabs defaultValue="cuenta" {...args}>
-          <TabsList aria-label="Ajustes"><TabsTrigger value="cuenta">Cuenta</TabsTrigger><TabsTrigger value="seguridad">Seguridad</TabsTrigger><TabsTrigger value="avisos">Avisos</TabsTrigger></TabsList>
-          <TabsContent value="cuenta">Nombre, correo e idioma.</TabsContent><TabsContent value="seguridad">Contraseña y sesiones.</TabsContent><TabsContent value="avisos">Correo y móvil.</TabsContent>
+          <TabsList aria-label="Ajustes"><TabsTrigger value="cuenta">Cuenta</TabsTrigger><TabsTrigger value="avisos" disabled={disabledTab}>Avisos</TabsTrigger></TabsList>
+          <TabsContent value="cuenta">Nombre, correo e idioma.</TabsContent><TabsContent value="avisos">Correo y móvil.</TabsContent>
         </Tabs>
         )}
       />

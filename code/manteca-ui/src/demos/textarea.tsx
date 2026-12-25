@@ -10,7 +10,7 @@ export default function Demo() {
       <Playground
         name="Textarea"
         fixed='aria-label="Ejemplo"'
-        controls={{ size: { options: sizes, value: "md" }, status: { options: statuses, value: "default" }, placeholder: "Escribe una descripción…", readOnly: false, disabled: false }}
+        controls={{ size: { options: sizes, value: "md" }, status: { options: statuses, value: "default" }, placeholder: "Escribe una descripción…", rows: { value: 3, min: 2, max: 8 }, readOnly: false, disabled: false }}
         render={(args) => <Textarea aria-label="Ejemplo" className="max-w-sm" {...args} />}
       />
       <div className="grid w-full max-w-3xl grid-cols-1 gap-4 md:grid-cols-2">

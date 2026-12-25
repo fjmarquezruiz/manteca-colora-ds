@@ -10,7 +10,7 @@ export default function Demo() {
       <Playground
         name="Input"
         fixed='aria-label="Ejemplo"'
-        controls={{ size: { options: sizes, value: "md" }, status: { options: statuses, value: "default" }, placeholder: "nombre@ejemplo.com", readOnly: false, disabled: false }}
+        controls={{ size: { options: sizes, value: "md" }, status: { options: statuses, value: "default" }, type: { options: ["text", "email", "password", "number"], value: "text" }, placeholder: "nombre@ejemplo.com", readOnly: false, disabled: false }}
         render={(args) => <Input aria-label="Ejemplo" className="max-w-sm" {...args} />}
       />
       <div className="grid w-full max-w-3xl grid-cols-1 gap-4 md:grid-cols-2">

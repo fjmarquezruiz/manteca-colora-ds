@@ -48,14 +48,29 @@ export default function Demo() {
     <>
       <Playground
         name="DropdownMenuItem"
-        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, label: "Duplicar", icon: false, shortcut: false }}
-        slots={["label", "icon", "shortcut"]}
-        body={({ label, icon, shortcut }) => [icon && "<IconCopy aria-hidden />", label, shortcut && "<DropdownMenuShortcut>Ctrl D</DropdownMenuShortcut>"].filter(Boolean).join("\n  ")}
-        render={({ label, icon, shortcut, ...args }) => (
+        controls={{ item: { options: ["item", "checkbox", "radio", "submenu"], value: "item" }, size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, label: "Duplicar", icon: false, shortcut: false, heading: false }}
+        slots={["item", "size", "variant", "disabled", "label", "icon", "shortcut", "heading"]}
+        code={({ item, size, variant, disabled, label, icon, shortcut, heading }) => {
+          const s = size === "md" ? ' size="md"' : ""
+          const off = disabled ? " disabled" : ""
+          const content = [icon && "<IconCopy aria-hidden />", label, shortcut && "<DropdownMenuShortcut>Ctrl D</DropdownMenuShortcut>"].filter(Boolean).join("")
+          const inner = {
+            item: `<DropdownMenuItem${s}${variant === "destructive" ? ' variant="destructive"' : ""}${off}>${content}</DropdownMenuItem>`,
+            checkbox: `<DropdownMenuCheckboxItem defaultChecked${s}${off}>${label}</DropdownMenuCheckboxItem>`,
+            radio: `<DropdownMenuRadioGroup defaultValue="a">\n      <DropdownMenuRadioItem value="a"${s}${off}>${label}</DropdownMenuRadioItem>\n    </DropdownMenuRadioGroup>`,
+            submenu: `<DropdownMenuSub>\n      <DropdownMenuSubTrigger${s}${off}>${label}</DropdownMenuSubTrigger>\n      <DropdownMenuSubContent><DropdownMenuItem${s}>PDF</DropdownMenuItem></DropdownMenuSubContent>\n    </DropdownMenuSub>`,
+          }[item]
+          return `<DropdownMenu>\n  <DropdownMenuTrigger asChild><Button>Abrir</Button></DropdownMenuTrigger>\n  <DropdownMenuContent>${heading ? "\n    <DropdownMenuLabel>Acciones</DropdownMenuLabel>\n    <DropdownMenuSeparator />" : ""}\n    ${inner}\n  </DropdownMenuContent>\n</DropdownMenu>`
+        }}
+        render={({ item, size, variant, disabled, label, icon, shortcut, heading }) => (
         <DropdownMenu>
           <DropdownMenuTrigger asChild><Button>Abrir</Button></DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem {...args}>{icon && <IconCopy aria-hidden />}{label}{shortcut && <DropdownMenuShortcut>Ctrl D</DropdownMenuShortcut>}</DropdownMenuItem>
+            {heading && <><DropdownMenuLabel>Acciones</DropdownMenuLabel><DropdownMenuSeparator /></>}
+            {item === "item" && <DropdownMenuItem size={size} variant={variant} disabled={disabled}>{icon && <IconCopy aria-hidden />}{label}{shortcut && <DropdownMenuShortcut>Ctrl D</DropdownMenuShortcut>}</DropdownMenuItem>}
+            {item === "checkbox" && <DropdownMenuCheckboxItem size={size} disabled={disabled} defaultChecked>{label}</DropdownMenuCheckboxItem>}
+            {item === "radio" && <DropdownMenuRadioGroup defaultValue="a"><DropdownMenuRadioItem value="a" size={size} disabled={disabled}>{label}</DropdownMenuRadioItem></DropdownMenuRadioGroup>}
+            {item === "submenu" && <DropdownMenuSub><DropdownMenuSubTrigger size={size} disabled={disabled}>{label}</DropdownMenuSubTrigger><DropdownMenuSubContent><DropdownMenuItem size={size}>PDF</DropdownMenuItem></DropdownMenuSubContent></DropdownMenuSub>}
           </DropdownMenuContent>
         </DropdownMenu>
         )}

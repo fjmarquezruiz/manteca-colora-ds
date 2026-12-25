@@ -24,11 +24,13 @@ export default function Demo() {
     <>
       <Playground
         name="DatePicker"
-        fixed='aria-label="Fecha"'
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, mode: { options: ["single", "range"], value: "single" }, disabled: false }}
-        render={(args) => (
-        <div className="w-72 max-w-full">{args.mode === "range" ? <DatePicker {...args} mode="range" aria-label="Fechas de ejemplo" /> : <DatePicker {...args} mode="single" aria-label="Fecha de ejemplo" />}</div>
-        )}
+        fixed={({ disablePast }) => `aria-label="Fecha"${disablePast ? " disabledDays={{ before: new Date() }}" : ""}`}
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, mode: { options: ["single", "range"], value: "single" }, disabled: false, placeholder: "Elige una fecha", disablePast: false }}
+        slots={["disablePast"]}
+        render={({ disablePast, mode, ...args }) => {
+          const days = disablePast ? { before: new Date() } : undefined
+          return <div className="w-72 max-w-full">{mode === "range" ? <DatePicker {...args} disabledDays={days} mode="range" aria-label="Fechas de ejemplo" /> : <DatePicker {...args} disabledDays={days} mode="single" aria-label="Fecha de ejemplo" />}</div>
+        }}
       />
       <Examples />
     </>

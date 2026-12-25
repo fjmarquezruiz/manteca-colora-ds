@@ -1,6 +1,6 @@
 import * as React from "react"
 import { IconCopy } from "@tabler/icons-react"
-import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/ui/context-menu"
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger, ContextMenuRadioGroup, ContextMenuRadioItem } from "@/components/ui/context-menu"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -38,14 +38,29 @@ export default function Demo() {
     <>
       <Playground
         name="ContextMenuItem"
-        controls={{ size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, label: "Duplicar", icon: false, shortcut: false }}
-        slots={["label", "icon", "shortcut"]}
-        body={({ label, icon, shortcut }) => [icon && "<IconCopy aria-hidden />", label, shortcut && "<ContextMenuShortcut>Ctrl D</ContextMenuShortcut>"].filter(Boolean).join("\n  ")}
-        render={({ label, icon, shortcut, ...args }) => (
+        controls={{ item: { options: ["item", "checkbox", "radio", "submenu"], value: "item" }, size: { options: ["sm", "md"], value: "sm" }, variant: { options: ["default", "destructive"], value: "default" }, disabled: false, label: "Duplicar", icon: false, shortcut: false, heading: false }}
+        slots={["item", "size", "variant", "disabled", "label", "icon", "shortcut", "heading"]}
+        code={({ item, size, variant, disabled, label, icon, shortcut, heading }) => {
+          const s = size === "md" ? ' size="md"' : ""
+          const off = disabled ? " disabled" : ""
+          const content = [icon && "<IconCopy aria-hidden />", label, shortcut && "<ContextMenuShortcut>Ctrl D</ContextMenuShortcut>"].filter(Boolean).join("")
+          const inner = {
+            item: `<ContextMenuItem${s}${variant === "destructive" ? ' variant="destructive"' : ""}${off}>${content}</ContextMenuItem>`,
+            checkbox: `<ContextMenuCheckboxItem defaultChecked${s}${off}>${label}</ContextMenuCheckboxItem>`,
+            radio: `<ContextMenuRadioGroup defaultValue="a">\n      <ContextMenuRadioItem value="a"${s}${off}>${label}</ContextMenuRadioItem>\n    </ContextMenuRadioGroup>`,
+            submenu: `<ContextMenuSub>\n      <ContextMenuSubTrigger${s}${off}>${label}</ContextMenuSubTrigger>\n      <ContextMenuSubContent><ContextMenuItem${s}>PDF</ContextMenuItem></ContextMenuSubContent>\n    </ContextMenuSub>`,
+          }[item]
+          return `<ContextMenu>\n  <ContextMenuTrigger>Clic derecho aquí</ContextMenuTrigger>\n  <ContextMenuContent>${heading ? "\n    <ContextMenuLabel>Acciones</ContextMenuLabel>\n    <ContextMenuSeparator />" : ""}\n    ${inner}\n  </ContextMenuContent>\n</ContextMenu>`
+        }}
+        render={({ item, size, variant, disabled, label, icon, shortcut, heading }) => (
         <ContextMenu>
           <ContextMenuTrigger tabIndex={0} className="flex h-24 w-64 max-w-full items-center justify-center rounded-lg border border-dashed border-input text-sm text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-ring">Clic derecho aquí</ContextMenuTrigger>
           <ContextMenuContent aria-label="Opciones de ejemplo">
-            <ContextMenuItem {...args}>{icon && <IconCopy aria-hidden />}{label}{shortcut && <ContextMenuShortcut>Ctrl D</ContextMenuShortcut>}</ContextMenuItem>
+            {heading && <><ContextMenuLabel>Acciones</ContextMenuLabel><ContextMenuSeparator /></>}
+            {item === "item" && <ContextMenuItem size={size} variant={variant} disabled={disabled}>{icon && <IconCopy aria-hidden />}{label}{shortcut && <ContextMenuShortcut>Ctrl D</ContextMenuShortcut>}</ContextMenuItem>}
+            {item === "checkbox" && <ContextMenuCheckboxItem size={size} disabled={disabled} defaultChecked>{label}</ContextMenuCheckboxItem>}
+            {item === "radio" && <ContextMenuRadioGroup defaultValue="a"><ContextMenuRadioItem value="a" size={size} disabled={disabled}>{label}</ContextMenuRadioItem></ContextMenuRadioGroup>}
+            {item === "submenu" && <ContextMenuSub><ContextMenuSubTrigger size={size} disabled={disabled}>{label}</ContextMenuSubTrigger><ContextMenuSubContent><ContextMenuItem size={size}>PDF</ContextMenuItem></ContextMenuSubContent></ContextMenuSub>}
           </ContextMenuContent>
         </ContextMenu>
         )}

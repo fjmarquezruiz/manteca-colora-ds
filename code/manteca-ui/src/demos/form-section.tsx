@@ -63,10 +63,11 @@ export default function Demo() {
     <>
       <Playground
         name="FormSection"
-        controls={{ layout: { options: ["stacked", "aside"], value: "stacked" }, divider: false, title: "Facturación", description: "Aparece en tus facturas." }}
-        body={'<Field>…</Field>'}
-        render={(args) => (
-        <FormSection className="w-full" {...args}><Field className="max-w-sm"><Label>NIF</Label><Input /></Field></FormSection>
+        controls={{ as: { options: ["h2", "h3"], value: "h2" }, layout: { options: ["stacked", "aside"], value: "stacked" }, divider: false, title: "Facturación", description: "Aparece en tus facturas.", actions: false }}
+        slots={["actions"]}
+        body={({ actions }) => `<Field><Label>NIF</Label><Input /></Field>${actions ? '\n  <FormActions><Button type="submit">Guardar cambios</Button></FormActions>' : ""}`}
+        render={({ actions, ...args }) => (
+        <FormSection className="w-full" {...args}><Field className="max-w-sm"><Label>NIF</Label><Input /></Field>{actions && <FormActions><Button>Guardar cambios</Button></FormActions>}</FormSection>
         )}
       />
       <Examples />

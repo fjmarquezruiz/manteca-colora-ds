@@ -19,9 +19,11 @@ function usage(source: string) {
   // Si la demo solo monta `Examples`, esa función es el ejemplo.
   const alone = /\n*export default function Demo\(\) \{\n  return \(\n\s*<Examples \/>\n  \)\n\}\n?/
   const flat = alone.test(code) ? code.replace(alone, "\n").replace("function Examples()", "export default function Demo()") : code
-  const body = flat.replace(/^import [\s\S]*? from ".*"\n/gm, "")
+  // Constantes que solo usaba el player.
+  const clean = flat.replace(/^(?:\/\*\*.*\*\/\n)?const (\w+)\b.*(?:\n[ \t\]})].*)*\n\n?/gm, (block, name: string) => (flat.split(new RegExp(`\\b${name}\\b`)).length > 2 ? block : ""))
+  const body = clean.replace(/^import [\s\S]*? from ".*"\n/gm, "")
   const used = (name: string) => new RegExp(`\\b${name}\\b`).test(body)
-  return flat
+  return clean
     .replace(/^import \* as React from "react"\n/m, (line) => (used("React") ? line : ""))
     .replace(/^import \{([^}]*)\} from (".*")\n/gm, (line, names: string, from: string) => {
       const all = names.split(",").map((n) => n.trim()).filter(Boolean)

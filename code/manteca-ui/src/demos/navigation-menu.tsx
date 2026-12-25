@@ -27,11 +27,27 @@ export default function Demo() {
   return (
     <>
       <Playground
-        name="NavigationMenuLink"
-        fixed='href="#ejemplo"'
-        controls={{ active: false, children: "Precios" }}
-        render={(args) => (
-        <NavigationMenu aria-label="Navegación de ejemplo"><NavigationMenuList><NavigationMenuItem><NavigationMenuLink href="#ejemplo" {...args} /></NavigationMenuItem></NavigationMenuList></NavigationMenu>
+        name="NavigationMenu"
+        controls={{ item: { options: ["link", "panel"], value: "link" }, active: false, label: "Precios" }}
+        code={({ item, active, label }) => {
+          const current = active ? " active" : ""
+          const inner = item === "link"
+            ? `<NavigationMenuLink href="/precios"${current}>${label}</NavigationMenuLink>`
+            : `<NavigationMenuTrigger>${label}</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <NavigationMenuPanelLink href="/planes" title="Planes"${current}>Compara lo que incluye cada uno.</NavigationMenuPanelLink>\n      </NavigationMenuContent>`
+          return `<NavigationMenu aria-label="Principal">\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      ${inner}\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>`
+        }}
+        render={({ item, active, label }) => (
+        <NavigationMenu aria-label="Navegación de ejemplo">
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              {item === "link" ? (
+                <NavigationMenuLink href="#ejemplo" active={active}>{label}</NavigationMenuLink>
+              ) : (
+                <><NavigationMenuTrigger>{label}</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuPanelLink href="#planes" title="Planes" active={active}>Compara lo que incluye cada uno.</NavigationMenuPanelLink></NavigationMenuContent></>
+              )}
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
         )}
       />
       <Examples />

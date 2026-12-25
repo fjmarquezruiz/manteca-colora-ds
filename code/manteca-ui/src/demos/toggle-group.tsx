@@ -24,8 +24,9 @@ export default function Demo() {
     <>
       <Playground
         name="ToggleGroup"
-        fixed='aria-label="Vista"'
+        fixed={({ type }) => `type="${type}" aria-label="Vista"`}
         controls={{ type: { options: ["single", "multiple"], value: "single" }, variant: { options: ["default", "outline"], value: "default" }, size: { options: ["sm", "md", "lg"], value: "md" }, orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, disabled: false }}
+        slots={["type"]}
         body={'<ToggleGroupItem value="Día">Día</ToggleGroupItem>\n  <ToggleGroupItem value="Semana">Semana</ToggleGroupItem>'}
         render={({ type, ...args }) =>
           type === "single" ? (

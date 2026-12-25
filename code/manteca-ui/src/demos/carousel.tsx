@@ -31,7 +31,7 @@ export default function Demo() {
         name="Carousel"
         fixed='aria-label="Fotos"'
         controls={{ indicator: { options: ["counter", "bullets"], value: "counter" }, arrows: true }}
-        body={'<div>1</div>\n  <div>2</div>'}
+        body={'<div>Foto 1</div>\n  <div>Foto 2</div>'}
         render={(args) => (
         <Carousel aria-label="Fotos" className="w-72 max-w-full" {...args}>{[1, 2, 3].map((n) => <div key={n} className="flex h-32 items-center justify-center rounded-lg border bg-layer-02 text-2xl font-medium">{n}</div>)}</Carousel>
         )}

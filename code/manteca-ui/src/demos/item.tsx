@@ -38,16 +38,20 @@ export default function Demo() {
     <>
       <Playground
         name="Item"
-        controls={{ variant: { options: ["default", "outline", "muted"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, media: true, description: true, actions: false }}
-        slots={["media", "description", "actions"]}
-        body={({ media, description, actions }) => [media && "<ItemMedia><IconHeart aria-hidden /></ItemMedia>", `<ItemContent>\n    <ItemTitle>Pan con manteca</ItemTitle>${description ? "\n    <ItemDescription>Con zurrapa de lomo</ItemDescription>" : ""}\n  </ItemContent>`, actions && '<ItemActions><Button size="sm" variant="secondary">Pedir</Button></ItemActions>'].filter(Boolean).join("\n  ")}
-        render={({ media, description, actions, ...args }) => (
-        <Item className="max-w-sm" {...args}>
-          {media && <ItemMedia><IconHeart aria-hidden /></ItemMedia>}
-          <ItemContent><ItemTitle>Pan con manteca</ItemTitle>{description && <ItemDescription>Con zurrapa de lomo</ItemDescription>}</ItemContent>
-          {actions && <ItemActions><Button size="sm" variant="secondary">Pedir</Button></ItemActions>}
-        </Item>
-        )}
+        controls={{ variant: { options: ["default", "outline", "muted"], value: "default" }, size: { options: ["sm", "md"], value: "md" }, media: true, description: true, actions: false, link: false }}
+        slots={["media", "description", "actions", "link"]}
+        code={({ media, description, actions, link }, props) => {
+          const inner = [media && "<ItemMedia><IconHeart aria-hidden /></ItemMedia>", `<ItemContent>\n    <ItemTitle>Pan con manteca</ItemTitle>${description ? "\n    <ItemDescription>Con zurrapa de lomo</ItemDescription>" : ""}\n  </ItemContent>`, actions && !link && '<ItemActions><Button size="sm" variant="secondary">Pedir</Button></ItemActions>'].filter(Boolean).join("\n  ")
+          return link ? `<Item asChild${props}>\n  <a href="/carta">\n  ${inner.replace(/\n/g, "\n  ")}\n  </a>\n</Item>` : `<Item${props}>\n  ${inner}\n</Item>`
+        }}
+        render={({ media, description, actions, link, ...args }) => {
+          const inner = <>{media && <ItemMedia><IconHeart aria-hidden /></ItemMedia>}<ItemContent><ItemTitle>Pan con manteca</ItemTitle>{description && <ItemDescription>Con zurrapa de lomo</ItemDescription>}</ItemContent></>
+          return link ? (
+            <Item asChild className="max-w-sm" {...args}><a href="#carta">{inner}</a></Item>
+          ) : (
+            <Item className="max-w-sm" {...args}>{inner}{actions && <ItemActions><Button size="sm" variant="secondary">Pedir</Button></ItemActions>}</Item>
+          )
+        }}
       />
       <Examples />
     </>
