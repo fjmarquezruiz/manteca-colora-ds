@@ -1,6 +1,6 @@
 # Table
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2090-215) · [Código](../../code/manteca-ui/src/components/ui/table.tsx) · [shadcn](https://ui.shadcn.com/docs/components/table)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2090-215) · [Código](../../code/manteca-ui/src/components/ui/table.tsx) · shadcn: [Table](https://ui.shadcn.com/docs/components/table)
 
 Datos en filas y columnas. Para ordenar, filtrar o seleccionar, usa Data Table. `label` es obligatorio.
 

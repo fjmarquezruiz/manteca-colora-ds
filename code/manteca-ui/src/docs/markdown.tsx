@@ -23,14 +23,15 @@ const base: Components = {
   code: ({ children }) => <code className="rounded-sm bg-muted px-1 font-mono text-sm wrap-break-word text-foreground">{children}</code>,
   pre: ({ node }) => {
     const code = find(node as Node, "code")[0] as Node & { properties?: { className?: string[] } }
-    return <CodeBlock code={text(code).trimEnd()} language={code.properties?.className?.[0]?.replace("language-", "")} />
+    return <CodeBlock code={text(code).trimEnd()} language={code.properties?.className?.[0]?.replace("language-", "")} className="[&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />
   },
   table: ({ node, children }) => <Table label={`Tabla: ${find(node as Node, "th").map(text).join(", ")}`}>{children}</Table>,
   thead: ({ children }) => <TableHeader>{children}</TableHeader>,
   tbody: ({ children }) => <TableBody>{children}</TableBody>,
   tr: ({ children }) => <TableRow>{children}</TableRow>,
   th: ({ children }) => <TableHead>{children}</TableHead>,
-  td: ({ children }) => <TableCell className="py-2">{children}</TableCell>,
+  // En móvil la primera columna se queda a la vista mientras se desplaza el resto.
+  td: ({ children }) => <TableCell className="py-2 max-sm:first:sticky max-sm:first:left-0 max-sm:first:z-10 max-sm:first:bg-inherit max-sm:first:wrap-anywhere">{children}</TableCell>,
 }
 
 /** Markdown del repositorio con los componentes del sistema. `inline` quita el párrafo, para usarlo dentro de otro texto. */

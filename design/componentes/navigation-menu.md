@@ -1,6 +1,6 @@
 # Navigation Menu
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2084-110) · [Código](../../code/manteca-ui/src/components/ui/navigation-menu.tsx) · [shadcn](https://ui.shadcn.com/docs/components/navigation-menu)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2084-110) · [Código](../../code/manteca-ui/src/components/ui/navigation-menu.tsx) · shadcn: [Navigation Menu](https://ui.shadcn.com/docs/components/navigation-menu)
 
 Navegación principal de un sitio. Partes: Trigger, Content, Link y PanelLink. En móvil con muchos elementos, usa Sheet.
 

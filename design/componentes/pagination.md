@@ -1,6 +1,6 @@
 # Pagination
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2082-156) · [Código](../../code/manteca-ui/src/components/ui/pagination.tsx) · [shadcn](https://ui.shadcn.com/docs/components/pagination)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2082-156) · [Código](../../code/manteca-ui/src/components/ui/pagination.tsx) · shadcn: [Pagination](https://ui.shadcn.com/docs/components/pagination)
 
 Paginación controlada: `page`, `pageCount`, `onPageChange`, o `getHref` para enlaces. Siempre cinco huecos desde cinco páginas. En móvil usa `layout="compact"`.
 

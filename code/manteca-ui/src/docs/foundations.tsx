@@ -1,6 +1,7 @@
 import {
   IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPaperclip, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
 } from "@tabler/icons-react"
+import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import tokens from "../../../tokens.figma.json"
 import { read, sections, type Page } from "./content"
@@ -11,7 +12,14 @@ const colors = Object.entries(tokens.colors).map(([token, [name, light, dark]]) 
 export const colorNames = colors.map(({ token, name }) => ({ token, name }))
 
 const titles: Record<string, string> = { background: "Fondos", text: "Textos", border: "Bordes", icon: "Iconos", chart: "Gráficos", syntax: "Sintaxis", overlay: "Capa de fondo" }
-const byKind = [...Map.groupBy(colors, (c) => c.token.split("/")[0])]
+const states = ["default", "hover", "pressed", "disabled"]
+const rank = (token: string) => states.indexOf(token.split("/").at(-1)!)
+/** Por nombre y, dentro de cada uno, en el orden en que se usan los estados. */
+const sorted = colors.toSorted((a, b) => {
+  const [x, y] = [a, b].map((c) => c.token.slice(0, c.token.lastIndexOf("/")))
+  return x.localeCompare(y) || rank(a.token) - rank(b.token)
+})
+const byKind = [...Map.groupBy(sorted, (c) => c.token.split("/")[0])]
 
 const heading = "scroll-mt-20 text-xl font-bold"
 
@@ -19,9 +27,9 @@ const heading = "scroll-mt-20 text-xl font-bold"
 function Swatch({ value }: { value: string }) {
   const [color, opacity] = value.split("/")
   return (
-    <span className="flex items-center gap-2">
+    <span className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
       <span aria-hidden className="size-8 shrink-0 rounded-md border" style={{ background: opacity ? `rgb(from ${color} r g b / ${opacity})` : color }} />
-      <span className="font-mono">{value}</span>
+      <span className="font-mono text-xs sm:text-sm">{value}</span>
     </span>
   )
 }
@@ -35,13 +43,16 @@ function Colors({ page }: { page: Page }) {
           <h2 id={kind} className={heading}>{titles[kind] ?? kind}</h2>
           <Table label={titles[kind] ?? kind}>
             <TableHeader>
-              <TableRow><TableHead>Token en Figma</TableHead><TableHead>Variable CSS</TableHead><TableHead>Claro</TableHead><TableHead>Oscuro</TableHead></TableRow>
+              <TableRow><TableHead>Token en Figma</TableHead><TableHead className="max-sm:hidden">Variable CSS</TableHead><TableHead>Claro</TableHead><TableHead>Oscuro</TableHead></TableRow>
             </TableHeader>
             <TableBody>
               {list.map((c) => (
                 <TableRow key={c.token} id={c.token} className="scroll-mt-20">
-                  <TableCell className="text-foreground">{c.token}</TableCell>
-                  <TableCell className="font-mono whitespace-nowrap">{c.name}</TableCell>
+                  <TableCell className="py-2 wrap-anywhere text-foreground">
+                    {c.token}
+                    <span className="block font-mono text-xs text-foreground-subtle sm:hidden">{c.name}</span>
+                  </TableCell>
+                  <TableCell className="font-mono whitespace-nowrap max-sm:hidden">{c.name}</TableCell>
                   <TableCell><Swatch value={c.light} /></TableCell>
                   <TableCell><Swatch value={c.dark} /></TableCell>
                 </TableRow>
@@ -122,11 +133,13 @@ function Typography({ page }: { page: Page }) {
         <h2 id="familias" className={heading}>Familias</h2>
         <ul className="grid gap-4 sm:grid-cols-2">
           {families.map(([name, sample]) => (
-            <li key={name} className="flex flex-col gap-2 rounded-xl border p-6">
+            <Card asChild key={name} className="gap-2">
+              <li>
               <span aria-hidden className={`text-4xl ${sample}`}>Aa {sample === "font-sans" && <span className="font-medium">Aa </span>}<strong className="font-bold">Aa</strong></span>
               <span className="text-sm font-medium">{name}</span>
               <span className="font-mono text-sm text-foreground-subtle">{sample}</span>
-            </li>
+              </li>
+            </Card>
           ))}
         </ul>
       </section>
@@ -147,10 +160,12 @@ function Typography({ page }: { page: Page }) {
           {names.map((name) => {
             const Icon = catalog[component(name) as keyof typeof catalog]
             return (
-              <li key={name} className="flex min-w-0 flex-col items-center gap-2 rounded-lg border p-4 text-center text-xs text-foreground-subtle">
+              <Card asChild key={name} size="sm" className="min-w-0 items-center gap-2 text-center text-xs text-foreground-subtle">
+              <li>
                 {Icon && <Icon aria-hidden className="size-6 text-foreground" />}
                 <span className="max-w-full wrap-break-word">{name}</span>
               </li>
+            </Card>
             )
           })}
         </ul>

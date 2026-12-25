@@ -1,14 +1,16 @@
 # Carousel
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2096-40) · [Código](../../code/manteca-ui/src/components/ui/carousel.tsx) · shadcn/Embla
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2096-40) · [Código](../../code/manteca-ui/src/components/ui/carousel.tsx) · shadcn: Carousel (Embla)
 
 Una diapositiva por vista, con deslizamiento, posición (contador o bullets) y flechas opcionales. Sin avance automático. No metas contenido crítico.
 
 ## Variantes
 
-- indicator: counter (por defecto), bullets.
-- position: first, middle, last.
-- showArrows (`arrows`): true (por defecto), false. Booleano.
+| Propiedad | Valores |
+| --- | --- |
+| indicator | counter (por defecto), bullets |
+| position | first, middle, last |
+| showArrows (`arrows`) | true (por defecto), false |
 
 `indicator="bullets"` sustituye «1 de 3» por un punto por diapositiva. Úsalo con 7 o menos; con más, `counter`.
 

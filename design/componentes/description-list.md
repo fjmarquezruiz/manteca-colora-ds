@@ -1,6 +1,6 @@
 # Description List
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2169-1521) · [Código](../../code/manteca-ui/src/components/ui/description-list.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2169-1521) · [Código](../../code/manteca-ui/src/components/ui/description-list.tsx) · shadcn: no tiene
 
 Pares de dato y valor en fichas y resúmenes. Para comparar varios elementos, [Table](table.md).
 

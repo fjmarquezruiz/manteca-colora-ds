@@ -1,6 +1,6 @@
 # Toolbar
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2170-1265) · [Código](../../code/manteca-ui/src/components/ui/toolbar.tsx) · shadcn no lo tiene (Radix Toolbar)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2170-1265) · [Código](../../code/manteca-ui/src/components/ui/toolbar.tsx) · shadcn: no tiene (usa Radix Toolbar)
 
 Acciones agrupadas sobre un mismo contenido, como un editor. Para dos o tres botones, [Button Group](button-group.md); para los menús de una aplicación, [Menubar](menubar.md).
 

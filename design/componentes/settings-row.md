@@ -1,10 +1,10 @@
 # Settings Row
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-6367) · [Código](../../code/manteca-ui/src/components/ui/settings-row.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-6367) · [Código](../../code/manteca-ui/src/components/ui/settings-row.tsx) · shadcn: no tiene
 
 Un ajuste con su control, dentro de `SettingsGroup`. Se aplica al momento; si hay que guardar, usa [Form Section](form-section.md).
 
-## Variantes
+## Variantes (12 +4 de Settings Group)
 
 | Componente | Propiedad | Valores |
 | --- | --- | --- |

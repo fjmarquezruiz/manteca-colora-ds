@@ -1,12 +1,17 @@
 # Trace
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2110-87) · [Código](../../code/manteca-ui/src/components/ui/trace.tsx) · shadcn (implementación propia)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2110-87) · [Código](../../code/manteca-ui/src/components/ui/trace.tsx) · shadcn: Trace (implementación propia)
 
 Pasos de un agente: estado, dato breve y detalle desplegable.
 
 ## Variantes (8)
 
-Trace Step: status: done, running, error, pending × expanded: false, true.
+| Propiedad | Valores |
+| --- | --- |
+| status | done, running, error, pending |
+| expanded | false, true |
+
+Las variantes son de Trace Step.
 
 ## Uso
 

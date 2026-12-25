@@ -1,6 +1,6 @@
 # Menubar
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2095-65) · [Código](../../code/manteca-ui/src/components/ui/menubar.tsx) · [shadcn](https://ui.shadcn.com/docs/components/menubar)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2095-65) · [Código](../../code/manteca-ui/src/components/ui/menubar.tsx) · shadcn: [Menubar](https://ui.shadcn.com/docs/components/menubar)
 
 Barra de menús de una aplicación de escritorio. Para navegar, Navigation Menu; para un solo menú, Dropdown Menu. No está adaptada a pantallas estrechas.
 

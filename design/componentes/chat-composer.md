@@ -1,6 +1,6 @@
 # Chat Composer
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-2815) · [Código](../../code/manteca-ui/src/components/ui/chat-composer.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-2815) · [Código](../../code/manteca-ui/src/components/ui/chat-composer.tsx) · shadcn: no tiene
 
 Escribir y enviar un mensaje a una persona o a un asistente. Va debajo de [Message Scroller](message-scroller.md).
 

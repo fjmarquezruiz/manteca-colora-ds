@@ -1,6 +1,6 @@
 # Search Field
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2071-147) · [Código](../../code/manteca-ui/src/components/ui/search-field.tsx) · sin equivalente en shadcn
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2071-147) · [Código](../../code/manteca-ui/src/components/ui/search-field.tsx) · shadcn: no tiene
 
 Búsqueda con botón de limpiar.
 

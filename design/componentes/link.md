@@ -1,6 +1,6 @@
 # Link
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2047-401) · [Código](../../code/manteca-ui/src/components/ui/link.tsx) · shadcn: —
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2047-401) · [Código](../../code/manteca-ui/src/components/ui/link.tsx) · shadcn: no tiene
 
 Navega a otra página o sección. Para acciones, Button.
 

@@ -1,6 +1,6 @@
 # Timeline
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2169-1906) · [Código](../../code/manteca-ui/src/components/ui/timeline.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2169-1906) · [Código](../../code/manteca-ui/src/components/ui/timeline.tsx) · shadcn: no tiene
 
 Historial de actividad, del suceso más reciente al más antiguo. Para los pasos de un proceso, [Stepper](stepper.md); para los de un agente, [Trace](trace.md).
 

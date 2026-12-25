@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Card } from "@/components/ui/card"
 import { CodeBlock } from "@/components/ui/code-block"
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -48,7 +49,7 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
   const code = custom ? custom(args as Args<C>, props) : args.children ? `${open}>${args.children}</${name}>` : inner ? `${open}>\n  ${inner}\n</${name}>` : `${open} />`
 
   return (
-    <div className="flex w-full flex-col rounded-xl border">
+    <Card className="w-full gap-0 p-0">
       <div className="flex min-h-32 items-center justify-center p-6">{render(args as Args<C>)}</div>
       <div className="grid gap-4 border-t p-4 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries(controls).map(([key, control]) => (
@@ -68,7 +69,7 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
           </Field>
         ))}
       </div>
-      <CodeBlock code={code} language="tsx" className="rounded-t-none border-x-0 border-b-0" />
-    </div>
+      <CodeBlock code={code} language="tsx" className="rounded-t-none border-x-0 border-b-0 [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />
+    </Card>
   )
 }

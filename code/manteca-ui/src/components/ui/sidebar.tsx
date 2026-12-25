@@ -5,6 +5,7 @@ import { Slot } from "radix-ui"
 import { IconLayoutSidebar } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ScrollArea } from "./scroll-area"
 import { Sheet, SheetContent, SheetTitle } from "./sheet"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip"
 
@@ -126,8 +127,14 @@ export function SidebarHeader({ className, children, ...props }: React.Component
     </div>
   )
 }
-export function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto", className)} {...props} />
+/** Zona central, con Scroll Area: la barra aparece al desplazar. `aria-label` la nombra. */
+export function SidebarContent({ className, "aria-label": label = "Secciones", ...props }: React.ComponentProps<"div">) {
+  return (
+    // Radix envuelve el contenido en una tabla: como bloque, los nombres largos se pueden truncar.
+    <ScrollArea aria-label={label} variant="soft" visibility="scroll" className="min-h-0 flex-1" viewportProps={{ className: "[&>div]:block!" }}>
+      <div className={cn("flex flex-col gap-4", className)} {...props} />
+    </ScrollArea>
+  )
 }
 export function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("shrink-0", className)} {...props} />

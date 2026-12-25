@@ -1,6 +1,6 @@
 # Data Table
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2091-305) · [Código](../../code/manteca-ui/src/components/ui/data-table.tsx) · [shadcn](https://ui.shadcn.com/docs/components/data-table)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2091-305) · [Código](../../code/manteca-ui/src/components/ui/data-table.tsx) · shadcn: [Data Table](https://ui.shadcn.com/docs/components/data-table)
 
 Table con filtro, orden, selección, paginación, acciones y edición, sobre TanStack Table v8. Sin filtros por columna todavía. Para datos de solo lectura, usa Table.
 

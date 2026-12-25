@@ -1,6 +1,6 @@
 # Chart
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2098-190) · [Código](../../code/manteca-ui/src/components/ui/chart.tsx) · shadcn/Recharts
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2098-190) · [Código](../../code/manteca-ui/src/components/ui/chart.tsx) · shadcn: Chart (Recharts)
 
 Barras (comparar; horizontales si los nombres son largos), líneas (evolución), y sectores o dónut (reparto de un total). Un eje y de una a cinco series o sectores; con más, «Otros» o varios gráficos.
 

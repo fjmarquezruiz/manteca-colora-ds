@@ -1,6 +1,6 @@
 # Input OTP
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2093-164) · [Código](../../code/manteca-ui/src/components/ui/input-otp.tsx) · [shadcn](https://ui.shadcn.com/docs/components/input-otp)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2093-164) · [Código](../../code/manteca-ui/src/components/ui/input-otp.tsx) · shadcn: [Input OTP](https://ui.shadcn.com/docs/components/input-otp)
 
 Código de verificación de longitud fija, sobre `input-otp`. Partes: Group, Slot, Separator.
 

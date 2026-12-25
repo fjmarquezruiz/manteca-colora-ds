@@ -485,7 +485,7 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 
 ## Colors
 
-Semánticos, en claro y oscuro (`colors.light.*`, `colors.dark.*`; en CSS, `--nombre` y la clase `.dark`). Detalle: `@design/tokens.md`.
+Semánticos, en claro y oscuro (`colors.light.*`, `colors.dark.*`; en CSS, `--nombre` y la clase `.dark`). Detalle: [design/tokens.md](design/tokens.md).
 
 - `primary`: acciones y estados seleccionados. Es neutro.
 - `brand` (Untada `#E0742A`, texto oscuro): color de marca. `brand-secondary` (`#034CFD`, texto claro): secundario. Solo identidad, nunca botones ni controles. Los enlaces usan `link`.
@@ -496,11 +496,12 @@ Semánticos, en claro y oscuro (`colors.light.*`, `colors.dark.*`; en CSS, `--no
 
 ## Typography
 
-Geist, solo regular (400), medium (500) y bold (700). Cuerpo en 400; controles y etiquetas en 500; títulos y cifras en 700. Código en Google Sans Code. Detalle: `@design/tipografia-e-iconos.md`.
+Geist, solo regular (400), medium (500) y bold (700). Cuerpo en 400; controles y etiquetas en 500; títulos y cifras en 700. Código en Google Sans Code. Detalle: [design/tipografia-e-iconos.md](design/tipografia-e-iconos.md).
 
 ## Layout
 
 - Espaciado con la escala de Tailwind (4 px).
+- Scroll en paneles: Scroll Area. El scroll nativo que queda (tablas, código, listas) es fino y usa `layer-05`.
 - Breakpoints: 2xs 360, xs 480, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 4xl 1920. Todo debe funcionar a 360 px.
 - Grids de Figma: 4, 8 y 12 columnas. Contenedores de Tailwind, más `8xl` y `9xl`.
 

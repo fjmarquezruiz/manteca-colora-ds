@@ -1,12 +1,16 @@
 # Code Block
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2109-99) · [Código](../../code/manteca-ui/src/components/ui/code-block.tsx) · shadcn (implementación propia)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2109-99) · [Código](../../code/manteca-ui/src/components/ui/code-block.tsx) · shadcn: Code Block (implementación propia)
 
 Código con copiar y sintaxis coloreada. Pasa `language` (`ts`, `python`, `bash`…, los comunes de highlight.js, vía `lowlight`). Sin él va sin color.
 
 ## Variantes (8)
 
-showHeader: true, false × showLineNumbers: false, true × showHighlight: false, true.
+| Propiedad | Valores |
+| --- | --- |
+| showHeader | true, false |
+| showLineNumbers | false, true |
+| showHighlight | false, true |
 
 ## Uso
 

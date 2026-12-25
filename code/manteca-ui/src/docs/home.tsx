@@ -7,7 +7,7 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { toast, Toaster } from "@/components/ui/toast"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { figma, groups, repository, total } from "./content"
+import { components, figma, groups, repository } from "./content"
 
 const spice = (level: number) => (level === 0 ? "Sin pimentón" : level < 40 ? "Suave" : level < 80 ? "Colorá" : "Muy colorá")
 
@@ -46,12 +46,13 @@ export function Home() {
     <>
       <div className="mx-auto flex max-w-7xl flex-col px-4 md:px-8">
         <div className="grid gap-8 py-12 lg:grid-cols-4">
-          <h1 className="flex items-center gap-2 self-baseline text-2xl font-medium">Manteca Colora<span aria-hidden className="size-2 rounded-full bg-brand" /></h1>
-          <p className="max-w-sm self-baseline text-base text-foreground-subtle lg:col-span-1">Un sistema de diseño para untar en cualquier producto: {total} componentes, sus tokens y cómo usarlos.</p>
+          {/* La marca ya está en la cabecera: el título queda para el lector de pantalla. */}
+          <h1 className="sr-only">Manteca Colora</h1>
+          <p className="max-w-sm self-start text-2xl text-foreground-subtle lg:col-span-2">Un sistema de diseño para untar en cualquier producto: {components.length} componentes, iconos, tokens y cómo usarlos.</p>
           <div className="flex justify-end lg:col-span-2"><Breakfast /></div>
         </div>
         {groups.map(([group, list], i) => (
-          <section key={group} aria-label={group} className="grid gap-4 border-t border-outline-border-hover py-4 lg:grid-cols-4">
+          <section key={group} aria-label={group} className="grid gap-4 border-t py-4 lg:grid-cols-4">
             <div className="flex items-baseline gap-3 self-start text-sm lg:pt-2">
               <span className="font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               <h2 className="font-medium">{group}</h2>
@@ -60,7 +61,7 @@ export function Home() {
             {/* Cada fila pinta una línea a todo el ancho; el recorte quita la de la primera y lo que sobra por los lados. */}
             <ul className="-ml-1 grid gap-x-4 overflow-clip pl-1 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
               {list.map((p) => (
-                <li key={p.path} className="relative py-2 before:absolute before:-top-px before:left-0 before:h-px before:w-screen before:bg-border"><a href={`#/${p.path}`} className="mr-1 block text-sm hover:underline">{p.title}</a></li>
+                <li key={p.path} className="relative before:absolute before:-top-px before:left-0 before:h-px before:w-screen before:bg-border"><a href={`#/${p.path}`} className="mr-1 block rounded-sm py-2 text-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">{p.title}</a></li>
               ))}
             </ul>
           </section>

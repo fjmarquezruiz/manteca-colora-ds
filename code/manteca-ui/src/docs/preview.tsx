@@ -64,7 +64,7 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="demo" className="text-xl font-bold">Demo</h2>
         <div className="flex items-center gap-2">
-          <ToggleGroup type="single" size="sm" variant="outline" aria-label="Ancho del ejemplo" value={width} onValueChange={(v) => v && setWidth(v as typeof width)}>
+          <ToggleGroup className="max-md:hidden" type="single" size="sm" variant="outline" aria-label="Ancho del ejemplo" value={width} onValueChange={(v) => v && setWidth(v as typeof width)}>
             {Object.entries(widths).map(([key, [label]]) => <ToggleGroupItem key={key} value={key}>{label}</ToggleGroupItem>)}
           </ToggleGroup>
           <Button asChild variant="ghost" size="icon-sm" aria-label="Abrir el ejemplo en otra pestaña">
@@ -72,12 +72,13 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
           </Button>
         </div>
       </div>
-      <div className="overflow-x-auto rounded-xl border bg-layer-03">
+      {/* El marco gris solo hace falta para ver dónde acaba un ancho menor. */}
+      <div className={cn("overflow-x-auto", width !== "full" && "rounded-xl border bg-layer-03")}>
         <iframe ref={frame} src={src} title={`Ejemplo de ${title}`} onLoad={onLoad} style={{ height }} className={cn("mx-auto block min-h-96 bg-background", widths[width][1])} />
       </div>
       <Collapsible onOpenChange={(open) => open && !code && sources[`../demos/${demo}.tsx`]().then((source) => setCode(usage(source)))}>
         <CollapsibleTrigger>Código del ejemplo</CollapsibleTrigger>
-        <CollapsibleContent className="border-0 p-0">{code && <CodeBlock code={code} language="tsx" title={`${demo}.tsx`} />}</CollapsibleContent>
+        <CollapsibleContent className="border-0 p-0">{code && <CodeBlock code={code} language="tsx" title={`${demo}.tsx`} className="[&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />}</CollapsibleContent>
       </Collapsible>
     </section>
   )

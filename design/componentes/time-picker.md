@@ -1,6 +1,6 @@
 # Time Picker
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2080-413) · [Código](../../code/manteca-ui/src/components/ui/time-picker.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2080-413) · [Código](../../code/manteca-ui/src/components/ui/time-picker.tsx) · shadcn: no tiene
 
 Campo de hora sobre `<input type="time">`, con valor `"HH:mm"`. Un botón de reloj abre un panel propio de horas y minutos (`step`, en segundos, marca el salto de minutos). Para pocas franjas fijas, usa Select.
 

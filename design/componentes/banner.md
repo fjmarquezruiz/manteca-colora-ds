@@ -1,6 +1,6 @@
 # Banner
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2070-83) · [Código](../../code/manteca-ui/src/components/ui/banner.tsx) · sin equivalente en shadcn
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2070-83) · [Código](../../code/manteca-ui/src/components/ui/banner.tsx) · shadcn: no tiene
 
 Aviso global a todo el ancho. Para una zona, Alert; breve y temporal, Toast.
 

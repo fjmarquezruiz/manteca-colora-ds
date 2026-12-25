@@ -1,6 +1,6 @@
 # Calendar
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2078-450) · [Código](../../code/manteca-ui/src/components/ui/calendar.tsx) · [shadcn](https://ui.shadcn.com/docs/components/calendar)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2078-450) · [Código](../../code/manteca-ui/src/components/ui/calendar.tsx) · shadcn: [Calendar](https://ui.shadcn.com/docs/components/calendar)
 
 Selección de una fecha o un intervalo. Basado en `react-day-picker` y `date-fns`, en español y con la semana en lunes. Para un campo de formulario, usa Date Picker.
 

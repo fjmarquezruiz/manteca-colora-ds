@@ -1,6 +1,6 @@
 # Native Select
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2092-645) · [Código](../../code/manteca-ui/src/components/ui/native-select.tsx) · [shadcn](https://ui.shadcn.com/docs/components/native-select)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2092-645) · [Código](../../code/manteca-ui/src/components/ui/native-select.tsx) · shadcn: [Native Select](https://ui.shadcn.com/docs/components/native-select)
 
 `<select>` del sistema. Para formularios sencillos y móvil. Con iconos o búsqueda, usa Select o Combobox.
 

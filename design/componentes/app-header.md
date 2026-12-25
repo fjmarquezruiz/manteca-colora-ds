@@ -1,6 +1,6 @@
 # App Header
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-8197) · [Código](../../code/manteca-ui/src/components/ui/app-header.tsx) · shadcn no lo tiene
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2176-8197) · [Código](../../code/manteca-ui/src/components/ui/app-header.tsx) · shadcn: no tiene
 
 Cabecera de la aplicación, fija arriba: marca, navegación, búsqueda y cuenta. Con muchas secciones, [Sidebar](sidebar.md).
 

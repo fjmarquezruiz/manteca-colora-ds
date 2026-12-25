@@ -1,6 +1,6 @@
 # Sheet
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2085-133) · [Código](../../code/manteca-ui/src/components/ui/sheet.tsx) · [shadcn](https://ui.shadcn.com/docs/components/sheet)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2085-133) · [Código](../../code/manteca-ui/src/components/ui/sheet.tsx) · shadcn: [Sheet](https://ui.shadcn.com/docs/components/sheet)
 
 Panel modal que entra desde un borde: filtros, detalle o edición rápida. Partes: Title, Description, Body (con scroll), Footer. Para decisiones cortas usa Dialog; en móvil desde abajo, Drawer.
 

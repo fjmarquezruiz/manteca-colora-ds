@@ -1236,6 +1236,7 @@
       ],
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/scroll-area",
         "fjmarquezruiz/manteca-colora-ds/sheet",
         "fjmarquezruiz/manteca-colora-ds/tooltip",
         "fjmarquezruiz/manteca-colora-ds/utils"

@@ -7,6 +7,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "
 import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item"
 import { Kbd } from "@/components/ui/kbd"
 import { PageHeader } from "@/components/ui/page-header"
+import { Separator } from "@/components/ui/separator"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
 import { cn, plain } from "@/lib/utils"
 import { groups, pages, read, type Page } from "./content"
@@ -98,6 +99,9 @@ const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest"
 const current = "relative font-medium before:absolute before:left-2 before:size-2 before:rounded-full before:bg-brand"
 
 function Navigation({ path }: { path: string }) {
+  const { mobile } = useSidebar()
+  // En la portada el índice ya está a la vista: el menú lateral solo se monta para el móvil.
+  if (!path && !mobile) return null
   return (
     <Sidebar label="Catálogo" className="top-14 h-[calc(100svh-(--spacing(14)))]">
       <SidebarContent>
@@ -118,13 +122,16 @@ function Pager({ page }: { page: Page }) {
   const i = pages.indexOf(page)
   const around = [["Anterior", pages[i - 1]], ["Siguiente", pages[i + 1]]] as const
   return (
-    <nav aria-label="Páginas contiguas" className="mt-8 grid gap-4 border-t border-outline-border-hover pt-4 sm:grid-cols-2">
+    <div className="mt-8 flex flex-col gap-4">
+      <Separator />
+      <nav aria-label="Páginas contiguas" className="grid gap-4 sm:grid-cols-2">
       {around.map(([label, to]) => to && (
         <Item key={label} asChild className={label === "Siguiente" ? "text-right sm:col-start-2" : undefined}>
           <a href={`#/${to.path}`}><ItemContent><ItemDescription>{label}</ItemDescription><ItemTitle className="text-2xl">{to.title}</ItemTitle></ItemContent></a>
         </Item>
       ))}
-    </nav>
+      </nav>
+    </div>
   )
 }
 
@@ -135,7 +142,7 @@ function Document({ page, dark }: { page: Page; dark: boolean }) {
     <>
       <div className="mx-auto w-full max-w-6xl px-4 pt-8 md:px-8">
         <PageHeader
-          className="px-0 pb-6 [&_h1]:text-2xl [&_h1]:font-medium"
+          className="px-0 pb-6 [&_h1]:text-2xl [&_h1]:font-bold"
           title={page.title}
           description={
             lead ? (

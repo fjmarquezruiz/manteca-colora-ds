@@ -1,12 +1,14 @@
 # Marker
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2107-73) · [Código](../../code/manteca-ui/src/components/ui/marker.tsx) · shadcn
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2107-73) · [Código](../../code/manteca-ui/src/components/ui/marker.tsx) · shadcn: Marker
 
 Estado, hito o separador de fecha en una conversación.
 
 ## Variantes (3)
 
-type (`variant`): default, separator, border.
+| Propiedad | Valores |
+| --- | --- |
+| type (`variant`) | default, separator, border |
 
 ## Uso
 
