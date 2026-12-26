@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.6.1 · 2026-12-26
+
+- Table y Data Table: si las columnas no caben, la barra de scroll horizontal queda visible (antes macOS la ocultaba). Tabla con filtros pasa a 8 filas por página.
+
 ## 1.6.0 · 2026-12-26
 
 - `AGENTS.md` para proyectos que usan el sistema: reglas, componentes y plantillas, generado desde la documentación (`npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/agents`).

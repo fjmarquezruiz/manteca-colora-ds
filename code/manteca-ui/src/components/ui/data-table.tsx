@@ -100,7 +100,7 @@ export function DataTable<T>({
   }
 
   return (
-    <div data-slot="data-table" className="flex w-full flex-col gap-3">
+    <div data-slot="data-table" className="flex w-full min-w-0 flex-col gap-3">
       {bulkActions && selected > 0 ? (
         <BulkActionBar count={selected} total={total} onSelectAll={() => table.toggleAllRowsSelected(true)} onClear={clear}>
           {bulkActions(table.getSelectedRowModel().rows.map((r) => r.original), clear)}

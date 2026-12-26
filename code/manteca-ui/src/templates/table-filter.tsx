@@ -144,6 +144,7 @@ export default function TableFilterTemplate() {
           rowLabel={(j) => `el trabajo ${j.id}`}
           getRowId={(j) => j.id}
           showSearch={false}
+          pageSize={8}
           loading={loading}
           rowActions={(j) => <JobSheet job={j} />}
           bulkActions={(selected, clear) => (
