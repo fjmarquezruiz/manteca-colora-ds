@@ -4,6 +4,11 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.3.0 · 2026-12-26
+
+- Nueva guía de Layout en Figma y en el catálogo: principios, espacio en blanco, escala de espaciado, cuadrícula, alineación, jerarquía y puntos de corte.
+- La cuadrícula de 12 columnas empieza en `lg` (1024), no en 1152.
+
 ## 1.2.0 · 2026-12-26
 
 - La tipografía pasa de Geist a Inter, en Figma, código, registro y paquete de tokens (1.1.0).

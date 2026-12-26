@@ -258,9 +258,29 @@ function Typography({ page }: { page: Page }) {
   )
 }
 
+function Layout({ page }: { page: Page }) {
+  const { body } = read(page)
+  // La muestra va justo detrás de la sección «Cuadrícula».
+  const cut = body.indexOf("## Alineación")
+  return (
+    <>
+      <Markdown file={page.file}>{body.slice(0, cut)}</Markdown>
+      <section aria-labelledby="columnas" className="flex flex-col gap-4">
+        <h3 id="columnas" className="text-base font-bold">En esta pantalla</h3>
+        <p className="text-sm text-foreground-subtle"><span className="md:hidden">4 columnas, gutter 16.</span><span className="hidden md:inline lg:hidden">8 columnas, gutter 32.</span><span className="hidden lg:inline">12 columnas, gutter 32.</span></p>
+        <div aria-hidden className="grid grid-cols-4 gap-4 md:grid-cols-8 md:gap-8 lg:grid-cols-12">
+          {Array.from({ length: 12 }, (_, i) => <span key={i} className={cn("h-24 rounded-sm bg-layer-03", i >= 4 && "hidden md:block", i >= 8 && "md:hidden lg:block")} />)}
+        </div>
+      </section>
+      <Markdown file={page.file}>{body.slice(cut)}</Markdown>
+    </>
+  )
+}
+
 /** Muestras de cada página de fundamentos, seguidas de su documentación. */
 export const foundationViews: Record<string, React.ComponentType<{ page: Page }>> = {
   "fundamentos/colores": Colors,
   "fundamentos/medidas": Measures,
+  "fundamentos/layout": Layout,
   "fundamentos/tipografia-e-iconos": Typography,
 }
