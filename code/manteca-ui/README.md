@@ -30,6 +30,7 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
   - `npm run build`: tipos y compilación.
   - `npm run check:registry`: `registry.json` al día (se regenera con `npm run registry`).
   - `npm run check:tokens`: colores de `globals.css` contra `../tokens.figma.json` y colores sueltos en componentes.
+  - `npm run check:contrast`: contraste WCAG de cada par de tokens en reposo, hover y pressed, en claro y oscuro.
   - `npm run check:docs`: tokens de `design.md` al día, secciones de cada ficha y ejemplos compilados.
   - `npm run design:tokens`: regenera el YAML de `design.md` desde `globals.css`.
   - `npm run check:a11y`: axe en claro y oscuro, avisos de consola y desbordamiento a 360 px en cada demo y en las páginas principales del catálogo. También falla si una ficha no tiene demo o una demo no tiene player. Necesita la compilación; `-- field toast` revisa solo esas demos y `-- catalogo`, el catálogo.

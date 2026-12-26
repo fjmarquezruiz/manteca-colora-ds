@@ -658,7 +658,7 @@ shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-u
 
 ## Comprobaciones
 
-Cada PR pasa compilación, colores, variantes y medidas contra Figma, axe, consola, 360 px y teclado, y muestra qué demos cambian de aspecto. Ver [contribuir.md](design/contribuir.md#en-código).
+Cada PR pasa compilación, colores, contraste por estado, variantes y medidas contra Figma, axe, consola, 360 px y teclado, y muestra qué demos cambian de aspecto. Ver [contribuir.md](design/contribuir.md#en-código).
 
 ## Accesibilidad
 

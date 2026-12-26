@@ -27,7 +27,7 @@
 - Si usa hooks, contexto o una librería que los crea al cargar, el archivo empieza con `"use client"` (Next.js).
 - Los manejadores propios del componente se encadenan con los que recibe (`onBlur?.(e)`); `{...props}` no puede anularlos.
 - Un control de formulario nuevo usa `useFieldControl`, para enlazarse solo con su Field.
-- Antes del PR: `npm run build`, `npm run check:tokens`, `npm run check:docs`, `npm run check:registry`, `npm run check:figma`, `npm run check:a11y` y `npm run check:keyboard`. GitHub los repite en cada PR.
+- Antes del PR: `npm run build`, `npm run check:tokens`, `npm run check:contrast`, `npm run check:docs`, `npm run check:registry`, `npm run check:figma`, `npm run check:a11y` y `npm run check:keyboard`. GitHub los repite en cada PR.
 - En cada PR, GitHub compara además las demos con las de la rama base. No falla: el resumen lista lo que cambia y las capturas quedan en el artefacto `comparacion-visual`. Revísalas antes de fusionar.
 - Cada componente nuevo lleva una demo en `src/demos/`, con el nombre de su ficha: es lo que muestra el catálogo y revisa `check:a11y`. Empieza con un `Playground` (`src/docs/playground.tsx`) con sus props.
 - El catálogo toma nombre, grupo y ficha de las tablas de `design.md` y del inventario: al añadir ahí el componente, aparece solo.
@@ -40,7 +40,7 @@
 | Un componente | Su ficha en `design/componentes/` y la tabla de `design.md` |
 | El estado de un componente | `inventario/componentes.md` y la página Inventario de Figma |
 | Variantes o medidas en Figma | `code/structure.figma.json` (con `scripts/export-figma.js`) y, si hay un set o una propiedad nuevos, `scripts/check-figma.mjs` |
-| Un token | Figma, `code/manteca-ui/src/styles/globals.css`, `code/tokens.figma.json` y `design/tokens.md`; después, `npm run design:tokens` |
+| Un token | Figma, `code/manteca-ui/src/styles/globals.css`, `code/tokens.figma.json` y `design/tokens.md`; después, `npm run design:tokens` Si es un color que se pinta con otro, añade el par a `scripts/check-contrast.mjs`. |
 | Tipografía o iconos | `design/tipografia-e-iconos.md`; un icono nuevo, también `src/docs/foundations.tsx` |
 | Un archivo de `components/ui` nuevo, quitado o con otros `import` | `npm run registry` |
 | Un pendiente | La lista de `design.md` |
