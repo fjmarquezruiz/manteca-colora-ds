@@ -11,7 +11,7 @@ Tecla o atajo. No es interactivo.
 | type (`variant`) | default, outline |
 | size | sm 20, md 24 px |
 
-Figma: `label`. Código: `Kbd`, `KbdGroup`. ⌘ ⇧ ⌥ se dibujan con otra fuente, en Figma y en código: Geist no los tiene.
+Figma: `label`. Código: `Kbd`, `KbdGroup`. En código, ⌘ ⇧ ⌥ se dibujan con otra fuente: los archivos web de Inter no los traen.
 
 ## Uso
 

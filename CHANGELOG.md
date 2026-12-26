@@ -4,6 +4,11 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.2.0 · 2026-12-26
+
+- La tipografía pasa de Geist a Inter, en Figma, código, registro y paquete de tokens (1.1.0).
+- El peso bold baja de 700 a 600.
+
 ## 1.1.0 · 2026-12-26
 
 - Anillo de foco siempre por fuera y separado 2 px, también en grupos, listas y campos. En campos el borde ya no cambia de color.

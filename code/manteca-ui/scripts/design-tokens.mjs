@@ -92,7 +92,7 @@ const yaml = [
   "typography:",
   ...["xs", "sm", "base", "lg"].flatMap((s) => style(`body-${s === "base" ? "md" : s}`, s, 400)),
   ...["sm", "base", "lg"].flatMap((s) => style(`label-${s === "base" ? "md" : s}`, s, 500)),
-  ...["lg", "xl", "2xl", "3xl", "4xl"].flatMap((s) => style(`title-${s}`, s, 700)),
+  ...["lg", "xl", "2xl", "3xl", "4xl"].flatMap((s) => style(`title-${s}`, s, 600)),
   "rounded:",
   ...map(radii, "  "),
   "spacing:",

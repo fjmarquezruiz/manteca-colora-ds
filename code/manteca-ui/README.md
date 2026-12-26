@@ -23,7 +23,7 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 
 - Para usarlo en otro proyecto: [Usar en otros proyectos](../../design/usar-en-otros-proyectos.md).
 - Tokens: `src/styles/globals.css`, el único archivo. `../globals.css` solo lo importa.
-- Fuentes: Geist y Google Sans Code vienen de `@fontsource` y se cargan desde `globals.css`.
+- Fuentes: Inter y Google Sans Code vienen de `@fontsource` y se cargan desde `globals.css`.
 - Base: Radix, salvo Drawer, que usa Base UI.
 - Variantes de Button: solo los nombres de Figma (`primary`, `secondary`, `ghost`, `link`, `destructive`).
 - Comprobaciones, también en cada PR (`.github/workflows/checks.yml`):
