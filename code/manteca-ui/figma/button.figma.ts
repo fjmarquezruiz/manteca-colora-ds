@@ -10,7 +10,7 @@ const iconLeftNode = instance.getBoolean("showIconLeft") ? instance.getInstanceS
 const left = iconLeftNode && iconLeftNode.type === "INSTANCE" ? iconLeftNode.executeTemplate().example : undefined
 const iconRightNode = instance.getBoolean("showIconRight") ? instance.getInstanceSwap("iconRight") : undefined
 const right = iconRightNode && iconRightNode.type === "INSTANCE" ? iconRightNode.executeTemplate().example : undefined
-const vVariant = instance.getEnum("type", {"primary":"primary","secondary":"secondary","ghost":"ghost","link":"link","destructive":"destructive"})
+const vVariant = instance.getEnum("type", {"primary":"primary","secondary":"secondary","ghost":"ghost","link":"link","destructive":"destructive","joined":"secondary"})
 const vSize = instance.getEnum("size", {"sm":"sm","md":"md","lg":"lg","field-sm":"field-sm","field-md":"field-md","field-lg":"field-lg"})
 const off = instance.getEnum("state", { disabled: " disabled" })
 
