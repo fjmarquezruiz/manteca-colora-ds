@@ -71,7 +71,7 @@ export function Carousel({ className, children, "aria-label": label, indicator =
                 type="button"
                 aria-label={`Ir a la diapositiva ${i + 1}`}
                 aria-current={i === index ? "step" : undefined}
-                className="group flex size-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                className="group flex size-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10"
                 onClick={() => api?.scrollTo(i)}
               >
                 <span aria-hidden className="h-2 w-2 rounded-full bg-input transition-all duration-fast group-hover:bg-field-border-hover group-aria-[current]:w-4 group-aria-[current]:bg-primary motion-reduce:transition-none" />

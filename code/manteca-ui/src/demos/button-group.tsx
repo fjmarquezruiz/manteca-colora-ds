@@ -47,7 +47,7 @@ export default function Demo() {
           return [...(text ? ["<ButtonGroupText>Pedido</ButtonGroupText>"] : []), ...buttons].join("\n  ")
         }}
         render={({ orientation, variant, size, text }) => (
-        <div className="max-w-full overflow-x-auto">
+        <div className="-m-1 max-w-full overflow-x-auto p-1">
         <ButtonGroup aria-label="Acciones de ejemplo" orientation={orientation}>
           {text && <ButtonGroupText>Pedido</ButtonGroupText>}
           {actions.map((a, i) => (

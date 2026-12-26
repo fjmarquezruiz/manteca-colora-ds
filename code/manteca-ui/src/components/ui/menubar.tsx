@@ -28,7 +28,7 @@ export function Menubar({ className, size = "sm", ...props }: React.ComponentPro
 }
 export function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Bar.Trigger>) {
   const size = React.useContext(SizeContext)
-  return <Bar.Trigger className={cn(triggerSizes[size], "flex items-center rounded-md font-medium text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent", className)} {...props} />
+  return <Bar.Trigger className={cn(triggerSizes[size], "flex items-center rounded-md font-medium text-ghost-foreground outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 data-[state=open]:bg-accent", className)} {...props} />
 }
 export function MenubarContent({ className, align = "start", sideOffset = 4, ...props }: React.ComponentProps<typeof Bar.Content>) {
   return (

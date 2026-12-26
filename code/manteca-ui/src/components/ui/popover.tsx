@@ -15,7 +15,7 @@ export function PopoverContent({ className, size = "md", sideOffset = 4, align =
       <PopoverPrimitive.Content
         sideOffset={sideOffset}
         align={align}
-        className={cn("z-50 flex flex-col gap-2 rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-none focus-visible:ring-2 focus-visible:ring-ring max-w-[calc(100vw-2rem)] duration-fast ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none!", size === "sm" ? "w-64" : "w-80", className)}
+        className={cn("z-50 flex flex-col gap-2 rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background max-w-[calc(100vw-2rem)] duration-fast ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none!", size === "sm" ? "w-64" : "w-80", className)}
         {...props}
       />
     </PopoverPrimitive.Portal>

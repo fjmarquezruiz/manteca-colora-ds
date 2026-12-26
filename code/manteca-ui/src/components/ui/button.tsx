@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils"
 import { Spinner } from "./spinner"
 
 const primary =
-  "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground-hover active:bg-primary-pressed active:text-primary-foreground-pressed disabled:bg-primary-disabled disabled:text-primary-foreground-disabled focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-4 focus-visible:outline-background"
+  "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground-hover active:bg-primary-pressed active:text-primary-foreground-pressed disabled:bg-primary-disabled disabled:text-primary-foreground-disabled"
 const secondary =
   "border border-outline-border text-outline-foreground hover:border-outline-border-hover hover:bg-outline-hover active:border-outline-border-pressed active:bg-outline-pressed disabled:border-outline-border-disabled disabled:bg-transparent disabled:text-outline-foreground-disabled"
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {

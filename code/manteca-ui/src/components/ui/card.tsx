@@ -4,7 +4,7 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const cardVariants = cva(
-  "flex flex-col rounded-xl border bg-card text-card-foreground outline-none [&:is(a,button)]:hover:bg-layer-02 focus-visible:ring-2 focus-visible:ring-ring",
+  "flex flex-col rounded-xl border bg-card text-card-foreground outline-none [&:is(a,button)]:hover:bg-layer-02 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: { size: { sm: "gap-3 p-4", md: "gap-4 p-6" } },
     defaultVariants: { size: "md" },

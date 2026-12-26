@@ -34,7 +34,7 @@ export function FilterBar({ className, filters = [], onClear, results, children,
     })
 
   return (
-    <div ref={root} role="group" aria-label={label} tabIndex={-1} data-slot="filter-bar" className={cn("flex w-full min-w-0 flex-col gap-3 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} {...props}>
+    <div ref={root} role="group" aria-label={label} tabIndex={-1} data-slot="filter-bar" className={cn("flex w-full min-w-0 flex-col gap-3 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", className)} {...props}>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
       {(filters.length > 0 || results) && (
         <div className="flex min-h-8 flex-wrap items-center gap-2">

@@ -32,6 +32,8 @@ jobs:
         run: npm run check:tokens
       - name: Tipos y compilación
         run: npm run build
+      - name: Variantes y medidas iguales que en Figma
+        run: npm run check:figma
       - name: Fichas y ejemplos
         run: npm run check:docs
       - name: Registro de shadcn y paquete de tokens al día
@@ -39,3 +41,37 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
       - name: axe, consola y 360 px
         run: npm run check:a11y
+      - name: Teclado y foco
+        run: npm run check:keyboard
+
+  visual:
+    name: Comparación visual
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: code/manteca-ui
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: code/manteca-ui/package-lock.json
+      - name: Compilar la rama base
+        working-directory: base/code/manteca-ui
+        run: npm ci && npm run build
+      - run: npm ci && npm run build
+      - run: npx playwright-core install --with-deps chromium
+      - name: Capturas antes y después
+        run: npm run check:visual -- ../../base/code/manteca-ui/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparacion-visual
+          path: code/manteca-ui/visual
+          if-no-files-found: ignore

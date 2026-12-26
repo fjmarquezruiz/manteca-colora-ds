@@ -31,12 +31,12 @@ function DayButton({ day, modifiers, className, ...props }: DayButtonProps) {
       ref={ref}
       data-day={day.isoDate}
       className={cn(
-        "flex items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:text-ghost-foreground-disabled disabled:line-through",
+        "flex items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-ghost-foreground-disabled disabled:line-through",
         cell[size],
         !selected && !middle && "hover:bg-accent",
         modifiers.outside && "text-muted-foreground",
         modifiers.today && !selected && "border border-outline-border-hover",
-        selected && "bg-primary text-primary-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-4 focus-visible:outline-background",
+        selected && "bg-primary text-primary-foreground",
         middle && "rounded-none bg-muted",
         className
       )}

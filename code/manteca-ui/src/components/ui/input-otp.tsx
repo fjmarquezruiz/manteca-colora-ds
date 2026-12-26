@@ -51,7 +51,7 @@ export function InputOTPSlot({ index, className, ...props }: React.ComponentProp
         sizes[size],
         invalid && "border-field-border-error",
         disabled && "border-field-border-disabled bg-field-disabled text-field-foreground-disabled",
-        isActive && "z-10 border-field-border-focus ring-1 ring-field-border-focus ring-inset",
+        isActive && "z-10 ring-2 ring-field-border-focus ring-offset-2 ring-offset-background",
         isActive && invalid && "border-field-border-error ring-field-border-error",
         className
       )}

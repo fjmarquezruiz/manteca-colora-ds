@@ -4,7 +4,7 @@ import { IconChevronDown, IconChevronUp } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
 const item =
-  "inline-flex h-10 items-center gap-1 rounded-lg px-3 text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+  "inline-flex h-10 items-center gap-1 rounded-lg px-3 text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10"
 
 /** Navegación principal con paneles. Los paneles se alinean con el inicio del menú. */
 export function NavigationMenu({ className, ...props }: React.ComponentProps<typeof Nav.Root>) {
@@ -50,7 +50,7 @@ export function NavigationMenuPanelLink({ className, title, asChild, children, .
     </>
   )
   return (
-    <Nav.Link asChild={asChild} className={cn("flex flex-col gap-0.5 rounded-md px-3 py-2 text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", className)} {...props}>
+    <Nav.Link asChild={asChild} className={cn("flex flex-col gap-0.5 rounded-md px-3 py-2 text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10", className)} {...props}>
       {link ? React.cloneElement(link, {}, content) : content}
     </Nav.Link>
   )

@@ -124,7 +124,7 @@ export function DataTable<T>({
                 return (
                   <TableHead key={header.id} aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : undefined} className={cn(right && "text-right")}>
                     {header.column.getCanSort() ? (
-                      <button type="button" onClick={(e) => { header.column.getToggleSortingHandler()?.(e); table.setPageIndex(0) }} className="inline-flex min-h-6 items-center gap-1 rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+                      <button type="button" onClick={(e) => { header.column.getToggleSortingHandler()?.(e); table.setPageIndex(0) }} className="inline-flex min-h-6 items-center gap-1 rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10">
                         {content}
                         <Icon aria-hidden className="size-4" />
                       </button>

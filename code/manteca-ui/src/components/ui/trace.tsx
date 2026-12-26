@@ -51,7 +51,7 @@ export function TraceStep({ title, description, status = "done", defaultOpen, ch
 
   return (
     <Primitive.Root data-slot="trace-step" data-status={status} defaultOpen={defaultOpen} className={className} {...props}>
-      <Primitive.Trigger className={cn(rowClass, "group outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset")}>
+      <Primitive.Trigger className={cn(rowClass, "group outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10")}>
         {row}
         <IconChevronDown aria-hidden className="ml-auto size-4 shrink-0 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
       </Primitive.Trigger>

@@ -480,6 +480,7 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 | [inventario/componentes.md](inventario/componentes.md) | Componentes existentes y pendientes, con prioridad y referencias |
 | [globals.css](code/manteca-ui/src/styles/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
 | [code/tokens.figma.json](code/tokens.figma.json) | Colores de Figma, para comprobar que el código coincide |
+| [code/structure.figma.json](code/structure.figma.json) | Variantes y medidas de Figma, para comprobar que el código coincide |
 | [code/manteca-ui/](code/manteca-ui/README.md) | Proyecto React con los componentes en código |
 | [Catálogo](code/manteca-ui/README.md#catálogo) | App para ver tokens, componentes y esta documentación (`npm run dev`) |
 
@@ -657,11 +658,19 @@ shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-u
 
 ## Comprobaciones
 
-Cada PR pasa compilación, colores contra Figma, axe, consola y 360 px. Ver [contribuir.md](design/contribuir.md#en-código).
+Cada PR pasa compilación, colores, variantes y medidas contra Figma, axe, consola, 360 px y teclado, y muestra qué demos cambian de aspecto. Ver [contribuir.md](design/contribuir.md#en-código).
 
 ## Accesibilidad
 
-Sobre un relleno `primary`, el anillo de foco deja un hueco de 2 px en `background` (Button, Toggle activado, día y hora seleccionados).
+### Anillo de foco
+
+Siempre por fuera: 2 px en `ring` (Figma: `border/focus`, `border/width/2`), separado 2 px. Vale igual para piezas sueltas, grupos, listas y campos.
+
+- Código: `focus-visible:ring-2 ring-ring ring-offset-2 ring-offset-background` (`ring-offset-popover` dentro de un menú). En piezas pegadas, `focus-visible:relative z-10` para que no lo tape la vecina.
+- Figma: capa `focus-ring` (`_ButtonFocusRing`), 4 px mayor que la pieza, sin recorte.
+- Un contenedor con `overflow` necesita al menos 4 px de margen interior.
+- Campos: el borde no cambia; el anillo usa `field-border-focus` o el color del estado (error, success, warning).
+- Excepciones: las zonas con scroll (Scroll Area, cuerpo de Dialog, Drawer y Alert Dialog, Table, Code Block, avisos de Toast) lo llevan por dentro porque fuera se recorta; la búsqueda de Command cambia su línea inferior; Banner usa el color de su texto; el tirador de Resizable rodea una línea de 1 px.
 
 Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real (VoiceOver, NVDA, TalkBack) ni móvil físico.
 

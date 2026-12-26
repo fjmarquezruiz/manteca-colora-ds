@@ -26,7 +26,7 @@ export function CollapsibleTrigger({ className, children, asChild, ...props }: R
   return (
     <CollapsiblePrimitive.Trigger
       className={cn(
-        "group flex w-full items-center justify-between gap-2 rounded-lg text-left font-medium text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:text-ghost-foreground-disabled",
+        "group flex w-full items-center justify-between gap-2 rounded-lg text-left font-medium text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-ghost-foreground-disabled",
         triggerSizes[size],
         className
       )}
