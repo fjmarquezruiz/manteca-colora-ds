@@ -3,7 +3,7 @@
 Actualizado: 2026-12-26. Stack: React, Tailwind, shadcn/ui.
 Figma: [página Inventario](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459)
 
-Total 88 · Existen 88 · Faltan 0
+Componentes: 88 en total, 88 existen y faltan 0. Plantillas de página: 6 hechas de 58 planificadas ([abajo](#plantillas)).
 
 Prioridad: P1 imprescindible, P2 habitual, P3 según producto. `—` en prioridad = ya existe.
 Si cambia el estado de un componente, actualizar este archivo y la página Inventario de Figma.
@@ -141,6 +141,19 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | Stat Card | Existe | — | — | Cifra clave con su cambio | Ant: estadística y tendencia |
 | User Menu | Existe | — | — | Cuenta y cierre de sesión | shadcn: bloque de Sidebar |
 
+## Plantillas
+
+Páginas completas hechas con los componentes. Las 52 pendientes están en el [plan de plantillas](plantillas.md).
+
+| Plantilla | Ficha | Código |
+| --- | --- | --- |
+| Login | [login.md](../design/plantillas/login.md) | `login.tsx` |
+| Ajustes | [settings.md](../design/plantillas/settings.md) | `settings.tsx` |
+| Dashboard | [dashboard.md](../design/plantillas/dashboard.md) | `dashboard.tsx` |
+| Tabla con filtros | [table-filter.md](../design/plantillas/table-filter.md) | `table-filter.tsx` |
+| Detalle de registro | [detail-page.md](../design/plantillas/detail-page.md) | `detail-page.tsx` |
+| Asistente paso a paso | [form-wizard.md](../design/plantillas/form-wizard.md) | `form-wizard.tsx` |
+
 ## Dónde consultar cada referencia
 
 | Sistema | Enlace | Úsalo para |
@@ -162,6 +175,8 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 3. Aplicar tokens, estilos y variables de Manteca Colora; variantes y documentación como Button.
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
+
+Los cambios de cada versión se apuntan en el [registro de cambios](../CHANGELOG.md). Lo de abajo es el historial anterior.
 
 - 2026-12-26: Code Connect para 94 componentes y 48 iconos (`code/manteca-ui/figma/`).
 - 2026-12-26: versión 1.1.0 y `CHANGELOG.md`; los componentes de Figma enlazan con su ficha.

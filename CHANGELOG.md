@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.6.4 · 2026-12-26
+
+- Catálogo: páginas nuevas de Agentes (AGENTS.md y skill), Plan de plantillas y Registro de cambios. El inventario incluye las plantillas.
+
 ## 1.6.3 · 2026-12-26
 
 - Scroll: solo existen las dos barras de Scroll Area. Todo scroll nativo usa la `soft`, definida una vez en `globals.css`; Table deja de tener la suya y ya no aparece una barra vertical. La regla queda escrita y `check:docs` la comprueba.
