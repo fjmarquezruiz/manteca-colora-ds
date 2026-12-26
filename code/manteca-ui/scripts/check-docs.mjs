@@ -59,6 +59,15 @@ for (const dir of ["src/components/ui", "src/templates"])
     if (own) failures.push(`${dir}/${file}: barra de scroll propia (${own[0]}). Usa el scroll nativo o Scroll Area.`)
   }
 
+// El scroll suave lo pone `globals.css` para todo el sistema: ningún componente ni plantilla lo cambia por su cuenta.
+if (!/prefers-reduced-motion: no-preference[^}]*\{[^}]*scroll-behavior: smooth/.test(readFileSync("src/styles/globals.css", "utf8")))
+  failures.push("src/styles/globals.css: falta `scroll-behavior: smooth` (con movimiento reducido, no).")
+for (const dir of ["src/components/ui", "src/templates"])
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
+    const own = readFileSync(`${dir}/${file}`, "utf8").match(/\bscroll-(smooth|auto)\b|scroll-?[bB]ehavior:|behavior: "smooth"/)
+    if (own) failures.push(`${dir}/${file}: scroll propio (${own[0]}). El suave ya viene de globals.css.`)
+  }
+
 for (const f of failures) console.error(`✗ ${f}`)
 console.log(failures.length ? `${failures.length} fallos en las fichas.` : "Fichas completas y ejemplos compilados.")
 if (!failures.length) rmSync(out, { recursive: true })

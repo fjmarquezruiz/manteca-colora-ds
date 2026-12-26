@@ -508,6 +508,7 @@ Inter, solo regular (400), medium (500) y bold (600). Cuerpo en 400; controles y
 
 - Espaciado con la escala de Tailwind (4 px).
 - Scroll: solo hay dos barras, las de [Scroll Area](design/componentes/scroll-area.md): `default` y `soft`. El scroll nativo (tablas, diálogos, listas, código) ya es `soft` desde `globals.css`; si hace falta la `default`, usa Scroll Area. Ningún componente ni plantilla define su propia barra, en código ni en Figma.
+- Desplazamiento: todo salto a un sitio (índice «En esta página», ancla, «Ir al final») es suave, desde `globals.css`; no se define por componente. Sin animación: con movimiento reducido, al cambiar de página, al seguir contenido que va llegando y al recorrer con las flechas una lista o un menú.
 - Breakpoints: 2xs 360, xs 480, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 4xl 1920. Todo debe funcionar a 360 px.
 - Cuadrícula: 4 columnas (gutter 16, margen 16), 8 desde `md` y 12 desde `lg` (gutter 32, margen 32). Contenedores de Tailwind, más `8xl` y `9xl`.
 - Antes de componer una pantalla, lee [design/layout.md](design/layout.md): principios, espaciado, alineación, jerarquía y puntos de corte.

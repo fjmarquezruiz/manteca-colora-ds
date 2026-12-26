@@ -151,6 +151,7 @@ Si una pieza depende de su hueco y no de la pantalla, usa container queries (`@c
 | Una acción principal | Varios botones `primary` juntos |
 | Apilar en móvil | Encoger el texto para que quepa |
 | Dejar el scroll nativo o usar Scroll Area | Dibujar o estilar una barra de scroll propia |
+| Dejar que el scroll suave venga de `globals.css` | Saltar de golpe a un apartado de la misma página |
 
 ## Fuentes
 
