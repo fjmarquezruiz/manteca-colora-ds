@@ -139,9 +139,11 @@ function Pager({ page }: { page: Page }) {
 function Document({ page, section, dark }: { page: Page; section?: string; dark: boolean }) {
   const { links, lead, body } = read(page)
   const Foundation = foundationViews[page.path]
+  // Las fichas reservan sitio a la derecha para el índice.
+  const width = page.demo ? "max-w-7xl" : "max-w-6xl"
   return (
     <>
-      <div className="mx-auto w-full max-w-6xl px-4 pt-8 md:px-8">
+      <div className={cn("mx-auto w-full px-4 pt-8 md:px-8", width)}>
         <PageHeader
           size="sm"
           className="px-0 pb-8 [&_h1]:text-2xl"
@@ -158,7 +160,7 @@ function Document({ page, section, dark }: { page: Page; section?: string; dark:
           }
         />
       </div>
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 p-4 md:p-8">
+      <div className={cn("mx-auto flex flex-col gap-8 p-4 md:p-8", width)}>
         {page.template ? (
           <>
             <Preview demo={page.template} title={page.title} dark={dark} template />
