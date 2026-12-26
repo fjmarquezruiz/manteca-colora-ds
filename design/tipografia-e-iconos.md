@@ -12,6 +12,17 @@
 - En código, los archivos web de Inter no traen ⌘ ⇧ ⌥ ← → ✓: se dibujan con otra fuente. Para flechas y marcas, usa un icono.
 - Código: `mono/sm/regular` (`font-mono text-sm`). Lo usa Code Block.
 
+### Texto base
+
+| Contexto | Tamaño | Código | Figma |
+| --- | --- | --- | --- |
+| Producto (componentes y plantillas) | 14/20 | `text-sm`, ya puesto en `body` | `sm/*` |
+| Editorial (catálogo y documentación) | 16/24 en el texto corrido | `text-base` en el contenedor | `base/*` |
+
+Escala de los componentes por tamaño: `sm` 12, `md` 14, `lg` 16. Los campos en pantallas táctiles usan 16 en todos los tamaños para evitar el zoom de iOS.
+
+Los componentes todavía no siguen esta escala: se pasan uno a uno.
+
 ### Pesos
 
 Solo estos tres:

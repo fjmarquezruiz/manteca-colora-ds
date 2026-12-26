@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## Sin publicar (2.0.0)
+
+- Texto base de 14 px: `body` usa `text-sm`. El catálogo, editorial, sigue en 16. Cambia el texto que heredaba el tamaño; los componentes con tamaño propio se pasan después.
+
 ## 1.7.1 · 2026-12-26
 
 - El desplazamiento a un sitio (índice «En esta página», anclas, «Ir al final») es suave en todo el sistema, salvo con movimiento reducido.
