@@ -480,6 +480,7 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 | [registry.json](registry.json) | Registro de shadcn (generado) |
 | [code/manteca-tokens/](code/manteca-tokens/package.json) | Paquete npm de tokens |
 | [inventario/componentes.md](inventario/componentes.md) | Componentes existentes y pendientes, con prioridad y referencias |
+| [inventario/plantillas.md](inventario/plantillas.md) | Plan de plantillas de página, por fases |
 | [globals.css](code/manteca-ui/src/styles/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
 | [code/tokens.figma.json](code/tokens.figma.json) | Colores de Figma, para comprobar que el código coincide |
 | [code/structure.figma.json](code/structure.figma.json) | Variantes y medidas de Figma, para comprobar que el código coincide |
