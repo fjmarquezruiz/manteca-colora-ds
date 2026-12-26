@@ -51,7 +51,7 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
   return (
     <Card className="w-full gap-0 p-0">
       <div className="flex min-h-32 items-center justify-center p-6">{render(args as Args<C>)}</div>
-      <div className="grid gap-4 border-t sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 border-t p-4 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries(controls).map(([key, control]) => (
           <Field key={key}>
             <Label>{key}</Label>
