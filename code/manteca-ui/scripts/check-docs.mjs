@@ -45,6 +45,13 @@ try {
   failures.push(...String(error.stdout).trim().split("\n"))
 }
 
+// Solo hay dos barras de scroll (Scroll Area): fuera de `globals.css` no se estila ninguna. Ocultarla sí se puede.
+for (const dir of ["src/components/ui", "src/templates"])
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
+    const own = readFileSync(`${dir}/${file}`, "utf8").replaceAll("[scrollbar-width:none]", "").match(/::-webkit-scrollbar|scrollbar-(width|color|thumb|track)/)
+    if (own) failures.push(`${dir}/${file}: barra de scroll propia (${own[0]}). Usa el scroll nativo o Scroll Area.`)
+  }
+
 for (const f of failures) console.error(`✗ ${f}`)
 console.log(failures.length ? `${failures.length} fallos en las fichas.` : "Fichas completas y ejemplos compilados.")
 if (!failures.length) rmSync(out, { recursive: true })

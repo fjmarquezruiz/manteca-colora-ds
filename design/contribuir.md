@@ -17,6 +17,7 @@
 - La página termina con «Propiedades» y «Tokens».
 - Todo enlazado a variables y estilos, también el grosor de los bordes (`border/width/*`), en cada lado que lo lleve.
 - Lo que ya existe como componente entra como instancia (ver «Composición» en cada ficha).
+- Barras de scroll: copia las de Scroll Area (`default` o `soft`); no dibujes otra.
 - Documentación en español junto al componente.
 - Capturas en claro y oscuro.
 
@@ -24,6 +25,7 @@
 
 - Componente en [manteca-ui](../code/manteca-ui/README.md)`/src/components/ui/`, con `cva` y JSDoc.
 - Sin valores sueltos; probar en claro y oscuro.
+- Sin barras de scroll propias: `overflow-auto` (ya es la `soft`) o Scroll Area. `check:docs` falla si un componente o plantilla estila una.
 - Si usa hooks, contexto o una librería que los crea al cargar, el archivo empieza con `"use client"` (Next.js).
 - Los manejadores propios del componente se encadenan con los que recibe (`onBlur?.(e)`); `{...props}` no puede anularlos.
 - Un control de formulario nuevo usa `useFieldControl`, para enlazarse solo con su Field.

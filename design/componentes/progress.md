@@ -12,7 +12,7 @@ Avance de una tarea.
 | size | sm 4, md 8, lg 12 px |
 | state | determinate, indeterminate (sin `value`) |
 
-Figma: `label`, `showLabel`. En código la etiqueta y el valor se componen aparte.
+Figma: `label`, `showLabel`. El avance se elige en la capa `indicator` (`value`, de 0 a 100 de 5 en 5), una pieza interna `.Progress Indicator`. En código la etiqueta y el valor se componen aparte.
 
 ## Uso
 

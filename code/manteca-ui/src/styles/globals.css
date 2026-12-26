@@ -438,10 +438,30 @@
   * {
     @apply border-border outline-ring;
   }
-  /* El scroll nativo (tablas, código, listas) se ve como Scroll Area. */
+  /* El scroll nativo (tablas, código, listas) se ve como Scroll Area `soft`. No definas otra barra:
+     si hace falta la `default`, usa Scroll Area. */
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--layer-05) transparent;
+  }
+  /* Chrome y Safari: barra propia, que macOS no oculta. La del documento sigue siendo la del sistema. */
+  @supports selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    *:not(html, body)::-webkit-scrollbar {
+      width: calc(var(--spacing) * 2);
+      height: calc(var(--spacing) * 2);
+    }
+    *:not(html, body)::-webkit-scrollbar-thumb {
+      border: calc(var(--spacing) * 0.5) solid transparent;
+      border-radius: 9999px;
+      background: var(--layer-05) padding-box;
+    }
+    *:not(html, body)::-webkit-scrollbar-thumb:hover {
+      background: var(--input) padding-box;
+    }
   }
   body {
     @apply bg-background text-foreground font-sans;

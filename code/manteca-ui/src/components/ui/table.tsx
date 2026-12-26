@@ -5,9 +5,6 @@ import { cn } from "@/lib/utils"
 
 const sizes = { sm: "[&_td]:h-8 [&_th]:h-8", md: "[&_td]:h-12 [&_th]:h-12" }
 
-// Barra siempre visible si no cabe: en macOS la nativa se oculta y no se ve que hay más columnas.
-const scrollbar = "supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:auto] supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:auto] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-layer-03 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-field-border-hover"
-
 /**
  * Tabla de datos. El contenedor hace scroll horizontal; dale nombre con `label` para que
  * se pueda enfocar y anunciar cuando no quepa. `size` sm (32 px) o md (48 px).
@@ -32,7 +29,7 @@ export function Table({ className, size = "md", label, ...props }: React.Compone
       ref={ref}
       data-slot="table-container"
       data-scrolls={scrolls}
-      className={cn("group/table relative w-full min-w-0 overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", scrollbar)}
+      className="group/table relative w-full min-w-0 overflow-x-auto overflow-y-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       {...(scrolls ? { tabIndex: 0, role: "region", "aria-label": label } : {})}
     >
       <table aria-label={label} className={cn("w-full caption-bottom border-collapse text-sm", sizes[size], className)} {...props} />

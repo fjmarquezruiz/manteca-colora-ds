@@ -15,6 +15,7 @@ Desplazamiento propio en paneles y listas acotadas, no en la página.
 ## Uso
 
 - Para una zona con scroll propio y barra del sistema de diseño.
+- Solo hay dos barras: `default` y `soft`. Todo scroll nativo (tablas, diálogos, listas, código) usa `soft` desde `globals.css`: no definas barras por componente.
 - La página entera usa el scroll del navegador.
 
 ## Sí y no

@@ -53,7 +53,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 ## Comportamiento y accesibilidad
 
 - `th scope="col"`, `caption` opcional, números a la derecha.
-- Si no cabe, el contenedor es una región con nombre que se enfoca y hace scroll con flechas. La barra horizontal queda siempre visible (8 px, también en macOS; en Firefox sigue la del sistema).
+- Si no cabe, el contenedor es una región con nombre que se enfoca y hace scroll con flechas. La barra es la nativa, igual que [Scroll Area](scroll-area.md) `soft`.
 
 ## Columna fija
 
@@ -65,4 +65,4 @@ Las filas llenan el ancho; crecen todas las columnas menos la última. Las celda
 
 ## Tokens
 
-`foreground-subtle`, `layer-02`, `layer-03`, `field-border-hover`, `accent`, `border`, `ring`. Sin tokens nuevos.
+`foreground-subtle`, `layer-02`, `accent`, `border`, `ring`. Sin tokens nuevos.

@@ -55,6 +55,8 @@ import { Chart } from "@/components/ui/chart"
 
 Sigue ancho y alto; en pie y donut el círculo mantiene su tamaño y se centra. Dentro de `plot`, la capa `area` llega hasta la línea base; rejilla, etiquetas del eje Y y puntos van en capas «anchor» (restricción Scale) para no deformarse.
 
+En el set, `showData` enseña el texto «Ver datos».
+
 ## Tokens
 
 `chart-1` a `chart-5` (ver tokens.md). Los sectores se separan con 2 px de `background`.
