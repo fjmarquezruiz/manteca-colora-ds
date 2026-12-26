@@ -163,6 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
+- 2026-12-26: Code Connect para 94 componentes y 46 iconos (`code/manteca-ui/figma/`).
 - 2026-12-26: versión 1.1.0 y `CHANGELOG.md`; los componentes de Figma enlazan con su ficha.
 - 2026-12-26: foco unificado, siempre por fuera y separado 2 px (piezas sueltas, grupos, listas y campos). Solo las zonas con scroll lo llevan por dentro. Regla en `design.md`. Código y Figma.
 - 2026-12-26: el foco sobre relleno `primary` (Button, IconButton, Toggle, Calendar, Time Picker) deja un hueco de 2 px; Command en línea pierde la sombra en Figma. Código y Figma.

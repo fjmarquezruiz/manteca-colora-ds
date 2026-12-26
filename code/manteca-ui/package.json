@@ -14,7 +14,9 @@
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:figma": "node scripts/check-figma.mjs",
     "check:keyboard": "node scripts/check-keyboard.mjs",
-    "check:visual": "node scripts/check-visual.mjs"
+    "check:visual": "node scripts/check-visual.mjs",
+    "code-connect": "node scripts/code-connect.mjs",
+    "check:code-connect": "node scripts/code-connect.mjs --check"
   },
   "keywords": [],
   "author": "",
