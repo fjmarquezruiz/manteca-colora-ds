@@ -45,7 +45,7 @@
 | Un archivo de `components/ui` nuevo, quitado o con otros `import` | `npm run registry` |
 | Un pendiente | La lista de `design.md` |
 
-`tokens.figma.json` (colores) y `structure.figma.json` (variantes, espaciado, radios, bordes, texto, contenedores y movimiento) son las copias de Figma con las que se compara el código. Se actualizan a la vez que Figma: las comprobaciones no leen Figma.
+`tokens.figma.json` (colores semánticos y primitivos) y `structure.figma.json` (variantes, espaciado, radios, bordes, texto, contenedores y movimiento) son las copias de Figma con las que se compara el código. Se actualizan a la vez que Figma: las comprobaciones no leen Figma.
 
 La fecha de `design.md` se actualiza en cada cambio.
 

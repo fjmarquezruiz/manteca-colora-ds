@@ -34,6 +34,29 @@ function Swatch({ value }: { value: string }) {
   )
 }
 
+/** Las escalas de `color primitives`, de donde salen los semánticos. Tienen un solo modo. */
+function Primitives() {
+  return (
+    <section aria-labelledby="primitivos" className="flex flex-col gap-4">
+      <h2 id="primitivos" className={heading}>Primitivos</h2>
+      <p className="text-sm text-foreground-subtle">Colección <code className="font-mono">color primitives</code> de Figma. No se aplican directamente: usa los colores semánticos.</p>
+      {Object.entries(tokens.primitives).map(([scale, steps]) => (
+        <div key={scale} className="flex flex-col gap-2">
+          <h3 className="text-sm font-medium">{scale}</h3>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+            {Object.entries(steps).map(([step, value]) => (
+              <li key={step} className="flex flex-col gap-1">
+                <Swatch value={value} />
+                <span className="text-xs text-foreground-subtle">{scale}/{step}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}
+
 function Colors({ page }: { page: Page }) {
   const isColor = (title: string) => /^(Colecciones|Color|Gráficos|Sintaxis)/.test(title)
   return (
@@ -61,6 +84,7 @@ function Colors({ page }: { page: Page }) {
           </Table>
         </section>
       ))}
+      <Primitives />
       <Markdown file={page.file}>{sections(read(page).body, isColor)}</Markdown>
     </>
   )
