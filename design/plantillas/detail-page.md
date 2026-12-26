@@ -1,6 +1,6 @@
 # Detalle de registro
 
-[Código](../../code/manteca-ui/src/templates/detail-page.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-1396) · [Código](../../code/manteca-ui/src/templates/detail-page.tsx) · [Plan](../../inventario/plantillas.md)
 
 Un pedido con sus datos, su actividad y sus acciones.
 

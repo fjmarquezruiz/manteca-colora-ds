@@ -33,7 +33,6 @@ export default function DetailPageTemplate() {
         description="Creado el 24 de diciembre de 2026 en la web."
         actions={
           <>
-            <Button disabled={!active} onClick={() => toast.success("Pedido marcado como enviado")}>Marcar como enviado</Button>
             <AlertDialog>
               <AlertDialogTrigger asChild><Button variant="secondary" disabled={!active}>Cancelar pedido</Button></AlertDialogTrigger>
               <AlertDialogContent>
@@ -45,6 +44,7 @@ export default function DetailPageTemplate() {
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
+            <Button disabled={!active} onClick={() => toast.success("Pedido marcado como enviado")}>Marcar como enviado</Button>
           </>
         }
       />

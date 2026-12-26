@@ -1,6 +1,6 @@
 # Login
 
-[Código](../../code/manteca-ui/src/templates/login.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-199) · [Código](../../code/manteca-ui/src/templates/login.tsx) · [Plan](../../inventario/plantillas.md)
 
 Inicio de sesión centrado en una Card, con validación y error de acceso.
 

@@ -632,7 +632,7 @@ Breve y funcional: `fast` en menús y tooltips, `base` en diálogos, `slow` en l
 
 ### Organización de Figma
 
-Una página por componente, agrupadas con separadores `----`: Acciones, Formularios, Feedback, Overlays, Navegación, Datos y contenido, Layout, Chat e IA y Moléculas (orden alfabético en cada grupo).
+Una página por componente, agrupadas con separadores `----`: Acciones, Formularios, Feedback, Overlays, Navegación, Datos y contenido, Layout, Chat e IA y Moléculas (orden alfabético en cada grupo). La página Plantillas reúne las pantallas completas, a 1280 y 360 px, con su documentación.
 
 ### Primitivas
 

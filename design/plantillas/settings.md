@@ -1,6 +1,6 @@
 # Ajustes
 
-[Código](../../code/manteca-ui/src/templates/settings.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-298) · [Código](../../code/manteca-ui/src/templates/settings.tsx) · [Plan](../../inventario/plantillas.md)
 
 Perfil, avisos y seguridad en pestañas.
 

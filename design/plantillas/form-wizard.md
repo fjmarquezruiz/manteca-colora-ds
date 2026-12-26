@@ -1,6 +1,6 @@
 # Asistente paso a paso
 
-[Código](../../code/manteca-ui/src/templates/form-wizard.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-1738) · [Código](../../code/manteca-ui/src/templates/form-wizard.tsx) · [Plan](../../inventario/plantillas.md)
 
 Alta de un pedido en tres pasos, con revisión final.
 

@@ -1,6 +1,6 @@
 # Tabla con filtros
 
-[Código](../../code/manteca-ui/src/templates/table-filter.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-1076) · [Código](../../code/manteca-ui/src/templates/table-filter.tsx) · [Plan](../../inventario/plantillas.md)
 
 Listado con búsqueda, filtros, selección, detalle lateral y acciones en lote.
 
@@ -15,6 +15,8 @@ App Header, Page Header, Filter Bar, Select, Data Table (con Bulk Action Bar, Pa
 ## Comportamiento y accesibilidad
 
 Los filtros activos se quitan uno a uno o todos. La selección se conserva al filtrar. «Ver» abre un Sheet y devuelve el foco al cerrar.
+
+En Figma, la tabla usa Data Table, con tres columnas: no salen Estado, Canal ni «Ver».
 
 ## Instalar
 

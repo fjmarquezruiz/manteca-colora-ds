@@ -20,7 +20,7 @@ Reglas: solo componentes y tokens existentes, siguiendo [design/layout.md](../de
 
 ## Fase 1 (aprobada)
 
-Código, registro, catálogo y fichas hechos. Falta Figma.
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px.
 
 | Plantilla | Id | Piezas principales | Falta |
 | --- | --- | --- | --- |
