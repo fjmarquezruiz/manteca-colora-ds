@@ -13,6 +13,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 | size en campo | field-sm 26, field-md 34, field-lg 42 px, solo ghost |
 | state | default, hover, pressed, focus, disabled, loading |
 
+- Figma tiene además `type=joined` (18 variantes, 126 en total), solo para Button Group `secondary`.
 - Figma: `label`, `showIconLeft`, `showIconRight`, `iconLeft`, `iconRight`.
 - Código: los mismos nombres que en Figma. Admite `asChild`.
 - `link` (sm, md, lg) deja 4 px a cada lado: no tiene fondo.
@@ -46,4 +47,4 @@ import { Button } from "@/components/ui/button"
 
 ## Tokens
 
-`primary`: primary/\*. `secondary`: outline/\*. `ghost`: ghost/\*. `link`: link/\*. `destructive`: danger/\*. Radio `border/radius/lg`. Foco: `border/focus`, trazo interior de 2 px.
+`primary`: primary/\*. `secondary`: outline/\*. `ghost`: ghost/\*. `link`: link/\*. `destructive`: danger/\*. Radio `border/radius/lg`. Foco: `border/focus`, trazo interior de 2 px. En `primary`, un hueco de 2 px en `background/default/layer-01` separa el anillo del relleno (3:1 como mínimo en claro y oscuro).

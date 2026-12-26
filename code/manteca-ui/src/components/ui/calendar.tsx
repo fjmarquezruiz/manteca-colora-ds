@@ -36,7 +36,7 @@ function DayButton({ day, modifiers, className, ...props }: DayButtonProps) {
         !selected && !middle && "hover:bg-accent",
         modifiers.outside && "text-muted-foreground",
         modifiers.today && !selected && "border border-outline-border-hover",
-        selected && "bg-primary text-primary-foreground",
+        selected && "bg-primary text-primary-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-4 focus-visible:outline-background",
         middle && "rounded-none bg-muted",
         className
       )}

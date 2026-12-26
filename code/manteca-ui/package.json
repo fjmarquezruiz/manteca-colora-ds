@@ -15,7 +15,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@fontsource/geist": "^5.3.1",
