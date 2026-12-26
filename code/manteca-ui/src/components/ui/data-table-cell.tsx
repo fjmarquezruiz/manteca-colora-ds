@@ -9,11 +9,17 @@ import { cn } from "@/lib/utils"
  * El campo va encima del valor para que la columna no cambie de ancho.
  */
 export function EditableCell({ value, name, rowName, align, onSave, children }: {
+  /** Valor actual de la celda. */
   value: string
+  /** Nombre de la columna, para el nombre accesible. */
   name: string
+  /** Nombre de la fila, para el nombre accesible. */
   rowName: string
+  /** `right` para números. */
   align?: "right"
+  /** Al guardar un valor distinto. */
   onSave: (value: string) => void
+  /** Lo que se ve sin editar. */
   children: React.ReactNode
 }) {
   const [draft, setDraft] = React.useState<string | null>(null)

@@ -127,6 +127,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Tag | `badge` | Etiquetar y clasificar | `tag` |
 | Avatar | `avatar` | Identidad de persona | `avatar` |
 | Card | `card` | Agrupar contenido | `card` |
+| Choice Card | `choice-card` | Opción en tarjeta | `choice-card` |
 | Separator | `separator` | Dividir secciones | `separator` |
 | Table | `table` | Datos tabulares | `table` |
 | Data Table | `data-table` | Tabla con orden y filtros | `data-table` |

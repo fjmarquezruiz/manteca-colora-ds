@@ -9,7 +9,10 @@ export const AlertDialog = Primitive.Root
 export const AlertDialogTrigger = Primitive.Trigger
 
 /** Confirmación de una acción importante. No se cierra al pulsar fuera. */
-export function AlertDialogContent({ className, size = "md", ...props }: React.ComponentProps<typeof Primitive.Content> & { size?: "sm" | "md" }) {
+export function AlertDialogContent({ className, size = "md", ...props }: React.ComponentProps<typeof Primitive.Content> & {
+  /** Ancho máximo de la ventana. */
+  size?: "sm" | "md"
+}) {
   return (
     <Primitive.Portal>
       <Primitive.Overlay className="fixed inset-0 z-50 bg-overlay duration-base ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none!" />
@@ -54,7 +57,10 @@ export function AlertDialogCancel({ children = "Cancelar", ...props }: React.Com
     </Primitive.Cancel>
   )
 }
-export function AlertDialogAction({ variant = "primary", children, ...props }: React.ComponentProps<typeof Primitive.Action> & { variant?: "primary" | "destructive" }) {
+export function AlertDialogAction({ variant = "primary", children, ...props }: React.ComponentProps<typeof Primitive.Action> & {
+  /** `destructive` para acciones que no se pueden deshacer. */
+  variant?: "primary" | "destructive"
+}) {
   return (
     <Primitive.Action asChild {...props}>
       <Button variant={variant} size="sm">{children}</Button>

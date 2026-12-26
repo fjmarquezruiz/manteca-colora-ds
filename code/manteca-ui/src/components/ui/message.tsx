@@ -7,7 +7,10 @@ export function MessageGroup({ className, ...props }: React.ComponentProps<"div"
 }
 
 /** Un mensaje: avatar, autor, contenido y pie. `align="end"` para quien escribe. */
-export function Message({ className, align = "start", ...props }: React.ComponentProps<"article"> & { align?: "start" | "end" }) {
+export function Message({ className, align = "start", ...props }: React.ComponentProps<"article"> & {
+  /** `end` para los mensajes de quien escribe. */
+  align?: "start" | "end"
+}) {
   return <article data-slot="message" data-align={align} className={cn("group/message flex w-full min-w-0 gap-2 data-[align=end]:flex-row-reverse", className)} {...props} />
 }
 

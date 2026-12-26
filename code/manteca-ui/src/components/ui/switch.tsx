@@ -12,7 +12,10 @@ const sizes = {
 }
 
 /** Ajuste con efecto inmediato. */
-export function Switch(input: React.ComponentProps<typeof SwitchPrimitive.Root> & { size?: "sm" | "md" | "lg" }) {
+export function Switch(input: React.ComponentProps<typeof SwitchPrimitive.Root> & {
+  /** Tamaño del interruptor. */
+  size?: "sm" | "md" | "lg"
+}) {
   const { className, size = "md", status, ...props } = useFieldControl(input)
   return (
     <SwitchPrimitive.Root

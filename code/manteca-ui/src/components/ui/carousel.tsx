@@ -13,7 +13,13 @@ import { Button } from "./button"
  * @param indicator `counter` muestra «1 de 3»; `bullets`, un botón por diapositiva (7 o menos).
  * @param arrows Botones anterior y siguiente. Quítalos solo con `bullets`.
  */
-export function Carousel({ className, children, "aria-label": label, indicator = "counter", arrows = true, ...props }: React.ComponentProps<"section"> & { "aria-label": string; indicator?: "counter" | "bullets"; arrows?: boolean }) {
+export function Carousel({ className, children, "aria-label": label, indicator = "counter", arrows = true, ...props }: React.ComponentProps<"section"> & {
+  "aria-label": string
+  /** Cómo se muestra la posición: contador o puntos. */
+  indicator?: "counter" | "bullets"
+  /** Botones de anterior y siguiente. */
+  arrows?: boolean
+}) {
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const [ref, api] = useEmblaCarousel({ duration: reduced ? 0 : 25 })
   const [index, setIndex] = React.useState(0)

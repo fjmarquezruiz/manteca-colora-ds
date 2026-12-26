@@ -13,6 +13,7 @@ export const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
+      /** Aspecto según la importancia de la acción. */
       variant: {
         primary,
         secondary,
@@ -22,6 +23,7 @@ export const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive-hover hover:text-destructive-foreground-hover active:bg-destructive-pressed active:text-destructive-foreground-pressed disabled:bg-destructive-disabled disabled:text-destructive-foreground-disabled",
       },
+      /** Alto. `icon-*` es cuadrado y `field-*` va dentro de un campo. */
       size: {
         sm: "h-8 gap-1.5 px-3 text-sm [&_svg]:size-4",
         md: "h-10 gap-2 px-4 text-base [&_svg]:size-5",
@@ -60,7 +62,12 @@ export function Button({
   onClick,
   children,
   ...props
-}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; loading?: boolean }) {
+}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & {
+  /** Aplica el estilo al hijo, p. ej. un enlace. */
+  asChild?: boolean
+  /** Muestra un Spinner y bloquea la acción sin perder el foco. */
+  loading?: boolean
+}) {
   const Comp = asChild ? Slot.Root : "button"
   const loading = busy && !asChild
   return (

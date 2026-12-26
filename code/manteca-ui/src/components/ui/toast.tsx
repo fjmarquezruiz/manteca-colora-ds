@@ -24,9 +24,13 @@ const icons = {
 } as const
 
 type ToastProps = Omit<React.ComponentProps<typeof ToastPrimitive.Root>, "title"> & {
+  /** Tono del aviso; cambia color e icono. */
   variant?: keyof typeof icons
+  /** Frase principal del aviso. */
   title: React.ReactNode
+  /** Detalle bajo el título. */
   description?: React.ReactNode
+  /** Botón del aviso: `label`, `altText` y `onClick`. */
   action?: { label: string; altText: string; onClick: () => void }
 }
 

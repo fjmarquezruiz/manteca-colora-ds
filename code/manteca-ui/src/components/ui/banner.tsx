@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 
 export const bannerVariants = cva("flex w-full items-center gap-3 pr-2 pl-4", {
   variants: {
+    /** Tono del aviso; cambia color e icono. */
     variant: {
       default: "bg-muted text-foreground [&_[data-slot=banner-dismiss]]:hover:bg-accent-pressed",
       info: "bg-info text-info-foreground [&_[data-slot=banner-dismiss]]:hover:bg-info-hover",
@@ -13,6 +14,7 @@ export const bannerVariants = cva("flex w-full items-center gap-3 pr-2 pl-4", {
       warning: "bg-warning text-warning-foreground [&_[data-slot=banner-dismiss]]:hover:bg-warning-hover",
       danger: "bg-destructive text-destructive-foreground [&_[data-slot=banner-dismiss]]:hover:bg-destructive-hover",
     },
+    /** Alto y texto. */
     size: { sm: "min-h-10 py-1 text-sm", md: "min-h-12 py-2 text-base" },
   },
   defaultVariants: { variant: "default", size: "md" },
@@ -40,9 +42,13 @@ export function Banner({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof bannerVariants> & {
+    /** Botón o enlace junto al texto. Para un enlace, usa `bannerActionClass`. */
     action?: React.ReactNode
+    /** Con él aparece el botón de cerrar. */
     onDismiss?: () => void
+    /** Nombre accesible del botón de cerrar. */
     dismissLabel?: string
+    /** Muestra el icono del tono. */
     showIcon?: boolean
   }) {
   const Icon = icons[variant ?? "default"]

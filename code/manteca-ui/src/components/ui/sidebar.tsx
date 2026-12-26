@@ -32,7 +32,14 @@ export function SidebarProvider({
   onCollapsedChange,
   className,
   ...props
-}: React.ComponentProps<"div"> & { collapsed?: boolean; defaultCollapsed?: boolean; onCollapsedChange?: (v: boolean) => void }) {
+}: React.ComponentProps<"div"> & {
+  /** Plegada, controlado. */
+  collapsed?: boolean
+  /** Empieza plegada si no es controlado. */
+  defaultCollapsed?: boolean
+  /** Al plegar o desplegar. */
+  onCollapsedChange?: (v: boolean) => void
+}) {
   const [inner, setInner] = React.useState(defaultCollapsed)
   const [mobileOpen, setMobileOpen] = React.useState(false)
   const mobile = React.useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
@@ -64,7 +71,14 @@ export function SidebarProvider({
 }
 
 /** En escritorio es una columna plegable; en móvil, un Sheet por la izquierda. */
-export function Sidebar({ className, children, label = "Menú principal" }: { className?: string; children: React.ReactNode; label?: string }) {
+export function Sidebar({ className, children, label = "Menú principal" }: {
+  /** Clases adicionales. */
+  className?: string
+  /** Cabecera, contenido y pie de la barra. */
+  children: React.ReactNode
+  /** Nombre accesible de la barra. */
+  label?: string
+}) {
   const { collapsed, mobile, open, setMobileOpen } = useSidebar()
   // Se abre sin DialogTrigger: hay que recordar quién lo abrió para devolver el foco.
   const opener = React.useRef<HTMLElement | null>(null)
@@ -139,7 +153,14 @@ export function SidebarContent({ className, "aria-label": label = "Secciones", .
 export function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("shrink-0", className)} {...props} />
 }
-export function SidebarGroup({ label, children, className }: { label?: string; children: React.ReactNode; className?: string }) {
+export function SidebarGroup({ label, children, className }: {
+  /** Título del grupo. */
+  label?: string
+  /** Elementos del grupo. */
+  children: React.ReactNode
+  /** Clases adicionales. */
+  className?: string
+}) {
   const { collapsed } = useSidebar()
   const id = React.useId()
   return (
@@ -158,7 +179,16 @@ export function SidebarItem({
   children,
   className,
   ...props
-}: React.ComponentProps<"a"> & { icon: React.ReactNode; label: string; active?: boolean; asChild?: boolean }) {
+}: React.ComponentProps<"a"> & {
+  /** Icono de Tabler; es lo que queda al plegar. */
+  icon: React.ReactNode
+  /** Nombre del elemento. */
+  label: string
+  /** Marca la página actual. */
+  active?: boolean
+  /** Usa el hijo como enlace, p. ej. el de tu router. */
+  asChild?: boolean
+}) {
   const { collapsed, mobile, setMobileOpen } = useSidebar()
   const Comp = asChild ? Slot.Root : "a"
   const content = (

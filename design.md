@@ -564,6 +564,7 @@ Breve y funcional: `fast` en menús y tooltips, `base` en diálogos, `slow` en l
 | Dropdown Menu | `Dropdown Menu` | `dropdown-menu.tsx` | [dropdown-menu.md](design/componentes/dropdown-menu.md) |
 | Select | `Select` | `select.tsx` | [select.md](design/componentes/select.md) |
 | Card | `Card` | `card.tsx` | [card.md](design/componentes/card.md) |
+| Choice Card | `Choice Card` | `choice-card.tsx` | [choice-card.md](design/componentes/choice-card.md) |
 | Tabs | `Tabs` | `tabs.tsx` | [tabs.md](design/componentes/tabs.md) |
 | Alert | `Alert` | `alert.tsx` | [alert.md](design/componentes/alert.md) |
 | Dialog | `Dialog` | `dialog.tsx` | [dialog.md](design/componentes/dialog.md) |

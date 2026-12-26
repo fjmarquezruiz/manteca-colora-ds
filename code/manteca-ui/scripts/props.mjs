@@ -6,6 +6,7 @@
 import { readdirSync } from "node:fs"
 import path from "node:path"
 import ts from "typescript5"
+import library from "./prop-descriptions.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const ui = path.join(root, "src/components/ui")
@@ -14,6 +15,17 @@ const ui = path.join(root, "src/components/ui")
 const native = (symbol) => {
   const declarations = symbol.getDeclarations() ?? []
   return declarations.length > 0 && declarations.every((d) => /node_modules\/(@types\/react|typescript5?)\//.test(d.getSourceFile().fileName))
+}
+
+/** Objetos de react-day-picker que TypeScript expande entero: se muestran por su nombre. */
+const named = {
+  classNames: "Partial<ClassNames>",
+  components: "Partial<CustomComponents>",
+  dateLib: "Partial<DateLib>",
+  formatters: "Partial<Formatters>",
+  labels: "Partial<Labels>",
+  locale: "Partial<DayPickerLocale>",
+  styles: "Partial<Styles>",
 }
 
 /** Valores por defecto: los de la desestructuración y los `defaultVariants` de `cva`. */
@@ -38,7 +50,29 @@ export function readProps() {
   const files = readdirSync(ui).filter((f) => f.endsWith(".tsx")).map((f) => path.join(ui, f))
   const program = ts.createProgram(files, options)
   const checker = program.getTypeChecker()
-  const show = (type, node) => checker.typeToString(type, node, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias).replace(/ \| undefined$/, "")
+  const flags = ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias
+  // `ReactNode` se expande en una unión ilegible y algunos tipos arrastran la ruta del disco.
+  const short = (text) =>
+    text
+      .replace(/string \| number \| bigint \| boolean \| React\.ReactElement<.*?\| Iterable<React\.ReactNode> \| React\.ReactPortal \| Promise<.*?null \| undefined>/g, "React.ReactNode")
+      .replace(/import\("[^"]+"\)\./g, "")
+      .replace(/^"symbol" \| "object" \|.*$/, "React.ElementType")
+      .replace(/^.*\(instance: (\w+) \| null\) => void.*UNDEFINED_VOID_ONLY.*$/, "React.Ref<$1>")
+  const show = (type, node) => short(checker.typeToString(type, node, flags).replace(/ \| undefined$/, ""))
+  /** El JSDoc del sistema manda; las props de una librería toman la descripción de `prop-descriptions.mjs`. */
+  const src = path.join(root, "src").replaceAll("\\", "/")
+  const describe = (symbol, component) => {
+    // Solo el JSDoc escrito en `src`: `aria-label` redeclarada hereda si no el texto en inglés de React.
+    const own = (symbol.getDeclarations() ?? [])
+      .filter((d) => d.getSourceFile().fileName.startsWith(src))
+      .flatMap((d) => ts.getJSDocCommentsAndTags(d).map((c) => ts.getTextOfJSDocComment(c.comment) ?? ""))
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim()
+    // Las variantes de `cva` no tienen declaración propia, pero sí el comentario de su clave.
+    const inherited = symbol.getDeclarations()?.length ? "" : ts.displayPartsToString(symbol.getDocumentationComment(checker))
+    return own || inherited.replace(/\s+/g, " ") || library[`${component}.${symbol.name}`] || library[symbol.name] || ""
+  }
 
   return Object.fromEntries(
     files.map((file) => {
@@ -51,14 +85,14 @@ export function readProps() {
           .filter((p) => !native(p))
           .map((p) => {
             const type = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(p, node))
-            const text = show(type, node)
+            const text = (exported.name === "Calendar" && named[p.name]) || show(type, node)
             return {
               name: p.name,
               // Los alias de uniones cortas se escriben con sus valores.
               type: type.isUnion() && type.types.every((t) => t.isStringLiteral()) ? type.types.map((t) => `"${t.value}"`).join(" | ") : text,
               default: fallback.get(p.name) ?? "",
               required: !(p.flags & ts.SymbolFlags.Optional),
-              description: ts.displayPartsToString(p.getDocumentationComment(checker)).replace(/\s+/g, " "),
+              description: describe(p, exported.name),
             }
           })
           .filter((p) => p.type !== "never")

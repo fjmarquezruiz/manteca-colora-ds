@@ -62,7 +62,10 @@ function Dropdown({ options, value, onChange, disabled, "aria-label": label }: D
  * `captionLayout="dropdown"` cambia de mes y año con desplegables, de hace 100 años a dentro de 10
  * (`startMonth` y `endMonth` lo acotan).
  */
-export function Calendar({ className, size = "md", captionLayout = "label", classNames, components, formatters, ...props }: React.ComponentProps<typeof DayPicker> & { size?: keyof typeof cell }) {
+export function Calendar({ className, size = "md", captionLayout = "label", classNames, components, formatters, ...props }: React.ComponentProps<typeof DayPicker> & {
+  /** Tamaño de los días: 32 o 40 px. */
+  size?: keyof typeof cell
+}) {
   const dropdowns = captionLayout !== "label"
   const year = new Date().getFullYear()
   return (

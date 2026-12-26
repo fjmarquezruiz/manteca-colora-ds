@@ -7,8 +7,11 @@ import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 
 export interface FormSectionProps extends Omit<React.ComponentProps<"section">, "title"> {
+  /** Título de la sección. */
   title: React.ReactNode
+  /** Nivel del título según la página. */
   as?: "h2" | "h3"
+  /** Explicación bajo el título. */
   description?: React.ReactNode
   /** `aside` pone el título a la izquierda de los campos cuando hay sitio. */
   layout?: "stacked" | "aside"
@@ -62,7 +65,14 @@ function goTo(id: string) {
  * Resumen de errores, encima del formulario. Se muestra al enviar, no mientras se escribe, y toma el foco al aparecer.
  * Para que lo recupere en cada envío, cambia su `key`. Repite el mensaje de cada campo con las mismas palabras.
  */
-export function ErrorSummary({ errors, title, autoFocus = true, className, ...props }: Omit<React.ComponentProps<typeof Alert>, "title" | "variant" | "children" | "action" | "onClose"> & { errors: FormError[]; title?: string; autoFocus?: boolean }) {
+export function ErrorSummary({ errors, title, autoFocus = true, className, ...props }: Omit<React.ComponentProps<typeof Alert>, "title" | "variant" | "children" | "action" | "onClose"> & {
+  /** Errores: `id` del control y mensaje. */
+  errors: FormError[]
+  /** Título. Por defecto cuenta los errores. */
+  title?: string
+  /** Toma el foco al aparecer. */
+  autoFocus?: boolean
+}) {
   const ref = React.useRef<HTMLDivElement>(null)
   const id = React.useId()
   const shown = errors.length > 0

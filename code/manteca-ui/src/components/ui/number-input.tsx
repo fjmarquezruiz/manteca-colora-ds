@@ -49,15 +49,25 @@ export function NumberInput({
   incrementLabel = "Sumar",
   ...props
 }: Omit<React.ComponentProps<"input">, "size" | "value" | "defaultValue" | "min" | "max" | "step" | "type"> & {
+  /** Alto del campo. */
   size?: "sm" | "md" | "lg"
+  /** Cantidad, controlada. */
   value?: number
+  /** Cantidad inicial si no es controlado. */
   defaultValue?: number
+  /** Al confirmar una cantidad nueva. */
   onValueChange?: (value: number) => void
+  /** Valor mínimo. */
   min?: number
+  /** Valor máximo. */
   max?: number
+  /** Cuánto suman o restan los botones y las flechas. */
   step?: number
+  /** Idioma del formato numérico. */
   locale?: string
+  /** Nombre accesible del botón de restar. */
   decrementLabel?: string
+  /** Nombre accesible del botón de sumar. */
   incrementLabel?: string
 }) {
   const field = useFieldState()

@@ -7,11 +7,13 @@ export const itemVariants = cva(
   "group/item flex w-full items-center gap-3 rounded-lg border border-transparent text-left outline-none transition-colors motion-reduce:transition-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 [a]:hover:bg-accent [a]:active:bg-accent-pressed [button]:hover:bg-accent [button]:active:bg-accent-pressed disabled:pointer-events-none disabled:text-ghost-foreground-disabled",
   {
     variants: {
+      /** Sin caja, con borde o con fondo. */
       variant: {
         default: "",
         outline: "border-border",
         muted: "bg-muted [a]:hover:bg-accent-pressed [a]:active:bg-layer-05 [button]:hover:bg-accent-pressed [button]:active:bg-layer-05",
       },
+      /** Espaciado y texto. */
       size: { sm: "px-3 py-2 text-sm", md: "p-4 text-base" },
     },
     defaultVariants: { variant: "default", size: "md" },
@@ -37,7 +39,10 @@ export function Item({
   size,
   asChild = false,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof itemVariants> & { asChild?: boolean }) {
+}: React.ComponentProps<"div"> & VariantProps<typeof itemVariants> & {
+  /** Aplica el estilo al hijo; con un enlace o botón, la fila es pulsable. */
+  asChild?: boolean
+}) {
   const Comp = asChild ? Slot.Root : "div"
   return <Comp data-slot="item" data-size={size ?? "md"} className={cn(itemVariants({ variant, size }), className)} {...props} />
 }

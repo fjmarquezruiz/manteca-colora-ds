@@ -15,7 +15,10 @@ const tones = {
 const Size = React.createContext<"sm" | "md">("md")
 
 /** Historial de actividad. Nómbralo con `aria-label`. Para los pasos de un proceso, usa Stepper. */
-export function Timeline({ className, size = "md", ...props }: React.ComponentProps<"ol"> & { size?: "sm" | "md" }) {
+export function Timeline({ className, size = "md", ...props }: React.ComponentProps<"ol"> & {
+  /** Texto y espaciado. */
+  size?: "sm" | "md"
+}) {
   return (
     <Size.Provider value={size}>
       <ol data-slot="timeline" className={cn("flex w-full min-w-0 flex-col", className)} {...props} />
@@ -24,6 +27,7 @@ export function Timeline({ className, size = "md", ...props }: React.ComponentPr
 }
 
 export interface TimelineItemProps extends Omit<React.ComponentProps<"li">, "title"> {
+  /** Qué ha pasado. */
   title: React.ReactNode
   /** Fecha visible, p. ej. «Hoy, 10:24». */
   time?: string

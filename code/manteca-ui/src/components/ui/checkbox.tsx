@@ -9,7 +9,10 @@ import { useFieldControl } from "./field-context"
 const sizes = { sm: "size-4 [&_svg]:size-3", md: "size-5 [&_svg]:size-4", lg: "size-6 [&_svg]:size-5" }
 
 /** Selección múltiple. `checked="indeterminate"` para selección parcial. */
-export function Checkbox(input: React.ComponentProps<typeof CheckboxPrimitive.Root> & { size?: "sm" | "md" | "lg" }) {
+export function Checkbox(input: React.ComponentProps<typeof CheckboxPrimitive.Root> & {
+  /** Lado de la casilla. */
+  size?: "sm" | "md" | "lg"
+}) {
   const { className, size = "md", status, ...props } = useFieldControl(input)
   return (
     <CheckboxPrimitive.Root

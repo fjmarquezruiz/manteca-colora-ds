@@ -28,6 +28,7 @@ export interface NotificationCenterProps extends Omit<React.ComponentProps<typeo
   notifications: Notification[]
   /** Al abrir una. Márcala como leída aquí. */
   onSelect: (notification: Notification) => void
+  /** Al marcar todas como leídas. */
   onReadAll: () => void
   /** Bajo la lista, p. ej. un Link a todas. */
   footer?: React.ReactNode

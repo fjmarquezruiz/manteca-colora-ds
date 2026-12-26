@@ -12,6 +12,7 @@ export interface ChartProps extends Omit<React.ComponentProps<"figure">, "childr
   label: string
   /** `pie` y `donut` reparten un total: cada fila es un sector y solo usan la primera serie. Con más de cinco filas, agrupan el resto en «Otros». */
   type?: "bar" | "bar-horizontal" | "line" | "pie" | "donut"
+  /** Filas de datos: una por categoría. */
   data: Record<string, string | number>[]
   /** Clave de la categoría (eje X). */
   category: string

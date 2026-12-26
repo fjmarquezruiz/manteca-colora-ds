@@ -40,7 +40,10 @@ export function SelectContent({ className, children, ...props }: React.Component
     </SelectPrimitive.Portal>
   )
 }
-export function SelectItem({ className, children, size = "sm", ...props }: React.ComponentProps<typeof SelectPrimitive.Item> & { size?: keyof typeof menuSizes }) {
+export function SelectItem({ className, children, size = "sm", ...props }: React.ComponentProps<typeof SelectPrimitive.Item> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <SelectPrimitive.Item className={cn(menuItem, menuSizes[size], "pr-8", className)} {...props}>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

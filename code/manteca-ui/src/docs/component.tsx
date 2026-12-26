@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { read, sections, slug, type Page } from "./content"
 import { Markdown } from "./markdown"
 import { Preview } from "./preview"
+import { Toc } from "./toc"
 
 const tabs = { resumen: "Resumen", propiedades: "Propiedades", accesibilidad: "Accesibilidad" }
 type Tab = keyof typeof tabs
@@ -21,45 +22,45 @@ const Code = ({ children }: { children: React.ReactNode }) => (
   <code className="rounded-sm bg-muted px-1 font-mono text-xs wrap-break-word text-foreground">{children}</code>
 )
 
+/** Las descripciones marcan el código con `acentos graves`, como en el editor. */
+const inline = (text: string) => text.split("`").map((part, i) => (i % 2 ? <Code key={i}>{part}</Code> : part))
+
 /** Props de cada componente del archivo, leídas de sus tipos. */
 function Props({ files }: { files: string[] }) {
   const components = files.flatMap((file) => data[file] ?? []).filter((c) => c.props.length)
   if (!components.length) return null
   return (
     <section aria-labelledby="props" className="flex min-w-0 flex-col gap-4">
-      <h2 id="props" className="scroll-mt-20 text-lg font-bold">Props</h2>
+      <h2 id="props" data-toc="" className="scroll-mt-20 rounded-sm text-lg font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring">Props</h2>
       <p className="max-w-prose text-sm">Además, cada pieza admite <Code>className</Code> y los atributos de su elemento.</p>
-      {components.map(({ name, props }) => {
-        const described = props.some((p) => p.description)
-        return (
-          <React.Fragment key={name}>
-            <h3 className="mt-4 text-base font-bold">{name}</h3>
-            <Table className="text-xs" label={`Props de ${name}`}>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Tipo</TableHead>
-                  <TableHead>Por defecto</TableHead>
-                  {described && <TableHead>Descripción</TableHead>}
+      {components.map(({ name, props }) => (
+        <React.Fragment key={name}>
+          <h3 id={`props-${name.toLowerCase()}`} data-toc="" className="mt-4 scroll-mt-20 rounded-sm text-base font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring">{name}</h3>
+          <Table className="text-xs" label={`Props de ${name}`}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Prop</TableHead>
+                <TableHead>Descripción</TableHead>
+                <TableHead>Tipo</TableHead>
+                <TableHead>Por defecto</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {props.map((p) => (
+                <TableRow key={p.name}>
+                  <TableCell className="py-2 align-top">
+                    <Code>{p.name}</Code>
+                    {p.required && <span className="block text-foreground-subtle">obligatoria</span>}
+                  </TableCell>
+                  <TableCell className="min-w-56 py-2 align-top whitespace-normal text-foreground">{inline(p.description)}</TableCell>
+                  <TableCell className="min-w-48 py-2 align-top font-mono whitespace-normal wrap-anywhere">{p.type}</TableCell>
+                  <TableCell className="py-2 align-top">{p.default ? <Code>{p.default}</Code> : "—"}</TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {props.map((p) => (
-                  <TableRow key={p.name}>
-                    <TableCell className="py-2 align-top">
-                      <Code>{p.name}</Code>
-                      {p.required && <span className="block text-foreground-subtle">obligatoria</span>}
-                    </TableCell>
-                    <TableCell className="min-w-64 py-2 align-top font-mono whitespace-normal">{p.type}</TableCell>
-                    <TableCell className="py-2 align-top">{p.default ? <Code>{p.default}</Code> : "—"}</TableCell>
-                    {described && <TableCell className="min-w-64 py-2 align-top whitespace-normal">{p.description}</TableCell>}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </React.Fragment>
-        )
-      })}
+              ))}
+            </TableBody>
+          </Table>
+        </React.Fragment>
+      ))}
     </section>
   )
 }
@@ -73,7 +74,7 @@ export function ComponentSheet({ page, section, dark }: { page: Page; section?: 
   const find = (anchor?: string): Tab => {
     if (!anchor) return "resumen"
     if (anchor in tabs) return anchor as Tab
-    if (anchor === "props") return "propiedades"
+    if (anchor === "props" || anchor.startsWith("props-")) return "propiedades"
     const heading = (tab: Tab) => [...part(tab).matchAll(/^##+ (.+)$/gm)].some((m) => slug(m[1]) === anchor)
     return (Object.keys(tabs) as Tab[]).find(heading) ?? "resumen"
   }
@@ -88,26 +89,34 @@ export function ComponentSheet({ page, section, dark }: { page: Page; section?: 
     // Sin `hashchange`: la página no salta arriba ni se lleva el foco.
     history.replaceState(null, "", `#/${page.path}${value === "resumen" ? "" : `/${value}`}`)
   }
+  const root = React.useRef<HTMLDivElement>(null)
   const tokens = sections(body, (title) => title === "Tokens")
 
   return (
-    <Tabs variant="line" size="sm" value={tab} onValueChange={change} className="gap-10">
+    <Tabs variant="line" size="sm" ref={root} value={tab} onValueChange={change} className="gap-10">
       <TabsList aria-label={`Apartados de ${page.title}`}>
         {Object.entries(tabs).map(([value, label]) => <TabsTrigger key={value} value={value}>{label}</TabsTrigger>)}
       </TabsList>
-      {/* Siempre montado: cambiar de pestaña no reinicia la demo. */}
-      <TabsContent value="resumen" forceMount className={cn(blocks, "data-[state=inactive]:hidden")}>
-        <Preview demo={page.demo!} title={page.title} dark={dark} />
-        <Markdown file={page.file}>{part("resumen")}</Markdown>
-      </TabsContent>
-      <TabsContent value="propiedades" className={blocks}>
-        <Markdown file={page.file}>{sections(body, (title) => title.startsWith("Variantes"))}</Markdown>
-        <Props files={files} />
-        <Markdown file={page.file}>{tokens}</Markdown>
-      </TabsContent>
-      <TabsContent value="accesibilidad">
-        <Markdown file={page.file}>{part("accesibilidad")}</Markdown>
-      </TabsContent>
+      <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_--spacing(44)] xl:gap-x-8">
+        <Toc root={root} tab={tab} base={page.path} />
+        <div className="min-w-0 xl:col-start-1 xl:row-start-1">
+          {/* Siempre montado: cambiar de pestaña no reinicia la demo. */}
+          <TabsContent value="resumen" forceMount className={cn(blocks, "data-[state=inactive]:hidden")}>
+            <div id="demo" data-toc="Demo" className="scroll-mt-20 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Preview demo={page.demo!} title={page.title} dark={dark} />
+            </div>
+            <Markdown file={page.file}>{part("resumen")}</Markdown>
+          </TabsContent>
+          <TabsContent value="propiedades" className={blocks}>
+            <Markdown file={page.file}>{sections(body, (title) => title.startsWith("Variantes"))}</Markdown>
+            <Props files={files} />
+            <Markdown file={page.file}>{tokens}</Markdown>
+          </TabsContent>
+          <TabsContent value="accesibilidad">
+            <Markdown file={page.file}>{part("accesibilidad")}</Markdown>
+          </TabsContent>
+        </div>
+      </div>
     </Tabs>
   )
 }

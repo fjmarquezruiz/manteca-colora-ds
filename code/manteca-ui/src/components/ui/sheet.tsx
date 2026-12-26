@@ -19,7 +19,10 @@ const sides = {
 const motion = "duration-base ease-enter animate-in data-[state=closed]:animate-out data-[state=closed]:ease-exit motion-reduce:animate-none!"
 
 /** Panel modal lateral. Incluye siempre un SheetTitle. Usa SheetBody para el contenido con scroll. */
-export function SheetContent({ className, side = "right", children, ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & { side?: keyof typeof sides }) {
+export function SheetContent({ className, side = "right", children, ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  /** Borde desde el que entra el panel. */
+  side?: keyof typeof sides
+}) {
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className={cn("fixed inset-0 z-50 bg-overlay fade-in-0 data-[state=closed]:fade-out-0", motion)} />

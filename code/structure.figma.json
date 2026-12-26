@@ -71,6 +71,7 @@
     "Accordion": {"type":["default","outline"],"size":["sm","md","lg"],"state":["default","hover","pressed","focus","disabled"],"open":["false","true"]},
     "Avatar": {"type":["initials","icon"],"size":["sm","md","lg"]},
     "Card": {"size":["sm","md"],"state":["default","hover","focus"]},
+    "Choice Card": {"type":["radio","checkbox"],"size":["sm","md"],"checked":["false","true"],"state":["default","hover","focus","disabled","error"]},
     "Carousel": {"indicator":["counter","bullets"],"position":["first","middle","last"]},
     "Carousel Bullet": {"state":["default","hover","active","focus"]},
     "Chart": {"type":["bar","line","bar-horizontal","pie","donut"],"series":["1","2","3","4","5"]},

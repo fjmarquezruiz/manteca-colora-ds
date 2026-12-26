@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
  * por eso `aria-label` es obligatorio.
  */
 export function ScrollArea({ className, children, orientation = "vertical", variant = "default", visibility = "always", viewportRef, viewportProps, "aria-label": label, ...props }: Omit<React.ComponentProps<typeof Primitive.Root>, "type"> & {
+  /** Ejes que se desplazan. */
   orientation?: "vertical" | "horizontal" | "both"
   /** `soft`: barra más fina y clara. */
   variant?: "default" | "soft"
@@ -15,6 +16,7 @@ export function ScrollArea({ className, children, orientation = "vertical", vari
   "aria-label": string
   /** La zona que se desplaza, para leer o mover su posición. */
   viewportRef?: React.Ref<HTMLDivElement>
+  /** Atributos de la zona que se desplaza. */
   viewportProps?: React.ComponentProps<typeof Primitive.Viewport>
 }) {
   return (

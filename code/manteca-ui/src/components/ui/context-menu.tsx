@@ -21,11 +21,19 @@ export function ContextMenuContent({ className, ...props }: React.ComponentProps
 export function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof Menu.Label>) {
   return <Menu.Label className={cn("px-2 py-1.5 text-xs font-medium text-foreground-subtle", className)} {...props} />
 }
-export function ContextMenuItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Menu.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
+export function ContextMenuItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Menu.Item> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+  /** `destructive` para acciones que borran. */
+  variant?: "default" | "destructive"
+}) {
   return <Menu.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
 }
 /** Opción que se activa o desactiva. Para no cerrar el menú al elegir: `onSelect={(e) => e.preventDefault()}`. */
-export function ContextMenuCheckboxItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem> & { size?: keyof typeof menuSizes }) {
+export function ContextMenuCheckboxItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Menu.CheckboxItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
       {children}
@@ -35,7 +43,10 @@ export function ContextMenuCheckboxItem({ className, size = "sm", children, ...p
 }
 /** Grupo de opciones excluyentes. Usa `value` y `onValueChange`, y dale `aria-label`. */
 export const ContextMenuRadioGroup = Menu.RadioGroup
-export function ContextMenuRadioItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.RadioItem> & { size?: keyof typeof menuSizes }) {
+export function ContextMenuRadioItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.RadioItem> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Menu.RadioItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
       {children}
@@ -45,7 +56,10 @@ export function ContextMenuRadioItem({ className, size = "sm", children, ...prop
 }
 /** Submenú: `ContextMenuSubTrigger` y `ContextMenuSubContent`. Un solo nivel. */
 export const ContextMenuSub = Menu.Sub
-export function ContextMenuSubTrigger({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.SubTrigger> & { size?: keyof typeof menuSizes }) {
+export function ContextMenuSubTrigger({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.SubTrigger> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Menu.SubTrigger className={cn(menuSubTrigger, menuSizes[size], className)} {...props}>
       {children}

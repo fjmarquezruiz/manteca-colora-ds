@@ -24,6 +24,7 @@
 ## En código
 
 - Componente en [manteca-ui](../code/manteca-ui/README.md)`/src/components/ui/`, con `cva` y JSDoc.
+- Cada prop lleva su JSDoc de una frase, en la línea anterior (TypeScript no lee un `/** */` escrito tras `{` en la misma línea). Las que vienen de una librería se describen en `scripts/prop-descriptions.mjs`. `check:docs` falla si falta alguna.
 - Sin valores sueltos; probar en claro y oscuro.
 - Sin barras de scroll propias: `overflow-auto` (ya es la `soft`) o Scroll Area. `check:docs` falla si un componente o plantilla estila una.
 - Si usa hooks, contexto o una librería que los crea al cargar, el archivo empieza con `"use client"` (Next.js).

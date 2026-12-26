@@ -5,15 +5,19 @@ import { Button } from "./button"
 import { Spinner } from "./spinner"
 
 export interface AttachmentProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** Nombre del archivo. */
   name: string
   /** Tipo y peso, o el motivo del error. */
   description: string
+  /** Situación del archivo: listo, subiendo o con error. */
   state?: "done" | "uploading" | "error"
+  /** Tamaño de la tarjeta. */
   size?: "sm" | "md"
   /** Miniatura. Sin ella se muestra el icono de archivo. */
   image?: string
   /** Convierte el nombre en enlace y toda la tarjeta en zona pulsable. */
   href?: string
+  /** Con él aparece el botón de quitar. */
   onRemove?: () => void
 }
 

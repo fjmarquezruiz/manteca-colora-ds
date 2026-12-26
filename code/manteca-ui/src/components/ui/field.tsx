@@ -16,7 +16,14 @@ export function Field({
   status,
   disabled,
   ...props
-}: React.ComponentProps<"div"> & { orientation?: "vertical" | "horizontal"; status?: FieldOptions["status"]; disabled?: boolean }) {
+}: React.ComponentProps<"div"> & {
+  /** `horizontal` pone el control a la derecha. */
+  orientation?: "vertical" | "horizontal"
+  /** Estado de validación; llega al control. */
+  status?: FieldOptions["status"]
+  /** Desactiva el campo y su control. */
+  disabled?: boolean
+}) {
   const id = React.useId()
   const [parts, setParts] = React.useState(noParts)
   const shown = status ?? parts.message[0]?.status
@@ -39,7 +46,10 @@ export function FieldDescription({ className, id, ...props }: React.ComponentPro
 const tones = { error: "text-field-helper-error", success: "text-field-helper-success", warning: "text-field-helper-warning" }
 
 /** Mensaje de validación. Sin `status` usa el del Field o, si no tiene, `error`. */
-export function FieldMessage({ className, id, status, ...props }: React.ComponentProps<"p"> & { status?: keyof typeof tones }) {
+export function FieldMessage({ className, id, status, ...props }: React.ComponentProps<"p"> & {
+  /** Tono del mensaje. Por defecto, el del Field. */
+  status?: keyof typeof tones
+}) {
   const auto = React.useId()
   const context = React.useContext(FieldContext)
   const inherited = context?.status
@@ -57,7 +67,12 @@ export function FieldFooter({ className, ...props }: React.ComponentProps<"div">
  * Contador de caracteres. Dentro de un Field se enlaza solo al control.
  * Solo se anuncia cuando se supera el límite.
  */
-export function FieldCounter({ className, id, current, max, ...props }: React.ComponentProps<"p"> & { current: number; max: number }) {
+export function FieldCounter({ className, id, current, max, ...props }: React.ComponentProps<"p"> & {
+  /** Caracteres escritos. */
+  current: number
+  /** Límite de caracteres. */
+  max: number
+}) {
   const over = current > max
   const auto = React.useId()
   const { field } = useFieldPart("counter", id ?? auto)

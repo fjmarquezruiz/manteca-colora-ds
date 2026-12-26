@@ -20,11 +20,19 @@ export function DropdownMenuContent({ className, sideOffset = 4, align = "start"
 export function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof Menu.Label>) {
   return <Menu.Label className={cn("px-2 py-1.5 text-xs font-medium text-foreground-subtle", className)} {...props} />
 }
-export function DropdownMenuItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Menu.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
+export function DropdownMenuItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Menu.Item> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+  /** `destructive` para acciones que borran. */
+  variant?: "default" | "destructive"
+}) {
   return <Menu.Item className={cn(menuItem, menuSizes[size], variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
 }
 /** Opción que se activa o desactiva. Para no cerrar el menú al elegir: `onSelect={(e) => e.preventDefault()}`. */
-export function DropdownMenuCheckboxItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem> & { size?: keyof typeof menuSizes }) {
+export function DropdownMenuCheckboxItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Menu.CheckboxItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
       {children}
@@ -34,7 +42,10 @@ export function DropdownMenuCheckboxItem({ className, size = "sm", children, ...
 }
 /** Grupo de opciones excluyentes. Usa `value` y `onValueChange`, y dale `aria-label`. */
 export const DropdownMenuRadioGroup = Menu.RadioGroup
-export function DropdownMenuRadioItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.RadioItem> & { size?: keyof typeof menuSizes }) {
+export function DropdownMenuRadioItem({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.RadioItem> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Menu.RadioItem className={cn(menuCheckItem, menuSizes[size], className)} {...props}>
       {children}
@@ -44,7 +55,10 @@ export function DropdownMenuRadioItem({ className, size = "sm", children, ...pro
 }
 /** Submenú: `DropdownMenuSubTrigger` y `DropdownMenuSubContent`. Un solo nivel. */
 export const DropdownMenuSub = Menu.Sub
-export function DropdownMenuSubTrigger({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.SubTrigger> & { size?: keyof typeof menuSizes }) {
+export function DropdownMenuSubTrigger({ className, size = "sm", children, ...props }: React.ComponentProps<typeof Menu.SubTrigger> & {
+  /** Alto de la fila. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Menu.SubTrigger className={cn(menuSubTrigger, menuSizes[size], className)} {...props}>
       {children}

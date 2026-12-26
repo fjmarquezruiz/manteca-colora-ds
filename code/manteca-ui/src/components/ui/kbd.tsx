@@ -6,7 +6,9 @@ export const kbdVariants = cva(
   "pointer-events-none inline-flex w-fit items-center justify-center gap-1 rounded-sm font-sans font-normal text-muted-foreground select-none [&_svg]:size-3",
   {
     variants: {
+      /** Con fondo o con borde. */
       variant: { default: "bg-muted", outline: "border" },
+      /** Alto y texto. */
       size: { sm: "h-5 min-w-5 px-1 text-xs", md: "h-6 min-w-6 px-1.5 text-sm" },
     },
     defaultVariants: { variant: "default", size: "md" },

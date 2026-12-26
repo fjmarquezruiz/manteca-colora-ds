@@ -8,11 +8,15 @@ import { cn } from "@/lib/utils"
 const Size = React.createContext<"sm" | "md">("md")
 
 export interface SettingsGroupProps extends Omit<React.ComponentProps<"section">, "title"> {
+  /** Título del grupo. */
   title?: React.ReactNode
+  /** Nivel del título según la página. */
   as?: "h2" | "h3"
+  /** Explicación bajo el título. */
   description?: React.ReactNode
   /** `outline` encierra las filas en un borde. */
   variant?: "default" | "outline"
+  /** Espaciado de las filas. */
   size?: "sm" | "md"
 }
 
@@ -35,7 +39,9 @@ export function SettingsGroup({ className, title, as: Title = "h2", description,
 }
 
 export interface SettingsRowProps extends Omit<React.ComponentProps<typeof Field>, "title" | "orientation"> {
+  /** Nombre del ajuste; es la etiqueta del control. */
   title: React.ReactNode
+  /** Explicación del ajuste. */
   description?: React.ReactNode
   /** Icono de Tabler, decorativo. */
   icon?: React.ReactNode

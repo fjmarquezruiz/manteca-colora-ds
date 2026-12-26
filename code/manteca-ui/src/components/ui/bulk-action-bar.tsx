@@ -9,8 +9,11 @@ import { cn } from "@/lib/utils"
 export interface BulkActionBarProps extends React.ComponentProps<"div"> {
   /** Elementos seleccionados. Con 0 la barra no se muestra. */
   count: number
+  /** Elementos que se pueden seleccionar. */
   total: number
+  /** Al pedir seleccionar todos. */
   onSelectAll: () => void
+  /** Al quitar la selección. */
   onClear: () => void
   /** Texto del recuento, para concordar: «3 facturas seleccionadas». */
   label?: React.ReactNode

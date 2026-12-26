@@ -28,12 +28,19 @@ export function Combobox({
   ...rest
 }: Omit<React.ComponentProps<"button">, "value" | "defaultValue"> &
   FieldOptions & {
+    /** Opciones: `value`, `label` y `disabled`. */
     options: ComboboxOption[]
+    /** Valor elegido, controlado. */
     value?: string
+    /** Valor inicial si no es controlado. */
     defaultValue?: string
+    /** Al elegir una opción. */
     onValueChange?: (value: string) => void
+    /** Texto sin nada elegido. */
     placeholder?: string
+    /** Texto del buscador. */
     searchPlaceholder?: string
+    /** Texto cuando la búsqueda no encuentra nada. */
     emptyText?: string
   }) {
   const { status = "default", className, ...props } = useFieldControl(rest)

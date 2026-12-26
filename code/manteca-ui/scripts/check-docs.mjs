@@ -1,9 +1,10 @@
 /**
  * Comprueba las fichas de `design/componentes/`: secciones de la plantilla (ver `design/contribuir.md`)
- * en su orden y ejemplos `tsx` que compilan contra los componentes reales.
+ * en su orden y ejemplos `tsx` que compilan contra los componentes reales. Y que toda prop tenga descripción.
  */
 import { execFileSync } from "node:child_process"
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { readProps } from "./props.mjs"
 
 const sheets = "../../design/componentes"
 const out = "tmp-docs"
@@ -16,6 +17,12 @@ const rank = (title) => {
 }
 
 const failures = []
+
+// Ninguna prop de la tabla del catálogo se queda sin explicar.
+for (const [file, parts] of Object.entries(readProps()))
+  for (const { name, props } of parts)
+    for (const p of props)
+      if (!p.description) failures.push(`${file}.tsx: ${name}.${p.name} sin descripción (JSDoc, o scripts/prop-descriptions.mjs si es de una librería)`)
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out)
 

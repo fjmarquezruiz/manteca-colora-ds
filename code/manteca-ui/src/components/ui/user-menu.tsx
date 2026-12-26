@@ -12,12 +12,15 @@ const initials = (name: string) => {
 }
 
 export interface UserMenuProps extends Omit<React.ComponentProps<"button">, "name"> {
+  /** Nombre de la persona. */
   name: string
   /** Correo, cargo o equipo. */
   detail?: string
+  /** Foto; sin ella, las iniciales. */
   image?: string
   /** `avatar` para una cabecera; `full` añade nombre y detalle, para el pie de Sidebar. */
   variant?: "avatar" | "full"
+  /** Con él aparece «Cerrar sesión». */
   onSignOut?: () => void
   /** Opciones del menú: `DropdownMenuItem` con icono. */
   children?: React.ReactNode

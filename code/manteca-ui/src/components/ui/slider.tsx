@@ -22,8 +22,11 @@ export function Slider({
   getValueText,
   ...rest
 }: React.ComponentProps<typeof SliderPrimitive.Root> & {
+  /** Grosor de la pista y tamaño del tirador. */
   size?: keyof typeof sizes
+  /** Nombre accesible de cada tirador. */
   thumbLabels?: string[]
+  /** Cómo se lee el valor, p. ej. «20 €». */
   getValueText?: (value: number) => string
 }) {
   const { status: _, "aria-describedby": describedBy, "aria-labelledby": labelledBy, ...props } = useFieldControl(rest, { group: true })
