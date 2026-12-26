@@ -30,12 +30,13 @@ Un ajuste con su control, dentro de `SettingsGroup`. Se aplica al momento; si ha
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Título | Sí | Nombre del ajuste. |
-| Descripción | No | Efecto. |
-| Control | Sí | Switch, Select o Button. |
-| Grupo | No | `SettingsGroup`. |
+| Elemento | Función |
+| --- | --- |
+| Icono | Opcional. En todas las filas del grupo o en ninguna. |
+| Título | Obligatorio. Es la etiqueta del control. |
+| Descripción | Opcional. Qué cambia, en una frase. |
+| Control | Uno: Switch, Select o Button secondary. |
+| Settings Group | Título del tema y de dos a seis filas con Separator. |
 
 ## Ejemplo
 

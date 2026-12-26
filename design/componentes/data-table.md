@@ -28,14 +28,12 @@ Table con filtro, orden, selección, paginación, acciones y edición, sobre Tan
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Filtro | No | Búsqueda sobre la tabla. |
-| Cabecera | Sí | Ordena por columna. |
-| Selección | No | Casillas por fila. |
-| Filas | Sí | Los datos. |
-| Acciones de fila | No | Botones al final. |
-| Paginación | No | Recuento y páginas. |
+| Elemento | Función |
+| --- | --- |
+| Barra | Filtro de texto. Con acciones en bloque, al seleccionar filas lo sustituye Bulk Action Bar. |
+| Selección | Casilla por fila y casilla general. |
+| Cabecera ordenable | Botón con icono. |
+| Pie | Recuento y Pagination compacta. |
 
 ## Ejemplo
 

@@ -26,11 +26,11 @@ Elegir una opción entre pocas.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Grupo | Sí | Con nombre. |
-| Círculo | Sí | `RadioGroupItem`. |
-| Etiqueta | Sí | `Label`. |
+| Elemento | Función |
+| --- | --- |
+| Grupo | Con nombre. |
+| Círculo | `RadioGroupItem`. |
+| Etiqueta | `Label`. |
 
 ## Ejemplo
 

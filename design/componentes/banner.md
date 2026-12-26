@@ -27,12 +27,12 @@ Figma: `message`, `actionLabel`, `showIcon`, `showAction`, `showClose`. Código:
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Icono | No | Refuerza el tipo. |
-| Mensaje | Sí | Qué pasa. |
-| Acción | No | Enlace o botón. |
-| Cerrar | No | Si se puede descartar. |
+| Elemento | Función |
+| --- | --- |
+| Icono | Refuerza el tipo (showIcon). |
+| Mensaje | Una o dos frases. |
+| Acción | Un enlace o botón link (showAction). |
+| Cerrar | Solo si el aviso se puede descartar (showClose). |
 
 ## Ejemplo
 

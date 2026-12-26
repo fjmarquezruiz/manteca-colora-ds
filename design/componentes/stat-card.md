@@ -29,12 +29,13 @@ Una cifra clave con su cambio. Para leer valores en el tiempo, [Chart](chart.md)
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Etiqueta | Sí | Qué se mide. |
-| Cifra | Sí | El valor. |
-| Cambio | No | Flecha y porcentaje. |
-| Línea | No | Tendencia. |
+| Elemento | Función |
+| --- | --- |
+| Etiqueta | Qué se mide. |
+| Valor | Ya formateado, con su unidad. |
+| Tendencia | Opcional. Tag con flecha y diferencia. |
+| Descripción | Opcional. Con qué se compara. |
+| Línea | Opcional. Evolución sin ejes ni valores. |
 
 ## Ejemplo
 

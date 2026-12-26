@@ -30,13 +30,11 @@ Calendar Day (16): size sm/md × state default, hover, focus, selected, today, r
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Cabecera | Sí | Mes y año. |
-| Flechas | Sí | Cambian de mes. |
-| Días de la semana | Sí | Empiezan en lunes. |
-| Días | Sí | Fechas seleccionables. |
-| Número de semana | No | Columna opcional. |
+| Elemento | Función |
+| --- | --- |
+| Cabecera | Mes y año, como título o como dos desplegables (caption=dropdown), con anterior y siguiente. |
+| Días de la semana | Abreviados. |
+| Día | Calendar Day: un estado por día. |
 
 ## Ejemplo
 

@@ -26,12 +26,12 @@ Propiedades: `title`, `description`, `showFooter`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Asa | No | Indica que se arrastra. |
-| Cabecera | Sí | Título y descripción. |
-| Cuerpo | No | Contenido. |
-| Pie | No | Acciones. |
+| Elemento | Función |
+| --- | --- |
+| Asa | Indica que se puede arrastrar hacia abajo. |
+| Cabecera | Título y descripción. |
+| Contenido | Con scroll propio. |
+| Pie | Acciones apiladas en móvil. |
 
 ## Ejemplo
 

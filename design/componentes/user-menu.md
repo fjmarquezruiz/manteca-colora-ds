@@ -29,12 +29,12 @@ Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Disparador | Sí | Avatar, solo o con nombre. |
-| Identidad | Sí | Nombre y detalle. |
-| Acciones | Sí | Ajustes. |
-| Cerrar sesión | Sí | Última acción. |
+| Elemento | Función |
+| --- | --- |
+| Avatar | Foto o iniciales. Avatar sm. En el botón avatar, hover, pressed y foco son circulares, como el avatar. |
+| Nombre y detalle | En el botón (full) o al inicio del panel (avatar), no en los dos. |
+| Opciones | Menu Item con icono. De dos a cinco. |
+| Cerrar sesión | La última, separada. |
 
 ## Ejemplo
 

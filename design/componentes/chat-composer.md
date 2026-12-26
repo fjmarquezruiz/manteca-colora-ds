@@ -29,12 +29,13 @@ Escribir y enviar un mensaje a una persona o a un asistente. Va debajo de [Messa
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Cuadro | Sí | Texto del mensaje. |
-| Adjuntar | No | Añade archivos. |
-| Adjuntos | No | Archivos antes de enviar. |
-| Enviar | Sí | O detener mientras responde. |
+| Elemento | Función |
+| --- | --- |
+| Adjuntos | Opcional. Attachment sm, uno por archivo. |
+| Texto | Crece con lo escrito hasta un máximo; después, scroll. |
+| Adjuntar | Opcional. IconButton ghost. |
+| Acciones | Opcional, en código: modelo o herramientas, junto a adjuntar. |
+| Enviar | IconButton primary. Con la respuesta en curso, detener. |
 
 ## Ejemplo
 

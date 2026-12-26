@@ -27,12 +27,12 @@ Breadcrumb Item: size × type link, current, ellipsis × state default, hover, f
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Enlace | Sí | Cada nivel superior (`BreadcrumbLink`). |
-| Separador | Sí | Entre niveles. |
-| Página actual | Sí | Sin enlace (`BreadcrumbPage`). |
-| Puntos suspensivos | No | Niveles ocultos. |
+| Elemento | Función |
+| --- | --- |
+| Enlace | Nivel superior. |
+| Separador | Chevron decorativo. |
+| Puntos | Botón que abre un menú con los niveles ocultos. |
+| Página actual | Sin enlace, en medium. |
 
 ## Ejemplo
 

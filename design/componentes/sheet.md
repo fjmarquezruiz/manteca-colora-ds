@@ -29,13 +29,14 @@ Propiedades: `title`, `description`, `showFooter`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Título | Sí | `SheetTitle`. |
-| Descripción | No | `SheetDescription`. |
-| Cuerpo | Sí | `SheetBody`. |
-| Pie | No | `SheetFooter`. |
-| Cerrar | Sí | IconButton. |
+| Elemento | Función |
+| --- | --- |
+| Título | Nombre del panel. |
+| Cerrar | Button ghost sm. |
+| Descripción | Opcional. |
+| Contenido | Con scroll propio. |
+| Pie | Acciones, opcional. |
+| Velo | `overlay/default`. |
 
 ## Ejemplo
 

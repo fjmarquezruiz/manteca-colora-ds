@@ -28,12 +28,13 @@ Búsqueda y filtros de una lista, con los que están aplicados debajo. Para un �
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Búsqueda | No | [Search Field](search-field.md). |
-| Filtros | Sí | Controles. |
-| Aplicados | No | Uno por filtro, con quitar. |
-| Recuento | No | Resultados. |
+| Elemento | Función |
+| --- | --- |
+| Búsqueda | Search Field, siempre la primera. |
+| Filtros | Select, Multi Select o Date Picker. Dos o tres; el resto, en un Sheet. |
+| Recuento | Opcional. Cambia con cada filtro. |
+| Filtros aplicados | Un Tag secondary por filtro, con botón para quitarlo. |
+| Quitar todos | Button ghost sm. Solo si hay filtros aplicados. |
 
 ## Ejemplo
 

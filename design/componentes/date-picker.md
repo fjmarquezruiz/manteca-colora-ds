@@ -34,11 +34,10 @@ Margen lateral, también del icono: 12 px; 16 px en `lg`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Campo | Sí | Fecha elegida. |
-| Icono | Sí | Calendario. |
-| Panel | Sí | [Calendar](calendar.md) en un Popover. |
+| Elemento | Función |
+| --- | --- |
+| Disparador | Muestra la fecha con formato corto o el placeholder, con icono de calendario. |
+| Panel | Popover con Calendar: fecha única o intervalo. En código admite sus opciones: calendarSize, captionLayout, numberOfMonths, showOutsideDays y showWeekNumber. |
 
 ## Ejemplo
 

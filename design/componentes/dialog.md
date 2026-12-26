@@ -25,13 +25,13 @@ Ventana modal para una tarea corta.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Título | Sí | `DialogTitle`. |
-| Descripción | No | `DialogDescription`. |
-| Cuerpo | No | Contenido, con scroll (`DialogBody`). |
-| Pie | No | Acciones (`DialogFooter`). |
-| Cerrar | Sí | IconButton. |
+| Elemento | Función |
+| --- | --- |
+| Título | `DialogTitle`. |
+| Descripción | Opcional. `DialogDescription`. |
+| Cuerpo | Opcional. Contenido, con scroll (`DialogBody`). |
+| Pie | Opcional. Acciones (`DialogFooter`). |
+| Cerrar | IconButton. |
 
 ## Ejemplo
 

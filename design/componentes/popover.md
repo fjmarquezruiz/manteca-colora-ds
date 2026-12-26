@@ -25,11 +25,11 @@ Panel flotante con contenido interactivo.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Disparador | Sí | Botón. |
-| Panel | Sí | `PopoverContent`. |
-| Cerrar | No | `PopoverClose`. |
+| Elemento | Función |
+| --- | --- |
+| Disparador | Botón. |
+| Panel | `PopoverContent`. |
+| Cerrar | Opcional. `PopoverClose`. |
 
 ## Ejemplo
 

@@ -28,12 +28,13 @@ Historial de actividad, del suceso más reciente al más antiguo. Para los pasos
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Marca | Sí | Punto o icono. |
-| Título | Sí | Qué pasó. |
-| Fecha | Sí | Elemento `time`. |
-| Detalle | No | Contexto. |
+| Elemento | Función |
+| --- | --- |
+| Marca | Punto o círculo con icono. |
+| Línea | Une los sucesos. El último no la lleva. |
+| Título | Qué ha pasado, en pocas palabras. |
+| Fecha | Opcional. Baja de línea si no cabe (en código). |
+| Descripción | Opcional. |
 
 ## Ejemplo
 

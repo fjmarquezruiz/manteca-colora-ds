@@ -30,11 +30,11 @@ Una diapositiva por vista, con deslizamiento, posición (contador o bullets) y f
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Diapositiva | Sí | Un elemento por vista. |
-| Contador o bullets | Sí | Posición actual. |
-| Flechas | No | Anterior y siguiente. |
+| Elemento | Función |
+| --- | --- |
+| Diapositiva | Un elemento por vista. |
+| Anterior y siguiente | Opcionales (showArrows). Desactivados en los extremos. |
+| Posición | «2 de 3» (indicator=counter) o un punto por diapositiva (indicator=bullets). |
 
 ## Ejemplo
 

@@ -26,12 +26,12 @@ Código con copiar y sintaxis coloreada. Pasa `language` (`ts`, `python`, `bash`
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Cabecera | No | Nombre del archivo o lenguaje. |
-| Código | Sí | El contenido. |
-| Números de línea | No | Para referirse a una línea. |
-| Copiar | Sí | IconButton. |
+| Elemento | Función |
+| --- | --- |
+| Cabecera | Opcional. Nombre del archivo o lenguaje. |
+| Código | El contenido. |
+| Números de línea | Opcional. Para referirse a una línea. |
+| Copiar | IconButton. |
 
 ## Ejemplo
 

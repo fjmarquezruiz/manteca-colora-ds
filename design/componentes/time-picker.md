@@ -28,11 +28,10 @@ Textos: `placeholder`, `value`. En código hay además `readOnly`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Campo | Sí | Horas y minutos. |
-| Botón de reloj | Sí | IconButton. |
-| Panel | No | Columnas de hora y minuto. |
+| Elemento | Función |
+| --- | --- |
+| Segmentos | Horas y minutos, editables por separado. |
+| Botón de reloj | Abre el panel de horas y minutos (Time Picker Panel). |
 
 ## Ejemplo
 

@@ -27,11 +27,10 @@ Input OTP Slot: size × default, filled, focus, error, disabled.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Casillas | Sí | Un carácter por casilla (`InputOTPSlot`). |
-| Grupo | Sí | `InputOTPGroup`. |
-| Separador | No | Divide grupos. |
+| Elemento | Función |
+| --- | --- |
+| Casilla | Un carácter. |
+| Separador | Agrupa de tres en tres; opcional. |
 
 ## Ejemplo
 

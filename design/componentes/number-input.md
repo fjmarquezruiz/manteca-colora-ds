@@ -27,11 +27,10 @@ Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Campo | Sí | La cifra. |
-| Restar | Sí | IconButton. |
-| Sumar | Sí | IconButton. |
+| Elemento | Función |
+| --- | --- |
+| Restar y sumar | Botones cuadrados; se desactivan en el límite. |
+| Valor | Editable, centrado, con formato local. |
 
 ## Ejemplo
 

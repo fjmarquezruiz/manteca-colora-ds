@@ -24,10 +24,12 @@ Vista previa de un enlace al pasar el ratón o enfocarlo. En táctil no aparece:
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Disparador | Sí | Enlace. |
-| Panel | Sí | Vista previa. |
+| Elemento | Función |
+| --- | --- |
+| Avatar | Opcional. |
+| Título | Nombre del elemento. |
+| Texto | Resumen breve. |
+| Dato | Información secundaria. |
 
 ## Ejemplo
 

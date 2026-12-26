@@ -26,13 +26,12 @@ Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `lab
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Cabecera | No | `SidebarHeader`. |
-| Grupo | No | `SidebarGroup`. |
-| Elemento | Sí | `SidebarItem`. |
-| Pie | No | `SidebarFooter`. |
-| Plegar | No | `SidebarTrigger`. |
+| Elemento | Función |
+| --- | --- |
+| Cabecera | Marca y botón para plegar. |
+| Grupo | Título opcional de un bloque. |
+| Elemento | Icono y etiqueta; la página actual en medium. |
+| Pie | Cuenta o ajustes, opcional. |
 
 ## Ejemplo
 

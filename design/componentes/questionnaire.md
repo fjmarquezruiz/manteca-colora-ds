@@ -27,13 +27,13 @@ Sin atajos de teclado numéricos.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Progreso | No | Paso actual. |
-| Pregunta | Sí | `legend`. |
-| Opciones | Sí | Respuestas. |
-| Error | No | Con `role="alert"`. |
-| Navegación | Sí | Atrás y siguiente. |
+| Elemento | Función |
+| --- | --- |
+| Progreso | Opcional. Paso actual. |
+| Pregunta | `legend`. |
+| Opciones | Respuestas. |
+| Error | Opcional. Con `role="alert"`. |
+| Navegación | Atrás y siguiente. |
 
 ## Ejemplo
 

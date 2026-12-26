@@ -28,11 +28,11 @@ Código: `thumbLabels`, `getValueText`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Pista | Sí | El rango. |
-| Tramo | Sí | Lo seleccionado. |
-| Tirador | Sí | Uno o dos. |
+| Elemento | Función |
+| --- | --- |
+| Pista | Todo el rango. |
+| Intervalo | Lo seleccionado. |
+| Tirador | Uno (single) o dos (range). |
 
 ## Ejemplo
 

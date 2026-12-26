@@ -24,13 +24,13 @@ Mensaje en contexto.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Icono | No | Refuerza el tipo. |
-| Título | No | Resume el aviso. |
-| Mensaje | Sí | El detalle. |
-| Acción | No | Un paso para resolverlo. |
-| Cerrar | No | Descarta el aviso. |
+| Elemento | Función |
+| --- | --- |
+| Icono | Opcional. Refuerza el tipo. |
+| Título | Opcional. Resume el aviso. |
+| Mensaje | El detalle. |
+| Acción | Opcional. Un paso para resolverlo. |
+| Cerrar | Opcional. Descarta el aviso. |
 
 ## Ejemplo
 

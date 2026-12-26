@@ -26,11 +26,11 @@ Ajuste con efecto inmediato.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Pista | Sí | Fondo. |
-| Tirador | Sí | Posición. |
-| Etiqueta | Sí | `Label`. |
+| Elemento | Función |
+| --- | --- |
+| Pista | Fondo. |
+| Tirador | Posición. |
+| Etiqueta | `Label`. |
 
 ## Ejemplo
 

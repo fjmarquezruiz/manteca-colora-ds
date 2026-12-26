@@ -30,10 +30,10 @@ Navega a otra página o sección. Para acciones, Button.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Texto | Sí | El destino. |
-| Icono | No | Enlace externo u otro apoyo. |
+| Elemento | Función |
+| --- | --- |
+| Texto | El destino. |
+| Icono | Opcional. Enlace externo u otro apoyo. |
 
 ## Ejemplo
 

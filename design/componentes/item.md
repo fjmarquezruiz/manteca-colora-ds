@@ -29,12 +29,12 @@ Fila de lista: media, título, descripción y acciones.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Media | No | Icono o avatar (`ItemMedia`). |
-| Título | Sí | `ItemTitle`. |
-| Descripción | No | `ItemDescription`. |
-| Acciones | No | `ItemActions`. |
+| Elemento | Función |
+| --- | --- |
+| Media | Icono o avatar (showMedia). |
+| Título | Obligatorio. Nombra el elemento. |
+| Descripción | Opcional (showDescription). Una o dos líneas. |
+| Acciones | Opcional (showActions). Buttons pequeños. |
 
 ## Ejemplo
 

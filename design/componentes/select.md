@@ -27,12 +27,10 @@ Margen lateral: 12 px; 16 px en `lg`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Disparador | Sí | `SelectTrigger`. |
-| Valor | Sí | `SelectValue`. |
-| Lista | Sí | `SelectContent`. |
-| Opción | Sí | `SelectItem`. |
+| Elemento | Función |
+| --- | --- |
+| Control | Con valor y chevron. |
+| Select Content | Panel de Menu Item con check en el elegido. |
 
 ## Ejemplo
 

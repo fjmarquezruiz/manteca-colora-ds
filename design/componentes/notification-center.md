@@ -31,12 +31,13 @@ Campana con las notificaciones sin leer y panel con la lista. Para un aviso que 
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Campana | Sí | Con contador. |
-| Título | Sí | Del panel. |
-| Lista | Sí | Avisos. |
-| Vacío | No | [Empty](empty.md). |
+| Elemento | Función |
+| --- | --- |
+| Botón | IconButton con campana y número de avisos sin leer. |
+| Cabecera | Título y botón para marcar todo como leído. |
+| Pestañas | Todas y Sin leer. |
+| Avisos | Avatar o icono, título, detalle, fecha y punto si está sin leer. |
+| Pie | Opcional. Link a la página con todos. |
 
 ## Ejemplo
 

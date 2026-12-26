@@ -28,14 +28,12 @@ En las cabeceras de Figma, `showSort` muestra el icono de orden y `sortIcon` lo 
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Nombre | Sí | `label`. |
-| Cabecera | Sí | `TableHead`. |
-| Filas | Sí | `TableRow`. |
-| Celdas | Sí | `TableCell`. |
-| Pie | No | `TableFooter`. |
-| Leyenda | No | `TableCaption`. |
+| Elemento | Función |
+| --- | --- |
+| Cabecera | Nombre de cada columna, en medium. |
+| Fila | Un registro, separado por una línea. |
+| Celda | Texto a la izquierda, números a la derecha. |
+| Leyenda | Describe la tabla; opcional. |
 
 ## Ejemplo
 

@@ -25,10 +25,10 @@ Nombra un control de formulario.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Texto | Sí | Nombre del control. |
-| Opcional | No | «(opcional)». |
+| Elemento | Función |
+| --- | --- |
+| Texto | Nombre del control. |
+| Opcional | Opcional. «(opcional)». |
 
 ## Ejemplo
 

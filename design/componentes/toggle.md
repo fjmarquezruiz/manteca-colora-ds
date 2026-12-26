@@ -31,11 +31,11 @@ En Figma, el set tiene además `type=joined` y `grouped` (60 variantes más, 120
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Contenedor | Sí | Con `aria-pressed`. |
-| Icono | No | La opción. |
-| Texto | No | Nombre. |
+| Elemento | Función |
+| --- | --- |
+| Contenedor | Alto 32, 40 o 48 px; ancho mínimo igual al alto. |
+| Icono | Opcional (showIcon + icon). Sigue el color del texto. |
+| Etiqueta | Opcional (showLabel). Sin ella, da un nombre accesible. |
 
 ## Ejemplo
 

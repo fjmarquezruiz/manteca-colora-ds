@@ -27,11 +27,12 @@ Título: 16 px en `sm` y 18 px en `md`. La descripción va en `text-03` y el con
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Cabecera | No | Título y descripción (`CardHeader`). |
-| Contenido | Sí | Lo principal (`CardContent`). |
-| Pie | No | Acciones (`CardFooter`). |
+| Elemento | Función |
+| --- | --- |
+| Título | Nombre del contenido. |
+| Descripción | Contexto. |
+| Contenido | Lo principal. |
+| Pie | Acciones, opcional. |
 
 ## Ejemplo
 

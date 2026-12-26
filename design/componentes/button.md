@@ -35,12 +35,12 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Icono izquierdo | No | Refuerza la acción. |
-| Texto | Sí | Qué hace el botón. |
-| Icono derecho | No | Indica dirección o despliegue. |
-| Spinner | No | Sustituye al icono mientras carga. |
+| Elemento | Función |
+| --- | --- |
+| Contenedor | Altura, padding, radio y borde según tipo y tamaño. |
+| Icono izquierdo | Opcional. Propiedad showIconLeft + iconLeft. |
+| Etiqueta | Texto corto con estilo medium (sm, base o lg según tamaño). |
+| Icono derecho | Opcional. Propiedad showIconRight + iconRight. |
 
 ## Ejemplo
 

@@ -28,11 +28,10 @@ En código, `size` se define en `Collapsible`. El contenido usa `sm` en sm y md,
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Disparador | Sí | Abre y cierra (`CollapsibleTrigger`). |
-| Chevron | No | Estado. |
-| Contenido | Sí | Bloque oculto (`CollapsibleContent`). |
+| Elemento | Función |
+| --- | --- |
+| Disparador | Botón con etiqueta y chevron. |
+| Contenido | Bloque que aparece debajo. |
 
 ## Ejemplo
 

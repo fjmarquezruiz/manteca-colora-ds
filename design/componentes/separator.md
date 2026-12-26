@@ -25,10 +25,10 @@ Divide grupos de contenido.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Línea | Sí | 1 px. |
-| Etiqueta | No | Texto centrado. |
+| Elemento | Función |
+| --- | --- |
+| Línea | 1 px. |
+| Etiqueta | Opcional. Texto centrado. |
 
 ## Ejemplo
 

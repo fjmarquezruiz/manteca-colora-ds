@@ -28,11 +28,10 @@ Margen lateral, también del icono: 12 px; 16 px en `lg`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Campo | Sí | Valor elegido. |
-| Chevron | Sí | Indica lista. |
-| Lista | Sí | La del sistema. |
+| Elemento | Función |
+| --- | --- |
+| Campo | Muestra la opción elegida y un chevron. |
+| Lista | La pinta el sistema operativo; no se puede estilar. |
 
 ## Ejemplo
 

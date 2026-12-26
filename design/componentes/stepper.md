@@ -29,12 +29,12 @@ Step: size × orientation × status complete, current, upcoming, error; `complet
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Indicador | Sí | Número o estado. |
-| Título | Sí | Nombre del paso. |
-| Descripción | No | Detalle. |
-| Conector | Sí | Une pasos. |
+| Elemento | Función |
+| --- | --- |
+| Indicador | Número, check o aviso según el estado. |
+| Conector | Línea entre pasos; se rellena al completar. |
+| Título | Nombre del paso. |
+| Descripción | Opcional. |
 
 ## Ejemplo
 

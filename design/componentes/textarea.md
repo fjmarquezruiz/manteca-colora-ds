@@ -29,11 +29,10 @@ Caja de texto largo. Es solo el control. Altura mínima 80, 96 y 112 px.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Contenedor | Sí | La caja. |
-| Valor o placeholder | No | El texto. |
-| Tirador | No | Cambia el alto. |
+| Elemento | Función |
+| --- | --- |
+| Control | Área de escritura, crece con el contenido. |
+| Placeholder o valor | El texto. |
 
 ## Ejemplo
 

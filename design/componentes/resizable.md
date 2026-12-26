@@ -25,11 +25,11 @@ Paneles ajustables (lista y detalle, editor y consola). Define mínimos.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Grupo | Sí | `ResizablePanelGroup`. |
-| Paneles | Sí | `ResizablePanel`. |
-| Separador | Sí | `ResizableHandle`. |
+| Elemento | Función |
+| --- | --- |
+| Grupo | `ResizablePanelGroup`. |
+| Paneles | `ResizablePanel`. |
+| Separador | `ResizableHandle`. |
 
 ## Ejemplo
 

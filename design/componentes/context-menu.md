@@ -24,13 +24,12 @@ Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener o
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Área | Sí | Donde se hace clic derecho. |
-| Menú | Sí | Lista de acciones. |
-| Ítem | Sí | Una acción. |
-| Separador | No | Agrupa. |
-| Submenú | No | Acciones relacionadas. |
+| Elemento | Función |
+| --- | --- |
+| Área | Zona que abre el menú. |
+| Título | Opcional. |
+| Item | Icono, texto, atajo, check y flecha de submenú (showSubmenu) opcionales. |
+| Separador | Agrupa acciones. |
 
 ## Ejemplo
 

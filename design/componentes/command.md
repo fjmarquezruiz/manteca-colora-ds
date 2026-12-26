@@ -27,13 +27,12 @@ Paleta de comandos con búsqueda, en línea o en `CommandDialog`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Búsqueda | Sí | `CommandInput`. |
-| Grupo | No | Título y opciones. |
-| Opción | Sí | Acción (`CommandItem`). |
-| Atajo | No | `CommandShortcut`. |
-| Sin resultados | No | `CommandEmpty`. |
+| Elemento | Función |
+| --- | --- |
+| Búsqueda | Filtra al escribir. |
+| Grupo | Encabezado opcional. |
+| Opción | Command Item: icono, texto y atajo (Kbd). |
+| Sin resultados | Mensaje cuando nada coincide. |
 
 ## Ejemplo
 

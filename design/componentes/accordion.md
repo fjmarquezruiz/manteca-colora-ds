@@ -32,12 +32,13 @@ Muestra y oculta contenido secundario relacionado. No usar para información que
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Elemento | Sí | `AccordionItem`, una sección. |
-| Disparador | Sí | Título que abre y cierra (`AccordionTrigger`). |
-| Chevron | No | Indica si está abierto. |
-| Contenido | Sí | Lo que se despliega (`AccordionContent`). |
+| Elemento | Función |
+| --- | --- |
+| Trigger | Botón que abre o cierra la sección. |
+| Title | Texto del trigger, en una o varias líneas. |
+| Chevron | Indica el estado (abajo cerrado, arriba abierto). |
+| Content | Visible solo con open=true. |
+| Separador o borde | Según el tipo. |
 
 ## Ejemplo
 

@@ -28,11 +28,11 @@ Código: `value`, `onValueChange`, `onSearch`, `clearLabel`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Icono | Sí | Lupa. |
-| Campo | Sí | El texto. |
-| Limpiar | No | IconButton. |
+| Elemento | Función |
+| --- | --- |
+| Lupa | Decorativa. |
+| Texto | Placeholder o búsqueda escrita. |
+| Limpiar | Aparece con texto; devuelve el foco al campo. |
 
 ## Ejemplo
 

@@ -26,10 +26,10 @@ Desplazamiento propio en paneles y listas acotadas, no en la página.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Zona | Sí | Contenido visible. |
-| Barra | No | Posición. |
+| Elemento | Función |
+| --- | --- |
+| Zona | Contenido visible. |
+| Barra | Opcional. Posición. |
 
 ## Ejemplo
 

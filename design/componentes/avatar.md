@@ -25,11 +25,11 @@ Identidad de una persona.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Imagen | No | Foto (`AvatarImage`). |
-| Sustituto | Sí | Iniciales o icono (`AvatarFallback`). |
-| Grupo | No | Varios solapados (`AvatarGroup`). |
+| Elemento | Función |
+| --- | --- |
+| Imagen | Opcional. Foto (`AvatarImage`). |
+| Sustituto | Iniciales o icono (`AvatarFallback`). |
+| Grupo | Opcional. Varios solapados (`AvatarGroup`). |
 
 ## Ejemplo
 

@@ -27,12 +27,13 @@ Cabecera de la aplicación, fija arriba: marca, navegación, búsqueda y cuenta.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Marca | Sí | Logotipo o nombre, lleva al inicio. |
-| Navegación | No | Destinos principales. |
-| Búsqueda | No | Buscador de la aplicación. |
-| Acciones | No | Botones y [User Menu](user-menu.md). |
+| Elemento | Función |
+| --- | --- |
+| Marca | Logotipo o nombre, con enlace al inicio. |
+| Navegación | Navigation Menu, de dos a cinco entradas. |
+| Búsqueda | Opcional. Search Field sm. |
+| Acciones | Hasta tres: Notification Center, User Menu u otro IconButton. |
+| Menú | En estrecho, IconButton que abre un Sheet. |
 
 ## Ejemplo
 

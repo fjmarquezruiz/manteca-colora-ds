@@ -29,10 +29,10 @@ Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En `outline
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Grupo | Sí | Con `aria-label`. |
-| Opción | Sí | `ToggleGroupItem`. |
+| Elemento | Función |
+| --- | --- |
+| Grupo | outline une los elementos, con un solo color de borde; default los separa con `space/1`. En los dos, la opción activada va con relleno primary. |
+| Elemento | Instancia de Toggle. selected indica la opción activa. |
 
 ## Ejemplo
 

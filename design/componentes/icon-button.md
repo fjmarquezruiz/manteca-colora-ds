@@ -28,11 +28,10 @@ Acción conocida y repetida (cerrar, editar) cuando hay poco espacio.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Contenedor | Sí | Zona pulsable. |
-| Icono | Sí | La acción. |
-| Spinner | No | Mientras carga. |
+| Elemento | Función |
+| --- | --- |
+| Contenedor | Cuadrado: `space/8`, `space/10` o `space/12` según tamaño. |
+| Icono | Intercambiable con la propiedad icon (`space/4`, `space/5` o `space/6`). |
 
 ## Ejemplo
 

@@ -24,13 +24,13 @@ Aviso temporal.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Icono | No | Tipo. |
-| Título | Sí | Qué ha pasado. |
-| Descripción | No | Detalle. |
-| Acción | No | Deshacer u otra. |
-| Cerrar | Sí | IconButton. |
+| Elemento | Función |
+| --- | --- |
+| Icono | Opcional. Tipo. |
+| Título | Qué ha pasado. |
+| Descripción | Opcional. Detalle. |
+| Acción | Opcional. Deshacer u otra. |
+| Cerrar | IconButton. |
 
 ## Ejemplo
 

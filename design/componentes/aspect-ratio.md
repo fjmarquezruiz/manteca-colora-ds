@@ -24,10 +24,10 @@ Mantiene una proporción al cambiar el ancho (imágenes, vídeo, mapas).
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Marco | Sí | Fija la proporción. |
-| Contenido | Sí | Imagen, vídeo o mapa. |
+| Elemento | Función |
+| --- | --- |
+| Marco | Fija la proporción. |
+| Contenido | Imagen, vídeo o mapa. |
 
 ## Ejemplo
 

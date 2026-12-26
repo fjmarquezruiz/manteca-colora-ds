@@ -27,12 +27,12 @@ Pagination Item: size × type page, current, previous, next, ellipsis × state d
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Anterior | Sí | Flecha. |
-| Páginas | No | Números. |
-| Puntos suspensivos | No | Páginas omitidas. |
-| Siguiente | Sí | Flecha. |
+| Elemento | Función |
+| --- | --- |
+| Anterior y siguiente | Flechas; desactivadas en los extremos. |
+| Página | Número que lleva a esa página. |
+| Página actual | Borde y peso medium. |
+| Puntos | Páginas omitidas; no se pulsan. |
 
 ## Ejemplo
 

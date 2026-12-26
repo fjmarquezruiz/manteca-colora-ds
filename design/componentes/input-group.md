@@ -31,12 +31,12 @@ Input con icono, prefijo, sufijo, acción de texto o uno o dos IconButton.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Campo | Sí | `InputGroupInput`. |
-| Prefijo o sufijo | No | `InputGroupText`. |
-| Icono | No | Decorativo. |
-| Botón | No | `InputGroupButton`. |
+| Elemento | Función |
+| --- | --- |
+| Campo | `InputGroupInput`. |
+| Prefijo o sufijo | Opcional. `InputGroupText`. |
+| Icono | Opcional. Decorativo. |
+| Botón | Opcional. `InputGroupButton`. |
 
 ## Ejemplo
 

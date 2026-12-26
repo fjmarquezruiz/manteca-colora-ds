@@ -30,12 +30,11 @@ Agrupa acciones relacionadas. Para elegir u activar opciones, Toggle Group.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Grupo | Sí | Contenedor con nombre. |
-| Botones | Sí | Las acciones. |
-| Texto | No | Etiqueta fija (`ButtonGroupText`). |
-| Separador | No | Divide acciones distintas. |
+| Elemento | Función |
+| --- | --- |
+| Grupo | Contenedor sin fondo. Une los botones y redondea solo los extremos. |
+| Button | Acción individual, de tipo secondary o primary. |
+| Separador | En primary, hueco de 1 px (`space/px`). En secondary lo hace el borde compartido. |
 
 ## Ejemplo
 

@@ -24,10 +24,10 @@ Lista de mensajes que sigue al final mientras llega contenido; si subes, ofrece 
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Zona de scroll | Sí | Los mensajes. |
-| Ir al final | No | IconButton. |
+| Elemento | Función |
+| --- | --- |
+| Zona de scroll | Los mensajes. |
+| Ir al final | Opcional. IconButton. |
 
 ## Ejemplo
 

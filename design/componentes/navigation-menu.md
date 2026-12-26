@@ -28,12 +28,11 @@ Item: type trigger, link × state default, hover, focus, open o active. Link de 
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Lista | Sí | Elementos. |
-| Disparador | No | Abre un panel. |
-| Enlace | Sí | Destino. |
-| Panel | No | Enlaces con descripción. |
+| Elemento | Función |
+| --- | --- |
+| Disparador | Abre un panel. |
+| Enlace | Navega directamente; en medium si es la sección actual. |
+| Panel | Lista de enlaces con descripción. |
 
 ## Ejemplo
 

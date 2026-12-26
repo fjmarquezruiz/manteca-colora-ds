@@ -28,12 +28,13 @@ Acciones agrupadas sobre un mismo contenido, como un editor. Para dos o tres bot
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Barra | Sí | Con `aria-label`. |
-| Botón | No | `ToolbarButton` o `ToolbarIconButton`. |
-| Grupo de opciones | No | `ToolbarToggleGroup`. |
-| Separador | No | `ToolbarSeparator`. |
+| Elemento | Función |
+| --- | --- |
+| Barra | Contiene los grupos. Si no cabe, salta de línea. |
+| Acción | IconButton o Button en tipo ghost, con radio md. |
+| Opción | Toggle: se queda activada. Selección única o múltiple por grupo. |
+| Separador | Separa los grupos. |
+| Principal | Como mucho una acción primary, al final. |
 
 ## Ejemplo
 

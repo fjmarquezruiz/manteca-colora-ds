@@ -27,12 +27,12 @@ Las variantes son de Trace Step.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Estado | Sí | Icono y texto. |
-| Título | Sí | El paso. |
-| Dato | No | Resumen breve. |
-| Detalle | No | Desplegable. |
+| Elemento | Función |
+| --- | --- |
+| Estado | Icono y texto. |
+| Título | El paso. |
+| Dato | Opcional. Resumen breve. |
+| Detalle | Opcional. Desplegable. |
 
 ## Ejemplo
 

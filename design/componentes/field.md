@@ -30,13 +30,13 @@ Etiqueta, ayuda, control y mensaje de validación.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Etiqueta | Sí | Nombre del control. |
-| Ayuda | No | `FieldDescription`. |
-| Control | Sí | Input, Select u otro. |
-| Mensaje | No | Validación (`FieldMessage`). |
-| Contador | No | `FieldCounter`. |
+| Elemento | Función |
+| --- | --- |
+| Label | Nombra el control. |
+| Descripción | Cómo rellenar el dato. |
+| Control | Input por defecto; se puede cambiar por Textarea, Input Group o Select. |
+| Mensaje de validación | Error, éxito o aviso. |
+| Contador | Opcional. |
 
 ## Ejemplo
 

@@ -29,11 +29,11 @@ Pares de dato y valor en fichas y resúmenes. Para comparar varios elementos, [T
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Término | Sí | El nombre del dato. |
-| Valor | Sí | El dato. |
-| Acción | No | Cambiarlo. |
+| Elemento | Función |
+| --- | --- |
+| Dato | Nombre corto del campo, sin dos puntos. |
+| Valor | Texto o Tag. Sin valor se muestra «—». |
+| Acción | Opcional. Un Button link, como «Cambiar». |
 
 ## Ejemplo
 

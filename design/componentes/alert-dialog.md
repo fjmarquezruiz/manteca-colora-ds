@@ -26,12 +26,12 @@ Confirmar acciones importantes.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Título | Sí | La pregunta o la acción (`AlertDialogTitle`). |
-| Descripción | No | Consecuencias (`AlertDialogDescription`). |
-| Cancelar | Sí | Salida segura, con el foco inicial. |
-| Acción | Sí | Confirma (`AlertDialogAction`). |
+| Elemento | Función |
+| --- | --- |
+| Título | La pregunta o la acción (`AlertDialogTitle`). |
+| Descripción | Opcional. Consecuencias (`AlertDialogDescription`). |
+| Cancelar | Salida segura, con el foco inicial. |
+| Acción | Confirma (`AlertDialogAction`). |
 
 ## Ejemplo
 

@@ -24,10 +24,10 @@ Texto breve al pasar o enfocar.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Disparador | Sí | El control. |
-| Contenido | Sí | El texto. |
+| Elemento | Función |
+| --- | --- |
+| Disparador | El control. |
+| Contenido | El texto. |
 
 ## Ejemplo
 

@@ -27,10 +27,10 @@ Figma: `label`. Código: `Kbd`, `KbdGroup`. En código, ⌘ ⇧ ⌥ se dibujan c
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Tecla | Sí | Una tecla. |
-| Grupo | No | Combinación (`KbdGroup`). |
+| Elemento | Función |
+| --- | --- |
+| Tecla | Una tecla. |
+| Grupo | Opcional. Combinación (`KbdGroup`). |
 
 ## Ejemplo
 

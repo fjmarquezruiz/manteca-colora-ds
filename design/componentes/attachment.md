@@ -27,12 +27,12 @@ Propiedades `name` y `showRemove`. Solo horizontal.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Icono o miniatura | No | Tipo de archivo. |
-| Nombre | Sí | Nombre del archivo. |
-| Detalle | No | Tamaño, estado o motivo del error. |
-| Quitar | No | IconButton para descartarlo. |
+| Elemento | Función |
+| --- | --- |
+| Icono o miniatura | Opcional. Tipo de archivo. |
+| Nombre | Nombre del archivo. |
+| Detalle | Opcional. Tamaño, estado o motivo del error. |
+| Quitar | Opcional. IconButton para descartarlo. |
 
 ## Ejemplo
 

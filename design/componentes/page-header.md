@@ -28,13 +28,14 @@ Primera pieza del contenido: dónde estás, qué es y qué puedes hacer. Una por
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Ruta | No | [Breadcrumb](breadcrumb.md). |
-| Título | Sí | Nombre de la pantalla. |
-| Descripción | No | Contexto. |
-| Acciones | No | Botones. |
-| Pestañas | No | `TabsList`. |
+| Elemento | Función |
+| --- | --- |
+| Ruta | Opcional. Breadcrumb sm. |
+| Título | Obligatorio. Es el h1 de la página. |
+| Estado | Opcional. Un Tag junto al título. |
+| Descripción | Opcional. Una frase. |
+| Acciones | Button. Como mucho una primaria, a la derecha. |
+| Pestañas | Con type=tabs, sustituyen a la línea inferior. |
 
 ## Ejemplo
 

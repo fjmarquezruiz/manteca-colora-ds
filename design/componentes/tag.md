@@ -29,11 +29,12 @@ Comunica estado, categoría o atributo. No sustituye a un botón.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Icono | No | Apoya el significado. |
-| Texto | Sí | El estado. |
-| Quitar | No | Si se puede eliminar. |
+| Elemento | Función |
+| --- | --- |
+| Contenedor | Forma de píldora. |
+| Icono izquierdo | Opcional. |
+| Label | Una o dos palabras. |
+| Icono derecho | Opcional. |
 
 ## Ejemplo
 

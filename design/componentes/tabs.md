@@ -26,11 +26,11 @@ Cambia entre vistas del mismo contexto.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Lista | Sí | `TabsList`. |
-| Pestaña | Sí | `TabsTrigger`. |
-| Panel | Sí | `TabsContent`. |
+| Elemento | Función |
+| --- | --- |
+| Lista | `TabsList`. |
+| Pestaña | `TabsTrigger`. |
+| Panel | `TabsContent`. |
 
 ## Ejemplo
 

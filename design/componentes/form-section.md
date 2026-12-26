@@ -28,13 +28,14 @@ Agrupa campos con un título dentro de un formulario y resume sus errores. Cada 
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Título | Sí | Nombre del grupo. |
-| Descripción | No | Contexto. |
-| Campos | Sí | [Field](field.md). |
-| Acciones | No | `FormActions`. |
-| Resumen de errores | No | `ErrorSummary`. |
+| Elemento | Función |
+| --- | --- |
+| Separator | Desde la segunda sección. |
+| Título | Obligatorio. Da nombre al grupo. |
+| Descripción | Opcional. Por qué se pide. |
+| Campos | Uno o más Field, en una columna. |
+| Error Summary | Sobre el formulario: título y un enlace por error. |
+| Botones | Al final: principal y, si hace falta, cancelar. |
 
 ## Ejemplo
 

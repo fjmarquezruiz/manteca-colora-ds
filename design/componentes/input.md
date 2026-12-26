@@ -29,10 +29,10 @@ Caja de una línea. Es solo el control.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Contenedor | Sí | La caja. |
-| Valor o placeholder | No | El texto. |
+| Elemento | Función |
+| --- | --- |
+| Control | Contenedor con borde. |
+| Placeholder o valor | El texto. |
 
 ## Ejemplo
 

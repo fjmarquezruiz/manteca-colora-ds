@@ -26,12 +26,12 @@ Propiedades `header` y `showFooter`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Avatar | No | `MessageAvatar`. |
-| Autor | Sí | `MessageHeader`. |
-| Contenido | Sí | [Bubble](bubble.md). |
-| Pie | No | Hora y acciones (`MessageFooter`). |
+| Elemento | Función |
+| --- | --- |
+| Avatar | Identifica al autor. |
+| Autor y hora | Quién y cuándo. |
+| Bubble | U otro contenido, como Attachment. |
+| Pie | Información y acciones. |
 
 ## Ejemplo
 

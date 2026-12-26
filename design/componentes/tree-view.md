@@ -33,13 +33,13 @@ Tree Branch es una pieza de Tree View.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Fila | Sí | Un nodo. |
-| Chevron | No | Abre o cierra. |
-| Icono | No | Carpeta o archivo. |
-| Texto | Sí | Nombre. |
-| Ramas | No | Líneas de jerarquía. |
+| Elemento | Función |
+| --- | --- |
+| Chevron | Indica si está plegado o desplegado. |
+| Icono | Opcional: propiedad showIcons de Tree View (showIcon en cada Tree Item). Carpetas y archivos en icon-04: se distinguen por la forma, y el azul queda para los enlaces. |
+| Nombre | Texto del nodo. |
+| Sangría | 24 px por nivel. |
+| Ramas | Opcional. Conectan cada elemento con su carpeta (componente Tree Branch). |
 
 ## Ejemplo
 

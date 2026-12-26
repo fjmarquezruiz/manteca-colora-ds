@@ -24,13 +24,12 @@ En `pie` y `donut`, cada fila de `data` es un sector y solo se usa la primera se
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Gráfico | Sí | Barras, líneas o sectores. |
-| Ejes | No | Unidades y categorías. |
-| Leyenda | No | Con dos o más series. |
-| Tooltip | No | Valor del punto. |
-| Ver datos | No | Tabla equivalente. |
+| Elemento | Función |
+| --- | --- |
+| Ejes y rejilla | Barras y líneas: discretos, para leer valores. Sectores y dónut no los llevan. |
+| Marcas | Barras con 2 px de separación, líneas de 2 px y sectores separados 2 px. El dónut muestra el total en el centro. |
+| Leyenda | Con dos o más series. En sectores y dónut siempre, con el porcentaje. |
+| Tabla | En código, «Ver datos» muestra los mismos valores. |
 
 ## Ejemplo
 

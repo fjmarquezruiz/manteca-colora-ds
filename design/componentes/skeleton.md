@@ -25,9 +25,9 @@ Marcador de carga con la forma del contenido. Sin forma conocida, Spinner.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Forma | Sí | Texto, círculo o bloque. |
+| Elemento | Función |
+| --- | --- |
+| Forma | Texto, círculo o bloque. |
 
 ## Ejemplo
 

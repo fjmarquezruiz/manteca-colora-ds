@@ -27,11 +27,13 @@ Acciones sobre varios elementos seleccionados. En [Data Table](data-table.md) su
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Casilla | Sí | Selecciona o quita todo. |
-| Recuento | Sí | Cuántos hay. |
-| Acciones | Sí | Botones sobre la selección. |
+| Elemento | Función |
+| --- | --- |
+| Checkbox | Parcial: selecciona todo. Marcada: quita la selección. |
+| Recuento | Cuántas hay seleccionadas del total. |
+| Acciones | Button ghost sm. Dos o tres. |
+| Más | IconButton con Dropdown Menu para el resto. |
+| Quitar selección | IconButton, siempre a la derecha. |
 
 ## Ejemplo
 

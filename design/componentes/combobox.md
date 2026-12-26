@@ -30,12 +30,10 @@ Margen lateral: 12 px; 16 px en `lg`.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Campo | Sí | Valor elegido. |
-| Búsqueda | Sí | Filtra la lista. |
-| Opciones | Sí | Lista filtrada. |
-| Sin resultados | Sí | Mensaje cuando no hay coincidencias. |
+| Elemento | Función |
+| --- | --- |
+| Disparador | Muestra el valor o el placeholder. |
+| Panel | Popover con Command: búsqueda, lista y «Sin resultados». |
 
 ## Ejemplo
 

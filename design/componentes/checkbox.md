@@ -26,10 +26,10 @@ Selección múltiple o confirmación.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Caja | Sí | Marcada, vacía o parcial. |
-| Etiqueta | Sí | Texto de la opción (`Label`). |
+| Elemento | Función |
+| --- | --- |
+| Caja | Marcada, vacía o parcial. |
+| Etiqueta | Texto de la opción (`Label`). |
 
 ## Ejemplo
 

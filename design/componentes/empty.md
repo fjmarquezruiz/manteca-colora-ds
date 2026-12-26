@@ -27,12 +27,12 @@ Figma: `title`, `description`, `showMedia`, `showDescription`, `showActions`, `i
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Icono | No | Decorativo. |
-| Título | Sí | Qué falta. |
-| Descripción | No | Por qué y qué hacer. |
-| Acción | No | Botón principal. |
+| Elemento | Función |
+| --- | --- |
+| Icono | Opcional (showMedia). Decorativo. |
+| Título | Qué pasa, en pocas palabras. |
+| Descripción | Por qué y cómo resolverlo. |
+| Acciones | Una principal y, como mucho, una secundaria. |
 
 ## Ejemplo
 

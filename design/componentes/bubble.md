@@ -29,10 +29,10 @@ Respecto a shadcn: sin `secondary` (igual que muted) ni `tinted` (pedía token n
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Globo | Sí | Contiene el texto (`BubbleContent`). |
-| Reacciones | No | Debajo del globo (`BubbleReactions`). |
+| Elemento | Función |
+| --- | --- |
+| Globo | Contiene el texto (`BubbleContent`). |
+| Reacciones | Opcional. Debajo del globo (`BubbleReactions`). |
 
 ## Ejemplo
 

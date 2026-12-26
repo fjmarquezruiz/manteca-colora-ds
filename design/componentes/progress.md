@@ -28,10 +28,11 @@ Figma: `label`, `showLabel`. En código la etiqueta y el valor se componen apart
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Pista | Sí | El total. |
-| Indicador | Sí | Lo avanzado. |
+| Elemento | Función |
+| --- | --- |
+| Etiqueta y valor | Opcionales (showLabel). El valor solo en determinate. |
+| Pista | `background/default/layer-04`. |
+| Indicador | Relleno según el tipo. |
 
 ## Ejemplo
 

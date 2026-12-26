@@ -29,12 +29,11 @@ Elegir varios valores de una lista con búsqueda; cada uno queda como un Tag. Pa
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Campo | Sí | Con los Tag elegidos. |
-| Tags | No | Un valor cada uno. |
-| Búsqueda | Sí | Filtra. |
-| Opciones | Sí | Con marca. |
+| Elemento | Función |
+| --- | --- |
+| Campo | Muestra los Tag o el placeholder. Crece en alto cuando los Tag no caben en una fila. |
+| Tag | Tipo secondary con icono x para quitarlo. md en los tamaños md y lg; sm en sm. |
+| Panel | Popover con Command: búsqueda, lista con check y «Sin resultados». Sigue abierto al elegir. |
 
 ## Ejemplo
 

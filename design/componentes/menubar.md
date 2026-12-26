@@ -27,13 +27,11 @@ Menubar Trigger: size × default, hover, focus, open. En código, `size` en `Men
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Disparador | Sí | Nombre del menú. |
-| Menú | Sí | Lista de acciones. |
-| Ítem | Sí | Acción. |
-| Atajo | No | Teclas. |
-| Submenú | No | Un nivel. |
+| Elemento | Función |
+| --- | --- |
+| Barra | Contiene los menús. |
+| Disparador | Nombre del menú. |
+| Menú | Los mismos ítems que Dropdown Menu, con check y submenús. |
 
 ## Ejemplo
 

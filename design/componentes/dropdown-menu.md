@@ -26,14 +26,12 @@ Menú de acciones.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Disparador | Sí | Botón que abre. |
-| Etiqueta | No | Título de grupo. |
-| Ítem | Sí | Una acción. |
-| Atajo | No | Teclas. |
-| Separador | No | Agrupa. |
-| Submenú | No | Un nivel. |
+| Elemento | Función |
+| --- | --- |
+| Panel | Contiene los ítems. |
+| Título de grupo | Nombra un bloque. |
+| Menu Item | Icono, texto, atajo, check y flecha de submenú opcionales. |
+| Separador | Agrupa. |
 
 ## Ejemplo
 

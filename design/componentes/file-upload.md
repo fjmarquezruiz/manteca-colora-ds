@@ -28,13 +28,11 @@ Código: `FileUpload` (`accept`, `multiple`, `maxSize`, `invalid`, `hint`, `onFi
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Zona | Sí | Soltar o pulsar. |
-| Texto | Sí | Qué se admite. |
-| Lista | No | Archivos (`FileUploadItem`). |
-| Progreso | No | Avance de cada uno. |
-| Quitar | No | IconButton. |
+| Elemento | Función |
+| --- | --- |
+| Zona | Botón y área de arrastre. |
+| Texto de ayuda | Formatos y tamaño máximo. |
+| Archivo | Estado, nombre, detalle, Progress y quitar. |
 
 ## Ejemplo
 

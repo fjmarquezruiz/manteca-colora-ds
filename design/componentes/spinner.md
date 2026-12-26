@@ -24,10 +24,10 @@ Carga breve de duración desconocida.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Arco | Sí | Gira. |
-| Texto oculto | Sí | «Cargando». |
+| Elemento | Función |
+| --- | --- |
+| Arco | Gira. |
+| Texto oculto | «Cargando». |
 
 ## Ejemplo
 

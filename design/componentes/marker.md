@@ -24,11 +24,11 @@ Estado, hito o separador de fecha en una conversación.
 
 ## Anatomía
 
-| Elemento | Obligatorio | Qué es |
-| --- | --- | --- |
-| Texto | Sí | Estado o fecha. |
-| Icono | No | Decorativo. |
-| Líneas | No | En el tipo separador. |
+| Elemento | Función |
+| --- | --- |
+| Texto | Estado o fecha. |
+| Icono | Opcional. Decorativo. |
+| Líneas | Opcional. En el tipo separador. |
 
 ## Ejemplo
 
