@@ -1,10 +1,10 @@
 /* Manteca Colora · Tailwind v4 + shadcn. Generado desde las variables de Figma (22/12/2026). */
 @import "tailwindcss";
 @import "tw-animate-css";
-/* Fuentes: regular y bold; Inter, también medium. El navegador descarga únicamente las que se usan. */
+/* Fuentes: Inter en regular, medium y bold (600); código en regular y bold. El navegador descarga únicamente las que se usan. */
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
-@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/600.css";
 @import "@fontsource/google-sans-code/400.css";
 @import "@fontsource/google-sans-code/700.css";
 
@@ -17,6 +17,7 @@
 @theme {
   --font-sans: Inter, sans-serif;
   --font-mono: "Google Sans Code", monospace;
+  --font-weight-bold: 600;
 
   --breakpoint-2xs: 22.5rem;
   --breakpoint-xs: 30rem;

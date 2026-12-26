@@ -300,27 +300,27 @@ typography:
   title-lg:
     fontFamily: "Inter"
     fontSize: "18px"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.556
   title-xl:
     fontFamily: "Inter"
     fontSize: "20px"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.4
   title-2xl:
     fontFamily: "Inter"
     fontSize: "24px"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.333
   title-3xl:
     fontFamily: "Inter"
     fontSize: "30px"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.2
   title-4xl:
     fontFamily: "Inter"
     fontSize: "36px"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.111
 rounded:
   none: "0px"
@@ -497,7 +497,7 @@ Semánticos, en claro y oscuro (`colors.light.*`, `colors.dark.*`; en CSS, `--no
 
 ## Typography
 
-Inter, solo regular (400), medium (500) y bold (700). Cuerpo en 400; controles y etiquetas en 500; títulos y cifras en 700. Código en Google Sans Code. Detalle: [design/tipografia-e-iconos.md](design/tipografia-e-iconos.md).
+Inter, solo regular (400), medium (500) y bold (600). Cuerpo en 400; controles y etiquetas en 500; títulos y cifras en 600. Código en Google Sans Code. Detalle: [design/tipografia-e-iconos.md](design/tipografia-e-iconos.md).
 
 ## Layout
 
@@ -650,7 +650,7 @@ shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-u
 **No**
 
 - No poner valores sueltos ni usar primitivos de color en componentes.
-- No usar otros pesos que 400, 500 y 700.
+- No usar otros pesos que 400, 500 y 600.
 - No redibujar una pieza que ya existe.
 - No borrar estilos, variables, componentes o páginas sin comprobar usos y pedir confirmación.
 - No usar `brand` ni `brand-secondary` en botones ni controles.
