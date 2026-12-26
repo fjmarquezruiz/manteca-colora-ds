@@ -63,6 +63,7 @@ export const components: Page[] = listed.flatMap(({ name, group, summary }) => {
 export const foundations: Page[] = [
   { path: "fundamentos/colores", title: "Colores", file: "design/tokens.md", group: "Fundamentos", summary: "Tokens de color en claro y oscuro" },
   { path: "fundamentos/medidas", title: "Medidas y efectos", file: "design/tokens.md", group: "Fundamentos", summary: "Espaciado, radios, bordes, sombras y animación" },
+  { path: "fundamentos/layout", title: "Layout", file: "design/layout.md", group: "Fundamentos", summary: "Cuadrícula, espaciado, alineación y puntos de corte" },
   { path: "fundamentos/tipografia-e-iconos", title: "Tipografía e iconos", file: "design/tipografia-e-iconos.md", group: "Fundamentos", summary: "Fuentes, estilos de texto e iconos" },
 ]
 export const guides: Page[] = [
