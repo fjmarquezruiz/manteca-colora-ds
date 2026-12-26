@@ -32,6 +32,9 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 | --- | --- |
 | Empieza el texto por un verbo: «Guardar cambios». | No escribas «Aceptar» o «Haz clic aquí». |
 | Deja un solo `primary` por vista. | No lo uses para navegar: usa [Link](link.md). |
+| Confirma antes de ejecutar una acción `destructive`. | No uses `destructive` si se puede deshacer. |
+| Pon iconos solo cuando aporten significado. | No los uses de adorno. |
+| Explica junto al botón por qué está desactivado. | No lo cuentes solo con el color. |
 
 ## Anatomía
 
@@ -54,7 +57,9 @@ import { Button } from "@/components/ui/button"
 
 - Es un `<button>` nativo: Enter y espacio lo activan.
 - El texto es su nombre accesible; empieza por un verbo. Los iconos acompañan y son decorativos.
-- Con `loading` conserva el foco y no responde.
+- Con `loading` conserva el foco y no responde; cambia el texto para contar qué pasa: «Guardando…».
+- El anillo de foco se ve siempre al usar teclado.
+- En un formulario solo envía con `type="submit"`.
 - `disabled` lo saca del orden de tabulación: si hay que explicar por qué, escríbelo cerca.
 
 ## Dentro de un campo

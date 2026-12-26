@@ -29,6 +29,7 @@ Muestra y oculta contenido secundario relacionado. No usar para información que
 | --- | --- |
 | Titula cada sección con lo que contiene. | No escondas ahí información imprescindible. |
 | Agrupa contenidos del mismo nivel. | No metas un acordeón dentro de otro. |
+| Escribe títulos cortos y descriptivos. | No uses frases largas como título. |
 
 ## Anatomía
 
@@ -55,7 +56,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 ## Comportamiento y accesibilidad
 
-Con movimiento reducido no hay animación de entrada ni de salida.
+Se abre con Enter o Espacio y el foco siempre se ve. Ocupa todo el ancho del contenedor: limita el ancho desde fuera. Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
