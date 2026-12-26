@@ -7,6 +7,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "check:tokens": "node scripts/check-tokens.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
     "check:docs": "node scripts/design-tokens.mjs --check && node scripts/check-docs.mjs",
     "design:tokens": "node scripts/design-tokens.mjs",
     "registry": "node scripts/registry.mjs",

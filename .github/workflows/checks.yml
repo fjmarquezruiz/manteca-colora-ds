@@ -30,6 +30,8 @@ jobs:
       - run: npm ci
       - name: Colores iguales que en Figma
         run: npm run check:tokens
+      - name: Contraste por estado
+        run: npm run check:contrast
       - name: Tipos y compilación
         run: npm run build
       - name: Variantes y medidas iguales que en Figma
