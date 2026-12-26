@@ -638,6 +638,19 @@ Una página por componente, agrupadas con separadores `----`: Acciones, Formular
 
 shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-ui/react`).
 
+### Plantillas
+
+Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componentes y tokens. Plan: [inventario/plantillas.md](inventario/plantillas.md).
+
+| Plantilla | Código | Ficha |
+| --- | --- | --- |
+| Login | `login.tsx` | [login.md](design/plantillas/login.md) |
+| Ajustes | `settings.tsx` | [settings.md](design/plantillas/settings.md) |
+| Dashboard | `dashboard.tsx` | [dashboard.md](design/plantillas/dashboard.md) |
+| Tabla con filtros | `table-filter.tsx` | [table-filter.md](design/plantillas/table-filter.md) |
+| Detalle de registro | `detail-page.tsx` | [detail-page.md](design/plantillas/detail-page.md) |
+| Asistente paso a paso | `form-wizard.tsx` | [form-wizard.md](design/plantillas/form-wizard.md) |
+
 ## Do's and Don'ts
 
 **Sí**

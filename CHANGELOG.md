@@ -4,6 +4,11 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.5.0 · 2026-12-26
+
+- Seis plantillas de página: Login, Ajustes, Dashboard, Tabla con filtros, Detalle de registro y Asistente paso a paso. En código, en el registro (`npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/login`) y en el catálogo.
+- Data Table: nuevas props `showSearch` (quita su buscador) y `getRowId` (conserva la selección al filtrar desde fuera).
+
 ## 1.4.0 · 2026-12-26
 
 - Toggle y Toggle Group usan el mismo padding lateral que Button: 12, 16 y 20 px (antes 8, 12 y 16).

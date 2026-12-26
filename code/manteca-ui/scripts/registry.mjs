@@ -39,6 +39,13 @@ const components = readdirSync(new URL(`${app}/src/components/ui/`, root))
   .sort()
   .map((file) => item(`${app}/src/components/ui/${file}`, "registry:ui"))
 
+/** Plantillas de página: bloques que se copian en el proyecto. */
+const templates = readdirSync(new URL(`${app}/src/templates/`, root))
+  .sort()
+  .map((file) => item(`${app}/src/templates/${file}`, "registry:block"))
+// En el registro, los bloques son archivos de componente; no `registry:block`.
+for (const t of templates) t.files[0].type = "registry:component"
+
 const theme = {
   name: "theme",
   type: "registry:file",
@@ -59,7 +66,7 @@ const json = JSON.stringify(
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "manteca-colora",
     homepage: `https://github.com/${repo}`,
-    items: [theme, item(`${app}/src/lib/utils.ts`, "registry:lib"), ...components, all],
+    items: [theme, item(`${app}/src/lib/utils.ts`, "registry:lib"), ...components, all, ...templates],
   },
   null,
   2,

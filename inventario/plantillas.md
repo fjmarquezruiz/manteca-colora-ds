@@ -20,7 +20,7 @@ Reglas: solo componentes y tokens existentes, siguiendo [design/layout.md](../de
 
 ## Fase 1 (aprobada)
 
-En este orden.
+Código, registro, catálogo y fichas hechos. Falta Figma.
 
 | Plantilla | Id | Piezas principales | Falta |
 | --- | --- | --- | --- |

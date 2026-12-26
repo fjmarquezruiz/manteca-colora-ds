@@ -35,7 +35,9 @@ export function DataTable<T>({
   data,
   label,
   rowLabel,
+  getRowId,
   filterLabel = "Filtrar",
+  showSearch = true,
   pageSize = 10,
   loading = false,
   onSelectionChange,
@@ -48,7 +50,11 @@ export function DataTable<T>({
   data: T[]
   label: string
   rowLabel: (row: T) => string
+  /** Identificador de cada fila. Sin él, la selección va por posición: ponlo si filtras `data` desde fuera. */
+  getRowId?: (row: T) => string
   filterLabel?: string
+  /** Quita el buscador propio cuando la búsqueda va fuera, en una Filter Bar. */
+  showSearch?: boolean
   pageSize?: number
   loading?: boolean
   onSelectionChange?: (rows: T[]) => void
@@ -62,6 +68,7 @@ export function DataTable<T>({
   const table = useReactTable({
     data,
     columns,
+    getRowId,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
@@ -98,7 +105,7 @@ export function DataTable<T>({
         <BulkActionBar count={selected} total={total} onSelectAll={() => table.toggleAllRowsSelected(true)} onClear={clear}>
           {bulkActions(table.getSelectedRowModel().rows.map((r) => r.original), clear)}
         </BulkActionBar>
-      ) : (
+      ) : showSearch && (
         <SearchField size="sm" className={cn("max-w-56", bulkActions && "py-1")} aria-label={filterLabel} placeholder={`${filterLabel}…`} value={globalFilter ?? ""} onValueChange={(v) => { table.setGlobalFilter(v); table.setPageIndex(0) }} />
       )}
       <Table label={label} aria-busy={loading || undefined}>
