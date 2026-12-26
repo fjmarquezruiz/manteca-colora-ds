@@ -7,6 +7,7 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 ## Sin publicar (2.0.0)
 
 - Texto base de 14 px: `body` usa `text-sm`. El catálogo, editorial, sigue en 16. Cambia el texto que heredaba el tamaño; los componentes con tamaño propio se pasan después.
+- Acciones (Button, Link, Toggle, Toggle Group, Toolbar): texto de 12, 14 y 16 px en sm, md y lg. Icono junto a texto en `md`, de 16 px. Link `lg` en Figma pasa el icono a 20, como el código.
 
 ## 1.7.1 · 2026-12-26
 

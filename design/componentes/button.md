@@ -18,7 +18,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 - Código: los mismos nombres que en Figma. Admite `asChild`.
 - `link` (sm, md, lg) deja 4 px a cada lado: no tiene fondo.
 - `loading` (código: `loading`): un Spinner ocupa el sitio del icono. Conserva el color, no responde ni envía el formulario y mantiene el foco. Cambia el texto: «Guardando…». No se aplica con `asChild`.
-- Texto `sm/medium`, `base/medium`, `lg/medium`. Iconos de 16, 20 y 24 px.
+- Texto `xs/medium`, `sm/medium`, `base/medium` (12, 14 y 16 px). Iconos de 16, 16 y 24 px; solo con icono, 16, 20 y 24.
 
 ## Uso
 
@@ -42,7 +42,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 | --- | --- |
 | Contenedor | Altura, padding, radio y borde según tipo y tamaño. |
 | Icono izquierdo | Opcional. Propiedad showIconLeft + iconLeft. |
-| Etiqueta | Texto corto con estilo medium (sm, base o lg según tamaño). |
+| Etiqueta | Texto corto con estilo medium (xs, sm o base según tamaño). |
 | Icono derecho | Opcional. Propiedad showIconRight + iconRight. |
 
 ## Ejemplo

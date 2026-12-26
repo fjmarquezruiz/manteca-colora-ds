@@ -370,7 +370,7 @@ components:
     backgroundColor: "{colors.light.primary}"
     textColor: "{colors.light.primary-foreground}"
     rounded: "{rounded.lg}"
-    typography: "{typography.label-md}"
+    typography: "{typography.label-sm}"
     height: "40px"
   button-primary-hover:
     backgroundColor: "{colors.light.primary-hover}"
@@ -380,7 +380,7 @@ components:
     backgroundColor: "{colors.light.destructive}"
     textColor: "{colors.light.destructive-foreground}"
     rounded: "{rounded.lg}"
-    typography: "{typography.label-md}"
+    typography: "{typography.label-sm}"
     height: "40px"
   input:
     backgroundColor: "{colors.light.field}"
@@ -411,7 +411,7 @@ components:
     backgroundColor: "{colors.dark.primary}"
     textColor: "{colors.dark.primary-foreground}"
     rounded: "{rounded.lg}"
-    typography: "{typography.label-md}"
+    typography: "{typography.label-sm}"
     height: "40px"
   button-primary-hover-dark:
     backgroundColor: "{colors.dark.primary-hover}"
@@ -421,7 +421,7 @@ components:
     backgroundColor: "{colors.dark.destructive}"
     textColor: "{colors.dark.destructive-foreground}"
     rounded: "{rounded.lg}"
-    typography: "{typography.label-md}"
+    typography: "{typography.label-sm}"
     height: "40px"
   input-dark:
     backgroundColor: "{colors.dark.field}"

@@ -72,7 +72,6 @@ export function Toc({ root, tab, base }: { root: React.RefObject<HTMLElement | n
             <Link
               href={`#/${base}/${e.id}`}
               variant="neutral"
-              size="sm"
               aria-current={e.id === active ? "location" : undefined}
               className="aria-[current]:font-medium"
               onClick={(event) => go(event, e.id)}

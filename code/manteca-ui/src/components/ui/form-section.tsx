@@ -98,7 +98,6 @@ export function ErrorSummary({ errors, title, autoFocus = true, className, ...pr
           <li key={error.field}>
             <Link
               href={`#${error.field}`}
-              size="sm"
               className="min-h-6 text-inherit hover:text-inherit active:text-inherit"
               onClick={(e) => {
                 e.preventDefault()

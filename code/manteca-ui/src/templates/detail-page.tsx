@@ -51,7 +51,7 @@ export default function DetailPageTemplate() {
   return (
     <AppShell current="Pedidos">
       <PageHeader
-        breadcrumb={<Link href="?t=table-filter" size="sm" variant="neutral" className="min-h-6 self-start no-underline"><IconArrowLeft aria-hidden />Todos los pedidos</Link>}
+        breadcrumb={<Link href="?t=table-filter" variant="neutral" className="min-h-6 self-start no-underline"><IconArrowLeft aria-hidden />Todos los pedidos</Link>}
         title="Pedido P-1048"
         description={
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">

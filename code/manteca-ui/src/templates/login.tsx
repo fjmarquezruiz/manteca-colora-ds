@@ -63,12 +63,12 @@ export default function LoginTemplate() {
             <Input name="password" type="password" autoComplete="current-password" placeholder="Tu contraseña" />
             {errors.password && <FieldMessage>{errors.password}</FieldMessage>}
           </Field>
-          <Link href="#recuperar" size="sm" className="min-h-6 self-end">¿Has olvidado tu contraseña?</Link>
+          <Link href="#recuperar" className="min-h-6 self-end">¿Has olvidado tu contraseña?</Link>
           <Button type="submit" loading={loading}>{loading ? "Entrando…" : "Iniciar sesión"}</Button>
         </form>
       </Card>
       <p className="text-sm text-foreground-subtle">
-        ¿No tienes cuenta? <Link href="#registro" size="sm">Crea una</Link>
+        ¿No tienes cuenta? <Link href="#registro">Crea una</Link>
       </p>
     </main>
   )
