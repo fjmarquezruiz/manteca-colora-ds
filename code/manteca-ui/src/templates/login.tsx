@@ -1,4 +1,5 @@
 import * as React from "react"
+import { IconPackage } from "@tabler/icons-react"
 import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -36,10 +37,14 @@ export default function LoginTemplate() {
   }
 
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center bg-background p-4 text-foreground md:p-8">
+    <main className="flex min-h-svh flex-col items-center justify-center gap-6 bg-layer-02 p-4 text-foreground md:p-8">
+      <p className="flex flex-col items-center gap-2 font-bold">
+        <IconPackage aria-hidden className="size-6" />
+        Manteca
+      </p>
       <Card className="w-full max-w-sm gap-6">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold">Inicia sesión</h1>
+        <div className="flex flex-col gap-1 text-center">
+          <h1 className="text-xl font-bold">Inicia sesión</h1>
           <p className="text-sm text-foreground-subtle">Entra con tu correo y tu contraseña.</p>
         </div>
         {errors.access && (
@@ -50,21 +55,21 @@ export default function LoginTemplate() {
         <form noValidate className="flex flex-col gap-4" onSubmit={submit}>
           <Field>
             <Label>Correo</Label>
-            <Input name="email" type="email" autoComplete="username" />
+            <Input name="email" type="email" autoComplete="username" placeholder="nombre@ejemplo.com" />
             {errors.email && <FieldMessage>{errors.email}</FieldMessage>}
           </Field>
           <Field>
             <Label>Contraseña</Label>
-            <Input name="password" type="password" autoComplete="current-password" />
+            <Input name="password" type="password" autoComplete="current-password" placeholder="Tu contraseña" />
             {errors.password && <FieldMessage>{errors.password}</FieldMessage>}
           </Field>
-          <Link href="#recuperar" size="sm" className="min-h-6 self-start">¿Has olvidado tu contraseña?</Link>
+          <Link href="#recuperar" size="sm" className="min-h-6 self-end">¿Has olvidado tu contraseña?</Link>
           <Button type="submit" loading={loading}>{loading ? "Entrando…" : "Iniciar sesión"}</Button>
         </form>
-        <p className="text-sm text-foreground-subtle">
-          ¿No tienes cuenta? <Link href="#registro" size="sm">Crea una</Link>
-        </p>
       </Card>
+      <p className="text-sm text-foreground-subtle">
+        ¿No tienes cuenta? <Link href="#registro" size="sm">Crea una</Link>
+      </p>
     </main>
   )
 }

@@ -1687,7 +1687,8 @@
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/app-header",
         "fjmarquezruiz/manteca-colora-ds/dropdown-menu",
-        "fjmarquezruiz/manteca-colora-ds/user-menu"
+        "fjmarquezruiz/manteca-colora-ds/user-menu",
+        "fjmarquezruiz/manteca-colora-ds/utils"
       ],
       "files": [
         {
@@ -1705,14 +1706,15 @@
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/app-header",
         "fjmarquezruiz/manteca-colora-ds/app-shell",
-        "fjmarquezruiz/manteca-colora-ds/badge",
         "fjmarquezruiz/manteca-colora-ds/button",
         "fjmarquezruiz/manteca-colora-ds/card",
         "fjmarquezruiz/manteca-colora-ds/chart",
         "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/progress",
         "fjmarquezruiz/manteca-colora-ds/sidebar",
         "fjmarquezruiz/manteca-colora-ds/stat-card",
-        "fjmarquezruiz/manteca-colora-ds/table"
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast"
       ],
       "files": [
         {
@@ -1730,11 +1732,15 @@
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/alert-dialog",
         "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
         "fjmarquezruiz/manteca-colora-ds/badge",
-        "fjmarquezruiz/manteca-colora-ds/breadcrumb",
         "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/collapsible",
         "fjmarquezruiz/manteca-colora-ds/description-list",
+        "fjmarquezruiz/manteca-colora-ds/item",
+        "fjmarquezruiz/manteca-colora-ds/link",
         "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/progress",
         "fjmarquezruiz/manteca-colora-ds/tabs",
         "fjmarquezruiz/manteca-colora-ds/timeline",
         "fjmarquezruiz/manteca-colora-ds/toast"
@@ -1750,16 +1756,15 @@
       "name": "form-wizard",
       "type": "registry:block",
       "registryDependencies": [
-        "fjmarquezruiz/manteca-colora-ds/app-shell",
         "fjmarquezruiz/manteca-colora-ds/button",
         "fjmarquezruiz/manteca-colora-ds/description-list",
         "fjmarquezruiz/manteca-colora-ds/field",
-        "fjmarquezruiz/manteca-colora-ds/form-section",
         "fjmarquezruiz/manteca-colora-ds/input",
         "fjmarquezruiz/manteca-colora-ds/label",
-        "fjmarquezruiz/manteca-colora-ds/page-header",
         "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/select",
         "fjmarquezruiz/manteca-colora-ds/stepper",
+        "fjmarquezruiz/manteca-colora-ds/textarea",
         "fjmarquezruiz/manteca-colora-ds/toast"
       ],
       "files": [
@@ -1772,6 +1777,9 @@
     {
       "name": "login",
       "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/alert",
         "fjmarquezruiz/manteca-colora-ds/button",
@@ -1794,17 +1802,15 @@
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/app-shell",
         "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/checkbox",
         "fjmarquezruiz/manteca-colora-ds/field",
         "fjmarquezruiz/manteca-colora-ds/form-section",
         "fjmarquezruiz/manteca-colora-ds/input",
         "fjmarquezruiz/manteca-colora-ds/label",
         "fjmarquezruiz/manteca-colora-ds/page-header",
-        "fjmarquezruiz/manteca-colora-ds/select",
-        "fjmarquezruiz/manteca-colora-ds/settings-row",
-        "fjmarquezruiz/manteca-colora-ds/switch",
-        "fjmarquezruiz/manteca-colora-ds/tabs",
-        "fjmarquezruiz/manteca-colora-ds/textarea",
-        "fjmarquezruiz/manteca-colora-ds/toast"
+        "fjmarquezruiz/manteca-colora-ds/search-field",
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/utils"
       ],
       "files": [
         {
@@ -1821,6 +1827,7 @@
       ],
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
         "fjmarquezruiz/manteca-colora-ds/badge",
         "fjmarquezruiz/manteca-colora-ds/button",
         "fjmarquezruiz/manteca-colora-ds/data-table",

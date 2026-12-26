@@ -2,19 +2,19 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-298) · [Código](../../code/manteca-ui/src/templates/settings.tsx) · [Plan](../../inventario/plantillas.md)
 
-Perfil, avisos y seguridad en pestañas.
+Menú de secciones y bloques de ajustes con su propio guardado.
 
 ## Piezas
 
-App Header, Page Header, Tabs, Form Section, Field, Settings Row, Switch, Select y Toast.
+App Header, Page Header, Search Field, Button, Form Section, Field, Checkbox y Toast.
 
 ## Layout
 
-`max-w-6xl`. El formulario usa Form Section `aside`; las opciones de efecto inmediato, Settings Group a `max-w-2xl`. Sigue [layout.md](../layout.md).
+`max-w-6xl`. Menú lateral desde 1024 px (fila con scroll por debajo); cada bloque usa Form Section `aside` con separador. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 
-Pestañas con flechas. El perfil se guarda con su botón; avisos y seguridad se aplican al momento.
+El menú marca la sección actual. Cada bloque se guarda con su botón y lo confirma un Toast.
 
 ## Instalar
 

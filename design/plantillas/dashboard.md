@@ -2,21 +2,19 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-604) · [Código](../../code/manteca-ui/src/templates/dashboard.tsx) · [Plan](../../inventario/plantillas.md)
 
-Cifras clave, evolución por canal y últimos pedidos.
+Evolución, cifras clave con tendencia, audiencia y actividad.
 
 ## Piezas
 
-App Header, Sidebar, Page Header, Stat Card, Chart, Card, Table y Tag.
+App Header, Sidebar, Page Header, Chart, Stat Card, Card, Table, Progress y Toast.
 
 ## Layout
 
-`max-w-7xl`. Con container queries: cifras en tres columnas desde 576 px del área de contenido; gráfico y tabla en dos desde 896 px. Sigue [layout.md](../layout.md).
+`max-w-7xl` y container queries: cifras en 1, 2 o 4 columnas; audiencia e interacción en 1 o 2. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 
 El menú lateral pasa a Sheet por debajo de 768 px. El gráfico tiene «Ver datos» como alternativa en tabla.
-
-En Figma, la columna Estado es texto: Table Cell no admite Tag.
 
 ## Instalar
 

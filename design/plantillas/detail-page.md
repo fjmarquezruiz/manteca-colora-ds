@@ -2,15 +2,15 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-1396) · [Código](../../code/manteca-ui/src/templates/detail-page.tsx) · [Plan](../../inventario/plantillas.md)
 
-Un pedido con sus datos, su actividad y sus acciones.
+Un pedido con artículos, factura y actividad, y su contexto al lado.
 
 ## Piezas
 
-App Header, Breadcrumb, Page Header, Tag, Tabs, Description List, Timeline, Alert Dialog y Toast.
+App Header, Link, Page Header, Avatar, Tag, Tabs, Item, Description List, Timeline, Collapsible, Progress, Alert Dialog y Toast.
 
 ## Layout
 
-`max-w-6xl`; datos y actividad a `max-w-2xl`. Sigue [layout.md](../layout.md).
+`max-w-6xl`. Desde 1024 px, contenido en dos tercios y contexto en uno. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 
