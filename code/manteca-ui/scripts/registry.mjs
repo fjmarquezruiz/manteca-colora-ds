@@ -54,6 +54,13 @@ const theme = {
   files: [{ path: `${app}/src/styles/globals.css`, type: "registry:file", target: "~/src/styles/manteca-colora.css" }],
 }
 
+const agents = {
+  name: "agents",
+  type: "registry:file",
+  description: "AGENTS.md con las reglas y los componentes, para los agentes del proyecto.",
+  files: [{ path: "code/agents/AGENTS.md", type: "registry:file", target: "~/AGENTS.md" }],
+}
+
 const all = {
   name: "all",
   type: "registry:ui",
@@ -66,7 +73,7 @@ const json = JSON.stringify(
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "manteca-colora",
     homepage: `https://github.com/${repo}`,
-    items: [theme, item(`${app}/src/lib/utils.ts`, "registry:lib"), ...components, all, ...templates],
+    items: [theme, agents, item(`${app}/src/lib/utils.ts`, "registry:lib"), ...components, all, ...templates],
   },
   null,
   2,

@@ -1,6 +1,6 @@
 {
   "name": "manteca-colora-ui",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "",
   "scripts": {
     "dev": "vite",
@@ -8,9 +8,10 @@
     "preview": "vite preview",
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:docs": "node scripts/design-tokens.mjs --check && node scripts/check-docs.mjs",
+    "check:docs": "node scripts/design-tokens.mjs --check && node scripts/check-docs.mjs && node scripts/agents.mjs --check",
     "design:tokens": "node scripts/design-tokens.mjs",
     "registry": "node scripts/registry.mjs",
+    "agents": "node scripts/agents.mjs",
     "check:registry": "node scripts/registry.mjs --check",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:figma": "node scripts/check-figma.mjs",

@@ -42,6 +42,7 @@
 | Variantes o medidas en Figma | `code/structure.figma.json` (con `scripts/export-figma.js`) y, si hay un set o una propiedad nuevos, `scripts/check-figma.mjs` |
 | Un token | Figma, `code/manteca-ui/src/styles/globals.css`, `code/tokens.figma.json` y `design/tokens.md`; después, `npm run design:tokens` Si es un color que se pinta con otro, añade el par a `scripts/check-contrast.mjs`. |
 | Tipografía o iconos | `design/tipografia-e-iconos.md`; un icono nuevo, también `src/docs/foundations.tsx` |
+| Un componente o plantilla nuevo o quitado, o su «Para qué» | `npm run agents` |
 | Un archivo de `components/ui` nuevo, quitado o con otros `import` | `npm run registry` |
 | Un pendiente | La lista de `design.md` |
 
