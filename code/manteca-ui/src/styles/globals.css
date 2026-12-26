@@ -463,6 +463,13 @@
       background: var(--input) padding-box;
     }
   }
+  /* Todo salto a un sitio (índice, ancla, botón) se desliza; sin animación con movimiento reducido.
+     En listas y menús no: con las flechas, la opción marcada tiene que verse al momento. */
+  @media (prefers-reduced-motion: no-preference) {
+    :where(:not([role="listbox"], [role="listbox"] *, [role="menu"], [role="menu"] *)) {
+      scroll-behavior: smooth;
+    }
+  }
   body {
     @apply bg-background text-foreground font-sans;
   }

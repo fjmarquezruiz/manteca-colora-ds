@@ -65,6 +65,7 @@ Este proyecto usa el sistema de diseño Manteca Colora (React, Tailwind v4 y sha
 9. Textos claros y concretos; los botones dicen la acción.
 10. Si falta un componente o un token, propónlo antes de crearlo.
 11. Barras de scroll: solo las de Scroll Area (\`default\` y \`soft\`). El scroll nativo ya es \`soft\`; no estiles otra.
+12. Los saltos a un sitio (ancla, \`scrollIntoView\`, \`scrollTo\`) ya son suaves desde \`globals.css\`: no lo definas por componente. \`behavior: "instant"\` solo al cambiar de página o al seguir contenido que llega.
 
 Cómo componer pantallas: \`${raw}/design/layout.md\`.
 

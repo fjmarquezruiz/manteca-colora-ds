@@ -94,7 +94,7 @@ function Header({ dark, onToggleDark, onSearch }: { dark: boolean; onToggleDark:
 }
 
 /** Deja a la vista la página actual al abrir el menú. */
-const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest" })
+const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest", behavior: "instant" })
 
 /** Página actual del menú: un punto de marca, sin pintar la fila. */
 const current = "relative font-medium before:absolute before:left-2 before:size-2 before:rounded-full before:bg-brand"
@@ -189,17 +189,21 @@ export default function Catalog() {
   const [searching, setSearching] = React.useState(false)
   const main = React.useRef<HTMLElement>(null)
   const first = React.useRef(true)
+  const shown = React.useRef<string>(undefined)
   const page = pages.find((p) => p.path === path)
 
   React.useEffect(() => {
     document.title = page ? `${page.title} · Manteca Colora` : "Manteca Colora"
     const target = section ? document.getElementById(section) : null
-    if (target) target.scrollIntoView()
-    else if (!first.current) window.scrollTo(0, 0)
+    // Dentro de la ficha se desliza; al abrir otra, aparece ya en su sitio.
+    const behavior: ScrollBehavior = shown.current === path ? "auto" : "instant"
+    shown.current = path
+    if (target) target.scrollIntoView({ behavior })
+    else if (!first.current) window.scrollTo({ top: 0, behavior })
     // Al cambiar de página, el lector de pantalla y el teclado siguen en el contenido nuevo.
     if (!first.current) main.current?.focus({ preventScroll: true })
     first.current = false
-  }, [page, section])
+  }, [page, path, section])
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

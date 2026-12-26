@@ -16,14 +16,19 @@ export function MessageScroller({ className, children, variant, visibility, "ari
   const following = React.useRef(true)
   const [atEnd, setAtEnd] = React.useState(true)
 
-  const toEnd = () => {
+  /** Mientras dura el salto que pide el botón, el desplazamiento no cuenta como que la persona ha subido. */
+  const jumping = React.useRef(false)
+
+  /** Al llegar contenido va sin animación; desde el botón, con la del sistema. */
+  const toEnd = (behavior: ScrollBehavior = "instant") => {
     const el = viewport.current
-    if (el) el.scrollTop = el.scrollHeight
+    el?.scrollTo({ top: el.scrollHeight, behavior })
   }
+  const stopJump = () => { jumping.current = false }
 
   React.useLayoutEffect(() => {
     toEnd()
-    const observer = new ResizeObserver(() => following.current && toEnd())
+    const observer = new ResizeObserver(() => following.current && !jumping.current && toEnd())
     observer.observe(content.current!)
     observer.observe(viewport.current!)
     return () => observer.disconnect()
@@ -43,9 +48,16 @@ export function MessageScroller({ className, children, variant, visibility, "ari
           className: "min-h-0 flex-1 overscroll-contain [&>div]:block!",
           onScroll: (e) => {
             const el = e.currentTarget
-            following.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24
-            setAtEnd(following.current)
+            const end = el.scrollHeight - el.scrollTop - el.clientHeight < 24
+            if (jumping.current && !end) return
+            jumping.current = false
+            following.current = end
+            setAtEnd(end)
           },
+          onWheel: stopJump,
+          onTouchStart: stopJump,
+          onPointerDown: stopJump,
+          onKeyDown: stopJump,
         }}
       >
         <div ref={content} className="p-4">{children}</div>
@@ -58,8 +70,10 @@ export function MessageScroller({ className, children, variant, visibility, "ari
           className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-background shadow-md"
           onClick={() => {
             following.current = true
-            toEnd()
-            viewport.current?.focus()
+            jumping.current = true
+            // El foco, antes: si llega después, corta el deslizamiento.
+            viewport.current?.focus({ preventScroll: true })
+            toEnd("auto")
           }}
         >
           <IconArrowDown aria-hidden />

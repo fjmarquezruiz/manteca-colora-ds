@@ -14,12 +14,19 @@ export function Toc({ root, tab, base }: { root: React.RefObject<HTMLElement | n
   const [entries, setEntries] = React.useState<Entry[]>([])
   const [active, setActive] = React.useState("")
   const chosen = React.useRef("")
+  // Durante el deslizamiento manda el apartado elegido, no los que van pasando.
+  const traveling = React.useRef(0)
+  const settle = React.useCallback(() => {
+    window.clearTimeout(traveling.current)
+    traveling.current = window.setTimeout(() => (traveling.current = 0), 150)
+  }, [])
 
   React.useEffect(() => {
     const headings = [...root.current!.querySelectorAll<HTMLElement>('[role="tabpanel"][data-state="active"] [data-toc]')]
     setEntries(headings.map((h) => ({ id: h.id, text: h.dataset.toc || h.textContent!, sub: h.tagName === "H3" })))
     chosen.current = ""
     const spy = () => {
+      if (traveling.current) return settle()
       // Al final de la página los últimos apartados no llegan arriba: cuenta el último.
       const end = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
       const past = headings.filter((h) => h.getBoundingClientRect().top <= offset)
@@ -27,9 +34,19 @@ export function Toc({ root, tab, base }: { root: React.RefObject<HTMLElement | n
       setActive(chosen.current || ((end ? headings.at(-1) : (past.at(-1) ?? headings[0]))?.id ?? ""))
     }
     spy()
+    const take = () => {
+      window.clearTimeout(traveling.current)
+      traveling.current = 0
+    }
+    const inputs = ["wheel", "touchstart", "keydown"] as const
     window.addEventListener("scroll", spy, { passive: true })
-    return () => window.removeEventListener("scroll", spy)
-  }, [root, tab])
+    inputs.forEach((i) => window.addEventListener(i, take, { passive: true }))
+    return () => {
+      take()
+      window.removeEventListener("scroll", spy)
+      inputs.forEach((i) => window.removeEventListener(i, take))
+    }
+  }, [root, tab, settle])
 
   const go = (event: React.MouseEvent, id: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return
@@ -39,6 +56,7 @@ export function Toc({ root, tab, base }: { root: React.RefObject<HTMLElement | n
     // El teclado y el lector de pantalla siguen desde el apartado elegido.
     heading.tabIndex = -1
     heading.focus({ preventScroll: true })
+    settle()
     heading.scrollIntoView()
     chosen.current = id
     setActive(id)

@@ -24,6 +24,7 @@ Idea de fondo (Dieter Rams): **menos, pero mejor**. Responde breve y claro, como
 - Consistente: la misma solución para el mismo caso.
 - Mínimo: antes de añadir una caja, línea o tamaño, prueba a quitar.
 - Scroll: solo las barras de Scroll Area (`default` y `soft`). Con `overflow-auto` ya sale la `soft`; nunca estiles ni dibujes otra, en código o en Figma.
+- Los saltos a un sitio (ancla, índice, botón) son suaves desde `globals.css`: no lo definas por componente. Instantáneo solo al cambiar de página, con movimiento reducido y en listas o menús.
 
 ## 2. Espaciado y espacio en blanco
 
