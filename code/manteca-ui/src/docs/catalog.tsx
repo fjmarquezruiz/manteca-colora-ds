@@ -143,7 +143,7 @@ function Document({ page, section, dark }: { page: Page; section?: string; dark:
       <div className="mx-auto w-full max-w-6xl px-4 pt-8 md:px-8">
         <PageHeader
           size="sm"
-          className="px-0 pb-8"
+          className="px-0 pb-8 [&_h1]:text-2xl"
           title={page.title}
           description={
             lead ? (
