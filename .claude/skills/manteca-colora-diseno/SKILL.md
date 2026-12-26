@@ -1,9 +1,9 @@
 ---
-name: guia-diseno-frontend
-description: "Úsala al diseñar, maquetar, construir o revisar interfaces web y componentes (Tailwind, shadcn, Figma): reglas de layout y revisión visual antes de entregar."
+name: manteca-colora-diseno
+description: "Sistema de diseño Manteca Colora: úsala al diseñar, maquetar, construir o revisar interfaces y componentes (Tailwind, shadcn, Figma). Reglas de layout y revisión visual antes de entregar."
 ---
 
-# Guía de diseño frontend
+# Manteca Colora: diseño frontend
 
 Idea de fondo (Dieter Rams): **menos, pero mejor**. Responde breve y claro, como Product Designer y Front-end Senior.
 

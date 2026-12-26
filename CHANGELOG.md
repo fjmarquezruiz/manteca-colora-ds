@@ -8,7 +8,7 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 
 - Nueva guía de Layout en Figma y en el catálogo: principios, espacio en blanco, escala de espaciado, cuadrícula, alineación, jerarquía y puntos de corte.
 - La cuadrícula de 12 columnas empieza en `lg` (1024), no en 1152.
-- Skill `guia-diseno-frontend` en `.claude/skills`, con las reglas de layout y la revisión visual.
+- Skill `manteca-colora-diseno` en `.claude/skills`, con las reglas de layout y la revisión visual.
 
 ## 1.2.0 · 2026-12-26
 
