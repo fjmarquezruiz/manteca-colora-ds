@@ -13,8 +13,8 @@ const find = (node: Node | undefined, tag: string): Node[] =>
 
 const base: Components = {
   h1: () => null,
-  h2: ({ node, children }) => <h2 id={slug(text(node as Node))} className="mt-6 scroll-mt-20 text-lg font-bold first:mt-0">{children}</h2>,
-  h3: ({ node, children }) => <h3 id={slug(text(node as Node))} className="mt-2 scroll-mt-20 text-base font-bold">{children}</h3>,
+  h2: ({ node, children }) => <h2 id={slug(text(node as Node))} className="mt-8 scroll-mt-20 border-t pt-8 text-lg font-bold first:mt-0 first:border-t-0 first:pt-0">{children}</h2>,
+  h3: ({ node, children }) => <h3 id={slug(text(node as Node))} className="mt-4 scroll-mt-20 text-base font-bold">{children}</h3>,
   p: ({ children }) => <p className="max-w-prose">{children}</p>,
   ul: ({ children }) => <ul className="flex max-w-prose list-disc flex-col gap-2 pl-5">{children}</ul>,
   ol: ({ children }) => <ol className="flex max-w-prose list-decimal flex-col gap-2 pl-5">{children}</ol>,
@@ -45,5 +45,5 @@ export function Markdown({ children, file, inline }: { children: string; file: s
     [file, inline]
   )
   const content = <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{children}</ReactMarkdown>
-  return inline ? content : <div className="flex min-w-0 flex-col gap-4 text-sm">{content}</div>
+  return inline ? content : <div className="flex min-w-0 flex-col gap-4 text-sm leading-6">{content}</div>
 }

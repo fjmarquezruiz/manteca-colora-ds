@@ -1,5 +1,6 @@
 import * as React from "react"
 import data from "virtual:props"
+import { cn } from "@/lib/utils"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { read, sections, slug, type Page } from "./content"
@@ -13,6 +14,9 @@ type Tab = keyof typeof tabs
 const tabOf = (title: string): Tab =>
   /^(Variantes|Tokens)/.test(title) ? "propiedades" : title === "Comportamiento y accesibilidad" ? "accesibilidad" : "resumen"
 
+/** Los bloques de una pestaña se separan como las secciones de la ficha: aire y un filete. */
+const blocks = "flex flex-col [&>*+*]:mt-12 [&>*+*]:border-t [&>*+*]:pt-8"
+
 const Code = ({ children }: { children: React.ReactNode }) => (
   <code className="rounded-sm bg-muted px-1 font-mono text-sm wrap-break-word text-foreground">{children}</code>
 )
@@ -23,13 +27,13 @@ function Props({ files }: { files: string[] }) {
   if (!components.length) return null
   return (
     <section aria-labelledby="props" className="flex min-w-0 flex-col gap-4">
-      <h2 id="props" className="mt-6 scroll-mt-20 text-lg font-bold">Props</h2>
+      <h2 id="props" className="scroll-mt-20 text-lg font-bold">Props</h2>
       <p className="max-w-prose text-sm">Además, cada pieza admite <Code>className</Code> y los atributos de su elemento.</p>
       {components.map(({ name, props }) => {
         const described = props.some((p) => p.description)
         return (
           <React.Fragment key={name}>
-            <h3 className="mt-2 text-base font-bold">{name}</h3>
+            <h3 className="mt-4 text-base font-bold">{name}</h3>
             <Table label={`Props de ${name}`}>
               <TableHeader>
                 <TableRow>
@@ -87,16 +91,16 @@ export function ComponentSheet({ page, section, dark }: { page: Page; section?: 
   const tokens = sections(body, (title) => title === "Tokens")
 
   return (
-    <Tabs variant="line" size="sm" value={tab} onValueChange={change} className="gap-6">
+    <Tabs variant="line" size="sm" value={tab} onValueChange={change} className="gap-10">
       <TabsList aria-label={`Apartados de ${page.title}`}>
         {Object.entries(tabs).map(([value, label]) => <TabsTrigger key={value} value={value}>{label}</TabsTrigger>)}
       </TabsList>
       {/* Siempre montado: cambiar de pestaña no reinicia la demo. */}
-      <TabsContent value="resumen" forceMount className="flex flex-col gap-8 data-[state=inactive]:hidden">
+      <TabsContent value="resumen" forceMount className={cn(blocks, "data-[state=inactive]:hidden")}>
         <Preview demo={page.demo!} title={page.title} dark={dark} />
         <Markdown file={page.file}>{part("resumen")}</Markdown>
       </TabsContent>
-      <TabsContent value="propiedades" className="flex flex-col gap-4">
+      <TabsContent value="propiedades" className={blocks}>
         <Markdown file={page.file}>{sections(body, (title) => title.startsWith("Variantes"))}</Markdown>
         <Props files={files} />
         <Markdown file={page.file}>{tokens}</Markdown>
