@@ -73,8 +73,7 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
         </div>
       </div>
       {/* El marco gris solo hace falta para ver dónde acaba un ancho menor. */}
-      {/* -m-1 compensa los 4 px que la demo deja para que no se recorte el anillo de foco. */}
-      <div className={cn("-m-1 overflow-x-auto", width !== "full" && "rounded-xl border bg-layer-03")}>
+      <div className={cn("overflow-x-auto", width !== "full" && "rounded-xl border bg-layer-03")}>
         <iframe ref={frame} src={src} title={`Ejemplo de ${title}`} onLoad={onLoad} style={{ height }} className={cn("mx-auto block min-h-96 bg-background", widths[width][1])} />
       </div>
       <Collapsible onOpenChange={(open) => open && !code && sources[`../demos/${demo}.tsx`]().then((source) => setCode(usage(source)))}>
