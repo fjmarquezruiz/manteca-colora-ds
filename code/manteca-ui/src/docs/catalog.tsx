@@ -11,10 +11,10 @@ import { Separator } from "@/components/ui/separator"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
 import { cn, plain } from "@/lib/utils"
 import { groups, pages, read, type Page } from "./content"
+import { ComponentSheet } from "./component"
 import { colorNames, foundationViews } from "./foundations"
 import { Home } from "./home"
 import { Markdown } from "./markdown"
-import { Preview } from "./preview"
 import { useRoute } from "./router"
 
 const contentId = "contenido"
@@ -135,7 +135,7 @@ function Pager({ page }: { page: Page }) {
   )
 }
 
-function Document({ page, dark }: { page: Page; dark: boolean }) {
+function Document({ page, section, dark }: { page: Page; section?: string; dark: boolean }) {
   const { links, lead, body } = read(page)
   const Foundation = foundationViews[page.path]
   return (
@@ -157,8 +157,7 @@ function Document({ page, dark }: { page: Page; dark: boolean }) {
         />
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-8 p-4 md:p-8">
-        {page.demo && <Preview demo={page.demo} title={page.title} dark={dark} />}
-        {Foundation ? <Foundation page={page} /> : <Markdown file={page.file}>{body}</Markdown>}
+        {page.demo ? <ComponentSheet page={page} section={section} dark={dark} /> : Foundation ? <Foundation page={page} /> : <Markdown file={page.file}>{body}</Markdown>}
         <Pager page={page} />
       </div>
     </>
@@ -212,7 +211,7 @@ export default function Catalog() {
           <Navigation path={path} />
           <SidebarInset>
             <main ref={main} id={contentId} tabIndex={-1} className="outline-none">
-              {page ? <Document key={page.path} page={page} dark={dark} /> : path ? <NotFound /> : <Home />}
+              {page ? <Document key={page.path} page={page} section={section} dark={dark} /> : path ? <NotFound /> : <Home />}
             </main>
           </SidebarInset>
         </div>

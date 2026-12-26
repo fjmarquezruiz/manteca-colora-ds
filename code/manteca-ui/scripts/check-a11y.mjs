@@ -9,7 +9,7 @@ import { chromium } from "playwright-core"
 import { preview } from "vite"
 
 const only = process.argv.slice(2)
-const catalog = ["", "fundamentos/colores", "fundamentos/medidas", "fundamentos/tipografia-e-iconos", "guias/sistema", "guias/contribuir", "guias/inventario", "guias/codigo", "componentes/button", "componentes/toast"]
+const catalog = ["", "fundamentos/colores", "fundamentos/medidas", "fundamentos/tipografia-e-iconos", "guias/sistema", "guias/contribuir", "guias/inventario", "guias/codigo", "componentes/button", "componentes/button/propiedades", "componentes/button/accesibilidad", "componentes/data-table/propiedades", "componentes/toast"]
 const all = [...readdirSync("src/demos").map((f) => `c=${f.replace(".tsx", "")}`), "p1", "inicio", ...catalog.map((path) => `catalogo#/${path}`)]
 const pages = only.length ? all.filter((p) => only.includes(p.replace(/^c=|#.*/g, ""))) : all
 if (!pages.length) throw new Error(`No hay demos con ese nombre: ${only.join(", ")}`)

@@ -66,6 +66,8 @@ Título, enlaces a Figma y código y uso en un párrafo (el catálogo lee los tr
 | `## Tokens` | Variables y estilos | Sí |
 | `## Pendientes` | | No |
 
+El catálogo reparte las secciones en pestañas: `Variantes` y `Tokens` van en «Propiedades», `Comportamiento y accesibilidad` en «Accesibilidad» y el resto en «Resumen». La tabla de props no se escribe en la ficha: sale de los tipos del componente.
+
 El enlace de Figma apunta al set de componentes, no a su documentación. `npm run check:docs` comprueba el orden y compila los ejemplos.
 
 ## Code Connect

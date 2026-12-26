@@ -13,6 +13,7 @@ App para ver el sistema: tokens, componentes y documentación, hecha con los pro
 
 - La documentación se lee de `design.md`, `design/`, `inventario/` y este archivo. No hay copias: al editarlos, cambia el catálogo.
 - Cada componente muestra su demo de `src/demos/` en un marco, con ancho completo, de 768 o de 360 px, y su código de uso (el archivo sin el player).
+- La ficha de cada componente se reparte en tres pestañas: «Resumen» (demo, uso y ejemplo), «Propiedades» (variantes, props y tokens) y «Accesibilidad». La tabla de props se lee de los tipos del componente (`scripts/props.mjs`): la descripción sale del comentario JSDoc de cada prop.
 - Todos los componentes empiezan con un player (`Playground`): cambia sus props y copia el código.
 - La portada es un índice numerado por grupos, con un formulario que funciona y sin menú lateral en escritorio. El color de marca solo aparece como punto: en el logotipo de la cabecera y en la página actual del menú.
 - Ctrl K (o Cmd K) busca componentes, guías y tokens de color.
