@@ -43,7 +43,7 @@ const theme = {
   name: "theme",
   type: "registry:file",
   description: "Tokens, fuentes y estilos base, copiados en el proyecto (alternativa al paquete npm).",
-  dependencies: ["@fontsource/geist", "@fontsource/google-sans-code", "tw-animate-css"].map(withVersion),
+  dependencies: ["@fontsource/inter", "@fontsource/google-sans-code", "tw-animate-css"].map(withVersion),
   files: [{ path: `${app}/src/styles/globals.css`, type: "registry:file", target: "~/src/styles/manteca-colora.css" }],
 }
 

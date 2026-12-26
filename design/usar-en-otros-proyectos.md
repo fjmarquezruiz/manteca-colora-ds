@@ -85,7 +85,7 @@ Redefine las variables después del `@import`. Define siempre `:root` y `.dark`:
 
 @theme {
   --radius-lg: 0.75rem;
-  --font-sans: Inter, sans-serif; /* carga la fuente en tu proyecto */
+  --font-sans: Roboto, sans-serif; /* carga la fuente en tu proyecto */
 }
 ```
 
