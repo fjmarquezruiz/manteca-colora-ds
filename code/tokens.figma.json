@@ -1,5 +1,19 @@
 {
-  "about": "Colores de la colección color de Figma: token, [variable CSS, claro, oscuro]. Ver design/contribuir.md.",
+  "about": "Colores de las colecciones color (token: [variable CSS, claro, oscuro]) y color primitives (escala: paso y valor) de Figma. Ver design/contribuir.md.",
+  "primitives": {
+    "neutral": { "50": "#FAFAFA", "100": "#F5F5F5", "200": "#E5E5E5", "300": "#D4D4D4", "400": "#A3A3A3", "500": "#737373", "600": "#525252", "700": "#404040", "800": "#262626", "900": "#171717", "950": "#0A0A0A" },
+    "black": { "50": "#0C0C0D/0.05", "80": "#0C0C0D/0.08", "100": "#0C0C0D/0.1", "150": "#0C0C0D/0.15", "200": "#0C0C0D/0.2", "250": "#0C0C0D/0.25", "300": "#0C0C0D/0.3", "400": "#0C0C0D/0.4", "500": "#0C0C0D/0.5", "600": "#0C0C0D/0.6", "700": "#0C0C0D/0.7", "800": "#0C0C0D/0.8", "900": "#0C0C0D/0.9", "950": "#0C0C0D" },
+    "white": { "50": "#FFFFFF/0.05", "100": "#FFFFFF/0.1", "200": "#FFFFFF/0.2", "300": "#FFFFFF/0.3", "400": "#FFFFFF/0.4", "500": "#FFFFFF/0.5", "600": "#FFFFFF/0.6", "700": "#FFFFFF/0.7", "800": "#FFFFFF/0.8", "900": "#FFFFFF/0.9", "950": "#FFFFFF" },
+    "manteca": { "500": "#E0742A", "600": "#D2671F", "700": "#C2601C" },
+    "orange": { "50": "#FFFBEA", "100": "#FFF4C5", "200": "#FFE787", "300": "#FFD548", "400": "#FFC01E", "500": "#FCA311", "600": "#DF7500", "700": "#B95104", "800": "#963E0A", "900": "#7B330C", "950": "#471901" },
+    "amber": { "50": "#FFFAE5", "100": "#FFF5CC", "200": "#FFEB99", "300": "#FAD038", "600": "#A47704", "700": "#775403", "800": "#6B4D07", "900": "#553E07" },
+    "red": { "50": "#FEF2F2", "100": "#FEE2E2", "200": "#FECBCA", "300": "#FCA6A5", "400": "#F77472", "500": "#EE4543", "600": "#DB2927", "700": "#B81F1D", "800": "#981D1C", "900": "#7F1E1D", "950": "#450B0A" },
+    "green": { "50": "#F4FFE6", "100": "#E6FEC9", "200": "#CDFC9A", "300": "#ABF75F", "400": "#97EE43", "500": "#6CD210", "600": "#51A808", "700": "#3F800B", "800": "#34650F", "900": "#2D5512", "950": "#142F04" },
+    "blue-brand": { "50": "#F0F4FF", "100": "#D6E2FF", "200": "#C2D4FF", "300": "#99B8FF", "400": "#709BFF", "500": "#034CFD", "600": "#023FD5", "700": "#0133AC", "800": "#1C376F", "900": "#162B5A" },
+    "blue": { "50": "#F0F8FE", "100": "#DDEDFC", "200": "#C2E1FB", "300": "#98D0F8", "400": "#67B6F3", "500": "#4397EE", "600": "#2E7AE2", "700": "#2565D0", "800": "#2452A9", "900": "#234785", "950": "#1A2C51" },
+    "violet": { "600": "#7C3AED", "700": "#6D28D9" },
+    "pink": { "600": "#DB2777" }
+  },
   "colors": {
     "background/brand-secondary/default": ["--brand-secondary", "#034CFD", "#034CFD"],
     "background/brand-secondary/disabled": ["--brand-secondary-disabled", "#F5F5F5", "#262626"],

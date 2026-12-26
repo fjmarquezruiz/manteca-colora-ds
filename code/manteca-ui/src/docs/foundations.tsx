@@ -1,11 +1,15 @@
+import * as React from "react"
 import {
   IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPaperclip, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
 } from "@tabler/icons-react"
 import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { cn } from "@/lib/utils"
 import tokens from "../../../tokens.figma.json"
 import { read, sections, type Page } from "./content"
 import { Markdown } from "./markdown"
+import { useRoute } from "./router"
 
 const colors = Object.entries(tokens.colors).map(([token, [name, light, dark]]) => ({ token, name, light, dark }))
 /** Colores semánticos, para el buscador. */
@@ -24,18 +28,45 @@ const byKind = [...Map.groupBy(sorted, (c) => c.token.split("/")[0])]
 const heading = "scroll-mt-20 text-xl font-bold"
 
 /** `#0C0C0D/0.5` separa la opacidad del color. */
-function Swatch({ value }: { value: string }) {
+function css(value: string) {
   const [color, opacity] = value.split("/")
+  return opacity ? `rgb(from ${color} r g b / ${opacity})` : color
+}
+/** En las opacidades basta el porcentaje: el color es el de la escala. */
+const short = (value: string) => (value.includes("/") ? `${Math.round(Number(value.split("/")[1]) * 100)} %` : value)
+/** Ajedrezado para que se vean las transparencias. */
+const checker = "bg-background bg-[conic-gradient(var(--layer-04)_25%,transparent_0_50%,var(--layer-04)_0_75%,transparent_0)] bg-size-[12px_12px]"
+const tile = "flex w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-lg border bg-card text-left outline-none hover:border-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+
+/** Muestra y valor, para la tabla de semánticos. */
+function Swatch({ value }: { value: string }) {
   return (
     <span className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
-      <span aria-hidden className="size-8 shrink-0 rounded-md border" style={{ background: opacity ? `rgb(from ${color} r g b / ${opacity})` : color }} />
+      <span aria-hidden className="size-8 shrink-0 rounded-md border" style={{ background: css(value) }} />
       <span className="font-mono text-xs sm:text-sm">{value}</span>
     </span>
   )
 }
 
-function Colors({ page }: { page: Page }) {
-  const isColor = (title: string) => /^(Colecciones|Color|Gráficos|Sintaxis)/.test(title)
+function useCopy() {
+  const [copied, setCopied] = React.useState("")
+  const timer = React.useRef(0)
+  React.useEffect(() => () => window.clearTimeout(timer.current), [])
+  const copy = async (text: string) => {
+    window.clearTimeout(timer.current)
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(text)
+    } catch {
+      setCopied("")
+    }
+    timer.current = window.setTimeout(() => setCopied(""), 2000)
+  }
+  return [copied, copy] as const
+}
+type Copy = ReturnType<typeof useCopy>
+
+function Semantics() {
   return (
     <>
       {byKind.map(([kind, list]) => (
@@ -61,6 +92,58 @@ function Colors({ page }: { page: Page }) {
           </Table>
         </section>
       ))}
+    </>
+  )
+}
+
+/** Las escalas de `color primitives`, de donde salen los semánticos. Tienen un solo modo. */
+function Primitives({ copy: [copied, copy] }: { copy: Copy }) {
+  return (
+    <div className="flex flex-col gap-6">
+      <p className="text-sm text-foreground-subtle">Colección <code className="font-mono">color primitives</code> de Figma. No se aplican directamente: usa los colores semánticos. Pulsa uno para copiarlo.</p>
+      {Object.entries(tokens.primitives).map(([scale, steps]) => (
+        <section key={scale} aria-labelledby={`escala-${scale}`} className="flex flex-col gap-3">
+          <h2 id={`escala-${scale}`} className="text-base font-medium">{scale}</h2>
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(--spacing(22),1fr))] gap-2">
+            {Object.entries(steps).map(([step, value]) => (
+              <li key={step}>
+                <button type="button" className={tile} onClick={() => copy(value)} title={`${scale}/${step}: copiar ${value}`}>
+                  {/* Los blancos con opacidad solo se ven sobre oscuro. */}
+                  <span aria-hidden className={cn("flex h-16 w-full border-b", scale === "white" && "dark", checker)}>
+                    <span className="flex-1" style={{ background: css(value) }} />
+                  </span>
+                  <span className="flex flex-col p-2">
+                    <span className="flex items-center justify-between text-sm font-medium">{step}{copied === value && <IconCheck aria-hidden className="size-4" />}</span>
+                    <span className="truncate font-mono text-xs text-foreground-subtle">{short(value)}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function Colors({ page }: { page: Page }) {
+  const isColor = (title: string) => /^(Colecciones|Color|Gráficos|Sintaxis)/.test(title)
+  const { section } = useRoute()
+  const [view, setView] = React.useState({ tab: "semanticos", section })
+  // El buscador lleva a un token: hay que estar en la pestaña de semánticos antes de desplazarse a él.
+  if (view.section !== section) setView({ tab: section ? "semanticos" : view.tab, section })
+  const copy = useCopy()
+  return (
+    <>
+      <Tabs value={view.tab} onValueChange={(tab) => setView({ tab, section })}>
+        <TabsList aria-label="Tipo de color">
+          <TabsTrigger value="semanticos">Semánticos</TabsTrigger>
+          <TabsTrigger value="primitivos">Primitivos</TabsTrigger>
+        </TabsList>
+        <TabsContent value="semanticos" className="flex flex-col gap-8"><Semantics /></TabsContent>
+        <TabsContent value="primitivos"><Primitives copy={copy} /></TabsContent>
+      </Tabs>
+      <span role="status" className="sr-only">{copy[0] && `${copy[0]} copiado`}</span>
       <Markdown file={page.file}>{sections(read(page).body, isColor)}</Markdown>
     </>
   )
