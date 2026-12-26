@@ -25,6 +25,8 @@ Acción conocida y repetida (cerrar, editar) cuando hay poco espacio.
 | --- | --- |
 | Pon siempre `aria-label`. | No uses un icono ambiguo sin Tooltip. |
 | Úsalo en acciones repetidas. | No lo hagas la acción principal de un formulario. |
+| En móvil, prefiere md o lg. | No bajes de 32 px de área táctil. |
+| Usa un solo icono. | No le añadas texto: usa [Button](button.md). |
 
 ## Anatomía
 
@@ -50,7 +52,7 @@ import { Button } from "@/components/ui/button"
 - En un formulario no envía, salvo con `type="submit"`.
 - En `loading` el Spinner sustituye al icono; `aria-label` no cambia.
 - [Tooltip](tooltip.md) si el icono no es evidente.
-- En móvil, preferir md o lg.
+- El anillo de foco se ve siempre al usar teclado.
 
 ## Dentro de un campo
 
