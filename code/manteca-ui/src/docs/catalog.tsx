@@ -127,7 +127,7 @@ function Pager({ page }: { page: Page }) {
       <nav aria-label="Páginas contiguas" className="grid gap-4 sm:grid-cols-2">
       {around.map(([label, to]) => to && (
         <Item key={label} asChild className={label === "Siguiente" ? "text-right sm:col-start-2" : undefined}>
-          <a href={`#/${to.path}`}><ItemContent><ItemDescription>{label}</ItemDescription><ItemTitle className="text-2xl">{to.title}</ItemTitle></ItemContent></a>
+          <a href={`#/${to.path}`}><ItemContent><ItemDescription>{label}</ItemDescription><ItemTitle className="text-base">{to.title}</ItemTitle></ItemContent></a>
         </Item>
       ))}
       </nav>
@@ -142,7 +142,8 @@ function Document({ page, section, dark }: { page: Page; section?: string; dark:
     <>
       <div className="mx-auto w-full max-w-6xl px-4 pt-8 md:px-8">
         <PageHeader
-          className="px-0 pb-6 [&_h1]:text-2xl [&_h1]:font-bold"
+          size="sm"
+          className="px-0 pb-6"
           title={page.title}
           description={
             lead ? (

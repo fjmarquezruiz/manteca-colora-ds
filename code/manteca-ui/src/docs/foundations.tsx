@@ -25,7 +25,7 @@ const sorted = colors.toSorted((a, b) => {
 })
 const byKind = [...Map.groupBy(sorted, (c) => c.token.split("/")[0])]
 
-const heading = "scroll-mt-20 text-xl font-bold"
+const heading = "scroll-mt-20 text-lg font-bold"
 
 /** `#0C0C0D/0.5` separa la opacidad del color. */
 function css(value: string) {
