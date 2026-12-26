@@ -135,7 +135,7 @@ function Colors({ page }: { page: Page }) {
   const copy = useCopy()
   return (
     <>
-      <Tabs value={view.tab} onValueChange={(tab) => setView({ tab, section })}>
+      <Tabs variant="line" size="sm" value={view.tab} onValueChange={(tab) => setView({ tab, section })} className="gap-10">
         <TabsList aria-label="Tipo de color">
           <TabsTrigger value="semanticos">Semánticos</TabsTrigger>
           <TabsTrigger value="primitivos">Primitivos</TabsTrigger>
