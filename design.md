@@ -478,6 +478,7 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 | [Skill `manteca-colora-diseno`](.claude/skills/manteca-colora-diseno/SKILL.md) | Reglas de layout y pasos de la revisión visual, reutilizables en otros proyectos |
 | [design/usar-en-otros-proyectos.md](design/usar-en-otros-proyectos.md) | Instalar y personalizar el sistema en otro proyecto |
 | [registry.json](registry.json) | Registro de shadcn (generado) |
+| [code/agents/AGENTS.md](code/agents/AGENTS.md) | Instrucciones para agentes de otros proyectos (generado) |
 | [code/manteca-tokens/](code/manteca-tokens/package.json) | Paquete npm de tokens |
 | [inventario/componentes.md](inventario/componentes.md) | Componentes existentes y pendientes, con prioridad y referencias |
 | [inventario/plantillas.md](inventario/plantillas.md) | Plan de plantillas de página, por fases |

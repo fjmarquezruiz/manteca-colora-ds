@@ -21,6 +21,18 @@
       ]
     },
     {
+      "name": "agents",
+      "type": "registry:file",
+      "description": "AGENTS.md con las reglas y los componentes, para los agentes del proyecto.",
+      "files": [
+        {
+          "path": "code/agents/AGENTS.md",
+          "type": "registry:file",
+          "target": "~/AGENTS.md"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "dependencies": [

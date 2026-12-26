@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.6.0 · 2026-12-26
+
+- `AGENTS.md` para proyectos que usan el sistema: reglas, componentes y plantillas, generado desde la documentación (`npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/agents`).
+
 ## 1.5.0 · 2026-12-26
 
 - Seis plantillas de página: Login, Ajustes, Dashboard, Tabla con filtros, Detalle de registro y Asistente paso a paso. En código, en el registro (`npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/login`) y en el catálogo.

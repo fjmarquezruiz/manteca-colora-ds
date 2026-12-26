@@ -1,0 +1,175 @@
+# Manteca Colora: instrucciones para agentes
+
+<!-- Generado desde fjmarquezruiz/manteca-colora-ds con `npm run agents`. No editar a mano. -->
+
+Este proyecto usa el sistema de diseño Manteca Colora (React, Tailwind v4 y shadcn/ui). Síguelo al crear o cambiar interfaces.
+
+## Reglas
+
+1. Antes de crear un componente, busca en las tablas de abajo. Si existe, instálalo y úsalo; no lo reescribas.
+2. Lee su ficha antes de usarlo: `https://raw.githubusercontent.com/fjmarquezruiz/manteca-colora-ds/main/design/componentes/<ficha>.md`.
+3. Colores solo con las clases de los tokens (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `bg-primary`, `border-border`…). Sin valores sueltos.
+4. Espaciado con la escala de Tailwind (4 px). Menos dentro de un grupo que entre grupos.
+5. Inter en 400, 500 y 600. Iconos solo de Tabler (`@tabler/icons-react`); un botón de solo icono lleva nombre accesible.
+6. Una acción principal por vista. El color nunca es la única señal.
+7. `brand` y `brand-secondary` son de identidad: nunca en botones ni controles.
+8. Todo funciona a 360 px, en claro y oscuro y con teclado, con contraste AA.
+9. Textos claros y concretos; los botones dicen la acción.
+10. Si falta un componente o un token, propónlo antes de crearlo.
+
+Cómo componer pantallas: `https://raw.githubusercontent.com/fjmarquezruiz/manteca-colora-ds/main/design/layout.md`.
+
+## Instalar
+
+```bash
+npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/<nombre>
+```
+
+Preparación del proyecto y tokens: `https://raw.githubusercontent.com/fjmarquezruiz/manteca-colora-ds/main/design/usar-en-otros-proyectos.md`.
+
+## Plantillas
+
+Antes de montar una pantalla desde cero, mira si hay una plantilla.
+
+| Plantilla | Instalar | Qué es |
+| --- | --- | --- |
+| Login | `login` | Marca arriba, Card centrada sobre fondo suave y validación con error de acceso. |
+| Ajustes | `settings` | Menú de secciones y bloques de ajustes con su propio guardado. |
+| Dashboard | `dashboard` | Evolución, cifras clave con tendencia, audiencia y actividad. |
+| Tabla con filtros | `table-filter` | Listado de trabajos con búsqueda, filtros, selección, detalle lateral y acciones en lote. |
+| Detalle de registro | `detail-page` | Un pedido con artículos, factura y actividad, y su contexto al lado. |
+| Asistente paso a paso | `form-wizard` | Alta de un espacio de trabajo en cuatro pasos, a pantalla completa. |
+
+## Componentes
+
+### Acciones
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| Button | `button` | Ejecutar una acción | `button` |
+| IconButton | `button` | Acción solo con icono | `icon-button` |
+| Button Group | `button-group` | Agrupar acciones relacionadas | `button-group` |
+| Link | `link` | Navegar dentro del texto | `link` |
+| Toggle | `toggle` | Activar o desactivar una opción | `toggle` |
+| Toggle Group | `toggle-group` | Elegir entre opciones visibles | `toggle-group` |
+| Toolbar | `toolbar` | Agrupar acciones de un contenido | `toolbar` |
+
+### Formularios
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| Input | `input` | Texto de una línea | `input` |
+| Textarea | `textarea` | Texto largo | `textarea` |
+| Field | `field` | Etiqueta, ayuda y error | `field` |
+| Label | `label` | Nombrar un control | `label` |
+| Input Group | `input-group` | Input con prefijos o acciones | `input-group` |
+| Checkbox | `checkbox` | Selección múltiple | `checkbox` |
+| Radio Group | `radio-group` | Selección única | `radio-group` |
+| Switch | `switch` | Ajuste de efecto inmediato | `switch` |
+| Select | `select` | Elegir de una lista | `select` |
+| Native Select | `native-select` | Select nativo del sistema | `native-select` |
+| Combobox | `combobox` | Lista con búsqueda | `combobox` |
+| Multi Select | `multi-select` | Elegir varios de una lista | `multi-select` |
+| Search Field | `search-field` | Buscar contenido | `search-field` |
+| Number Input | `number-input` | Cantidades | `number-input` |
+| Slider | `slider` | Valor dentro de un rango | `slider` |
+| Input OTP | `input-otp` | Código de verificación | `input-otp` |
+| Calendar | `calendar` | Seleccionar fechas | `calendar` |
+| Date Picker | `date-picker` | Fecha en un campo | `date-picker` |
+| Time Picker | `time-picker` | Seleccionar hora | `time-picker` |
+| File Upload | `file-upload` | Subir archivos | `file-upload` |
+
+### Feedback
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| Alert | `alert` | Mensaje en contexto | `alert` |
+| Toast | `toast` | Aviso temporal | `toast` |
+| Banner | `banner` | Aviso global | `banner` |
+| Spinner | `spinner` | Carga breve | `spinner` |
+| Skeleton | `skeleton` | Carga de contenido | `skeleton` |
+| Progress | `progress` | Avance de una tarea | `progress` |
+| Empty | `empty` | Estado sin contenido | `empty` |
+
+### Overlays
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| Dialog | `dialog` | Tarea o información modal | `dialog` |
+| Alert Dialog | `alert-dialog` | Confirmar acciones críticas | `alert-dialog` |
+| Tooltip | `tooltip` | Ayuda breve | `tooltip` |
+| Popover | `popover` | Contenido flotante | `popover` |
+| Dropdown Menu | `dropdown-menu` | Menú de acciones | `dropdown-menu` |
+| Sheet | `sheet` | Panel lateral | `sheet` |
+| Drawer | `drawer` | Panel inferior en móvil | `drawer` |
+| Context Menu | `context-menu` | Menú con clic derecho | `context-menu` |
+| Hover Card | `hover-card` | Vista previa al pasar | `hover-card` |
+| Command | `command` | Paleta de comandos | `command` |
+
+### Navegación
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| Tabs | `tabs` | Cambiar de vista | `tabs` |
+| Breadcrumb | `breadcrumb` | Ubicación jerárquica | `breadcrumb` |
+| Pagination | `pagination` | Recorrer páginas | `pagination` |
+| Navigation Menu | `navigation-menu` | Navegación principal | `navigation-menu` |
+| Sidebar | `sidebar` | Navegación lateral | `sidebar` |
+| Menubar | `menubar` | Barra de menús | `menubar` |
+| Stepper | `stepper` | Pasos de un proceso | `stepper` |
+
+### Datos y contenido
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| Accordion | `accordion` | Contenido plegable | `accordion` |
+| Tag | `badge` | Etiquetar y clasificar | `tag` |
+| Avatar | `avatar` | Identidad de persona | `avatar` |
+| Card | `card` | Agrupar contenido | `card` |
+| Separator | `separator` | Dividir secciones | `separator` |
+| Table | `table` | Datos tabulares | `table` |
+| Data Table | `data-table` | Tabla con orden y filtros | `data-table` |
+| Item | `item` | Fila de lista | `item` |
+| Description List | `description-list` | Pares de dato y valor | `description-list` |
+| Collapsible | `collapsible` | Mostrar u ocultar un bloque | `collapsible` |
+| Chart | `chart` | Gráficos | `chart` |
+| Carousel | `carousel` | Secuencia deslizable | `carousel` |
+| Kbd | `kbd` | Atajos de teclado | `kbd` |
+| Tree View | `tree-view` | Jerarquías, con o sin ramas | `tree-view` |
+| Timeline | `timeline` | Historial de actividad | `timeline` |
+
+### Layout
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| Aspect Ratio | `aspect-ratio` | Mantener proporción | `aspect-ratio` |
+| Resizable | `resizable` | Paneles redimensionables | `resizable` |
+| Scroll Area | `scroll-area` | Scroll personalizado | `scroll-area` |
+
+### Chat e IA
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| Message | `message` | Mensaje de conversación | `message` |
+| Bubble | `bubble` | Burbuja de texto | `bubble` |
+| Message Scroller | `message-scroller` | Lista de mensajes | `message-scroller` |
+| Attachment | `attachment` | Archivo adjunto | `attachment` |
+| Marker | `marker` | Marca de estado o separador | `marker` |
+| Questionnaire | `questionnaire` | Preguntas guiadas | `questionnaire` |
+| Code Block | `code-block` | Mostrar código | `code-block` |
+| Trace | `trace` | Pasos de un agente | `trace` |
+
+### Moléculas
+
+| Componente | Instalar | Para qué | Ficha |
+| --- | --- | --- | --- |
+| App Header | `app-header` | Cabecera de la aplicación | `app-header` |
+| Bulk Action Bar | `bulk-action-bar` | Acciones sobre varios elementos | `bulk-action-bar` |
+| Chat Composer | `chat-composer` | Escribir y enviar un mensaje | `chat-composer` |
+| Filter Bar | `filter-bar` | Buscar y filtrar una lista | `filter-bar` |
+| Form Section | `form-section` | Agrupar campos y resumir errores | `form-section` |
+| Notification Center | `notification-center` | Consultar los avisos | `notification-center` |
+| Page Header | `page-header` | Título y acciones de una página | `page-header` |
+| Settings Row | `settings-row` | Un ajuste con su control | `settings-row` |
+| Stat Card | `stat-card` | Cifra clave con su cambio | `stat-card` |
+| User Menu | `user-menu` | Cuenta y cierre de sesión | `user-menu` |

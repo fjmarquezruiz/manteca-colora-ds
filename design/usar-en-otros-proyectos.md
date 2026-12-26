@@ -60,7 +60,17 @@ npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/all   # todos
 
 El nombre es el del archivo en `components/ui` (`badge` para Tag). Cada componente trae sus dependencias y los componentes que usa.
 
-## 4. Personalizar la marca
+## 4. Instrucciones para agentes
+
+Si trabajas con un agente (Claude Code, Cursor, Copilot…), añade el `AGENTS.md` del sistema a la raíz del proyecto:
+
+```bash
+npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/agents
+```
+
+Lleva las reglas, la lista de componentes y plantillas y el enlace a cada ficha. Si ya tienes un `AGENTS.md`, no lo sobrescribas: copia el contenido de [AGENTS.md](../code/agents/AGENTS.md) donde te convenga. Claude Code lee `CLAUDE.md`: añade en él la línea `@AGENTS.md`.
+
+## 5. Personalizar la marca
 
 Redefine las variables después del `@import`. Define siempre `:root` y `.dark`: un valor puesto solo en `:root` también se aplica en oscuro.
 
@@ -92,10 +102,11 @@ Redefine las variables después del `@import`. Define siempre `:root` y `.dark`:
 - Cambia cada color con sus estados (`-hover`, `-pressed`, `-foreground`…). La lista está en [tokens.md](tokens.md).
 - Comprueba el contraste en claro y oscuro: el sistema solo verifica sus propios colores.
 
-## 5. Actualizar
+## 6. Actualizar
 
 - **Tokens:** `npm update @fjmarquezruiz/manteca-colora-tokens`.
 - **Componentes:** no se actualizan solos. Mira los cambios con `npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/button --diff` y aplícalos con `--overwrite`, que **borra tus cambios** en ese archivo. Haz antes un commit.
+- **Instrucciones para agentes:** vuelve a ejecutar el comando del paso 4 y acepta sobrescribir.
 - Para fijar una versión, añade una etiqueta, rama o commit: `…/button#v1.0.0`. Las dependencias de ese componente salen siempre de `main`.
 
 ## Figma
