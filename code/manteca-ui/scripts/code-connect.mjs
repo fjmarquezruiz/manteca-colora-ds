@@ -95,6 +95,8 @@ function build(name) {
   const axes = { ...map[name] }
   if (name === "Button") axes.size = [["button", "Button"], "size"]
   if (name === "IconButton") axes.size = [["button", "Button"], "size", { map: Object.fromEntries(sets.IconButton.size.map((s) => [s, `icon-${s}`])) }]
+  // El ejemplo de Toggle es solo con icono: usa el tamaño cuadrado.
+  if (name === "Toggle") axes.size = [["toggle", "Toggle"], "size", { map: Object.fromEntries(sets.Toggle.size.map((s) => [s, `icon-${s}`])) }]
   for (const [axis, [[, tag], prop, { skip = [], map: rename = {} } = {}]] of Object.entries(axes)) {
     const values = sets[name]?.[axis]
     if (!values) continue

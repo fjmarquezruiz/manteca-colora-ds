@@ -5,7 +5,7 @@ import { toggleVariants } from "@/components/ui/toggle-variants"
 import { cn } from "@/lib/utils"
 
 /**
- * Botón activado/desactivado (`aria-pressed`). Sin texto, pasa `aria-label`.
+ * Botón activado/desactivado (`aria-pressed`). Solo con icono, usa un tamaño `icon-*` y pasa `aria-label`.
  */
 export function Toggle({
   className,

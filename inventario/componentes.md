@@ -202,3 +202,4 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 - 2026-12-25: Card y Stat Card pierden la variante `elevated` y la propiedad `type` (`variant` en código): la sombra queda solo para lo que flota. Código y Figma.
 - 2026-12-25: Sidebar usa Scroll Area y el scroll nativo pasa a ser fino, con `layer-05`. Pulido del catálogo y formato único de «Variantes» y «shadcn» en las fichas.
 - 2026-12-26: revisión visual de todo el sistema. Input OTP estrecha sus casillas si no cabe; corregidos textos y solapes en Figma.
+- 2026-12-26: Toggle y Toggle Group usan el padding de Button; tamaños `icon-*` para solo icono. Código y Figma.

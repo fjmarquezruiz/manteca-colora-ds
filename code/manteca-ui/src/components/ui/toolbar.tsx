@@ -87,7 +87,7 @@ export function ToolbarToggleItem({ className, ...props }: React.ComponentProps<
   const size = React.useContext(Size)
   return (
     <Hint label={props["aria-label"]}>
-      <Bar.ToggleItem className={cn(toggleVariants({ size }), "focus-visible:relative focus-visible:z-10", "rounded-md", className)} {...props} />
+      <Bar.ToggleItem className={cn(toggleVariants({ size: `icon-${size}` }), "focus-visible:relative focus-visible:z-10", "rounded-md", className)} {...props} />
     </Hint>
   )
 }

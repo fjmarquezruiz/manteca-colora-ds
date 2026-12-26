@@ -11,9 +11,13 @@ export const toggleVariants = cva(
           "border-outline-border hover:border-outline-border-hover active:border-outline-border-pressed disabled:border-outline-border-disabled",
       },
       size: {
-        sm: "h-8 min-w-8 gap-1.5 px-2 text-sm [&_svg]:size-4",
-        md: "h-10 min-w-10 gap-2 px-3 text-base [&_svg]:size-5",
-        lg: "h-12 min-w-12 gap-2 px-4 text-lg [&_svg]:size-6",
+        sm: "h-8 min-w-8 gap-1.5 px-3 text-sm [&_svg]:size-4",
+        md: "h-10 min-w-10 gap-2 px-4 text-base [&_svg]:size-5",
+        lg: "h-12 min-w-12 gap-2 px-5 text-lg [&_svg]:size-6",
+        // Solo con icono: cuadrado, como IconButton.
+        "icon-sm": "size-8 [&_svg]:size-4",
+        "icon-md": "size-10 [&_svg]:size-5",
+        "icon-lg": "size-12 [&_svg]:size-6",
       },
     },
     defaultVariants: { variant: "default", size: "md" },

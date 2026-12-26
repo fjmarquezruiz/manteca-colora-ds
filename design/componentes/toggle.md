@@ -9,7 +9,7 @@ Botón activado/desactivado. Para elegir entre opciones, Toggle Group; para un a
 | Propiedad | Valores |
 | --- | --- |
 | type (`variant`) | default, outline |
-| size | sm 32, md 40, lg 48 px |
+| size | sm 32, md 40, lg 48 px; en código, además `icon-sm`, `icon-md`, `icon-lg` (solo icono) |
 | selected (`pressed`) | false, true |
 | state | default, hover, pressed, focus, disabled |
 
@@ -33,7 +33,7 @@ En Figma, el set tiene además `type=joined` y `grouped` (60 variantes más, 120
 
 | Elemento | Función |
 | --- | --- |
-| Contenedor | Alto 32, 40 o 48 px; ancho mínimo igual al alto. |
+| Contenedor | Alto 32, 40 o 48 px; padding lateral 12, 16 o 20 px (`space/3`, `4`, `5`), como Button. Solo con icono, cuadrado. |
 | Icono | Opcional (showIcon + icon). Sigue el color del texto. |
 | Etiqueta | Opcional (showLabel). Sin ella, da un nombre accesible. |
 
@@ -43,12 +43,12 @@ En Figma, el set tiene además `type=joined` y `grouped` (60 variantes más, 120
 import { IconHeart } from "@tabler/icons-react"
 import { Toggle } from "@/components/ui/toggle"
 
-<Toggle aria-label="Favorito"><IconHeart aria-hidden /></Toggle>
+<Toggle size="icon-md" aria-label="Favorito"><IconHeart aria-hidden /></Toggle>
 ```
 
 ## Comportamiento y accesibilidad
 
-`aria-pressed`; Enter y Espacio. Solo icono: `aria-label`. Anillo de 2 px por fuera y separado 2 px.
+`aria-pressed`; Enter y Espacio. Solo icono: `size="icon-*"` y `aria-label`. Anillo de 2 px por fuera y separado 2 px.
 
 ## Tokens
 

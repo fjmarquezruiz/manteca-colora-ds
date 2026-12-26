@@ -8,8 +8,8 @@ export const map = {
   IconButton: { type: [button, "variant"] },
   "Button Group": { orientation: [["button-group", "ButtonGroup"], "orientation"] }, // type y size son de cada Button
   Link: both(["link", "Link"]),
-  Toggle: { type: [["toggle", "Toggle"], "variant", { skip: ["joined", "grouped"] }], ...size(["toggle", "Toggle"]) },
-  "Toggle Group": { type: [["toggle-group", "ToggleGroup"], "variant"], ...size(["toggle-group", "ToggleGroup"]), orientation: [["toggle-group", "ToggleGroup"], "orientation"] },
+  Toggle: { type: [["toggle", "Toggle"], "variant", { skip: ["joined", "grouped"] }], ...size(["toggle", "Toggle"], { extra: ["icon-sm", "icon-md", "icon-lg"] }) },
+  "Toggle Group": { type: [["toggle-group", "ToggleGroup"], "variant"], ...size(["toggle-group", "ToggleGroup"], { extra: ["icon-sm", "icon-md", "icon-lg"] }), orientation: [["toggle-group", "ToggleGroup"], "orientation"] },
   Toolbar: { ...size(["toolbar", "Toolbar"]), orientation: [["toolbar", "Toolbar"], "orientation"] },
   "Calendar Day": size(["calendar", "Calendar"]),
   Calendar: { ...size(["calendar", "Calendar"]), type: [["calendar", "Calendar"], "mode", { extra: ["multiple"] }], caption: [["calendar", "Calendar"], "captionLayout", { extra: ["dropdown-months", "dropdown-years"] }] },
