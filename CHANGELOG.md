@@ -9,6 +9,7 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 - Anillo de foco siempre por fuera y separado 2 px, también en grupos, listas y campos. En campos el borde ya no cambia de color.
 - Cada PR compara variantes y medidas con Figma, prueba teclado y foco y genera capturas de comparación.
 - Cada componente de Figma enlaza con su ficha del repositorio.
+- Borradas las versiones antiguas de la página `_temporal` de Figma.
 - Command en línea sin sombra; licencia MIT; tokens 1.0.1 en npm.
 
 ## 1.0.0 · 2026-12-25

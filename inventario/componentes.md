@@ -190,8 +190,8 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 - 2026-12-23: Input Group admite uno o dos IconButton (`addon=icon-button`, `InputGroupButton`).
 - 2026-12-23: IconButton gana los tamaños `field-sm`, `field-md` y `field-lg` para ir dentro de Number Input, Search Field y Time Picker.
 - 2026-12-23: botones de icono, divisores y spinner hechos a mano sustituidos por IconButton, Separator y Spinner (ver «Composición» en cada ficha).
-- Accordion (default, outline; sm, md, lg) y Tag (equivale a Badge) rehechos el 2026-12-22. Versiones antiguas en `_temporal`.
-- Input y Textarea rehechos desde cero el 2026-12-22 (antes `Forms/textInput` y `Forms/textarea`, ahora en `_temporal`).
+- Accordion (default, outline; sm, md, lg) y Tag (equivale a Badge) rehechos el 2026-12-22. Versiones antiguas borradas el 2026-12-26.
+- Input y Textarea rehechos desde cero el 2026-12-22 (antes `Forms/textInput` y `Forms/textarea`, borrados el 2026-12-26).
 - Direction y Typography de shadcn no se listan: son utilidad y estilos de texto.
 - Los 20 componentes P1 y los 47 P2 y P3 se crearon el 2026-12-22.
 - 2026-12-24: tamaño `lg` en Toolbar, Checkbox, Radio Group, Switch, Input OTP y Menubar; `sm` en Stepper; `size` en el set Radio Group. En código, 8 px entre Checkbox, Radio o Switch y su etiqueta, como en Figma.
