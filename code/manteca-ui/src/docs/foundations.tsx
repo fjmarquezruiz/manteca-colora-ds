@@ -232,7 +232,8 @@ function Typography({ page }: { page: Page }) {
           {sizes.map(([name, sample]) => (
             <li key={name} className="flex min-w-0 items-baseline gap-4 border-b py-3">
               <span className="w-12 shrink-0 text-xs text-foreground-subtle">{name}</span>
-              <span className={`truncate ${sample}`}>Aa <span className="font-medium">Aa</span> <strong className="font-bold">Aa</strong></span>
+              {/* A partir de 6xl no caben los tres pesos en 360 px: en móvil queda el regular. */}
+              <span className={`truncate ${sample}`}>Aa <span className={cn("font-medium", /^[6-9]/.test(name) && "max-sm:hidden")}>Aa</span> <strong className={cn("font-bold", /^[6-9]/.test(name) && "max-sm:hidden")}>Aa</strong></span>
             </li>
           ))}
         </ul>

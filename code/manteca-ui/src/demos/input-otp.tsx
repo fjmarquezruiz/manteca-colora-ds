@@ -13,7 +13,7 @@ function Code(props: Partial<Pick<InputOTPProps, "aria-label" | "aria-invalid" |
 
 function Examples() {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex w-full flex-col gap-4">
       <Code aria-label="Código sm" size="sm" />
       <Code aria-label="Código" />
       <Code aria-label="Código lg" size="lg" />
