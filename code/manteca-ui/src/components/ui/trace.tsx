@@ -20,10 +20,13 @@ export function Trace({ className, children, ...props }: React.ComponentProps<"o
 }
 
 export interface TraceStepProps extends React.ComponentProps<"div"> {
+  /** Qué hace el paso. */
   title: string
   /** Dato breve: duración, resultado o motivo del error. */
   description?: string
+  /** Pendiente, en curso, hecho o con error. */
   status?: keyof typeof states
+  /** Empieza desplegado. */
   defaultOpen?: boolean
   /** Detalle desplegable. Sin él la fila no es interactiva. */
   children?: React.ReactNode

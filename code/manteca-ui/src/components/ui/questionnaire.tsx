@@ -23,7 +23,9 @@ export interface Question {
 export type Answers = Record<string, string[]>
 
 export interface QuestionnaireProps extends Omit<React.ComponentProps<"form">, "onSubmit"> {
+  /** Preguntas, una por paso. */
   questions: Question[]
+  /** Recibe las respuestas al terminar. */
   onSubmit: (answers: Answers) => void
 }
 

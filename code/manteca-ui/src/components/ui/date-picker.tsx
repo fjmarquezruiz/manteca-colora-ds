@@ -13,6 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 
 type Common = FieldOptions &
   Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "onChange" | "type"> & {
+    /** Texto sin fecha elegida. */
     placeholder?: string
     /** Días que no se pueden elegir (matcher de react-day-picker). */
     disabledDays?: Matcher | Matcher[]
@@ -22,8 +23,26 @@ type Common = FieldOptions &
 
 type DatePickerProps = Common &
   (
-    | { mode?: "single"; value?: Date; defaultValue?: Date; onValueChange?: (value: Date | undefined) => void }
-    | { mode: "range"; value?: DateRange; defaultValue?: DateRange; onValueChange?: (value: DateRange | undefined) => void }
+    | {
+      /** Una fecha o un intervalo. */
+      mode?: "single"
+      /** Fecha o intervalo controlado. */
+      value?: Date
+      /** Valor inicial si no es controlado. */
+      defaultValue?: Date
+      /** Al elegir una fecha o un intervalo. */
+      onValueChange?: (value: Date | undefined) => void
+    }
+    | {
+      /** Una fecha o un intervalo. */
+      mode: "range"
+      /** Fecha o intervalo controlado. */
+      value?: DateRange
+      /** Valor inicial si no es controlado. */
+      defaultValue?: DateRange
+      /** Al elegir una fecha o un intervalo. */
+      onValueChange?: (value: DateRange | undefined) => void
+    }
   )
 
 const short = (d: Date) => format(d, "d MMM yyyy", { locale: es })

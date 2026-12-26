@@ -6,6 +6,7 @@ import { Button } from "./button"
 
 const alertVariants = cva("flex w-full items-start gap-3 rounded-lg border p-4", {
   variants: {
+    /** Tono del mensaje; cambia color e icono. */
     variant: {
       default: "bg-background text-foreground",
       info: "border-info-border bg-info text-info-foreground",
@@ -19,7 +20,14 @@ const alertVariants = cva("flex w-full items-start gap-3 rounded-lg border p-4",
 const icons = { default: IconInfoCircle, info: IconInfoCircle, success: IconCircleCheck, warning: IconAlertTriangle, danger: IconCircleX }
 
 type AlertProps = Omit<React.ComponentProps<"div">, "title"> &
-  VariantProps<typeof alertVariants> & { title: React.ReactNode; action?: React.ReactNode; onClose?: () => void }
+  VariantProps<typeof alertVariants> & {
+    /** Frase principal del mensaje. */
+    title: React.ReactNode
+    /** Botón o enlace bajo el texto. */
+    action?: React.ReactNode
+    /** Con él aparece el botón de cerrar. */
+    onClose?: () => void
+  }
 
 /** Mensaje en contexto. `children` es la descripción. */
 export function Alert({ className, variant, title, action, onClose, children, ...props }: AlertProps) {

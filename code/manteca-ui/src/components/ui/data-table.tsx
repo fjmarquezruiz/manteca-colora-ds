@@ -46,23 +46,33 @@ export function DataTable<T>({
   pinActions = false,
   onCellEdit,
 }: {
+  /** Columnas de TanStack Table. */
   columns: ColumnDef<T, unknown>[]
+  /** Filas. */
   data: T[]
+  /** Nombre accesible de la tabla. */
   label: string
+  /** Nombre de cada fila, para su casilla. */
   rowLabel: (row: T) => string
   /** Identificador de cada fila. Sin él, la selección va por posición: ponlo si filtras `data` desde fuera. */
   getRowId?: (row: T) => string
+  /** Nombre del buscador. */
   filterLabel?: string
   /** Quita el buscador propio cuando la búsqueda va fuera, en una Filter Bar. */
   showSearch?: boolean
+  /** Filas por página. */
   pageSize?: number
+  /** Muestra filas de carga. */
   loading?: boolean
+  /** Recibe las filas seleccionadas. */
   onSelectionChange?: (rows: T[]) => void
   /** Acciones sobre las filas seleccionadas; `clear` quita la selección al terminar. */
   bulkActions?: (rows: T[], clear: () => void) => React.ReactNode
   /** Botones de cada fila (Button o IconButton). */
   rowActions?: (row: T) => React.ReactNode
+  /** Deja fija a la derecha la columna de acciones. */
   pinActions?: boolean
+  /** Recibe lo escrito en una celda editable. */
   onCellEdit?: (row: T, columnId: string, value: string) => void
 }) {
   const table = useReactTable({

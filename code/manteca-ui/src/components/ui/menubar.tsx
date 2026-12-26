@@ -19,7 +19,10 @@ function useItemSize(own?: keyof typeof menuSizes) {
 }
 
 /** `size` se define en la barra: `sm` (32 px), `md` (40 px) o `lg` (48 px). */
-export function Menubar({ className, size = "sm", ...props }: React.ComponentProps<typeof Bar.Root> & { size?: Size }) {
+export function Menubar({ className, size = "sm", ...props }: React.ComponentProps<typeof Bar.Root> & {
+  /** Alto de la barra y de sus menús. */
+  size?: Size
+}) {
   return (
     <SizeContext.Provider value={size}>
       <Bar.Root data-slot="menubar" className={cn("flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border bg-background p-1", className)} {...props} />
@@ -37,11 +40,19 @@ export function MenubarContent({ className, align = "start", sideOffset = 4, ...
     </Bar.Portal>
   )
 }
-export function MenubarItem({ className, size, variant = "default", ...props }: React.ComponentProps<typeof Bar.Item> & { size?: keyof typeof menuSizes; variant?: "default" | "destructive" }) {
+export function MenubarItem({ className, size, variant = "default", ...props }: React.ComponentProps<typeof Bar.Item> & {
+  /** Alto de la fila. Por defecto, según la barra. */
+  size?: keyof typeof menuSizes
+  /** `destructive` para acciones que borran. */
+  variant?: "default" | "destructive"
+}) {
   return <Bar.Item className={cn(menuItem, useItemSize(size), variant === "destructive" && "text-foreground-danger data-highlighted:bg-destructive data-highlighted:text-destructive-foreground", className)} {...props} />
 }
 /** Opción que se activa o desactiva. Para no cerrar el menú al elegir: `onSelect={(e) => e.preventDefault()}`. */
-export function MenubarCheckboxItem({ className, size, children, ...props }: React.ComponentProps<typeof Bar.CheckboxItem> & { size?: keyof typeof menuSizes }) {
+export function MenubarCheckboxItem({ className, size, children, ...props }: React.ComponentProps<typeof Bar.CheckboxItem> & {
+  /** Alto de la fila. Por defecto, según la barra. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Bar.CheckboxItem className={cn(menuCheckItem, useItemSize(size), className)} {...props}>
       {children}
@@ -51,7 +62,10 @@ export function MenubarCheckboxItem({ className, size, children, ...props }: Rea
 }
 /** Grupo de opciones excluyentes. Usa `value` y `onValueChange`, y dale `aria-label`. */
 export const MenubarRadioGroup = Bar.RadioGroup
-export function MenubarRadioItem({ className, size, children, ...props }: React.ComponentProps<typeof Bar.RadioItem> & { size?: keyof typeof menuSizes }) {
+export function MenubarRadioItem({ className, size, children, ...props }: React.ComponentProps<typeof Bar.RadioItem> & {
+  /** Alto de la fila. Por defecto, según la barra. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Bar.RadioItem className={cn(menuCheckItem, useItemSize(size), className)} {...props}>
       {children}
@@ -61,7 +75,10 @@ export function MenubarRadioItem({ className, size, children, ...props }: React.
 }
 /** Submenú: `MenubarSubTrigger` y `MenubarSubContent`. Un solo nivel. */
 export const MenubarSub = Bar.Sub
-export function MenubarSubTrigger({ className, size, children, ...props }: React.ComponentProps<typeof Bar.SubTrigger> & { size?: keyof typeof menuSizes }) {
+export function MenubarSubTrigger({ className, size, children, ...props }: React.ComponentProps<typeof Bar.SubTrigger> & {
+  /** Alto de la fila. Por defecto, según la barra. */
+  size?: keyof typeof menuSizes
+}) {
   return (
     <Bar.SubTrigger className={cn(menuSubTrigger, useItemSize(size), className)} {...props}>
       {children}

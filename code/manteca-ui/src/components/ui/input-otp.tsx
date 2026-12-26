@@ -11,7 +11,10 @@ const Ctx = React.createContext<{ size: keyof typeof sizes; invalid: boolean; di
 /** Código de verificación. Un único input real; pinta las casillas con InputOTPSlot. */
 // OTPInput acepta `render` o `children`: hay que omitir `size` en cada rama.
 type OmitSize<T> = T extends unknown ? Omit<T, "size"> : never
-export type InputOTPProps = OmitSize<React.ComponentProps<typeof OTPInput>> & { size?: keyof typeof sizes }
+export type InputOTPProps = OmitSize<React.ComponentProps<typeof OTPInput>> & {
+  /** Lado de las casillas. */
+  size?: keyof typeof sizes
+}
 
 export function InputOTP({ size = "md", containerClassName, className, ...own }: InputOTPProps) {
   const { status, ...linked } = useFieldControl(own)
@@ -39,7 +42,10 @@ export function InputOTP({ size = "md", containerClassName, className, ...own }:
 export function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("flex min-w-0 items-center gap-2", className)} {...props} />
 }
-export function InputOTPSlot({ index, className, ...props }: React.ComponentProps<"div"> & { index: number }) {
+export function InputOTPSlot({ index, className, ...props }: React.ComponentProps<"div"> & {
+  /** Posición de la casilla, desde 0. */
+  index: number
+}) {
   const { slots } = React.useContext(OTPInputContext)
   const { size, invalid, disabled } = React.useContext(Ctx)
   const { char, hasFakeCaret, isActive } = slots[index] ?? {}

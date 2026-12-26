@@ -12,7 +12,10 @@ const iconSizes = { sm: "size-4", md: "size-4", lg: "size-5" }
 const contentSizes = { sm: "px-2 py-1.5 text-sm", md: "px-3 py-2 text-sm", lg: "px-4 py-3 text-base" }
 
 /** `size` se define en la raíz: `sm` (32 px), `md` (40 px) o `lg` (48 px). */
-export function Collapsible({ size = "md", ...props }: React.ComponentProps<typeof CollapsiblePrimitive.Root> & { size?: Size }) {
+export function Collapsible({ size = "md", ...props }: React.ComponentProps<typeof CollapsiblePrimitive.Root> & {
+  /** Alto y texto del disparador y del contenido. */
+  size?: Size
+}) {
   return (
     <SizeContext.Provider value={size}>
       <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />

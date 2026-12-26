@@ -5,7 +5,12 @@ import { Accordion as AccordionPrimitive } from "radix-ui"
 import { IconChevronDown } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
-type Options = { variant?: "default" | "outline"; size?: "sm" | "md" | "lg" }
+type Options = {
+  /** Aspecto: `default` separa con líneas; `outline` mete cada elemento en una caja. */
+  variant?: "default" | "outline"
+  /** Alto y texto de todos los elementos. */
+  size?: "sm" | "md" | "lg"
+}
 const AccordionContext = React.createContext<Required<Options>>({ variant: "default", size: "md" })
 
 /** Acordeón de Manteca Colora. `variant` y `size` se definen una vez en la raíz. */

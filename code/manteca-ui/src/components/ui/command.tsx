@@ -9,7 +9,10 @@ import { cn } from "@/lib/utils"
 const CommandContext = React.createContext<"sm" | "md">("md")
 
 /** Paleta de comandos con búsqueda. Pasa `label` para nombrarla. */
-export function Command({ className, size = "md", ...props }: React.ComponentProps<typeof CommandPrimitive> & { size?: "sm" | "md" }) {
+export function Command({ className, size = "md", ...props }: React.ComponentProps<typeof CommandPrimitive> & {
+  /** Alto de las filas y texto. */
+  size?: "sm" | "md"
+}) {
   return (
     <CommandContext.Provider value={size}>
       <CommandPrimitive
@@ -73,7 +76,12 @@ export function CommandDialog({
   description = "Escribe para buscar una acción",
   children,
   ...props
-}: React.ComponentProps<typeof Dialog> & { title?: string; description?: string }) {
+}: React.ComponentProps<typeof Dialog> & {
+  /** Nombre de la ventana para lectores de pantalla. */
+  title?: string
+  /** Descripción de la ventana para lectores de pantalla. */
+  description?: string
+}) {
   // Sin DialogTrigger, Radix no sabe a dónde devolver el foco.
   const opener = React.useRef<HTMLElement | null>(null)
   return (

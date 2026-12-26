@@ -10,7 +10,10 @@ const SizeContext = React.createContext<Size>("md")
 const sizes = { sm: ["size-4", "size-1.5"], md: ["size-5", "size-2"], lg: ["size-6", "size-2.5"] }
 
 /** Selección única. Toma el nombre de su Field; si no, usa `aria-label` o `aria-labelledby`. */
-export function RadioGroup(input: React.ComponentProps<typeof RadioGroupPrimitive.Root> & { size?: Size }) {
+export function RadioGroup(input: React.ComponentProps<typeof RadioGroupPrimitive.Root> & {
+  /** Tamaño de todos los botones de opción. */
+  size?: Size
+}) {
   const { className, status, size = "md", ...props } = useFieldControl(input, { group: true })
   return (
     // Las etiquetas de cada opción no son la del Field.
@@ -21,7 +24,10 @@ export function RadioGroup(input: React.ComponentProps<typeof RadioGroupPrimitiv
     </FieldContext.Provider>
   )
 }
-export function RadioGroupItem({ className, size: own, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item> & { size?: Size }) {
+export function RadioGroupItem({ className, size: own, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item> & {
+  /** Tamaño del botón. Por defecto, el del grupo. */
+  size?: Size
+}) {
   const inherited = React.useContext(SizeContext)
   const size = own ?? inherited
   return (

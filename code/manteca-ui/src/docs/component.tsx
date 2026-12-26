@@ -21,6 +21,9 @@ const Code = ({ children }: { children: React.ReactNode }) => (
   <code className="rounded-sm bg-muted px-1 font-mono text-xs wrap-break-word text-foreground">{children}</code>
 )
 
+/** Las descripciones marcan el código con `acentos graves`, como en el editor. */
+const inline = (text: string) => text.split("`").map((part, i) => (i % 2 ? <Code key={i}>{part}</Code> : part))
+
 /** Props de cada componente del archivo, leídas de sus tipos. */
 function Props({ files }: { files: string[] }) {
   const components = files.flatMap((file) => data[file] ?? []).filter((c) => c.props.length)
@@ -29,37 +32,34 @@ function Props({ files }: { files: string[] }) {
     <section aria-labelledby="props" className="flex min-w-0 flex-col gap-4">
       <h2 id="props" className="scroll-mt-20 text-lg font-bold">Props</h2>
       <p className="max-w-prose text-sm">Además, cada pieza admite <Code>className</Code> y los atributos de su elemento.</p>
-      {components.map(({ name, props }) => {
-        const described = props.some((p) => p.description)
-        return (
-          <React.Fragment key={name}>
-            <h3 className="mt-4 text-base font-bold">{name}</h3>
-            <Table className="text-xs" label={`Props de ${name}`}>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Tipo</TableHead>
-                  <TableHead>Por defecto</TableHead>
-                  {described && <TableHead>Descripción</TableHead>}
+      {components.map(({ name, props }) => (
+        <React.Fragment key={name}>
+          <h3 className="mt-4 text-base font-bold">{name}</h3>
+          <Table className="text-xs" label={`Props de ${name}`}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Prop</TableHead>
+                <TableHead>Descripción</TableHead>
+                <TableHead>Tipo</TableHead>
+                <TableHead>Por defecto</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {props.map((p) => (
+                <TableRow key={p.name}>
+                  <TableCell className="py-2 align-top">
+                    <Code>{p.name}</Code>
+                    {p.required && <span className="block text-foreground-subtle">obligatoria</span>}
+                  </TableCell>
+                  <TableCell className="min-w-56 py-2 align-top whitespace-normal text-foreground">{inline(p.description)}</TableCell>
+                  <TableCell className="min-w-48 py-2 align-top font-mono whitespace-normal">{p.type}</TableCell>
+                  <TableCell className="py-2 align-top">{p.default ? <Code>{p.default}</Code> : "—"}</TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {props.map((p) => (
-                  <TableRow key={p.name}>
-                    <TableCell className="py-2 align-top">
-                      <Code>{p.name}</Code>
-                      {p.required && <span className="block text-foreground-subtle">obligatoria</span>}
-                    </TableCell>
-                    <TableCell className="min-w-64 py-2 align-top font-mono whitespace-normal">{p.type}</TableCell>
-                    <TableCell className="py-2 align-top">{p.default ? <Code>{p.default}</Code> : "—"}</TableCell>
-                    {described && <TableCell className="min-w-64 py-2 align-top whitespace-normal">{p.description}</TableCell>}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </React.Fragment>
-        )
-      })}
+              ))}
+            </TableBody>
+          </Table>
+        </React.Fragment>
+      ))}
     </section>
   )
 }

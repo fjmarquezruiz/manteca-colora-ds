@@ -31,12 +31,19 @@ export function MultiSelect({
   ...rest
 }: Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "children"> &
   FieldOptions & {
+    /** Opciones: `value`, `label` y `disabled`. */
     options: ComboboxOption[]
+    /** Valores elegidos, controlado. */
     value?: string[]
+    /** Valores iniciales si no es controlado. */
     defaultValue?: string[]
+    /** Al añadir o quitar un valor. */
     onValueChange?: (value: string[]) => void
+    /** Texto sin nada elegido. */
     placeholder?: string
+    /** Texto del buscador. */
     searchPlaceholder?: string
+    /** Texto cuando la búsqueda no encuentra nada. */
     emptyText?: string
   }) {
   const { status = "default", disabled, "aria-describedby": describedBy, ...props } = useFieldControl(rest)

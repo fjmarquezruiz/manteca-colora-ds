@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 
 const markerVariants = cva("flex w-full items-center gap-2 text-sm text-foreground-subtle [&_svg]:size-4 [&_svg]:shrink-0", {
   variants: {
+    /** Texto suelto, separador o con línea inferior. */
     variant: {
       default: "",
       separator: "justify-center text-center before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border",

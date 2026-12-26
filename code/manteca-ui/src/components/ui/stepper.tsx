@@ -22,7 +22,18 @@ export function Stepper({
   size = "md",
   className,
   ...props
-}: React.ComponentProps<"ol"> & { steps: Step[]; current: number; orientation?: "horizontal" | "vertical"; onStepClick?: (index: number) => void; size?: keyof typeof sizes }) {
+}: React.ComponentProps<"ol"> & {
+  /** Pasos del proceso. */
+  steps: Step[]
+  /** Paso actual, desde 0. */
+  current: number
+  /** En fila o en columna. */
+  orientation?: "horizontal" | "vertical"
+  /** Con él, los pasos completados se pueden pulsar. */
+  onStepClick?: (index: number) => void
+  /** Tamaño del marcador y del texto. */
+  size?: keyof typeof sizes
+}) {
   const s = sizes[size]
   const hz = orientation === "horizontal"
   return (

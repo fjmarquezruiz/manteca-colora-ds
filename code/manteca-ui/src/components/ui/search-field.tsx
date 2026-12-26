@@ -25,11 +25,17 @@ export function SearchField({
   onKeyDown,
   ...props
 }: Omit<React.ComponentProps<"input">, "size" | "value" | "defaultValue" | "type"> & {
+  /** Alto del campo. */
   size?: "sm" | "md" | "lg"
+  /** Texto controlado. */
   value?: string
+  /** Texto inicial si no es controlado. */
   defaultValue?: string
+  /** Al cambiar el texto. */
   onValueChange?: (value: string) => void
+  /** Al pulsar Enter. */
   onSearch?: (value: string) => void
+  /** Nombre accesible del botón de limpiar. */
   clearLabel?: string
 }) {
   const field = useFieldState()

@@ -4,7 +4,10 @@ import { Progress as ProgressPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 export const progressVariants = cva("relative w-full overflow-hidden rounded-full bg-layer-04", {
-  variants: { size: { sm: "h-1", md: "h-2", lg: "h-3" } },
+  variants: {
+    /** Grosor de la barra. */
+    size: { sm: "h-1", md: "h-2", lg: "h-3" },
+  },
   defaultVariants: { size: "md" },
 })
 
@@ -22,7 +25,10 @@ export function Progress({
   max = 100,
   ...props
 }: React.ComponentProps<typeof ProgressPrimitive.Root> &
-  VariantProps<typeof progressVariants> & { variant?: keyof typeof indicators }) {
+  VariantProps<typeof progressVariants> & {
+    /** Color según el estado. */
+    variant?: keyof typeof indicators
+  }) {
   const indeterminate = value === undefined || value === null
   return (
     <ProgressPrimitive.Root data-slot="progress" value={value} max={max} className={cn(progressVariants({ size }), className)} {...props}>

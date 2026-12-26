@@ -29,11 +29,17 @@ export function Pagination({
   className,
   ...props
 }: React.ComponentProps<"nav"> & {
+  /** Página actual, desde 1. */
   page: number
+  /** Total de páginas. */
   pageCount: number
+  /** Al cambiar de página. */
   onPageChange?: (page: number) => void
+  /** Dirección de cada página; con él se pintan enlaces. */
   getHref?: (page: number) => string
+  /** Tamaño de los botones. */
   size?: keyof typeof sizes
+  /** Con números, o solo flechas y «Página x de y». */
   layout?: "numbers" | "compact"
 }) {
   const item = (to: number, content: React.ReactNode, label: string) => {

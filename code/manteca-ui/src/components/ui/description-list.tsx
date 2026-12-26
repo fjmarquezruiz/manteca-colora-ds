@@ -8,6 +8,7 @@ type Options = {
   orientation?: "horizontal" | "vertical"
   /** `divided` separa las filas con una línea. */
   variant?: "default" | "divided"
+  /** Texto y espacio entre filas. */
   size?: "sm" | "md"
 }
 
@@ -31,6 +32,7 @@ export function DescriptionItem({
   children,
   ...props
 }: Omit<React.ComponentProps<"div">, "title"> & {
+  /** Nombre del dato. */
   term: React.ReactNode
   /** Acción de la fila, p. ej. un Button `link`. Su nombre debe incluir el dato: «Cambiar correo». */
   action?: React.ReactNode

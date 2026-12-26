@@ -18,7 +18,12 @@ const sizes = {
 }
 
 /** Ventana modal. Incluye siempre un DialogTitle. Usa DialogBody si solo debe desplazarse el contenido. */
-export function DialogContent({ className, size = "md", showClose = true, children, ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & { size?: keyof typeof sizes; showClose?: boolean }) {
+export function DialogContent({ className, size = "md", showClose = true, children, ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  /** Ancho máximo, o pantalla completa. */
+  size?: keyof typeof sizes
+  /** Muestra el botón de cerrar. */
+  showClose?: boolean
+}) {
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-overlay duration-base ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none!" />

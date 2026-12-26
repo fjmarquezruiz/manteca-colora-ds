@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.6.6 · 2026-12-26
+
+- Catálogo y editor: todas las props tienen descripción en español. La tabla de props la muestra junto al nombre y los tipos largos (`ReactNode`, objetos de Calendar) se leen por su nombre. `check:docs` falla si una prop se queda sin descripción.
+
 ## 1.6.4 · 2026-12-26
 
 - Catálogo: páginas nuevas de Agentes (AGENTS.md y skill), Plan de plantillas y Registro de cambios. El inventario incluye las plantillas.

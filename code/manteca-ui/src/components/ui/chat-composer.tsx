@@ -7,16 +7,21 @@ import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
 export interface ChatComposerProps extends Omit<React.ComponentProps<"form">, "defaultValue" | "onSubmit"> {
+  /** Texto controlado. */
   value?: string
+  /** Texto inicial si no es controlado. */
   defaultValue?: string
+  /** Al cambiar el texto. */
   onValueChange?: (value: string) => void
   /** Recibe el texto sin espacios sobrantes. Sin `value`, el cuadro se vacía después. */
   onSend: (text: string) => void
   /** Respuesta en curso: enviar pasa a ser detener. Se puede seguir escribiendo. */
   streaming?: boolean
+  /** Al pulsar detener durante una respuesta. */
   onStop?: () => void
   /** Con él aparece el botón de adjuntar y se aceptan archivos pegados. */
   onAttach?: (files: File[]) => void
+  /** Tipos de archivo admitidos, como en un `input`. */
   accept?: string
   /** `Attachment` con `size="sm"`, uno por archivo. Permiten enviar sin texto. */
   attachments?: React.ReactNode
@@ -24,8 +29,11 @@ export interface ChatComposerProps extends Omit<React.ComponentProps<"form">, "d
   sendDisabled?: boolean
   /** Botones junto a adjuntar: modelo, herramientas… Usa `ghost` y `sm`. */
   actions?: React.ReactNode
+  /** Bloquea el cuadro entero. */
   disabled?: boolean
+  /** Tamaño del texto y de los botones. */
   size?: "sm" | "md"
+  /** Texto de ayuda con el cuadro vacío. */
   placeholder?: string
   /** Nombre del cuadro de texto. */
   "aria-label"?: string

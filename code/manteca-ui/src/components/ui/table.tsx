@@ -10,7 +10,12 @@ const sizes = { sm: "[&_td]:h-8 [&_th]:h-8", md: "[&_td]:h-12 [&_th]:h-12" }
  * se pueda enfocar y anunciar cuando no quepa. `size` sm (32 px) o md (48 px).
  * `pinned` en TableHead y TableCell deja la columna fija a la derecha durante el scroll.
  */
-export function Table({ className, size = "md", label, ...props }: React.ComponentProps<"table"> & { size?: keyof typeof sizes; label: string }) {
+export function Table({ className, size = "md", label, ...props }: React.ComponentProps<"table"> & {
+  /** Alto de las filas: 32 o 48 px. */
+  size?: keyof typeof sizes
+  /** Nombre accesible de la tabla. */
+  label: string
+}) {
   const ref = React.useRef<HTMLDivElement>(null)
   const [scrolls, setScrolls] = React.useState(false)
   React.useEffect(() => {
@@ -51,10 +56,16 @@ export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
 // Hereda el fondo de la fila (hover y seleccionada); la línea solo aparece si hay scroll.
 const pin = "sticky right-0 bg-inherit before:absolute before:inset-y-0 before:left-0 before:hidden before:w-px before:bg-border group-data-[scrolls=true]/table:before:block"
 
-export function TableHead({ className, pinned, ...props }: React.ComponentProps<"th"> & { pinned?: boolean }) {
+export function TableHead({ className, pinned, ...props }: React.ComponentProps<"th"> & {
+  /** Deja la columna fija a la derecha. */
+  pinned?: boolean
+}) {
   return <th scope="col" data-pinned={pinned || undefined} className={cn("px-3 text-left align-middle font-medium whitespace-nowrap", pinned && pin, className)} {...props} />
 }
-export function TableCell({ className, pinned, ...props }: React.ComponentProps<"td"> & { pinned?: boolean }) {
+export function TableCell({ className, pinned, ...props }: React.ComponentProps<"td"> & {
+  /** Deja la columna fija a la derecha. */
+  pinned?: boolean
+}) {
   return <td data-pinned={pinned || undefined} className={cn("px-3 align-middle text-foreground-subtle", pinned && pin, className)} {...props} />
 }
 export function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {

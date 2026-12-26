@@ -38,13 +38,21 @@ export function FileUpload({
   children = "Arrastra archivos o selecciónalos",
   ...rest
 }: Omit<React.ComponentProps<"button">, "onDrop"> & {
+  /** Alto de la zona y texto. */
   size?: "sm" | "md"
+  /** Tipos admitidos, como en un `input`. */
   accept?: string
+  /** Permite varios archivos. */
   multiple?: boolean
+  /** Peso máximo por archivo, en bytes. */
   maxSize?: number
+  /** Marca la zona como errónea. */
   invalid?: boolean
+  /** Ayuda o mensaje de error bajo el texto. */
   hint?: React.ReactNode
+  /** Recibe los archivos válidos. */
   onFiles?: (files: File[]) => void
+  /** Recibe los rechazados y el motivo. */
   onReject?: (files: File[], reason: "type" | "size" | "count") => void
 }) {
   const { status, disabled, "aria-describedby": describedBy, ...props } = useFieldControl(rest)
@@ -134,10 +142,15 @@ export function FileUploadItem({
   onRemove,
   ...props
 }: React.ComponentProps<"li"> & {
+  /** Nombre del archivo. */
   name: string
+  /** Dato secundario, p. ej. el peso. */
   detail?: string
+  /** Avance de 0 a 100; por debajo de 100 se ve la barra. */
   progress?: number
+  /** Motivo del fallo; marca la fila en rojo. */
   error?: string
+  /** Con él aparece el botón de quitar. */
   onRemove?: () => void
 }) {
   const uploading = !error && progress !== undefined && progress < 100

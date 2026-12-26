@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 export interface StatCardProps extends Omit<React.ComponentProps<typeof Card>, "children" | "asChild"> {
+  /** Qué mide la cifra. */
   label: string
   /** Cifra ya formateada, p. ej. «12.480 €». */
   value: string
@@ -18,6 +19,7 @@ export interface StatCardProps extends Omit<React.ComponentProps<typeof Card>, "
   description?: string
   /** Evolución, del dato más antiguo al más reciente. Decorativa: para leer valores, usa Chart. */
   series?: number[]
+  /** Muestra el estado de carga. */
   loading?: boolean
 }
 

@@ -40,7 +40,10 @@ export function NavigationMenuLink({ className, ...props }: React.ComponentProps
   return <Nav.Link className={cn(item, "data-active:bg-accent data-active:font-medium", className)} {...props} />
 }
 /** Enlace con título y descripción, para dentro de un panel. Con `asChild`, el hijo es el enlace del router, con la descripción dentro. */
-export function NavigationMenuPanelLink({ className, title, asChild, children, ...props }: React.ComponentProps<typeof Nav.Link> & { title: string }) {
+export function NavigationMenuPanelLink({ className, title, asChild, children, ...props }: React.ComponentProps<typeof Nav.Link> & {
+  /** Título del enlace. */
+  title: string
+}) {
   const link = asChild ? (children as React.ReactElement<{ children?: React.ReactNode }>) : null
   const description = link ? link.props.children : children
   const content = (

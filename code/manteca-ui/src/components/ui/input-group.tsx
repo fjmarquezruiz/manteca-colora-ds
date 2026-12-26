@@ -29,7 +29,12 @@ export function InputGroup({
   size = "md",
   status: ownStatus,
   ...props
-}: Omit<React.ComponentProps<"div">, "size"> & { size?: keyof typeof sizes; status?: keyof typeof statuses }) {
+}: Omit<React.ComponentProps<"div">, "size"> & {
+  /** Alto del campo y de sus botones. */
+  size?: keyof typeof sizes
+  /** Estado de validación. */
+  status?: keyof typeof statuses
+}) {
   const field = useFieldState()
   const status = ownStatus ?? field.status ?? "default"
   return (
@@ -66,7 +71,10 @@ export function InputGroupButton({
   variant = "ghost",
   type = "button",
   ...props
-}: Omit<React.ComponentProps<typeof Button>, "size" | "aria-label"> & { "aria-label": string }) {
+}: Omit<React.ComponentProps<typeof Button>, "size" | "aria-label"> & {
+  /** Nombre accesible del botón, obligatorio. */
+  "aria-label": string
+}) {
   const size = React.useContext(SizeContext)
   return <Button type={type} variant={variant} size={`icon-field-${size}`} {...props} />
 }

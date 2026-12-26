@@ -36,7 +36,23 @@ export function TreeView({
   size: rowSize = "md",
   className,
   ...props
-}: Omit<React.ComponentProps<"ul">, "onSelect"> & { nodes: TreeNode[]; defaultExpanded?: string[]; selected?: string; onSelect?: (node: TreeNode) => void; lines?: boolean; icons?: boolean; size?: keyof typeof sizes; "aria-label": string }) {
+}: Omit<React.ComponentProps<"ul">, "onSelect"> & {
+  /** Árbol de carpetas y archivos. */
+  nodes: TreeNode[]
+  /** Carpetas abiertas al empezar. */
+  defaultExpanded?: string[]
+  /** Nodo seleccionado, controlado. */
+  selected?: string
+  /** Al elegir un nodo. */
+  onSelect?: (node: TreeNode) => void
+  /** Dibuja las ramas. */
+  lines?: boolean
+  /** Muestra los iconos de carpeta y archivo. */
+  icons?: boolean
+  /** Alto de las filas. */
+  size?: keyof typeof sizes
+  "aria-label": string
+}) {
   const [expanded, setExpanded] = React.useState(() => new Set(defaultExpanded))
   const [inner, setInner] = React.useState<string>()
   const [active, setActive] = React.useState(nodes[0]?.id)

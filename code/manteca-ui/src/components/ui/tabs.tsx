@@ -4,7 +4,12 @@ import * as React from "react"
 import { Tabs as TabsPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 
-type Options = { variant?: "default" | "line"; size?: "sm" | "md" }
+type Options = {
+  /** `line` subraya la activa; `default` la rellena. */
+  variant?: "default" | "line"
+  /** Alto y texto de las pestañas. */
+  size?: "sm" | "md"
+}
 const Ctx = React.createContext<Required<Options>>({ variant: "default", size: "md" })
 
 /** Cambia entre vistas del mismo contexto. */

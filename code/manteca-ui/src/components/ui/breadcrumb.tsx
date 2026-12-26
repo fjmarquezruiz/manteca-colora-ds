@@ -7,7 +7,10 @@ const item = "inline-flex min-h-6 items-center rounded-sm px-0.5"
 const focus = "outline-none focus-visible:ring-2 focus-visible:ring-ring ring-offset-background focus-visible:ring-offset-2"
 
 /** Ruta jerárquica. `size` sm o md. */
-export function Breadcrumb({ size = "md", className, ...props }: React.ComponentProps<"nav"> & { size?: "sm" | "md" }) {
+export function Breadcrumb({ size = "md", className, ...props }: React.ComponentProps<"nav"> & {
+  /** Tamaño del texto. */
+  size?: "sm" | "md"
+}) {
   return <nav aria-label="Miga de pan" data-slot="breadcrumb" className={cn(size === "sm" ? "text-sm" : "text-base", className)} {...props} />
 }
 export function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
@@ -16,7 +19,10 @@ export function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol
 export function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return <li className={cn("inline-flex items-center", className)} {...props} />
 }
-export function BreadcrumbLink({ asChild, className, ...props }: React.ComponentProps<"a"> & { asChild?: boolean }) {
+export function BreadcrumbLink({ asChild, className, ...props }: React.ComponentProps<"a"> & {
+  /** Aplica el estilo al hijo, p. ej. el enlace de tu router. */
+  asChild?: boolean
+}) {
   const Comp = asChild ? Slot.Root : "a"
   return <Comp className={cn(item, focus, "text-foreground-subtle hover:text-foreground hover:underline", className)} {...props} />
 }

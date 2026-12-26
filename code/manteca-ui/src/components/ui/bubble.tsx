@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 
 const bubbleVariants = cva("flex w-fit max-w-[80%] min-w-0 flex-col gap-1 data-[align=end]:items-end data-[align=end]:self-end", {
   variants: {
+    /** Aspecto del globo. */
     variant: {
       default: "[&>[data-slot=bubble-content]]:bg-primary [&>[data-slot=bubble-content]]:text-primary-foreground",
       muted: "[&>[data-slot=bubble-content]]:bg-layer-02",
@@ -16,7 +17,10 @@ const bubbleVariants = cva("flex w-fit max-w-[80%] min-w-0 flex-col gap-1 data-[
 })
 
 /** Globo de texto de una conversación. `align="end"` para quien escribe. */
-export function Bubble({ className, variant, align = "start", ...props }: React.ComponentProps<"div"> & VariantProps<typeof bubbleVariants> & { align?: "start" | "end" }) {
+export function Bubble({ className, variant, align = "start", ...props }: React.ComponentProps<"div"> & VariantProps<typeof bubbleVariants> & {
+  /** `end` para los mensajes de quien escribe. */
+  align?: "start" | "end"
+}) {
   return <div data-slot="bubble" data-align={align} className={cn(bubbleVariants({ variant }), className)} {...props} />
 }
 

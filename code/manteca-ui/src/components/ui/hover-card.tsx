@@ -8,7 +8,10 @@ export const HoverCardTrigger = HoverCardPrimitive.Trigger
 const sizes = { sm: "w-64", md: "w-80" }
 
 /** Vista previa de un enlace. No pongas aquí acciones ni información imprescindible. */
-export function HoverCardContent({ className, size = "md", sideOffset = 4, ...props }: React.ComponentProps<typeof HoverCardPrimitive.Content> & { size?: keyof typeof sizes }) {
+export function HoverCardContent({ className, size = "md", sideOffset = 4, ...props }: React.ComponentProps<typeof HoverCardPrimitive.Content> & {
+  /** Ancho. */
+  size?: keyof typeof sizes
+}) {
   return (
     <HoverCardPrimitive.Portal>
       <HoverCardPrimitive.Content

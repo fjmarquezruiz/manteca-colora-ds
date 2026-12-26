@@ -25,7 +25,10 @@ function hideLooseSeparators(bar: HTMLElement) {
  * Acciones agrupadas sobre un mismo contenido. Una sola parada de Tab; dentro, flechas, Inicio y Fin.
  * Pasa `aria-label` para nombrarla. Si no cabe, salta de línea.
  */
-export function Toolbar({ className, size = "sm", ref, ...props }: React.ComponentProps<typeof Bar.Root> & { size?: "sm" | "md" | "lg" }) {
+export function Toolbar({ className, size = "sm", ref, ...props }: React.ComponentProps<typeof Bar.Root> & {
+  /** Alto de los botones. */
+  size?: "sm" | "md" | "lg"
+}) {
   const [bar, setBar] = React.useState<HTMLDivElement | null>(null)
   React.useImperativeHandle(ref, () => bar!, [bar])
   React.useLayoutEffect(() => {

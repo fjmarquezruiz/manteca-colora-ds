@@ -9,7 +9,10 @@ export const PopoverClose = PopoverPrimitive.Close
 type AccessibleName = { "aria-label": string } | { "aria-labelledby": string }
 
 /** Panel flotante con contenido interactivo. Necesita `aria-label` o `aria-labelledby`. */
-export function PopoverContent({ className, size = "md", sideOffset = 4, align = "center", ...props }: React.ComponentProps<typeof PopoverPrimitive.Content> & { size?: "sm" | "md" } & AccessibleName) {
+export function PopoverContent({ className, size = "md", sideOffset = 4, align = "center", ...props }: React.ComponentProps<typeof PopoverPrimitive.Content> & {
+  /** Ancho. */
+  size?: "sm" | "md"
+} & AccessibleName) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content

@@ -15,6 +15,7 @@ export interface ActiveFilter {
 export interface FilterBarProps extends Omit<React.ComponentProps<"div">, "results"> {
   /** Filtros aplicados. Cada uno se muestra como un Tag que se puede quitar. */
   filters?: ActiveFilter[]
+  /** Al quitar todos los filtros. */
   onClear?: () => void
   /** Recuento, p. ej. «24 resultados». Se anuncia al cambiar. */
   results?: React.ReactNode

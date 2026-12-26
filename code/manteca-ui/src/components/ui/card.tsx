@@ -6,13 +6,19 @@ import { cn } from "@/lib/utils"
 const cardVariants = cva(
   "flex flex-col rounded-xl border bg-card text-card-foreground outline-none [&:is(a,button)]:hover:bg-layer-02 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
-    variants: { size: { sm: "gap-3 p-4", md: "gap-4 p-6" } },
+    variants: {
+      /** Espaciado interior. */
+      size: { sm: "gap-3 p-4", md: "gap-4 p-6" },
+    },
     defaultVariants: { size: "md" },
   }
 )
 
 /** Agrupa contenido. Con `asChild` sobre un enlace, toda la tarjeta es pulsable. */
-export function Card({ className, size, asChild, ...props }: React.ComponentProps<"div"> & VariantProps<typeof cardVariants> & { asChild?: boolean }) {
+export function Card({ className, size, asChild, ...props }: React.ComponentProps<"div"> & VariantProps<typeof cardVariants> & {
+  /** Aplica el estilo al hijo; sobre un enlace, toda la tarjeta es pulsable. */
+  asChild?: boolean
+}) {
   const Comp = asChild ? Slot.Root : "div"
   return <Comp data-slot="card" data-size={size ?? "md"} className={cn("group/card", cardVariants({ size }), className)} {...props} />
 }

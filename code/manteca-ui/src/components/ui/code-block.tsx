@@ -38,11 +38,13 @@ function toLines(nodes: Node[]) {
 }
 
 export interface CodeBlockProps extends Omit<React.ComponentProps<"figure">, "children"> {
+  /** Código que se muestra y se copia. */
   code: string
   /** Lenguaje para colorear (`ts`, `python`, `bash`…). Sin él, o si no se reconoce, va sin color. */
   language?: string
   /** Archivo o lenguaje. Muestra la cabecera y nombra la zona de código. */
   title?: string
+  /** Numera las líneas. */
   lineNumbers?: boolean
 }
 

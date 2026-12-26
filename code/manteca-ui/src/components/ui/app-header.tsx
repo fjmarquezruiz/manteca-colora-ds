@@ -14,6 +14,7 @@ export type AppHeaderNavItem = NavLink | { label: string; items: NavLink[] }
 export interface AppHeaderProps extends React.ComponentProps<"header"> {
   /** Logotipo o nombre, con enlace al inicio. */
   brand: React.ReactNode
+  /** Enlaces principales; con `items` abren un panel. */
   navigation?: AppHeaderNavItem[]
   /** Enlace del router, p. ej. `Link` de Next.js. */
   linkComponent?: React.ElementType

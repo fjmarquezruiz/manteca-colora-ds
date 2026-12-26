@@ -2,14 +2,17 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 export interface PageHeaderProps extends Omit<React.ComponentProps<"header">, "title"> {
+  /** Título de la página. */
   title: React.ReactNode
   /** Nivel del título. Una página tiene un solo `h1`. */
   as?: "h1" | "h2"
+  /** Tamaño del título y espaciado. */
   size?: "sm" | "md"
   /** Un Breadcrumb. */
   breadcrumb?: React.ReactNode
   /** Estado de la página: un Badge junto al título. */
   tag?: React.ReactNode
+  /** Explicación bajo el título. */
   description?: React.ReactNode
   /** Botones; como mucho uno `primary`. En estrecho bajan de línea. */
   actions?: React.ReactNode

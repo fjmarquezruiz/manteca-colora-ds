@@ -70,7 +70,10 @@ export function TimePicker({
   onKeyDown,
   step,
   ...props
-}: Omit<React.ComponentProps<"input">, "size" | "type"> & Pick<React.ComponentProps<typeof InputGroup>, "size" | "status"> & { buttonLabel?: string }) {
+}: Omit<React.ComponentProps<"input">, "size" | "type"> & Pick<React.ComponentProps<typeof InputGroup>, "size" | "status"> & {
+  /** Nombre accesible del botón del reloj. */
+  buttonLabel?: string
+}) {
   const field = useFieldState()
   const disabled = ownDisabled ?? field.disabled
   const [inner, setInner] = React.useState(defaultValue)

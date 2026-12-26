@@ -13,7 +13,11 @@ export function ResizablePanel(props: React.ComponentProps<typeof Panel>) {
 }
 
 /** Separador entre paneles. Zona de agarre de 24 px y flechas para redimensionar. Necesita `aria-label`. */
-export function ResizableHandle({ withHandle, className, ...props }: React.ComponentProps<typeof Separator> & { withHandle?: boolean; "aria-label": string }) {
+export function ResizableHandle({ withHandle, className, ...props }: React.ComponentProps<typeof Separator> & {
+  /** Muestra un tirador visible. */
+  withHandle?: boolean
+  "aria-label": string
+}) {
   return (
     <Separator
       data-slot="resizable-handle"

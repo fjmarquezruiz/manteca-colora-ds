@@ -8,6 +8,7 @@ export const buttonGroupVariants = cva(
   // Los botones unidos comparten lados: el borde no cambia de color en hover, pressed ni en un botón desactivado suelto.
   " flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>[data-slot=button]:active]:border-outline-border [&>[data-slot=button]:disabled]:border-outline-border [&>[data-slot=button]:hover]:border-outline-border [&:not(:has(>:not(:disabled)))>[data-slot=button]]:border-outline-border-disabled!", {
   variants: {
+    /** Botones en fila o en columna. */
     orientation: {
       horizontal:
         "[&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>[data-slot=button]:not(:first-child)]:border-l-0",
@@ -43,7 +44,10 @@ export function ButtonGroupText({
   className,
   asChild = false,
   ...props
-}: React.ComponentProps<"div"> & { asChild?: boolean }) {
+}: React.ComponentProps<"div"> & {
+  /** Aplica el estilo al hijo en lugar de pintar un `div`. */
+  asChild?: boolean
+}) {
   const Comp = asChild ? Slot.Root : "div"
   return (
     <Comp
