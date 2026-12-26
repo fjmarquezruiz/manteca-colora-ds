@@ -7,6 +7,11 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 ## 1.6.6 · 2026-12-26
 
 - Catálogo y editor: todas las props tienen descripción en español. La tabla de props la muestra junto al nombre y los tipos largos (`ReactNode`, objetos de Calendar) se leen por su nombre. `check:docs` falla si una prop se queda sin descripción.
+- Catálogo: índice «En esta página» en las fichas, fijo a la derecha en pantallas anchas y arriba en el resto.
+
+## 1.6.5 · 2026-12-26
+
+- Catálogo: las pestañas de Colores pasan a la variante `line` `sm`, como las de las fichas.
 
 ## 1.6.4 · 2026-12-26
 

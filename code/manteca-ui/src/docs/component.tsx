@@ -53,7 +53,7 @@ function Props({ files }: { files: string[] }) {
                     {p.required && <span className="block text-foreground-subtle">obligatoria</span>}
                   </TableCell>
                   <TableCell className="min-w-56 py-2 align-top whitespace-normal text-foreground">{inline(p.description)}</TableCell>
-                  <TableCell className="min-w-48 py-2 align-top font-mono whitespace-normal">{p.type}</TableCell>
+                  <TableCell className="min-w-48 py-2 align-top font-mono whitespace-normal wrap-anywhere">{p.type}</TableCell>
                   <TableCell className="py-2 align-top">{p.default ? <Code>{p.default}</Code> : "—"}</TableCell>
                 </TableRow>
               ))}
