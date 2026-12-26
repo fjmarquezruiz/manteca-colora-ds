@@ -23,6 +23,8 @@ const sheetOf = {
 }
 /** Aceptan `disabled` cuando Figma está en ese estado. */
 const canDisable = ["Button", "IconButton", "Input", "Textarea", "Checkbox", "Switch", "Toggle"]
+/** Variantes solo de Figma (piezas unidas dentro de un grupo): la prop que corresponde en código. */
+const figmaOnly = { Button: { joined: "secondary" }, Toggle: { joined: "outline", grouped: "default" } }
 /** Textos del ejemplo que salen de una propiedad de texto de Figma. */
 const texts = {
   Alert: { "Tu plan caduca pronto": "title", "Renueva antes del 31 de diciembre.": "description" },
@@ -100,7 +102,7 @@ function build(name) {
     const next = setProp(body, body.includes(`<${tag}`) ? tag : rootOf, prop, ` ${prop}="{${id}}"`)
     if (next === null || !body.match(new RegExp(`<${tag}(?=[\\s/>])`))) continue
     body = next
-    vars.push([id, `instance.getEnum("${axis}", ${JSON.stringify(Object.fromEntries(values.filter((v) => !skip.includes(v)).map((v) => [v, rename[v] ?? v])))})`])
+    vars.push([id, `instance.getEnum("${axis}", ${JSON.stringify(Object.fromEntries(values.map((v) => [v, skip.includes(v) ? figmaOnly[name]?.[v] : (rename[v] ?? v)])))})`])
     tokens.add(id)
   }
   if (canDisable.includes(name) && sets[name]?.state?.includes("disabled")) {

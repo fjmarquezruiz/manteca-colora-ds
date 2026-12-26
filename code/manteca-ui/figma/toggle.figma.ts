@@ -5,7 +5,7 @@
 import figma from "figma"
 
 const instance = figma.selectedInstance
-const vVariant = instance.getEnum("type", {"default":"default","outline":"outline"})
+const vVariant = instance.getEnum("type", {"default":"default","outline":"outline","joined":"outline","grouped":"default"})
 const vSize = instance.getEnum("size", {"sm":"sm","md":"md","lg":"lg"})
 const off = instance.getEnum("state", { disabled: " disabled" })
 
