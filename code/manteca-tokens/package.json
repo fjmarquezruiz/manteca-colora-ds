@@ -1,6 +1,6 @@
 {
   "name": "@fjmarquezruiz/manteca-colora-tokens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tokens de Manteca Colora para Tailwind v4: colores (claro y oscuro), fuentes y estilos base.",
   "type": "module",
   "repository": { "type": "git", "url": "git+https://github.com/fjmarquezruiz/manteca-colora-ds.git", "directory": "code/manteca-tokens" },

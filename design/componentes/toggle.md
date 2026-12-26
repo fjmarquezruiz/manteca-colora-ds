@@ -15,6 +15,8 @@ Botón activado/desactivado. Para elegir entre opciones, Toggle Group; para un a
 
 Figma: `label`, `showIcon`, `showLabel`, `icon`.
 
+En Figma, el set tiene además `type=joined` y `grouped` (60 variantes más, 120 en total), solo para Toggle Group.
+
 ## Uso
 
 - Para activar una opción de una herramienta, como la negrita.
@@ -31,7 +33,7 @@ import { Toggle } from "@/components/ui/toggle"
 
 ## Comportamiento y accesibilidad
 
-`aria-pressed`; Enter y Espacio. Solo icono: `aria-label`. Anillo interior de 2 px.
+`aria-pressed`; Enter y Espacio. Solo icono: `aria-label`. Anillo interior de 2 px; activado, un hueco de 2 px en `background/default/layer-01` lo separa del relleno.
 
 ## Tokens
 

@@ -451,7 +451,7 @@ components:
 ---
 # Manteca Colora · Sistema de diseño
 
-Actualizado: 2026-12-25 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
+Actualizado: 2026-12-26 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
 
 Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo después.
 
@@ -660,6 +660,8 @@ shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-u
 Cada PR pasa compilación, colores contra Figma, axe, consola y 360 px. Ver [contribuir.md](design/contribuir.md#en-código).
 
 ## Accesibilidad
+
+Sobre un relleno `primary`, el anillo de foco deja un hueco de 2 px en `background` (Button, Toggle activado, día y hora seleccionados).
 
 Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real (VoiceOver, NVDA, TalkBack) ni móvil físico.
 
