@@ -24,7 +24,7 @@ Comunica estado, categoría o atributo. No sustituye a un botón.
 
 | Sí | No |
 | --- | --- |
-| Usa una o dos palabras. | No lo uses como botón. |
+| Usa una o dos palabras, sin puntuación. | No lo uses como botón. |
 | Acompaña el color con texto. | No pongas más de tres juntos. |
 
 ## Anatomía
@@ -46,7 +46,7 @@ import { Badge } from "@/components/ui/badge"
 
 ## Comportamiento y accesibilidad
 
-- hover, focus y disabled solo si es interactivo (enlace, filtro o eliminable).
+- hover, focus y disabled solo si es interactivo (enlace, filtro o eliminable); entonces necesita un área táctil suficiente en móvil.
 - `brand` (Untada, texto oscuro) y `brand-secondary` (azul, texto claro) son de identidad, no de estado.
 - No depender solo del color. Una o dos palabras, máximo tres tags juntos.
 
