@@ -5,6 +5,18 @@
  */
 export default {
   // Comunes
+  "Separator.orientation": "Línea horizontal o vertical.",
+  "ButtonGroupSeparator.orientation": "Línea horizontal o vertical.",
+  "ToolbarSeparator.orientation": "Línea horizontal o vertical.",
+  "ResizablePanelGroup.orientation": "Paneles en fila (`horizontal`) o en columna (`vertical`).",
+  "ResizablePanelGroup.disabled": "No se puede redimensionar.",
+  "ResizablePanel.disabled": "No se puede redimensionar.",
+  "ResizableHandle.disabled": "No se puede redimensionar.",
+  "Command.defaultValue": "Elemento resaltado al empezar.",
+  "Command.onValueChange": "Al cambiar el elemento resaltado.",
+  "CommandGroup.value": "Identificador del grupo.",
+  "InputOTP.value": "Código escrito, controlado.",
+  "Switch.defaultChecked": "Empieza encendido si no es controlado.",
   asChild: "Pasa el estilo y el comportamiento a su único hijo, en lugar de crear un elemento.",
   forceMount: "Mantiene el contenido montado aunque esté cerrado, p. ej. para animarlo.",
   disabled: "No responde ni se puede elegir.",

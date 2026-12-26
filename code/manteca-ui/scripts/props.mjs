@@ -25,6 +25,7 @@ const named = {
   formatters: "Partial<Formatters>",
   labels: "Partial<Labels>",
   locale: "Partial<DayPickerLocale>",
+  styles: "Partial<Styles>",
 }
 
 /** Valores por defecto: los de la desestructuración y los `defaultVariants` de `cva`. */
@@ -59,10 +60,18 @@ export function readProps() {
       .replace(/^.*\(instance: (\w+) \| null\) => void.*UNDEFINED_VOID_ONLY.*$/, "React.Ref<$1>")
   const show = (type, node) => short(checker.typeToString(type, node, flags).replace(/ \| undefined$/, ""))
   /** El JSDoc del sistema manda; las props de una librería toman la descripción de `prop-descriptions.mjs`. */
+  const src = path.join(root, "src").replaceAll("\\", "/")
   const describe = (symbol, component) => {
-    const own = (symbol.getDeclarations() ?? []).some((d) => d.getSourceFile().fileName.startsWith(path.join(root, "src").replaceAll("\\", "/")))
-    const doc = ts.displayPartsToString(symbol.getDocumentationComment(checker)).replace(/\s+/g, " ")
-    return (own && doc) || library[`${component}.${symbol.name}`] || library[symbol.name] || ""
+    // Solo el JSDoc escrito en `src`: `aria-label` redeclarada hereda si no el texto en inglés de React.
+    const own = (symbol.getDeclarations() ?? [])
+      .filter((d) => d.getSourceFile().fileName.startsWith(src))
+      .flatMap((d) => ts.getJSDocCommentsAndTags(d).map((c) => ts.getTextOfJSDocComment(c.comment) ?? ""))
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim()
+    // Las variantes de `cva` no tienen declaración propia, pero sí el comentario de su clave.
+    const inherited = symbol.getDeclarations()?.length ? "" : ts.displayPartsToString(symbol.getDocumentationComment(checker))
+    return own || inherited.replace(/\s+/g, " ") || library[`${component}.${symbol.name}`] || library[symbol.name] || ""
   }
 
   return Object.fromEntries(
