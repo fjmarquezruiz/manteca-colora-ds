@@ -149,7 +149,7 @@ function Document({ page, section, dark }: { page: Page; section?: string; dark:
             lead ? (
               <>
                 <Markdown inline file={page.file}>{lead}</Markdown>
-                <span className="mt-2 block text-sm"><Markdown inline file={page.file}>{links!}</Markdown></span>
+                <span className="mt-3 block text-xs"><Markdown inline file={page.file}>{links!}</Markdown></span>
               </>
             ) : (
               page.summary
