@@ -4,6 +4,12 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.4.0 · 2026-12-26
+
+- Toggle y Toggle Group usan el mismo padding lateral que Button: 12, 16 y 20 px (antes 8, 12 y 16).
+- Toggle gana los tamaños `icon-sm`, `icon-md` e `icon-lg`, cuadrados, para los que solo llevan icono. Toolbar los usa.
+- Figma: mismo padding en el set Toggle y opciones solo con icono cuadradas en Toggle, Toggle Group y Toolbar.
+
 ## 1.3.1 · 2026-12-26
 
 Revisión de coherencia visual del catálogo y de Figma.
