@@ -59,6 +59,8 @@ import { DataTable } from "@/components/ui/data-table"
 
 `bulkActions={(rows, clear) => …}`: al seleccionar filas, [Bulk Action Bar](bulk-action-bar.md) sustituye al filtro. Seleccionar todo incluye las demás páginas del filtro. El pie muestra entonces los resultados, no la selección.
 
+Si la búsqueda va en una [Filter Bar](filter-bar.md), quita la de la tabla con `showSearch={false}` (en Figma, propiedad `showSearch`). Si filtras `data` desde fuera de la tabla, pasa `getRowId={(row) => row.id}`: sin él, la selección va por posición.
+
 ## Columna de acciones
 
 `rowActions={(row) => …}` añade una última columna con Button o IconButton (`size="sm"`; cada IconButton, con nombre que incluya la fila). `pinActions` la deja fija a la derecha; por defecto se desplaza con el resto.

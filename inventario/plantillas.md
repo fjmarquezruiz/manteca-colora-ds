@@ -6,6 +6,17 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 Solo está aprobada la fase 1. Las fases 2 a 6 (52 plantillas) quedan planificadas y sin fecha: no se empiezan sin pedirlo.
 
+## Antes de dar una plantilla por buena
+
+La primera versión de la fase 1 usaba bien los componentes, pero quedó visualmente pobre porque no se comparó con la referencia. Para que no se repita, ninguna plantilla se enseña ni se sube sin estos pasos:
+
+1. **Ver la referencia.** Renderizar y capturar su equivalente de Astryx (paquetes `@astryxdesign/core` y `@astryxdesign/cli` de npm) a 1280 y 360 px. Solo para mirar: no se copia código ni estilo.
+2. **Anotar qué la hace buena.** Jerarquía, densidad, variedad de piezas, datos de ejemplo, gráficas, columnas y acciones.
+3. **Diseñar para igualar o superar esa calidad** con nuestros componentes: contenido realista y suficiente, una acción principal clara y ninguna zona vacía o a medio hacer.
+4. **Comparar lado a lado** las capturas propias y las de referencia. Si la nuestra se ve más pobre, se corrige antes de entregar.
+5. **Entregar las dos capturas** en el PR o en el hilo, con las diferencias que se dejan a propósito.
+6. **Llevar el mismo diseño a Figma** en el mismo cambio y comprobarlo con capturas.
+
 ## Cada plantilla se entrega con
 
 - Código en `code/manteca-ui/src/templates/<id>.tsx`, con datos de ejemplo en español.
@@ -20,16 +31,16 @@ Reglas: solo componentes y tokens existentes, siguiendo [design/layout.md](../de
 
 ## Fase 1 (aprobada)
 
-En este orden.
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px.
 
 | Plantilla | Id | Piezas principales | Falta |
 | --- | --- | --- | --- |
 | Login | `login` | Card, Field, Input, Button, Link, Alert | — |
-| Ajustes | `settings` | App Header, Page Header, Tabs, Settings Row, Form Section | — |
-| Dashboard | `dashboard` | App Header, Sidebar, Page Header, Stat Card, Chart, Table | — |
-| Tabla con filtros | `table-filter` | Page Header, Filter Bar, Data Table, Bulk Action Bar, Pagination, Sheet, Empty, Skeleton | — |
-| Detalle de registro | `detail-page` | Breadcrumb, Page Header, Tabs, Description List, Timeline, Alert Dialog | — |
-| Asistente paso a paso | `form-wizard` | Stepper, Form Section, Field, Radio Group, Description List, Toast | — |
+| Ajustes | `settings` | App Header, Page Header, Search Field, Form Section, Field, Checkbox | — |
+| Dashboard | `dashboard` | App Header, Sidebar, Page Header, Stat Card, Chart, Table, Progress | — |
+| Tabla con filtros | `table-filter` | Page Header, Filter Bar, Select, Data Table, Avatar, Tag, Sheet | — |
+| Detalle de registro | `detail-page` | Page Header, Tabs, Item, Description List, Timeline, Collapsible, Alert Dialog | — |
+| Asistente paso a paso | `form-wizard` | Stepper, Field, Select, Radio Group, Description List, Toast | — |
 
 ## Fase 2. Acceso, ajustes y estructura
 

@@ -6,7 +6,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
-const sources = import.meta.glob<string>("../demos/*.tsx", { query: "?raw", import: "default" })
+const sources = import.meta.glob<string>(["../demos/*.tsx", "../templates/*.tsx"], { query: "?raw", import: "default" })
 
 const widths = { full: ["Completo", "w-full"], tablet: ["768 px", "w-3xl"], mobile: ["360 px", "w-90"] } as const
 
@@ -35,17 +35,19 @@ function usage(source: string) {
 }
 
 /**
- * Demo de un componente en su propio marco: así responde al ancho elegido y sus capas y atajos no afectan al catálogo.
- * El alto sigue al contenido, con un mínimo para que quepan menús y diálogos.
+ * Demo de un componente o plantilla en su propio marco: así responde al ancho elegido y sus capas y atajos no afectan al catálogo.
+ * En las demos el alto sigue al contenido, con un mínimo para que quepan menús y diálogos. Una plantilla ocupa la ventana: su alto es fijo.
  */
-export function Preview({ demo, title, dark }: { demo: string; title: string; dark: boolean }) {
+export function Preview({ demo, title, dark, template }: { demo: string; title: string; dark: boolean; template?: boolean }) {
+  const query = `${template ? "t" : "c"}=${demo}`
+  const file = `../${template ? "templates" : "demos"}/${demo}.tsx`
   const [width, setWidth] = React.useState<keyof typeof widths>("full")
   const [height, setHeight] = React.useState(0)
   const [code, setCode] = React.useState("")
   const frame = React.useRef<HTMLIFrameElement>(null)
   const observer = React.useRef<ResizeObserver>(undefined)
   // La dirección no cambia con el modo: recargar borraría lo que se haya hecho en la demo.
-  const [src] = React.useState(`?c=${demo}&embed${dark ? "&dark" : ""}`)
+  const [src] = React.useState(`?${query}&embed${dark ? "&dark" : ""}`)
 
   const applyMode = () => frame.current?.contentDocument?.documentElement.classList.toggle("dark", dark)
   React.useEffect(() => void applyMode(), [dark])
@@ -53,6 +55,7 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
 
   const onLoad = () => {
     applyMode()
+    if (template) return
     const root = frame.current!.contentDocument!.getElementById("root")!
     observer.current?.disconnect()
     observer.current = new ResizeObserver(() => setHeight(root.offsetHeight))
@@ -68,17 +71,17 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
             {Object.entries(widths).map(([key, [label]]) => <ToggleGroupItem key={key} value={key}>{label}</ToggleGroupItem>)}
           </ToggleGroup>
           <Button asChild variant="ghost" size="icon-sm" aria-label="Abrir el ejemplo en otra pestaña">
-            <a href={`?c=${demo}${dark ? "&dark" : ""}`} target="_blank" rel="noreferrer"><IconExternalLink aria-hidden /></a>
+            <a href={`?${query}${dark ? "&dark" : ""}`} target="_blank" rel="noreferrer"><IconExternalLink aria-hidden /></a>
           </Button>
         </div>
       </div>
       {/* El marco gris solo hace falta para ver dónde acaba un ancho menor. */}
       {/* -m-1 compensa los 4 px que la demo deja para que no se recorte el anillo de foco. */}
       <div className={cn("-m-1 overflow-x-auto", width !== "full" && "rounded-xl border bg-layer-03")}>
-        <iframe ref={frame} src={src} title={`Ejemplo de ${title}`} onLoad={onLoad} style={{ height }} className={cn("mx-auto block min-h-96 bg-background", widths[width][1])} />
+        <iframe ref={frame} src={src} title={`Ejemplo de ${title}`} onLoad={onLoad} style={template ? undefined : { height }} className={cn("mx-auto block min-h-96 bg-background", template && "h-160 border", widths[width][1])} />
       </div>
-      <Collapsible onOpenChange={(open) => open && !code && sources[`../demos/${demo}.tsx`]().then((source) => setCode(usage(source)))}>
-        <CollapsibleTrigger>Código del ejemplo</CollapsibleTrigger>
+      <Collapsible onOpenChange={(open) => open && !code && sources[file]().then((source) => setCode(template ? source.trim() : usage(source)))}>
+        <CollapsibleTrigger>{template ? "Código de la plantilla" : "Código del ejemplo"}</CollapsibleTrigger>
         <CollapsibleContent className="border-0 p-0">{code && <CodeBlock code={code} language="tsx" title={`${demo}.tsx`} className="text-xs [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />}</CollapsibleContent>
       </Collapsible>
     </section>

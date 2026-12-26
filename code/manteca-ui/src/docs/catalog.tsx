@@ -12,6 +12,7 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarItem, Sideb
 import { cn, plain } from "@/lib/utils"
 import { groups, pages, read, type Page } from "./content"
 import { ComponentSheet } from "./component"
+import { Preview } from "./preview"
 import { colorNames, foundationViews } from "./foundations"
 import { Home } from "./home"
 import { Markdown } from "./markdown"
@@ -158,7 +159,12 @@ function Document({ page, section, dark }: { page: Page; section?: string; dark:
         />
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-8 p-4 md:p-8">
-        {page.demo ? <ComponentSheet page={page} section={section} dark={dark} /> : Foundation ? <Foundation page={page} /> : <Markdown file={page.file}>{body}</Markdown>}
+        {page.template ? (
+          <>
+            <Preview demo={page.template} title={page.title} dark={dark} template />
+            <Markdown file={page.file}>{body}</Markdown>
+          </>
+        ) : page.demo ? <ComponentSheet page={page} section={section} dark={dark} /> : Foundation ? <Foundation page={page} /> : <Markdown file={page.file}>{body}</Markdown>}
         <Pager page={page} />
       </div>
     </>

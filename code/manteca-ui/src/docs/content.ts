@@ -27,6 +27,8 @@ export type Page = {
   summary: string
   /** Nombre de la demo, solo en componentes. */
   demo?: string
+  /** Archivo de `src/templates/`, solo en plantillas. */
+  template?: string
 }
 
 const cells = (row: string) => row.split("|").slice(1, -1).map((c) => c.trim())
@@ -73,7 +75,13 @@ export const guides: Page[] = [
   { path: "guias/inventario", title: "Inventario", file: "inventario/componentes.md", group: "Guías", summary: "Componentes, prioridad y referencias" },
   { path: "guias/codigo", title: "Proyecto en código", file: "code/manteca-ui/README.md", group: "Guías", summary: "Instalación, demos y comprobaciones" },
 ]
-export const pages = [...foundations, ...guides, ...components]
+/** Plantillas de página, de la tabla de `design.md`. */
+export const templates: Page[] = design.split("\n").flatMap((l) => {
+  const row = l.match(/^\| ([^|]+?) \|.*\((design\/plantillas\/([\w-]+)\.md)\) \|$/)
+  return row ? [{ path: `plantillas/${row[3]}`, title: row[1], file: row[2], group: "Plantillas", summary: "Plantilla de página", template: row[3] }] : []
+})
+
+export const pages = [...foundations, ...guides, ...components, ...templates]
 
 /** Páginas agrupadas, en orden. */
 export const groups = [...Map.groupBy(pages, (p) => p.group)]
@@ -93,7 +101,7 @@ export function read(page: Page) {
     text = text.replace(/^## (.+)$/gm, (line, title: string) => (title in spanish ? `## ${spanish[title]}` : line)).replace(/^(Este archivo es el índice|Los tokens van en el YAML).*\n\n/gm, "")
   }
   const blocks = text.split(/\n{2,}/)
-  if (!page.demo) return { body: blocks.slice(1).join("\n\n") }
+  if (!page.demo && !page.template) return { body: blocks.slice(1).join("\n\n") }
   return { links: blocks[1], lead: blocks[2], body: blocks.slice(3).join("\n\n") }
 }
 
