@@ -1,6 +1,8 @@
 /** Lee la documentación del repositorio. El catálogo no guarda ninguna copia. */
+import changelog from "../../../../CHANGELOG.md?raw"
 import design from "../../../../design.md?raw"
 import inventory from "../../../../inventario/componentes.md?raw"
+import plan from "../../../../inventario/plantillas.md?raw"
 import readme from "../../README.md?raw"
 
 const files = import.meta.glob<string>("../../../../design/**/*.md", { query: "?raw", import: "default", eager: true })
@@ -9,6 +11,8 @@ const files = import.meta.glob<string>("../../../../design/**/*.md", { query: "?
 const docs: Record<string, string> = {
   "design.md": design,
   "inventario/componentes.md": inventory,
+  "inventario/plantillas.md": plan,
+  "CHANGELOG.md": changelog,
   "code/manteca-ui/README.md": readme,
   ...Object.fromEntries(Object.entries(files).map(([file, text]) => [file.replace("../../../../", ""), text])),
 }
@@ -71,8 +75,11 @@ export const foundations: Page[] = [
 export const guides: Page[] = [
   { path: "guias/sistema", title: "Reglas y estado", file: "design.md", group: "Guías", summary: "Reglas del sistema, organización y pendientes" },
   { path: "guias/usar-en-otros-proyectos", title: "Usar en otros proyectos", file: "design/usar-en-otros-proyectos.md", group: "Guías", summary: "Instalar y personalizar el sistema" },
+  { path: "guias/agentes", title: "Agentes", file: "design/agentes.md", group: "Guías", summary: "AGENTS.md y la skill de diseño" },
   { path: "guias/contribuir", title: "Contribuir", file: "design/contribuir.md", group: "Guías", summary: "Cómo crear o modificar un componente" },
   { path: "guias/inventario", title: "Inventario", file: "inventario/componentes.md", group: "Guías", summary: "Componentes, prioridad y referencias" },
+  { path: "guias/plan-de-plantillas", title: "Plan de plantillas", file: "inventario/plantillas.md", group: "Guías", summary: "Las 58 plantillas, por fases" },
+  { path: "guias/cambios", title: "Registro de cambios", file: "CHANGELOG.md", group: "Guías", summary: "Qué cambia en cada versión" },
   { path: "guias/codigo", title: "Proyecto en código", file: "code/manteca-ui/README.md", group: "Guías", summary: "Instalación, demos y comprobaciones" },
 ]
 /** Plantillas de página, de la tabla de `design.md`. */

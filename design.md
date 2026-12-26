@@ -476,6 +476,7 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 | [design/layout.md](design/layout.md) | Cómo componer pantallas: cuadrícula, espaciado, alineación, jerarquía y puntos de corte |
 | [design/contribuir.md](design/contribuir.md) | Cómo crear o modificar y qué actualizar |
 | [Skill `manteca-colora-diseno`](.claude/skills/manteca-colora-diseno/SKILL.md) | Reglas de layout y pasos de la revisión visual, reutilizables en otros proyectos |
+| [design/agentes.md](design/agentes.md) | AGENTS.md y la skill de diseño |
 | [design/usar-en-otros-proyectos.md](design/usar-en-otros-proyectos.md) | Instalar y personalizar el sistema en otro proyecto |
 | [registry.json](registry.json) | Registro de shadcn (generado) |
 | [code/agents/AGENTS.md](code/agents/AGENTS.md) | Instrucciones para agentes de otros proyectos (generado) |
