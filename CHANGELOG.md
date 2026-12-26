@@ -1,0 +1,18 @@
+# Registro de cambios
+
+Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; el paquete de tokens lleva la suya en npm.
+
+Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
+
+## 1.1.0 · 2026-12-26
+
+- Anillo de foco siempre por fuera y separado 2 px, también en grupos, listas y campos. En campos el borde ya no cambia de color.
+- Cada PR compara variantes y medidas con Figma, prueba teclado y foco y genera capturas de comparación.
+- Cada componente de Figma enlaza con su ficha del repositorio.
+- Code Connect: Dev Mode muestra el código de componentes e iconos.
+- Borradas las versiones antiguas de la página `_temporal` de Figma.
+- Command en línea sin sombra; licencia MIT; tokens 1.0.1 en npm.
+
+## 1.0.0 · 2026-12-25
+
+- Primera versión: componentes en React con Tailwind y shadcn, registro shadcn y paquete de tokens.

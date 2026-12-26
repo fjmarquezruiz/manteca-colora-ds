@@ -67,3 +67,9 @@ Título, enlaces a Figma y código y uso en un párrafo (el catálogo lee los tr
 | `## Pendientes` | | No |
 
 El enlace de Figma apunta al set de componentes, no a su documentación. `npm run check:docs` comprueba el orden y compila los ejemplos.
+
+## Code Connect
+
+Las plantillas de `code/manteca-ui/figma/` se generan con `npm run code-connect` a partir de las fichas, `scripts/figma-map.mjs` y `figma/nodes.json`: no se editan a mano. Un componente o icono nuevo se añade a `figma/nodes.json`.
+
+Al fusionar en `main`, la acción «Code Connect» las publica en Figma. Necesita el secreto `FIGMA_ACCESS_TOKEN` del repositorio, con los permisos `file_code_connect:write` y `file_content:read`. El token caduca: al renovarlo, actualiza el secreto.

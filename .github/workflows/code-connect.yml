@@ -1,0 +1,36 @@
+name: Code Connect
+
+on:
+  push:
+    branches: [main]
+    paths: ["code/manteca-ui/figma/**", "code/manteca-ui/figma.config.json", ".github/workflows/code-connect.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-connect
+
+jobs:
+  publish:
+    name: Publicar en Figma
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: code/manteca-ui
+    env:
+      FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Publicar las plantillas
+        run: |
+          if [ -z "$FIGMA_ACCESS_TOKEN" ]; then
+            echo "::warning::Falta el secreto FIGMA_ACCESS_TOKEN; no se publica."
+            exit 0
+          fi
+          npx -y @figma/code-connect@2.2.0 connect publish --exit-on-unreadable-files

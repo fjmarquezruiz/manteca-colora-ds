@@ -685,9 +685,10 @@ Hallazgo de axe aceptado: `aria-hidden-focus` en Context Menu y Navigation Menu 
 - Quitar (Tag) y «más niveles» (Breadcrumb) miden 24 px y siguen hechos a mano: IconButton no tiene ese tamaño.
 - No existe `border/danger/default` (Alert usa `border/form/error`).
 - `icon/*` no tiene variables CSS: en código el icono hereda el color del texto.
-- La versión de Select con etiqueta y ayuda está en `_temporal` («Select (con etiqueta y ayuda)»).
 
 ## Límites y archivo
 
 - Chart admite hasta 5 series o sectores. Code Block colorea la sintaxis si recibe `language`.
-- Las versiones antiguas siguen en la página `_temporal` de Figma. `_Header`, la cabecera de la documentación, está en `_interno`.
+- Las versiones antiguas se borraron el 2026-12-26; se recuperan desde el historial de Figma («Antes de vaciar _temporal»). `_Header`, la cabecera de la documentación, está en `_interno`.
+- Cada componente de Figma enlaza con su ficha (enlace de documentación). Code Connect: `npm run code-connect` genera `code/manteca-ui/figma/` y se publica al fusionar (secreto `FIGMA_ACCESS_TOKEN`).
+- Versiones y cambios: [CHANGELOG.md](CHANGELOG.md).

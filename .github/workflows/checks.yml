@@ -41,6 +41,8 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
       - name: axe, consola y 360 px
         run: npm run check:a11y
+      - name: Plantillas de Code Connect al día
+        run: npm run check:code-connect
       - name: Teclado y foco
         run: npm run check:keyboard
 
