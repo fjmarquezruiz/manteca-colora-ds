@@ -8,7 +8,7 @@ Fuente de verdad: variables de Figma. En código: [globals.css](../code/manteca-
 | --- | --- | --- |
 | `color` | light, dark | Colores semánticos. Es la que se usa en componentes |
 | `strings` | único | Textos de muestra de las páginas de tipografía. No usar en componentes |
-| `color primitives` | único | Escalas amber, black, blue, blue-brand, green, manteca, neutral, orange, red, white. No aplicar directamente |
+| `color primitives` | único | Escalas amber, black, blue, blue-brand, green, manteca, neutral, orange, pink, red, violet, white. No aplicar directamente. El catálogo las muestra desde `code/tokens.figma.json` |
 | `tokens` | Baseline | Espaciado, radios, bordes, tipografía, iconos, blur, breakpoints y contenedores |
 
 ## Color: Figma a CSS
