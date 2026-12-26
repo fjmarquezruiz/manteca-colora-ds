@@ -480,6 +480,7 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 | [inventario/componentes.md](inventario/componentes.md) | Componentes existentes y pendientes, con prioridad y referencias |
 | [globals.css](code/manteca-ui/src/styles/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
 | [code/tokens.figma.json](code/tokens.figma.json) | Colores de Figma, para comprobar que el código coincide |
+| [code/structure.figma.json](code/structure.figma.json) | Variantes y medidas de Figma, para comprobar que el código coincide |
 | [code/manteca-ui/](code/manteca-ui/README.md) | Proyecto React con los componentes en código |
 | [Catálogo](code/manteca-ui/README.md#catálogo) | App para ver tokens, componentes y esta documentación (`npm run dev`) |
 
@@ -657,7 +658,7 @@ shadcn/ui sobre **Radix** (paquete `radix-ui`). Drawer usa **Base UI** (`@base-u
 
 ## Comprobaciones
 
-Cada PR pasa compilación, colores contra Figma, axe, consola y 360 px. Ver [contribuir.md](design/contribuir.md#en-código).
+Cada PR pasa compilación, colores, variantes y medidas contra Figma, axe, consola, 360 px y teclado, y muestra qué demos cambian de aspecto. Ver [contribuir.md](design/contribuir.md#en-código).
 
 ## Accesibilidad
 

@@ -11,7 +11,10 @@
     "design:tokens": "node scripts/design-tokens.mjs",
     "registry": "node scripts/registry.mjs",
     "check:registry": "node scripts/registry.mjs --check",
-    "check:a11y": "node scripts/check-a11y.mjs"
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:figma": "node scripts/check-figma.mjs",
+    "check:keyboard": "node scripts/check-keyboard.mjs",
+    "check:visual": "node scripts/check-visual.mjs"
   },
   "keywords": [],
   "author": "",
@@ -46,7 +49,9 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "pixelmatch": "^8.0.0",
     "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
