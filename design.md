@@ -691,3 +691,5 @@ Hallazgo de axe aceptado: `aria-hidden-focus` en Context Menu y Navigation Menu 
 
 - Chart admite hasta 5 series o sectores. Code Block colorea la sintaxis si recibe `language`.
 - Las versiones antiguas siguen en la página `_temporal` de Figma. `_Header`, la cabecera de la documentación, está en `_interno`.
+- Cada componente de Figma enlaza con su ficha (enlace de documentación). Code Connect está pendiente: necesita publicar la librería en el equipo.
+- Versiones y cambios: [CHANGELOG.md](CHANGELOG.md).
