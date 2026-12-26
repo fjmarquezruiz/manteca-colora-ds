@@ -18,7 +18,7 @@ const tabOf = (title: string): Tab =>
 const blocks = "flex flex-col [&>*+*]:mt-12 [&>*+*]:border-t [&>*+*]:pt-8"
 
 const Code = ({ children }: { children: React.ReactNode }) => (
-  <code className="rounded-sm bg-muted px-1 font-mono text-sm wrap-break-word text-foreground">{children}</code>
+  <code className="rounded-sm bg-muted px-1 font-mono text-xs wrap-break-word text-foreground">{children}</code>
 )
 
 /** Props de cada componente del archivo, leídas de sus tipos. */
@@ -34,7 +34,7 @@ function Props({ files }: { files: string[] }) {
         return (
           <React.Fragment key={name}>
             <h3 className="mt-4 text-base font-bold">{name}</h3>
-            <Table label={`Props de ${name}`}>
+            <Table className="text-xs" label={`Props de ${name}`}>
               <TableHeader>
                 <TableRow>
                   <TableHead>Prop</TableHead>
@@ -48,9 +48,9 @@ function Props({ files }: { files: string[] }) {
                   <TableRow key={p.name}>
                     <TableCell className="py-2 align-top">
                       <Code>{p.name}</Code>
-                      {p.required && <span className="block text-sm text-foreground-subtle">obligatoria</span>}
+                      {p.required && <span className="block text-foreground-subtle">obligatoria</span>}
                     </TableCell>
-                    <TableCell className="min-w-64 py-2 align-top font-mono text-sm whitespace-normal">{p.type}</TableCell>
+                    <TableCell className="min-w-64 py-2 align-top font-mono whitespace-normal">{p.type}</TableCell>
                     <TableCell className="py-2 align-top">{p.default ? <Code>{p.default}</Code> : "—"}</TableCell>
                     {described && <TableCell className="min-w-64 py-2 align-top whitespace-normal">{p.description}</TableCell>}
                   </TableRow>

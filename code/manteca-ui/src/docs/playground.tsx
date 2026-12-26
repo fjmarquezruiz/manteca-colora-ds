@@ -54,7 +54,7 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
       <div className="grid gap-6 border-t p-6 sm:grid-cols-2 md:grid-cols-4">
         {Object.entries(controls).map(([key, control]) => (
           <Field key={key}>
-            <Label>{key}</Label>
+            <Label size="sm">{key}</Label>
             {typeof control === "object" && "min" in control ? (
               <NumberInput size="sm" min={control.min} max={control.max} value={Number(args[key])} onValueChange={(v) => set(key, v)} />
             ) : typeof control === "object" ? (
@@ -69,7 +69,7 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
           </Field>
         ))}
       </div>
-      <CodeBlock code={code} language="tsx" className="rounded-t-none border-x-0 border-b-0 [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />
+      <CodeBlock code={code} language="tsx" className="rounded-t-none text-xs border-x-0 border-b-0 [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />
     </Card>
   )
 }

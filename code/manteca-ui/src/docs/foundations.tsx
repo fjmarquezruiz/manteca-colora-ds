@@ -43,7 +43,7 @@ function Swatch({ value }: { value: string }) {
   return (
     <span className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
       <span aria-hidden className="size-8 shrink-0 rounded-md border" style={{ background: css(value) }} />
-      <span className="font-mono text-xs sm:text-sm">{value}</span>
+      <span className="font-mono text-xs">{value}</span>
     </span>
   )
 }
@@ -72,7 +72,7 @@ function Semantics() {
       {byKind.map(([kind, list]) => (
         <section key={kind} aria-labelledby={kind} className="flex flex-col gap-4">
           <h2 id={kind} className={heading}>{titles[kind] ?? kind}</h2>
-          <Table label={titles[kind] ?? kind}>
+          <Table className="text-xs" label={titles[kind] ?? kind}>
             <TableHeader>
               <TableRow><TableHead>Token en Figma</TableHead><TableHead className="max-sm:hidden">Variable CSS</TableHead><TableHead>Claro</TableHead><TableHead>Oscuro</TableHead></TableRow>
             </TableHeader>
@@ -113,7 +113,7 @@ function Primitives({ copy: [copied, copy] }: { copy: Copy }) {
                     <span className="flex-1" style={{ background: css(value) }} />
                   </span>
                   <span className="flex flex-col p-2">
-                    <span className="flex items-center justify-between text-sm font-medium">{step}{copied === value && <IconCheck aria-hidden className="size-4" />}</span>
+                    <span className="flex items-center justify-between text-xs font-medium">{step}{copied === value && <IconCheck aria-hidden className="size-4" />}</span>
                     <span className="truncate font-mono text-xs text-foreground-subtle">{short(value)}</span>
                   </span>
                 </button>
@@ -160,7 +160,7 @@ function Samples({ id, title, token, list, className }: { id: string; title: str
       <h2 id={id} className={heading}>{title}</h2>
       <ul className="flex flex-wrap gap-6">
         {list.map(([name, sample]) => (
-          <li key={name} className="flex flex-col items-center gap-2 text-sm">
+          <li key={name} className="flex flex-col items-center gap-2 text-xs">
             <span aria-hidden className={`size-20 ${className} ${sample}`} />
             <span className="font-medium">{token}{name}</span>
             <span className="font-mono text-foreground-subtle">{sample}</span>
@@ -177,7 +177,7 @@ function Measures({ page }: { page: Page }) {
     <>
       <section aria-labelledby="espaciado" className="flex flex-col gap-4">
         <h2 id="espaciado" className={heading}>Espaciado</h2>
-        <ul className="flex flex-col gap-2 text-sm">
+        <ul className="flex flex-col gap-2 text-xs">
           {spaces.map(([name, px, sample]) => (
             <li key={name} className="flex items-center gap-4">
               <span className="w-20 font-medium">space/{name}</span>
@@ -219,8 +219,8 @@ function Typography({ page }: { page: Page }) {
             <Card asChild key={name} className="gap-2">
               <li>
               <span aria-hidden className={`text-4xl ${sample}`}>Aa {sample === "font-sans" && <span className="font-medium">Aa </span>}<strong className="font-bold">Aa</strong></span>
-              <span className="text-sm font-medium">{name}</span>
-              <span className="font-mono text-sm text-foreground-subtle">{sample}</span>
+              <span className="text-xs font-medium">{name}</span>
+              <span className="font-mono text-xs text-foreground-subtle">{sample}</span>
               </li>
             </Card>
           ))}
@@ -231,7 +231,7 @@ function Typography({ page }: { page: Page }) {
         <ul className="flex flex-col">
           {sizes.map(([name, sample]) => (
             <li key={name} className="flex min-w-0 items-baseline gap-4 border-b py-3">
-              <span className="w-12 shrink-0 text-sm text-foreground-subtle">{name}</span>
+              <span className="w-12 shrink-0 text-xs text-foreground-subtle">{name}</span>
               <span className={`truncate ${sample}`}>Aa <span className="font-medium">Aa</span> <strong className="font-bold">Aa</strong></span>
             </li>
           ))}

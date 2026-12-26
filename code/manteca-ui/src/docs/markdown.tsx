@@ -20,12 +20,12 @@ const base: Components = {
   ol: ({ children }) => <ol className="flex max-w-prose list-decimal flex-col gap-2 pl-5">{children}</ol>,
   li: ({ children }) => <li className="[&>ul]:mt-2">{children}</li>,
   strong: ({ children }) => <strong className="font-bold">{children}</strong>,
-  code: ({ children }) => <code className="rounded-sm bg-muted px-1 font-mono text-sm wrap-break-word text-foreground">{children}</code>,
+  code: ({ children }) => <code className="rounded-sm bg-muted px-1 font-mono text-xs wrap-break-word text-foreground">{children}</code>,
   pre: ({ node }) => {
     const code = find(node as Node, "code")[0] as Node & { properties?: { className?: string[] } }
-    return <CodeBlock code={text(code).trimEnd()} language={code.properties?.className?.[0]?.replace("language-", "")} className="[&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />
+    return <CodeBlock code={text(code).trimEnd()} language={code.properties?.className?.[0]?.replace("language-", "")} className="text-xs [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />
   },
-  table: ({ node, children }) => <Table label={`Tabla: ${find(node as Node, "th").map(text).join(", ")}`}>{children}</Table>,
+  table: ({ node, children }) => <Table className="text-xs" label={`Tabla: ${find(node as Node, "th").map(text).join(", ")}`}>{children}</Table>,
   thead: ({ children }) => <TableHeader>{children}</TableHeader>,
   tbody: ({ children }) => <TableBody>{children}</TableBody>,
   tr: ({ children }) => <TableRow>{children}</TableRow>,

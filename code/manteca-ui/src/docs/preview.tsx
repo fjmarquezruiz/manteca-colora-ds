@@ -79,7 +79,7 @@ export function Preview({ demo, title, dark }: { demo: string; title: string; da
       </div>
       <Collapsible onOpenChange={(open) => open && !code && sources[`../demos/${demo}.tsx`]().then((source) => setCode(usage(source)))}>
         <CollapsibleTrigger>Código del ejemplo</CollapsibleTrigger>
-        <CollapsibleContent className="border-0 p-0">{code && <CodeBlock code={code} language="tsx" title={`${demo}.tsx`} className="[&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />}</CollapsibleContent>
+        <CollapsibleContent className="border-0 p-0">{code && <CodeBlock code={code} language="tsx" title={`${demo}.tsx`} className="text-xs [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />}</CollapsibleContent>
       </Collapsible>
     </section>
   )

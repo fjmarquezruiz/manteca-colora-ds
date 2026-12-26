@@ -108,7 +108,7 @@ function Navigation({ path }: { path: string }) {
         {groups.map(([group, list]) => (
           <SidebarGroup key={group} label={group}>
             {list.map((p) => (
-              <SidebarItem key={p.path} ref={p.path === path ? reveal : undefined} href={`#/${p.path}`} icon={null} label={p.title} active={p.path === path} className={cn("h-8", p.path === path && current)} />
+              <SidebarItem key={p.path} ref={p.path === path ? reveal : undefined} href={`#/${p.path}`} icon={null} label={p.title} active={p.path === path} className={cn("h-8 text-xs", p.path === path && current)} />
             ))}
           </SidebarGroup>
         ))}
@@ -127,7 +127,7 @@ function Pager({ page }: { page: Page }) {
       <nav aria-label="Páginas contiguas" className="grid gap-4 sm:grid-cols-2">
       {around.map(([label, to]) => to && (
         <Item key={label} asChild className={label === "Siguiente" ? "text-right sm:col-start-2" : undefined}>
-          <a href={`#/${to.path}`}><ItemContent><ItemDescription>{label}</ItemDescription><ItemTitle className="text-base">{to.title}</ItemTitle></ItemContent></a>
+          <a href={`#/${to.path}`}><ItemContent><ItemDescription className="text-xs">{label}</ItemDescription><ItemTitle className="text-base">{to.title}</ItemTitle></ItemContent></a>
         </Item>
       ))}
       </nav>
