@@ -218,7 +218,7 @@ export default function Catalog() {
   return (
     <>
       {/* Sin iconos en el menú no tiene sentido plegarlo. */}
-      <SidebarProvider collapsed={false} className="flex-col">
+      <SidebarProvider collapsed={false} className="flex-col text-base">
         <Header dark={dark} onToggleDark={toggleDark} onSearch={() => setSearching(true)} />
         <div className="flex">
           <Navigation path={path} />

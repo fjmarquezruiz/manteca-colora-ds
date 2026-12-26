@@ -502,7 +502,7 @@ Semánticos, en claro y oscuro (`colors.light.*`, `colors.dark.*`; en CSS, `--no
 
 ## Typography
 
-Inter, solo regular (400), medium (500) y bold (600). Cuerpo en 400; controles y etiquetas en 500; títulos y cifras en 600. Código en Google Sans Code. Detalle: [design/tipografia-e-iconos.md](design/tipografia-e-iconos.md).
+Inter, solo regular (400), medium (500) y bold (600). Cuerpo en 400; controles y etiquetas en 500; títulos y cifras en 600. Código en Google Sans Code. El texto base es de 14 px (`text-sm`) en producto y de 16 px (`text-base`) en páginas editoriales. Detalle: [design/tipografia-e-iconos.md](design/tipografia-e-iconos.md).
 
 ## Layout
 
