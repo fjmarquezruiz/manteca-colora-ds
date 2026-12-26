@@ -58,7 +58,7 @@ export function DrawerDescription({ className, ...props }: Omit<React.ComponentP
   return <DrawerPrimitive.Description className={cn("text-sm text-foreground-subtle", className)} {...props} />
 }
 export function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("min-h-0 touch-auto overflow-y-auto rounded-md text-center outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:text-left", className)} {...props} />
+  return <div className={cn("-m-1 p-1 min-h-0 touch-auto overflow-y-auto rounded-md text-center outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:text-left", className)} {...props} />
 }
 /** Acciones: apiladas en móvil (la principal arriba), en fila desde `sm`. */
 export function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {

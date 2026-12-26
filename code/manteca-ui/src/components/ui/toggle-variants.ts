@@ -19,7 +19,3 @@ export const toggleVariants = cva(
     defaultVariants: { variant: "default", size: "md" },
   }
 )
-
-/** Dentro de Toggle Group o Toolbar el foco va por dentro; activado, deja un hueco para separarse del relleno. */
-export const toggleInside =
-  "focus-visible:ring-inset focus-visible:ring-offset-0 data-[state=on]:focus-visible:outline-2 data-[state=on]:focus-visible:outline-solid data-[state=on]:focus-visible:-outline-offset-4 data-[state=on]:focus-visible:outline-background data-[state=on]:focus-visible:border-ring"

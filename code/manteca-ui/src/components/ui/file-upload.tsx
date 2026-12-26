@@ -95,7 +95,7 @@ export function FileUpload({
           if (!disabled) receive(e.dataTransfer.files)
         }}
         className={cn(
-          "flex w-full flex-col items-center gap-2 rounded-xl border border-dashed border-input bg-field px-4 text-center text-field-foreground outline-none transition-colors motion-reduce:transition-none hover:border-field-border-hover hover:bg-field-hover focus-visible:border-solid focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:border-field-border-disabled disabled:bg-field-disabled disabled:text-field-foreground-disabled data-dragging:border-ring data-dragging:bg-field-pressed data-dragging:ring-1 data-dragging:ring-ring data-dragging:ring-inset data-invalid:border-field-border-error",
+          "flex w-full flex-col items-center gap-2 rounded-xl border border-dashed border-input bg-field px-4 text-center text-field-foreground outline-none transition-colors motion-reduce:transition-none hover:border-field-border-hover hover:bg-field-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:border-field-border-disabled disabled:bg-field-disabled disabled:text-field-foreground-disabled data-dragging:border-ring data-dragging:bg-field-pressed data-dragging:ring-1 data-dragging:ring-ring data-dragging:ring-inset data-invalid:border-field-border-error",
           size === "sm" ? "py-4 text-sm" : "py-8 text-base",
           className
         )}

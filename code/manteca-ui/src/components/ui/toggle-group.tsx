@@ -3,7 +3,7 @@
 import * as React from "react"
 import type { VariantProps } from "class-variance-authority"
 import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
-import { toggleInside, toggleVariants } from "@/components/ui/toggle-variants"
+import { toggleVariants } from "@/components/ui/toggle-variants"
 import { cn } from "@/lib/utils"
 
 const ToggleGroupContext = React.createContext<VariantProps<typeof toggleVariants>>({})
@@ -51,7 +51,7 @@ export function ToggleGroupItem({ className, ...props }: React.ComponentProps<ty
   return (
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
-      className={cn(toggleVariants({ variant, size }), toggleInside, "focus-visible:relative focus-visible:z-10", variant === "outline" && joinedItem, className)}
+      className={cn(toggleVariants({ variant, size }), "focus-visible:relative focus-visible:z-10", variant === "outline" && joinedItem, className)}
       {...props}
     />
   )

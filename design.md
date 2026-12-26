@@ -664,16 +664,13 @@ Cada PR pasa compilación, colores, variantes y medidas contra Figma, axe, conso
 
 ### Anillo de foco
 
-2 px en `ring` (Figma: `border/focus`, `border/width/2`). Dos posiciones y nada más:
+Siempre por fuera: 2 px en `ring` (Figma: `border/focus`, `border/width/2`), separado 2 px. Vale igual para piezas sueltas, grupos, listas y campos.
 
-| Posición | Cuándo | Código | Figma |
-|---|---|---|---|
-| Por fuera, separado 2 px (por defecto) | Piezas sueltas: Button, IconButton, Toggle, Link, Card pulsable, Breadcrumb, Popover, avatar de User Menu, paso de Stepper, Checkbox, Radio, Switch, Slider, Badge | `focus-visible:ring-2 ring-ring ring-offset-2 ring-offset-background` | Capa `focus-ring` (`_ButtonFocusRing`), 4 px mayor que la pieza, sin recorte |
-| Por dentro | Pegadas a otras o en un contenedor que recorta: Button Group, Toolbar, Toggle Group, tipo `joined`, tamaños `field-*`, menús, listas, Tabs, Table, Sidebar, navegación, paginación, Accordion, Collapsible, Tree, calendario, selector de hora | `focus-visible:ring-inset focus-visible:ring-offset-0` | Trazo interior `border/focus` |
-
-Por dentro y sobre un relleno `primary`, un hueco de 2 px en `background` separa el anillo del relleno.
-
-Excepciones: los campos cambian el color del borde; Banner usa el color de su texto; el tirador de Resizable rodea una línea de 1 px.
+- Código: `focus-visible:ring-2 ring-ring ring-offset-2 ring-offset-background` (`ring-offset-popover` dentro de un menú). En piezas pegadas, `focus-visible:relative z-10` para que no lo tape la vecina.
+- Figma: capa `focus-ring` (`_ButtonFocusRing`), 4 px mayor que la pieza, sin recorte.
+- Un contenedor con `overflow` necesita al menos 4 px de margen interior.
+- Campos: el borde no cambia; el anillo usa `field-border-focus` o el color del estado (error, success, warning).
+- Excepciones: las zonas con scroll (Scroll Area, cuerpo de Dialog, Drawer y Alert Dialog, Table, Code Block, avisos de Toast) lo llevan por dentro porque fuera se recorta; la búsqueda de Command cambia su línea inferior; Banner usa el color de su texto; el tirador de Resizable rodea una línea de 1 px.
 
 Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real (VoiceOver, NVDA, TalkBack) ni móvil físico.
 

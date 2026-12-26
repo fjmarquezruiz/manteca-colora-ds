@@ -43,4 +43,4 @@ El control sigue el alto (mínimo, el de su tamaño).
 
 ## Tokens
 
-`background/form/*`, `text/form/*`, `border/form/*`, `border/radius/lg`, `border/width/1` (foco 2), `space/*`.
+`background/form/*`, `text/form/*`, `border/form/*`, `border/radius/lg`, `border/width/1`, anillo de foco `border/width/2`, `space/*`.

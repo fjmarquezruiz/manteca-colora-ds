@@ -39,4 +39,4 @@ Dentro de un [Field](field.md) se enlaza solo con etiqueta, ayuda y error. Fuera
 
 ## Tokens
 
-`background/form/*`, `text/form/*`, `border/form/*`, `border/radius/lg`, `border/width/1` (foco 2), `space/*`.
+`background/form/*`, `text/form/*`, `border/form/*`, `border/radius/lg`, `border/width/1`, anillo de foco `border/width/2`, `space/*`.

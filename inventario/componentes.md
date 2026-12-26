@@ -163,7 +163,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 4. La columna de referencia es una recomendación: comprobar la página del sistema antes de diseñar.
 ## Notas
 
-- 2026-12-26: foco unificado. Por fuera y separado 2 px en piezas sueltas (Button, IconButton, Toggle, Link, Card, Popover, Breadcrumb, User Menu, Stepper); por dentro en grupos, listas y campos (Accordion pasa a trazo interior). Regla en `design.md`. Código y Figma.
+- 2026-12-26: foco unificado, siempre por fuera y separado 2 px (piezas sueltas, grupos, listas y campos). Solo las zonas con scroll lo llevan por dentro. Regla en `design.md`. Código y Figma.
 - 2026-12-26: el foco sobre relleno `primary` (Button, IconButton, Toggle, Calendar, Time Picker) deja un hueco de 2 px; Command en línea pierde la sombra en Figma. Código y Figma.
 - 2026-12-25: Calendar gana `showWeekNumber` en Figma; Toolbar oculta en código el separador suelto al saltar de línea.
 - 2026-12-25: revisión de Button Group, Toolbar, Field, Select y Native Select en código: estados desactivados de Field, Label y Select igualados a Figma, y alineación vertical corregida. Figma sin cambios.

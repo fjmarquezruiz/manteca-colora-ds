@@ -131,8 +131,8 @@ export function SidebarHeader({ className, children, ...props }: React.Component
 export function SidebarContent({ className, "aria-label": label = "Secciones", ...props }: React.ComponentProps<"div">) {
   return (
     // Radix envuelve el contenido en una tabla: como bloque, los nombres largos se pueden truncar.
-    <ScrollArea aria-label={label} variant="soft" visibility="scroll" className="min-h-0 flex-1" viewportProps={{ className: "[&>div]:block!" }}>
-      <div className={cn("flex flex-col gap-4", className)} {...props} />
+    <ScrollArea aria-label={label} variant="soft" visibility="scroll" className="-m-1 min-h-0 flex-1" viewportProps={{ className: "[&>div]:block!" }}>
+      <div className={cn("flex flex-col gap-4 p-1", className)} {...props} />
     </ScrollArea>
   )
 }
@@ -171,7 +171,7 @@ export function SidebarItem({
     <Comp
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-10 items-center gap-3 rounded-lg text-sm text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        "flex h-10 items-center gap-3 rounded-lg text-sm text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10",
         collapsed ? "justify-center" : "px-3",
         active && "bg-accent font-medium",
         className

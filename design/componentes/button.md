@@ -47,4 +47,4 @@ import { Button } from "@/components/ui/button"
 
 ## Tokens
 
-`primary`: primary/\*. `secondary`: outline/\*. `ghost`: ghost/\*. `link`: link/\*. `destructive`: danger/\*. Radio `border/radius/lg`. Foco: `border/focus`, 2 px por fuera y separado 2 px. En Button Group, Toolbar y los tamaños `field-*` va por dentro (en `primary`, con un hueco de 2 px).
+`primary`: primary/\*. `secondary`: outline/\*. `ghost`: ghost/\*. `link`: link/\*. `destructive`: danger/\*. Radio `border/radius/lg`. Foco: `border/focus`, 2 px por fuera y separado 2 px.

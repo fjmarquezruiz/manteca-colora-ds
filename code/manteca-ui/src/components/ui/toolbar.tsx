@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Toolbar as Bar } from "radix-ui"
 import { Button } from "@/components/ui/button"
-import { toggleInside, toggleVariants } from "@/components/ui/toggle-variants"
+import { toggleVariants } from "@/components/ui/toggle-variants"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
@@ -43,7 +43,7 @@ export function Toolbar({ className, size = "sm", ref, ...props }: React.Compone
         <Bar.Root
           ref={setBar}
           data-slot="toolbar"
-          className={cn("[&_[data-slot=button]:focus-visible]:ring-inset [&_[data-slot=button]:focus-visible]:ring-offset-0 [&_[data-slot=button][data-variant=primary]:focus-visible]:outline-2 [&_[data-slot=button][data-variant=primary]:focus-visible]:outline-solid [&_[data-slot=button][data-variant=primary]:focus-visible]:-outline-offset-4 [&_[data-slot=button][data-variant=primary]:focus-visible]:outline-background flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border bg-background p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch", className)}
+          className={cn(" flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border bg-background p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch", className)}
           {...props}
         />
       </TooltipProvider>
@@ -87,7 +87,7 @@ export function ToolbarToggleItem({ className, ...props }: React.ComponentProps<
   const size = React.useContext(Size)
   return (
     <Hint label={props["aria-label"]}>
-      <Bar.ToggleItem className={cn(toggleVariants({ size }), toggleInside, "rounded-md", className)} {...props} />
+      <Bar.ToggleItem className={cn(toggleVariants({ size }), "focus-visible:relative focus-visible:z-10", "rounded-md", className)} {...props} />
     </Hint>
   )
 }

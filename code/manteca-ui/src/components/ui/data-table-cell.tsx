@@ -43,7 +43,7 @@ export function EditableCell({ value, name, rowName, align, onSave, children }: 
         type="button"
         tabIndex={editing ? -1 : undefined}
         onClick={() => { done.current = false; setDraft(value) }}
-        className={cn("-mx-2 min-h-8 rounded-md border border-transparent px-2 outline-none hover:border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", align === "right" ? "text-right" : "text-left", editing && "invisible")}
+        className={cn("-mx-2 min-h-8 rounded-md border border-transparent px-2 outline-none hover:border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10", align === "right" ? "text-right" : "text-left", editing && "invisible")}
       >
         {children}
         {/* El nombre empieza por lo que se ve y añade para qué sirve. */}

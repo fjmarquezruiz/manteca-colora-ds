@@ -35,7 +35,7 @@ export function SelectContent({ className, children, ...props }: React.Component
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content position="popper" sideOffset={4} className={cn(menuPanel, "max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width)", className)} {...props}>
-        <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
+        <SelectPrimitive.Viewport className="-m-1 p-1">{children}</SelectPrimitive.Viewport>
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
   )
