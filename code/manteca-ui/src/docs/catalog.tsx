@@ -158,7 +158,7 @@ function Document({ page, dark }: { page: Page; dark: boolean }) {
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-8 p-4 md:p-8">
         {page.demo && <Preview demo={page.demo} title={page.title} dark={dark} />}
-        {Foundation ? <Foundation page={page} /> : <Markdown file={page.file}>{body}</Markdown>}
+        {Foundation ? <Foundation page={page} dark={dark} /> : <Markdown file={page.file}>{body}</Markdown>}
         <Pager page={page} />
       </div>
     </>

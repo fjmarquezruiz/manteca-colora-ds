@@ -3,6 +3,7 @@ import {
   IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPaperclip, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
 } from "@tabler/icons-react"
 import { Card } from "@/components/ui/card"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import tokens from "../../../tokens.figma.json"
@@ -57,22 +58,21 @@ function useCopy() {
 }
 type Copy = ReturnType<typeof useCopy>
 
-/** Muestra en claro y en oscuro, cada una sobre el fondo de su modo. Al pulsarla copia la variable CSS. */
-function Semantic({ color: c, state, copy: [copied, copy] }: { color: (typeof colors)[number]; state: string; copy: Copy }) {
+type Mode = "light" | "dark"
+
+/** Muestra del modo elegido sobre su propio fondo. Al pulsarla copia la variable CSS. */
+function Semantic({ color: c, state, mode, copy: [copied, copy] }: { color: (typeof colors)[number]; state: string; mode: Mode; copy: Copy }) {
+  const value = c[mode]
   return (
     <li id={c.token} className="scroll-mt-20">
       <button type="button" className={tile} onClick={() => copy(c.name)} title={`${c.token}: copiar ${c.name}`}>
-        <span aria-hidden className="flex h-20 w-full border-b">
-          {([["light", c.light], ["dark", c.dark]] as const).map(([mode, value], i) => (
-            <span key={mode} className="flex flex-1 p-2" style={{ background: surface[i + 1] }}>
-              <span className="flex-1 rounded-md ring-1 ring-border ring-inset" style={{ background: css(value) }} />
-            </span>
-          ))}
+        <span aria-hidden className="flex h-16 w-full border-b" style={{ background: surface[mode === "light" ? 1 : 2] }}>
+          <span className="flex-1" style={{ background: css(value) }} />
         </span>
-        <span className="flex flex-col gap-1 p-3">
+        <span className="flex min-w-0 flex-col p-2">
           <span className="flex items-center justify-between gap-2 text-sm font-medium">{state}{copied === c.name && <IconCheck aria-hidden className="size-4" />}</span>
-          <span className="font-mono text-xs wrap-anywhere text-foreground-subtle">{c.name}</span>
-          <span className="font-mono text-xs text-foreground-subtle"><span className="sr-only">Claro </span>{c.light} <span aria-hidden>·</span> <span className="sr-only">, oscuro </span>{c.dark}</span>
+          <span className="truncate font-mono text-xs text-foreground-subtle">{c.name}</span>
+          <span className="truncate font-mono text-xs text-foreground-subtle">{value}</span>
         </span>
       </button>
     </li>
@@ -82,17 +82,24 @@ function Semantic({ color: c, state, copy: [copied, copy] }: { color: (typeof co
 /** Los tokens que solo cambian en el estado van juntos; el resto, por carpeta. */
 const groups = (list: typeof colors) => [...Map.groupBy(list, (c) => c.token.split("/").slice(1, -1).join("/"))]
 
-function Semantics({ copy }: { copy: Copy }) {
+function Semantics({ copy, dark }: { copy: Copy; dark: boolean }) {
+  // Sigue el modo de la página hasta que se elige otro.
+  const [chosen, setChosen] = React.useState<Mode>()
+  const mode = chosen ?? (dark ? "dark" : "light")
   return (
     <>
+      <ToggleGroup className="w-fit" type="single" size="sm" variant="outline" aria-label="Modo de las muestras" value={mode} onValueChange={(v) => v && setChosen(v as Mode)}>
+        <ToggleGroupItem value="light">Claro</ToggleGroupItem>
+        <ToggleGroupItem value="dark">Oscuro</ToggleGroupItem>
+      </ToggleGroup>
       {byKind.map(([kind, list]) => (
         <section key={kind} aria-labelledby={kind} className="flex flex-col gap-6">
           <h2 id={kind} className={heading}>{titles[kind] ?? kind}</h2>
           {groups(list).map(([group, tokens]) => (
             <div key={group} className="flex flex-col gap-3">
               {group && <h3 className="text-sm font-medium">{group}</h3>}
-              <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                {tokens.map((c) => <Semantic key={c.token} color={c} state={c.token.split("/").at(-1)!} copy={copy} />)}
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(--spacing(52),1fr))] gap-2">
+                {tokens.map((c) => <Semantic key={c.token} color={c} state={c.token.split("/").at(-1)!} mode={mode} copy={copy} />)}
               </ul>
             </div>
           ))}
@@ -132,7 +139,7 @@ function Primitives({ copy: [copied, copy] }: { copy: Copy }) {
   )
 }
 
-function Colors({ page }: { page: Page }) {
+function Colors({ page, dark }: { page: Page; dark: boolean }) {
   const isColor = (title: string) => /^(Colecciones|Color|Gráficos|Sintaxis)/.test(title)
   const { section } = useRoute()
   const [view, setView] = React.useState({ tab: "semanticos", section })
@@ -147,7 +154,7 @@ function Colors({ page }: { page: Page }) {
           <TabsTrigger value="primitivos">Primitivos</TabsTrigger>
         </TabsList>
         <p className="text-sm text-foreground-subtle">Pulsa un color para copiarlo.</p>
-        <TabsContent value="semanticos" className="flex flex-col gap-8"><Semantics copy={copy} /></TabsContent>
+        <TabsContent value="semanticos" className="flex flex-col gap-8"><Semantics copy={copy} dark={dark} /></TabsContent>
         <TabsContent value="primitivos"><Primitives copy={copy} /></TabsContent>
       </Tabs>
       <span role="status" className="sr-only">{copy[0] && `${copy[0]} copiado`}</span>
@@ -266,7 +273,7 @@ function Typography({ page }: { page: Page }) {
 }
 
 /** Muestras de cada página de fundamentos, seguidas de su documentación. */
-export const foundationViews: Record<string, React.ComponentType<{ page: Page }>> = {
+export const foundationViews: Record<string, React.ComponentType<{ page: Page; dark: boolean }>> = {
   "fundamentos/colores": Colors,
   "fundamentos/medidas": Measures,
   "fundamentos/tipografia-e-iconos": Typography,
