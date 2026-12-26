@@ -21,6 +21,23 @@ Etiqueta, ayuda, control y mensaje de validación.
 - Envuelve cualquier control que lleve etiqueta, ayuda o mensaje.
 - En una fila de ajustes, [Settings Row](settings-row.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Pon la ayuda antes del control. | No muestres errores mientras se escribe la primera vez. |
+| Un control por Field. | No sustituyas la etiqueta por el placeholder. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Label | Nombra el control. |
+| Descripción | Cómo rellenar el dato. |
+| Control | Input por defecto; se puede cambiar por Textarea, Input Group o Select. |
+| Mensaje de validación | Error, éxito o aviso. |
+| Contador | Opcional. |
+
 ## Ejemplo
 
 ```tsx

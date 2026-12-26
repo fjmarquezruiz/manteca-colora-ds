@@ -19,6 +19,22 @@ En las cabeceras de Figma, `showSort` muestra el icono de orden y `sortIcon` lo 
 - Para datos en filas y columnas, de solo lectura.
 - Con filtro, orden o selección, [Data Table](data-table.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Pon nombre a la tabla. | No la uses para maquetar. |
+| Alinea los números a la derecha. | No ocultes columnas sin avisar. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Cabecera | Nombre de cada columna, en medium. |
+| Fila | Un registro, separado por una línea. |
+| Celda | Texto a la izquierda, números a la derecha. |
+| Leyenda | Describe la tabla; opcional. |
+
 ## Ejemplo
 
 ```tsx

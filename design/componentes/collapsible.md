@@ -19,6 +19,20 @@ En código, `size` se define en `Collapsible`. El contenido usa `sm` en sm y md,
 - Para mostrar u ocultar un único bloque secundario.
 - Con varias secciones, [Accordion](accordion.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Titula diciendo qué se abre. | No escondas algo necesario para decidir. |
+| Usa un solo bloque. | No lo encadenes como acordeón. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Disparador | Botón con etiqueta y chevron. |
+| Contenido | Bloque que aparece debajo. |
+
 ## Ejemplo
 
 ```tsx

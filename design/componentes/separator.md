@@ -16,6 +16,20 @@ Divide grupos de contenido.
 - Para dividir grupos de contenido.
 - Si basta con espacio, no lo pongas.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Úsalo cuando el espacio no baste. | No separes cada elemento de una lista corta. |
+| Márcalo como no decorativo si divide secciones. | No lo uses como adorno. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Línea | 1 px. |
+| Etiqueta | Opcional. Texto centrado. |
+
 ## Ejemplo
 
 ```tsx

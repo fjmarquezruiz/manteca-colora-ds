@@ -18,6 +18,21 @@ Menubar Trigger: size × default, hover, focus, open. En código, `size` en `Men
 - Barra de menús de una aplicación de escritorio, como un editor.
 - Para navegar por un sitio, [Navigation Menu](navigation-menu.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Agrupa como en una aplicación de escritorio. | No la uses para navegar por un sitio. |
+| Muestra los atajos. | No la uses en móvil. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Barra | Contiene los menús. |
+| Disparador | Nombre del menú. |
+| Menú | Los mismos ítems que Dropdown Menu, con check y submenús. |
+
 ## Ejemplo
 
 ```tsx

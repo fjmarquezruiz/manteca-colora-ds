@@ -20,6 +20,21 @@ Elegir varios valores de una lista con búsqueda; cada uno queda como un Tag. Pa
 - Para elegir varios de una lista larga.
 - Con pocas opciones, casillas ([Checkbox](checkbox.md)).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Muestra lo elegido como Tag. | No lo uses con menos de cinco opciones. |
+| Permite quitar cada valor. | No trunques todas las etiquetas elegidas. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Campo | Muestra los Tag o el placeholder. Crece en alto cuando los Tag no caben en una fila. |
+| Tag | Tipo secondary con icono x para quitarlo. md en los tamaños md y lg; sm en sm. |
+| Panel | Popover con Command: búsqueda, lista con check y «Sin resultados». Sigue abierto al elegir. |
+
 ## Ejemplo
 
 ```tsx

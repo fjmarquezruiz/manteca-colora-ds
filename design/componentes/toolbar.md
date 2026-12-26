@@ -19,6 +19,23 @@ Acciones agrupadas sobre un mismo contenido, como un editor. Para dos o tres bot
 - Para agrupar las acciones de un contenido, como un editor.
 - Con una o dos acciones, botones sueltos.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Agrupa por función con separadores. | No pongas más de una acción `primary`. |
+| Da nombre a cada icono. | No la uses para dos o tres botones. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Barra | Contiene los grupos. Si no cabe, salta de línea. |
+| Acción | IconButton o Button en tipo ghost, con radio md. |
+| Opción | Toggle: se queda activada. Selección única o múltiple por grupo. |
+| Separador | Separa los grupos. |
+| Principal | Como mucho una acción primary, al final. |
+
 ## Ejemplo
 
 ```tsx

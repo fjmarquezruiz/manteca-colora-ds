@@ -18,6 +18,20 @@ Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale
 - Para cantidades que se suben o bajan.
 - Códigos o teléfonos van en [Input](input.md); rangos aproximados, en [Slider](slider.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Define mínimo, máximo y paso. | No lo uses para códigos o teléfonos. |
+| Indica la unidad. | No cambies el valor con la rueda sin foco. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Restar y sumar | Botones cuadrados; se desactivan en el límite. |
+| Valor | Editable, centrado, con formato local. |
+
 ## Ejemplo
 
 ```tsx

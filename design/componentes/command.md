@@ -18,6 +18,22 @@ Paleta de comandos con búsqueda, en línea o en `CommandDialog`.
 - Para buscar y lanzar acciones con el teclado.
 - Para elegir un valor de formulario, [Combobox](combobox.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Agrupa las acciones por tema. | No sea la única forma de llegar a una acción. |
+| Muestra el atajo si existe. | No pongas listas de datos largas. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Búsqueda | Filtra al escribir. |
+| Grupo | Encabezado opcional. |
+| Opción | Command Item: icono, texto y atajo (Kbd). |
+| Sin resultados | Mensaje cuando nada coincide. |
+
 ## Ejemplo
 
 ```tsx

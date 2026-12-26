@@ -19,6 +19,22 @@ Table con filtro, orden, selección, paginación, acciones y edición, sobre Tan
 - Para listas de datos que se filtran, ordenan, seleccionan o editan.
 - Solo lectura, [Table](table.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di en el vacío cómo conseguir datos. | No la uses para datos de solo lectura. |
+| Alinea los números a la derecha. | No pongas más de una fila de filtros. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Barra | Filtro de texto. Con acciones en bloque, al seleccionar filas lo sustituye Bulk Action Bar. |
+| Selección | Casilla por fila y casilla general. |
+| Cabecera ordenable | Botón con icono. |
+| Pie | Recuento y Pagination compacta. |
+
 ## Ejemplo
 
 ```tsx

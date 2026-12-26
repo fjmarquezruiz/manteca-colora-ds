@@ -59,6 +59,8 @@ Título, enlaces a Figma y código y uso en un párrafo (el catálogo lee los tr
 | --- | --- | --- |
 | `## Variantes (N)` | Propiedades y valores | Sí |
 | `## Uso` | Cuándo usarlo y qué usar si no | Sí |
+| `## Sí y no` | Tabla de pares: qué hacer y qué evitar, igual que en Figma | Sí |
+| `## Anatomía` | Tabla de elementos y su función, igual que en Figma | Sí |
 | `## Ejemplo` | Bloque `tsx` con sus `import`; se compila | Sí |
 | `## Comportamiento y accesibilidad` | Teclado, foco, nombres y estados | Sí |
 | (propias) | Lo específico del componente | No |

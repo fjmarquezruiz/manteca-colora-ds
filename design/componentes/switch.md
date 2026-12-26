@@ -17,6 +17,21 @@ Ajuste con efecto inmediato.
 - Para activar o desactivar algo que se aplica al momento.
 - Si hay que pulsar «Guardar», [Checkbox](checkbox.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Nombra lo que se activa. | No cambies la etiqueta según el estado. |
+| Aplica el cambio al momento. | No lo uses si hay que guardar. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Pista | Fondo. |
+| Tirador | Posición. |
+| Etiqueta | `Label`. |
+
 ## Ejemplo
 
 ```tsx

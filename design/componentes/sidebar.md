@@ -17,6 +17,22 @@ Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `lab
 - Navegación lateral de una aplicación con varias secciones.
 - Con tres o cuatro destinos, [App Header](app-header.md) o [Tabs](tabs.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Agrupa los destinos por tema. | No lo uses con tres o cuatro destinos. |
+| Marca la página actual. | No dejes iconos sin nombre al plegar. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Cabecera | Marca y botón para plegar. |
+| Grupo | Título opcional de un bloque. |
+| Elemento | Icono y etiqueta; la página actual en medium. |
+| Pie | Cuenta o ajustes, opcional. |
+
 ## Ejemplo
 
 ```tsx

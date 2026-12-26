@@ -19,6 +19,21 @@ Código: `thumbLabels`, `getValueText`.
 - Para un valor aproximado dentro de un rango.
 - Si importa la cifra exacta, [Number Input](number-input.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Muestra el valor elegido. | No lo uses si importa la cifra exacta. |
+| Indica mínimo y máximo. | No uses rangos enormes. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Pista | Todo el rango. |
+| Intervalo | Lo seleccionado. |
+| Tirador | Uno (single) o dos (range). |
+
 ## Ejemplo
 
 ```tsx

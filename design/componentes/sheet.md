@@ -20,6 +20,24 @@ Propiedades: `title`, `description`, `showFooter`.
 - Panel lateral para detalles, filtros o ediciones sin perder el contexto.
 - Tarea corta y centrada, [Dialog](dialog.md). En móvil, [Drawer](drawer.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Mantén visible el contexto. | No lo uses para confirmar. |
+| Pon las acciones en el pie. | No abras un Sheet sobre otro. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Título | Nombre del panel. |
+| Cerrar | Button ghost sm. |
+| Descripción | Opcional. |
+| Contenido | Con scroll propio. |
+| Pie | Acciones, opcional. |
+| Velo | `overlay/default`. |
+
 ## Ejemplo
 
 ```tsx

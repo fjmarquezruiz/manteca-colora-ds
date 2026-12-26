@@ -22,6 +22,21 @@ En Figma, el set tiene además `type=joined` y `grouped` (60 variantes más, 120
 - Para activar una opción de una herramienta, como la negrita.
 - Para un ajuste de la aplicación, [Switch](switch.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Mantén el mismo texto al activar. | No lo uses para ajustes de la aplicación. |
+| Nombra el botón si solo tiene icono. | No marques el estado solo con color sutil. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Contenedor | Alto 32, 40 o 48 px; ancho mínimo igual al alto. |
+| Icono | Opcional (showIcon + icon). Sigue el color del texto. |
+| Etiqueta | Opcional (showLabel). Sin ella, da un nombre accesible. |
+
 ## Ejemplo
 
 ```tsx

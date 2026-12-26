@@ -21,6 +21,21 @@ Agrupa acciones relacionadas. Para elegir u activar opciones, Toggle Group.
 - Para acciones relacionadas sobre el mismo objeto.
 - Para elegir una opción, [Toggle Group](toggle-group.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Agrupa acciones sobre el mismo objeto. | No lo uses para elegir una opción. |
+| Usa un solo tipo en todo el grupo. | No mezcles tamaños. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Grupo | Contenedor sin fondo. Une los botones y redondea solo los extremos. |
+| Button | Acción individual, de tipo secondary o primary. |
+| Separador | En primary, hueco de 1 px (`space/px`). En secondary lo hace el borde compartido. |
+
 ## Ejemplo
 
 ```tsx

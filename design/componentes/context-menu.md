@@ -15,6 +15,22 @@ Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener o
 - Atajo con clic derecho sobre un elemento.
 - Nunca como única vía: las mismas acciones deben estar visibles o en un [Dropdown Menu](dropdown-menu.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Repite sus acciones en un sitio visible. | No sea la única vía. |
+| Deja las destructivas al final. | No anides más de un submenú. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Área | Zona que abre el menú. |
+| Título | Opcional. |
+| Item | Icono, texto, atajo, check y flecha de submenú (showSubmenu) opcionales. |
+| Separador | Agrupa acciones. |
+
 ## Ejemplo
 
 ```tsx

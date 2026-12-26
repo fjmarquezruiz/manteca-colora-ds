@@ -17,6 +17,20 @@ Selección múltiple o confirmación.
 - Para elegir varias opciones o aceptar una condición.
 - Si el cambio se aplica al momento, [Switch](switch.md). Si solo vale una opción, [Radio Group](radio-group.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Redacta la etiqueta en positivo. | No la uses para un cambio inmediato. |
+| Agrupa las opciones con un título. | No dejes la casilla sin etiqueta. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Caja | Marcada, vacía o parcial. |
+| Etiqueta | Texto de la opción (`Label`). |
+
 ## Ejemplo
 
 ```tsx

@@ -25,6 +25,20 @@ Margen lateral, también del icono: 12 px; 16 px en `lg`.
 - Para una fecha o un rango dentro de un formulario.
 - Para fechas conocidas y lejanas, como un nacimiento, un [Input](input.md) puede ser más rápido.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Indica el formato o un ejemplo. | No la uses para fechas de nacimiento si basta un [Input](input.md). |
+| Deshabilita fechas no válidas. | No uses el placeholder como etiqueta. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Disparador | Muestra la fecha con formato corto o el placeholder, con icono de calendario. |
+| Panel | Popover con Calendar: fecha única o intervalo. En código admite sus opciones: calendarSize, captionLayout, numberOfMonths, showOutsideDays y showWeekNumber. |
+
 ## Ejemplo
 
 ```tsx

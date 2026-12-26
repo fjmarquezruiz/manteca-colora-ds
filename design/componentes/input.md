@@ -20,6 +20,20 @@ Caja de una línea. Es solo el control.
 - Para texto de una línea.
 - Varias líneas, [Textarea](textarea.md). Cantidades, [Number Input](number-input.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Ajusta el ancho al dato esperado. | No uses el placeholder como etiqueta. |
+| Usa el `type` correcto en HTML. | No lo uses para varias líneas. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Control | Contenedor con borde. |
+| Placeholder o valor | El texto. |
+
 ## Ejemplo
 
 ```tsx

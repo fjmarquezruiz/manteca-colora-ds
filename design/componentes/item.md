@@ -20,6 +20,22 @@ Fila de lista: media, título, descripción y acciones.
 - Para filas de lista con icono o avatar, título, descripción y acción.
 - Para datos en columnas, [Table](table.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Pon lo más importante en el título. | No metas controles en una fila pulsable. |
+| Usa el mismo tipo en toda la lista. | No la uses para datos en columnas. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Media | Icono o avatar (showMedia). |
+| Título | Obligatorio. Nombra el elemento. |
+| Descripción | Opcional (showDescription). Una o dos líneas. |
+| Acciones | Opcional (showActions). Buttons pequeños. |
+
 ## Ejemplo
 
 ```tsx

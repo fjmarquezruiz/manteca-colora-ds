@@ -31,7 +31,7 @@ const base: Components = {
   tr: ({ children }) => <TableRow>{children}</TableRow>,
   th: ({ children }) => <TableHead>{children}</TableHead>,
   // En móvil la primera columna se queda a la vista mientras se desplaza el resto.
-  td: ({ children }) => <TableCell className="py-2 max-sm:first:sticky max-sm:first:left-0 max-sm:first:z-10 max-sm:first:bg-inherit max-sm:first:wrap-anywhere">{children}</TableCell>,
+  td: ({ children }) => <TableCell className="py-2 max-sm:first:sticky max-sm:first:left-0 max-sm:first:z-10 max-sm:first:bg-inherit max-sm:first:[&_code]:wrap-anywhere">{children}</TableCell>,
 }
 
 /** Markdown del repositorio con los componentes del sistema. `inline` quita el párrafo, para usarlo dentro de otro texto. */

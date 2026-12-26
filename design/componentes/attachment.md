@@ -18,6 +18,22 @@ Propiedades `name` y `showRemove`. Solo horizontal.
 - Para mostrar un archivo ya elegido o enviado.
 - Para elegir o arrastrar archivos, [File Upload](file-upload.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Muestra nombre y tamaño del archivo. | No recortes la extensión del nombre. |
+| Explica por qué ha fallado una subida. | No marques el error solo con color. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Icono o miniatura | Opcional. Tipo de archivo. |
+| Nombre | Nombre del archivo. |
+| Detalle | Opcional. Tamaño, estado o motivo del error. |
+| Quitar | Opcional. IconButton para descartarlo. |
+
 ## Ejemplo
 
 ```tsx
