@@ -150,6 +150,7 @@ Si una pieza depende de su hueco y no de la pantalla, usa container queries (`@c
 | Usar valores de la escala | Usar `13px` o `22px` |
 | Una acción principal | Varios botones `primary` juntos |
 | Apilar en móvil | Encoger el texto para que quepa |
+| Dejar el scroll nativo o usar Scroll Area | Dibujar o estilar una barra de scroll propia |
 
 ## Fuentes
 

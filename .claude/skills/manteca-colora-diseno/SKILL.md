@@ -23,6 +23,7 @@ Idea de fondo (Dieter Rams): **menos, pero mejor**. Responde breve y claro, como
 - Duradero: sin degradados, desenfoques ni sombras de adorno.
 - Consistente: la misma solución para el mismo caso.
 - Mínimo: antes de añadir una caja, línea o tamaño, prueba a quitar.
+- Scroll: solo las barras de Scroll Area (`default` y `soft`). Con `overflow-auto` ya sale la `soft`; nunca estiles ni dibujes otra, en código o en Figma.
 
 ## 2. Espaciado y espacio en blanco
 

@@ -16,6 +16,7 @@ Este proyecto usa el sistema de diseño Manteca Colora (React, Tailwind v4 y sha
 8. Todo funciona a 360 px, en claro y oscuro y con teclado, con contraste AA.
 9. Textos claros y concretos; los botones dicen la acción.
 10. Si falta un componente o un token, propónlo antes de crearlo.
+11. Barras de scroll: solo las de Scroll Area (`default` y `soft`). El scroll nativo ya es `soft`; no estiles otra.
 
 Cómo componer pantallas: `https://raw.githubusercontent.com/fjmarquezruiz/manteca-colora-ds/main/design/layout.md`.
 

@@ -6,7 +6,7 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 
 ## 1.6.2 · 2026-12-26
 
-- Table: la barra de scroll horizontal es fina y clara, y ya no aparece una vertical.
+- Scroll: solo existen las dos barras de Scroll Area. Todo scroll nativo usa la `soft`, definida una vez en `globals.css`; Table deja de tener la suya y ya no aparece una barra vertical. La regla queda escrita y `check:docs` la comprueba.
 - Figma: Progress elige su valor (`indicator` → `value`), Chart tiene `showData`, iconos `photo` y `package`, y las plantillas igualan al código.
 
 ## 1.6.1 · 2026-12-26
