@@ -33,7 +33,7 @@ import { Toggle } from "@/components/ui/toggle"
 
 ## Comportamiento y accesibilidad
 
-`aria-pressed`; Enter y Espacio. Solo icono: `aria-label`. Anillo interior de 2 px; activado, un hueco de 2 px en `background/default/layer-01` lo separa del relleno.
+`aria-pressed`; Enter y Espacio. Solo icono: `aria-label`. Suelto, anillo de 2 px por fuera y separado 2 px. En Toggle Group, Toolbar y `joined` va por dentro; activado, con un hueco de 2 px en `background/default/layer-01`.
 
 ## Tokens
 

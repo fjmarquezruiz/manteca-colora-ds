@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils"
 import { Spinner } from "./spinner"
 
 const primary =
-  "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground-hover active:bg-primary-pressed active:text-primary-foreground-pressed disabled:bg-primary-disabled disabled:text-primary-foreground-disabled focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-4 focus-visible:outline-background"
+  "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground-hover active:bg-primary-pressed active:text-primary-foreground-pressed disabled:bg-primary-disabled disabled:text-primary-foreground-disabled"
 const secondary =
   "border border-outline-border text-outline-foreground hover:border-outline-border-hover hover:bg-outline-hover active:border-outline-border-pressed active:bg-outline-pressed disabled:border-outline-border-disabled disabled:bg-transparent disabled:text-outline-foreground-disabled"
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -29,13 +29,13 @@ export const buttonVariants = cva(
         "icon-sm": "size-8 [&_svg]:size-4",
         "icon-md": "size-10 [&_svg]:size-5",
         "icon-lg": "size-12 [&_svg]:size-6",
-        "field-sm": "h-6.5 gap-1.5 rounded-md px-3 text-sm [&_svg]:size-4",
-        "field-md": "h-8.5 gap-2 rounded-md px-4 text-base [&_svg]:size-5",
-        "field-lg": "h-10.5 gap-2 rounded-md px-5 text-lg [&_svg]:size-6",
+        "field-sm": "focus-visible:ring-inset focus-visible:ring-offset-0 h-6.5 gap-1.5 rounded-md px-3 text-sm [&_svg]:size-4",
+        "field-md": "focus-visible:ring-inset focus-visible:ring-offset-0 h-8.5 gap-2 rounded-md px-4 text-base [&_svg]:size-5",
+        "field-lg": "focus-visible:ring-inset focus-visible:ring-offset-0 h-10.5 gap-2 rounded-md px-5 text-lg [&_svg]:size-6",
         // Dentro de un campo: su alto menos 1 px de borde y 2 px de margen por lado.
-        "icon-field-sm": "size-6.5 rounded-md [&_svg]:size-4",
-        "icon-field-md": "size-8.5 rounded-md [&_svg]:size-5",
-        "icon-field-lg": "size-10.5 rounded-md [&_svg]:size-6",
+        "icon-field-sm": "focus-visible:ring-inset focus-visible:ring-offset-0 size-6.5 rounded-md [&_svg]:size-4",
+        "icon-field-md": "focus-visible:ring-inset focus-visible:ring-offset-0 size-8.5 rounded-md [&_svg]:size-5",
+        "icon-field-lg": "focus-visible:ring-inset focus-visible:ring-offset-0 size-10.5 rounded-md [&_svg]:size-6",
       },
     },
     // Un enlace no tiene fondo: su margen lateral es mínimo.

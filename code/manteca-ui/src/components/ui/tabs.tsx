@@ -58,5 +58,5 @@ export function TabsTrigger({ className, children, asChild, ...props }: React.Co
   )
 }
 export function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  return <TabsPrimitive.Content className={cn("rounded-sm text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} {...props} />
+  return <TabsPrimitive.Content className={cn("rounded-sm text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", className)} {...props} />
 }

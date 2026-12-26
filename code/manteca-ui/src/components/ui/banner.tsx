@@ -66,7 +66,7 @@ export function Banner({
           data-slot="banner-dismiss"
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className="text-inherit focus-visible:ring-current"
+          className="text-inherit focus-visible:ring-current focus-visible:ring-inset focus-visible:ring-offset-0"
         >
           <IconX aria-hidden />
         </Button>

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 export const buttonGroupVariants = cva(
   // Los botones unidos comparten lados: el borde no cambia de color en hover, pressed ni en un botón desactivado suelto.
-  "flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>[data-slot=button]:active]:border-outline-border [&>[data-slot=button]:disabled]:border-outline-border [&>[data-slot=button]:hover]:border-outline-border [&:not(:has(>:not(:disabled)))>[data-slot=button]]:border-outline-border-disabled!", {
+  "[&_[data-slot=button]:focus-visible]:ring-inset [&_[data-slot=button]:focus-visible]:ring-offset-0 [&_[data-slot=button][data-variant=primary]:focus-visible]:outline-2 [&_[data-slot=button][data-variant=primary]:focus-visible]:outline-solid [&_[data-slot=button][data-variant=primary]:focus-visible]:-outline-offset-4 [&_[data-slot=button][data-variant=primary]:focus-visible]:outline-background flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>[data-slot=button]:active]:border-outline-border [&>[data-slot=button]:disabled]:border-outline-border [&>[data-slot=button]:hover]:border-outline-border [&:not(:has(>:not(:disabled)))>[data-slot=button]]:border-outline-border-disabled!", {
   variants: {
     orientation: {
       horizontal:

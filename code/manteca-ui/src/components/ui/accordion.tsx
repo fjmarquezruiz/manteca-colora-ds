@@ -30,7 +30,7 @@ export function AccordionItem({ className, ...props }: React.ComponentProps<type
   return (
     <AccordionPrimitive.Item
       className={cn(
-        "has-[button:focus-visible]:rounded-lg has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring",
+        "has-[button:focus-visible]:rounded-lg has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-solid has-[button:focus-visible]:-outline-offset-2 has-[button:focus-visible]:outline-ring",
         variant === "default"
           ? "border-b border-border"
           : "overflow-hidden rounded-lg border border-border",

@@ -35,7 +35,7 @@ import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/i
 
 ## Comportamiento y accesibilidad
 
-Fila pulsable con `asChild` sobre `a` o `button`, sin controles dentro. Anillo interior de 2 px.
+Fila pulsable con `asChild` sobre `a` o `button`, sin controles dentro. Anillo interior de 2 px, porque las filas van pegadas.
 
 ## Tokens
 

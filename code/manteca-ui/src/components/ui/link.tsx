@@ -4,7 +4,7 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const linkVariants = cva(
-  "inline-flex items-center gap-1 rounded-sm underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none [&_svg]:size-4",
+  "inline-flex items-center gap-1 rounded-sm underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-disabled:pointer-events-none [&_svg]:size-4",
   {
     variants: {
       variant: {

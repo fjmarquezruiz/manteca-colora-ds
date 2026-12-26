@@ -63,7 +63,7 @@ export function Stepper({
                   status === "current" && "border-2 border-primary font-medium",
                   status === "upcoming" && "border border-input text-foreground-subtle",
                   status === "error" && "border-2 border-field-border-error text-field-helper-error",
-                  "group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-0"
+                  "group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-background"
                 )}
               >
                 {status === "complete" ? <IconCheck className={s.icon} /> : status === "error" ? <IconAlertTriangle className={s.icon} /> : i + 1}

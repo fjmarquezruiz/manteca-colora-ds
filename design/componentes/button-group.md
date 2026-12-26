@@ -35,7 +35,7 @@ import { ButtonGroup } from "@/components/ui/button-group"
 
 ## Comportamiento y accesibilidad
 
-`role="group"` con `aria-label`. Tab recorre cada botón. Anillo interior en el botón enfocado.
+`role="group"` con `aria-label`. Tab recorre cada botón. Anillo interior en el botón enfocado, porque van pegados; en `primary`, con un hueco de 2 px.
 
 ## Redimensionado (Figma)
 

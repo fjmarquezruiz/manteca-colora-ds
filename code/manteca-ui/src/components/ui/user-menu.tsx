@@ -52,7 +52,7 @@ export function UserMenu({ name, detail, image, variant = "avatar", onSignOut, c
             </button>
           </Item>
         ) : (
-          <button type="button" data-slot="user-menu" className={cn("inline-flex size-10 shrink-0 items-center justify-center rounded-full outline-none hover:bg-accent active:bg-accent-pressed focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:bg-accent data-[state=open]:active:bg-accent-pressed", className)} {...props}>
+          <button type="button" data-slot="user-menu" className={cn("inline-flex size-10 shrink-0 items-center justify-center rounded-full outline-none hover:bg-accent active:bg-accent-pressed focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=open]:bg-accent data-[state=open]:active:bg-accent-pressed", className)} {...props}>
             <span aria-hidden className="flex">{avatar}</span>
             <span className="sr-only">Cuenta de {name}</span>
           </button>
