@@ -3,7 +3,7 @@
 Actualizado: 2026-12-26. Stack: React, Tailwind, shadcn/ui.
 Figma: [página Inventario](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459)
 
-Componentes: 88 en total, 88 existen y faltan 0. Plantillas de página: 6 hechas de 58 planificadas ([abajo](#plantillas)).
+Componentes: 89 en total, 89 existen y faltan 0. Plantillas de página: 6 hechas de 58 planificadas ([abajo](#plantillas)).
 
 Prioridad: P1 imprescindible, P2 habitual, P3 según producto. `—` en prioridad = ya existe.
 Si cambia el estado de un componente, actualizar este archivo y la página Inventario de Figma.
@@ -93,6 +93,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | Icon | Existe | — | — | Iconografía (47 iconos) | Carbon: rejilla y tamaños de iconos |
 | Avatar | Existe | — | [Avatar](https://ui.shadcn.com/docs/components/avatar) | Identidad de persona | Primer: tamaños y grupos |
 | Card | Existe | — | [Card](https://ui.shadcn.com/docs/components/card) | Agrupar contenido | Material: variantes y card clicable |
+| Choice Card | Existe | — | [Field](https://ui.shadcn.com/docs/components/field) | Opción en tarjeta | shadcn: choice card con Radio Group y Checkbox |
 | Separator | Existe | — | [Separator](https://ui.shadcn.com/docs/components/separator) | Dividir secciones | Fluent: divider con etiqueta |
 | Table | Existe | — | [Table](https://ui.shadcn.com/docs/components/table) | Datos tabulares | Carbon: densidad, alineación y orden |
 | Data Table | Existe | — | [Data Table](https://ui.shadcn.com/docs/components/data-table) | Tabla con orden y filtros | Ant: filtros, selección, paginación y columnas fijas |
@@ -178,6 +179,7 @@ Páginas completas hechas con los componentes. Las 52 pendientes están en el [p
 
 Los cambios de cada versión se apuntan en el [registro de cambios](../CHANGELOG.md). Lo de abajo es el historial anterior.
 
+- 2026-12-26: Choice Card (tarjeta seleccionable) en código y Figma. El total pasa a 89.
 - 2026-12-26: Code Connect para 94 componentes y 48 iconos (`code/manteca-ui/figma/`).
 - 2026-12-26: versión 1.1.0 y `CHANGELOG.md`; los componentes de Figma enlazan con su ficha.
 - 2026-12-26: foco unificado, siempre por fuera y separado 2 px (piezas sueltas, grupos, listas y campos). Solo las zonas con scroll lo llevan por dentro. Regla en `design.md`. Código y Figma.

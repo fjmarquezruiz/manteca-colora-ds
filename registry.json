@@ -395,6 +395,22 @@
       ]
     },
     {
+      "name": "choice-card",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/utils"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/components/ui/choice-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "code-block",
       "type": "registry:ui",
       "dependencies": [
@@ -1617,6 +1633,7 @@
         "fjmarquezruiz/manteca-colora-ds/chart",
         "fjmarquezruiz/manteca-colora-ds/chat-composer",
         "fjmarquezruiz/manteca-colora-ds/checkbox",
+        "fjmarquezruiz/manteca-colora-ds/choice-card",
         "fjmarquezruiz/manteca-colora-ds/code-block",
         "fjmarquezruiz/manteca-colora-ds/collapsible",
         "fjmarquezruiz/manteca-colora-ds/combobox",

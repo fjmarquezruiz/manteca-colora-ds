@@ -4,8 +4,9 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
-## 1.6.6 · 2026-12-26
+## 1.7.0 · 2026-12-26
 
+- Componente nuevo, Choice Card: una tarjeta que es una opción, con Radio o Checkbox dentro. Código y Figma.
 - Catálogo y editor: todas las props tienen descripción en español. La tabla de props la muestra junto al nombre y los tipos largos (`ReactNode`, objetos de Calendar) se leen por su nombre. `check:docs` falla si una prop se queda sin descripción.
 - Catálogo: índice «En esta página» en las fichas, fijo a la derecha en pantallas anchas y arriba en el resto.
 

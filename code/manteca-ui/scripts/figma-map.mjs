@@ -74,6 +74,7 @@ export const map = {
   Accordion: both(["accordion", "Accordion"]),
   Avatar: size(["avatar", "Avatar"]), // type: AvatarFallback con iniciales o icono
   Card: size(["card", "Card"]),
+  "Choice Card": size(["choice-card", "ChoiceCard"]),
   Carousel: { indicator: [["carousel", "Carousel"], "indicator"] },
   "Carousel Bullet": {},
   Chart: { type: [["chart", "Chart"], "type"] }, // series: las que se pasen
