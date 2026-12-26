@@ -16,6 +16,21 @@ Identidad de una persona.
 - Para identificar a una persona.
 - Si hay varias, agrúpalas con `AvatarGroup`. No lo uses como icono decorativo.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Da un nombre accesible si va solo. | No lo uses como icono decorativo. |
+| Pon iniciales cuando no haya foto. | No mezcles tamaños en un mismo grupo. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Imagen | No | Foto (`AvatarImage`). |
+| Sustituto | Sí | Iniciales o icono (`AvatarFallback`). |
+| Grupo | No | Varios solapados (`AvatarGroup`). |
+
 ## Ejemplo
 
 ```tsx

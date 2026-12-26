@@ -15,6 +15,20 @@ Carga breve de duración desconocida.
 - Para cargas breves sin forma conocida.
 - Dentro de un botón usa `loading`, no un Spinner a mano.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Úsalo en cargas breves. | No lo dejes sin fin si algo falla. |
+| Usa `loading` en botones. | No pongas varios a la vez. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Arco | Sí | Gira. |
+| Texto oculto | Sí | «Cargando». |
+
 ## Ejemplo
 
 ```tsx

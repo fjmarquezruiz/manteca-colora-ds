@@ -26,6 +26,22 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 - En un formulario solo envía con `type="submit"`: por defecto es `type="button"`. Con `asChild` no se añade `type`.
 - `destructive` solo para acciones que eliminan o no se pueden deshacer.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Empieza el texto por un verbo: «Guardar cambios». | No escribas «Aceptar» o «Haz clic aquí». |
+| Deja un solo `primary` por vista. | No lo uses para navegar: usa [Link](link.md). |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Icono izquierdo | No | Refuerza la acción. |
+| Texto | Sí | Qué hace el botón. |
+| Icono derecho | No | Indica dirección o despliegue. |
+| Spinner | No | Sustituye al icono mientras carga. |
+
 ## Ejemplo
 
 ```tsx

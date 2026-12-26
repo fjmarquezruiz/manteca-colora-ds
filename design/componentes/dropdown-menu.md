@@ -17,6 +17,24 @@ Menú de acciones.
 - Para acciones secundarias tras un botón.
 - Para elegir un valor de formulario, [Select](select.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Ordena las acciones por frecuencia. | No lo uses para elegir un valor de formulario. |
+| Deja las destructivas al final y separadas. | No anides más de un submenú. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Disparador | Sí | Botón que abre. |
+| Etiqueta | No | Título de grupo. |
+| Ítem | Sí | Una acción. |
+| Atajo | No | Teclas. |
+| Separador | No | Agrupa. |
+| Submenú | No | Un nivel. |
+
 ## Ejemplo
 
 ```tsx

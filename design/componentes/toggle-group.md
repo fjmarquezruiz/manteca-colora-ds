@@ -20,6 +20,20 @@ Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En `outline
 - Para elegir entre pocas opciones a la vista, como alineación o vista.
 - Para acciones sin estado, [Button Group](button-group.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Usa de 2 a 5 opciones. | No lo uses para ejecutar acciones. |
+| Usa solo iconos o solo texto. | No dejes iconos sin nombre. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Grupo | Sí | Con `aria-label`. |
+| Opción | Sí | `ToggleGroupItem`. |
+
 ## Ejemplo
 
 ```tsx

@@ -21,6 +21,22 @@ Un ajuste con su control, dentro de `SettingsGroup`. Se aplica al momento; si ha
 - Para un ajuste con su control: nombre a un lado, control al otro.
 - En un formulario que se envía, [Field](field.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Aplica el cambio al momento. | No mezcles con un botón «Guardar». |
+| Describe el efecto del ajuste. | No nombres el ajuste en negativo. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Título | Sí | Nombre del ajuste. |
+| Descripción | No | Efecto. |
+| Control | Sí | Switch, Select o Button. |
+| Grupo | No | `SettingsGroup`. |
+
 ## Ejemplo
 
 ```tsx

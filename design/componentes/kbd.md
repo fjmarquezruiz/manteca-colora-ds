@@ -18,6 +18,20 @@ Figma: `label`. Código: `Kbd`, `KbdGroup`. En código, ⌘ ⇧ ⌥ se dibujan c
 - Para mostrar atajos de teclado.
 - No es un botón ni sirve para resaltar texto.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Escribe las teclas como aparecen en el teclado. | No la uses como botón. |
+| Muestra el atajo junto a su acción. | No la uses para resaltar texto. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Tecla | Sí | Una tecla. |
+| Grupo | No | Combinación (`KbdGroup`). |
+
 ## Ejemplo
 
 ```tsx

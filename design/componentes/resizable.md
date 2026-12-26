@@ -16,6 +16,21 @@ Paneles ajustables (lista y detalle, editor y consola). Define mínimos.
 - Para que la persona reparta el espacio entre paneles.
 - No lo uses en móvil: apila los paneles.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Define el mínimo de cada panel. | No la uses en móvil. |
+| Deja claro el separador. | No ocultes un panel sin poder recuperarlo. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Grupo | Sí | `ResizablePanelGroup`. |
+| Paneles | Sí | `ResizablePanel`. |
+| Separador | Sí | `ResizableHandle`. |
+
 ## Ejemplo
 
 ```tsx

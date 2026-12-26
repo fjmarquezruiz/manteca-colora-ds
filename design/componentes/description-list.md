@@ -20,6 +20,21 @@ Pares de dato y valor en fichas y resúmenes. Para comparar varios elementos, [T
 - Para pares de dato y valor, como el resumen de un pedido.
 - Para varios registros comparables, [Table](table.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Escribe datos cortos y claros. | No la uses para comparar varios registros. |
+| Muestra «—» si falta el dato. | No ocultes la fila sin dato. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Término | Sí | El nombre del dato. |
+| Valor | Sí | El dato. |
+| Acción | No | Cambiarlo. |
+
 ## Ejemplo
 
 ```tsx

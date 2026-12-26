@@ -18,6 +18,21 @@ Acciones sobre varios elementos seleccionados. En [Data Table](data-table.md) su
 - Aparece al seleccionar varios elementos.
 - Para acciones sobre uno solo, ponlas en su fila.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di cuántos elementos hay seleccionados. | No la muestres sin selección. |
+| Confirma antes de borrar. | No pongas acciones de un solo elemento. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Casilla | Sí | Selecciona o quita todo. |
+| Recuento | Sí | Cuántos hay. |
+| Acciones | Sí | Botones sobre la selección. |
+
 ## Ejemplo
 
 ```tsx

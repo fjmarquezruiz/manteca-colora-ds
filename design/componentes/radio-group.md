@@ -17,6 +17,21 @@ Elegir una opción entre pocas.
 - Para elegir una sola opción entre pocas, todas a la vista.
 - Con muchas, [Select](select.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Ordena las opciones con lógica. | No la uses con muchas opciones. |
+| Deja una marcada si hay un valor habitual. | No permitas marcar dos. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Grupo | Sí | Con nombre. |
+| Círculo | Sí | `RadioGroupItem`. |
+| Etiqueta | Sí | `Label`. |
+
 ## Ejemplo
 
 ```tsx

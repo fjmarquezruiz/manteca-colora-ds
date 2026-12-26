@@ -19,6 +19,21 @@ Código: `value`, `onValueChange`, `onSearch`, `clearLabel`.
 - Para buscar contenido, con botón de limpiar.
 - Con filtros, [Filter Bar](filter-bar.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di qué se busca. | No borres la búsqueda al cambiar de página. |
+| Muestra el número de resultados. | No busques con cada tecla si es lento. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Icono | Sí | Lupa. |
+| Campo | Sí | El texto. |
+| Limpiar | No | IconButton. |
+
 ## Ejemplo
 
 ```tsx

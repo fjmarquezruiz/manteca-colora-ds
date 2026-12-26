@@ -18,6 +18,22 @@ Cabecera de la aplicación, fija arriba: marca, navegación, búsqueda y cuenta.
 - Cabecera única de la aplicación, con marca, navegación y acciones.
 - Para el título de una pantalla, [Page Header](page-header.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Deja la navegación principal y la cuenta. | No la llenes de acciones de una sola pantalla. |
+| Marca la página actual. | No repitas la cabecera dentro del contenido. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Marca | Sí | Logotipo o nombre, lleva al inicio. |
+| Navegación | No | Destinos principales. |
+| Búsqueda | No | Buscador de la aplicación. |
+| Acciones | No | Botones y [User Menu](user-menu.md). |
+
 ## Ejemplo
 
 ```tsx

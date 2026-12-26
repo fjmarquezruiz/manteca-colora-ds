@@ -20,6 +20,22 @@ Escribir y enviar un mensaje a una persona o a un asistente. Va debajo de [Messa
 - Para escribir y enviar un mensaje en una conversación o a un asistente.
 - Para texto largo de un formulario, [Textarea](textarea.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Envía con Intro y salta línea con Mayús + Intro. | No permitas enviar mensajes vacíos. |
+| Muestra los adjuntos antes de enviar. | No borres lo escrito si el envío falla. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Cuadro | Sí | Texto del mensaje. |
+| Adjuntar | No | Añade archivos. |
+| Adjuntos | No | Archivos antes de enviar. |
+| Enviar | Sí | O detener mientras responde. |
+
 ## Ejemplo
 
 ```tsx

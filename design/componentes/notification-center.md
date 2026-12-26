@@ -22,6 +22,22 @@ Campana con las notificaciones sin leer y panel con la lista. Para un aviso que 
 - Para consultar avisos pasados y sin leer.
 - Para confirmar algo que acaba de ocurrir, [Toast](toast.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di cuántas hay sin leer. | No lo uses para algo urgente. |
+| Permite marcar todas como leídas. | No marques lo no leído solo con color. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Campana | Sí | Con contador. |
+| Título | Sí | Del panel. |
+| Lista | Sí | Avisos. |
+| Vacío | No | [Empty](empty.md). |
+
 ## Ejemplo
 
 ```tsx

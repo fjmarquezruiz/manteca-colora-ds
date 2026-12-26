@@ -19,6 +19,22 @@ Acciones agrupadas sobre un mismo contenido, como un editor. Para dos o tres bot
 - Para agrupar las acciones de un contenido, como un editor.
 - Con una o dos acciones, botones sueltos.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Agrupa por función con separadores. | No pongas más de una acción `primary`. |
+| Da nombre a cada icono. | No la uses para dos o tres botones. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Barra | Sí | Con `aria-label`. |
+| Botón | No | `ToolbarButton` o `ToolbarIconButton`. |
+| Grupo de opciones | No | `ToolbarToggleGroup`. |
+| Separador | No | `ToolbarSeparator`. |
+
 ## Ejemplo
 
 ```tsx

@@ -15,6 +15,20 @@ Vista previa de un enlace al pasar el ratón o enfocarlo. En táctil no aparece:
 - Vista previa al pasar o enfocar un enlace.
 - Nunca para contenido imprescindible: en táctil no se abre.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Úsala como vista previa. | No pongas acciones dentro. |
+| Deja la misma información en el destino. | No sea la única forma de ver un dato. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Disparador | Sí | Enlace. |
+| Panel | Sí | Vista previa. |
+
 ## Ejemplo
 
 ```tsx

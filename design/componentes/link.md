@@ -21,6 +21,20 @@ Navega a otra página o sección. Para acciones, Button.
 - Para navegar.
 - Para ejecutar una acción, [Button](button.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di a dónde lleva. | No escribas «aquí» o «ver más» sin contexto. |
+| Mantén el subrayado. | No lo uses para ejecutar acciones. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Texto | Sí | El destino. |
+| Icono | No | Enlace externo u otro apoyo. |
+
 ## Ejemplo
 
 ```tsx

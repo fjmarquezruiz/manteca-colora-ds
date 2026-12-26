@@ -15,6 +15,23 @@ En `pie` y `donut`, cada fila de `data` es un sector y solo se usa la primera se
 - Para comparar cifras o ver su evolución.
 - Para una sola cifra, [Stat Card](stat-card.md). Para valores exactos, [Table](table.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Titula diciendo qué se mide y en qué unidad. | No uses más de cinco series. |
+| Ofrece los datos en tabla. | No distingas series solo por el color. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Gráfico | Sí | Barras, líneas o sectores. |
+| Ejes | No | Unidades y categorías. |
+| Leyenda | No | Con dos o más series. |
+| Tooltip | No | Valor del punto. |
+| Ver datos | No | Tabla equivalente. |
+
 ## Ejemplo
 
 ```tsx

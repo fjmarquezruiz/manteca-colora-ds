@@ -23,6 +23,22 @@ Muestra y oculta contenido secundario relacionado. No usar para información que
 - Para secciones largas e independientes, como preguntas frecuentes.
 - Si el contenido es imprescindible, muéstralo sin plegar. Para un solo bloque, [Collapsible](collapsible.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Titula cada sección con lo que contiene. | No escondas ahí información imprescindible. |
+| Agrupa contenidos del mismo nivel. | No metas un acordeón dentro de otro. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Elemento | Sí | `AccordionItem`, una sección. |
+| Disparador | Sí | Título que abre y cierra (`AccordionTrigger`). |
+| Chevron | No | Indica si está abierto. |
+| Contenido | Sí | Lo que se despliega (`AccordionContent`). |
+
 ## Ejemplo
 
 ```tsx

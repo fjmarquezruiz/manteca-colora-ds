@@ -19,6 +19,22 @@ Búsqueda y filtros de una lista, con los que están aplicados debajo. Para un �
 - Sobre una lista: búsqueda, filtros y los que están aplicados.
 - Si solo hay búsqueda, [Search Field](search-field.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Muestra los filtros aplicados. | No escondas el número de resultados. |
+| Permite quitar cada filtro. | No la uses para un solo campo de texto. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Búsqueda | No | [Search Field](search-field.md). |
+| Filtros | Sí | Controles. |
+| Aplicados | No | Uno por filtro, con quitar. |
+| Recuento | No | Resultados. |
+
 ## Ejemplo
 
 ```tsx

@@ -18,6 +18,22 @@ Figma: `title`, `description`, `showMedia`, `showDescription`, `showActions`, `i
 - Cuando no hay contenido: di por qué y ofrece el siguiente paso.
 - Mientras carga, [Skeleton](skeleton.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di qué falta y el siguiente paso. | No muestres solo «No hay datos». |
+| Ofrece una acción. | No lo enseñes mientras carga. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Icono | No | Decorativo. |
+| Título | Sí | Qué falta. |
+| Descripción | No | Por qué y qué hacer. |
+| Acción | No | Botón principal. |
+
 ## Ejemplo
 
 ```tsx

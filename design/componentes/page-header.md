@@ -19,6 +19,23 @@ Primera pieza del contenido: dónde estás, qué es y qué puedes hacer. Una por
 - Título, contexto y acciones principales de una pantalla. Uno por página.
 - La cabecera global es [App Header](app-header.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Usa un solo `h1`. | No pongas dos acciones `primary`. |
+| Titula como el enlace que lleva aquí. | No repitas la cabecera de la aplicación. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Ruta | No | [Breadcrumb](breadcrumb.md). |
+| Título | Sí | Nombre de la pantalla. |
+| Descripción | No | Contexto. |
+| Acciones | No | Botones. |
+| Pestañas | No | `TabsList`. |
+
 ## Ejemplo
 
 ```tsx

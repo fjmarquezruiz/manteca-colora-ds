@@ -21,6 +21,21 @@ Una diapositiva por vista, con deslizamiento, posición (contador o bullets) y f
 - Para recorrer elementos del mismo tipo, como fotos.
 - No escondas en él contenido imprescindible.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Indica cuántas diapositivas hay. | No avances solo, sin que la persona lo pida. |
+| Usa elementos del mismo tipo. | No escondas contenido imprescindible. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Diapositiva | Sí | Un elemento por vista. |
+| Contador o bullets | Sí | Posición actual. |
+| Flechas | No | Anterior y siguiente. |
+
 ## Ejemplo
 
 ```tsx

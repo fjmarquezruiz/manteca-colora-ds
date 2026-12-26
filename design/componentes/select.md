@@ -18,6 +18,22 @@ Margen lateral: 12 px; 16 px en `lg`.
 - Para elegir una opción entre 5 y 15.
 - Con menos, [Radio Group](radio-group.md). Con muchas, [Combobox](combobox.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Pon un valor por defecto si lo hay habitual. | No lo uses con menos de 5 opciones. |
+| Usa [Field](field.md) para la etiqueta. | No uses el placeholder como etiqueta. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Disparador | Sí | `SelectTrigger`. |
+| Valor | Sí | `SelectValue`. |
+| Lista | Sí | `SelectContent`. |
+| Opción | Sí | `SelectItem`. |
+
 ## Ejemplo
 
 ```tsx

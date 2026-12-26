@@ -20,6 +20,21 @@ Comunica estado, categoría o atributo. No sustituye a un botón.
 - Para estado, categoría o atributo. No sustituye a un botón.
 - Una o dos palabras y, como máximo, tres juntos.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Usa una o dos palabras. | No lo uses como botón. |
+| Acompaña el color con texto. | No pongas más de tres juntos. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Icono | No | Apoya el significado. |
+| Texto | Sí | El estado. |
+| Quitar | No | Si se puede eliminar. |
+
 ## Ejemplo
 
 ```tsx

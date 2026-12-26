@@ -19,6 +19,23 @@ Código: `FileUpload` (`accept`, `multiple`, `maxSize`, `invalid`, `hint`, `onFi
 - Para elegir o arrastrar archivos.
 - Para mostrar un archivo ya adjunto, [Attachment](attachment.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di formatos y tamaño máximo. | No valides solo en el navegador. |
+| Muestra el progreso y el error de cada archivo. | No obligues a arrastrar. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Zona | Sí | Soltar o pulsar. |
+| Texto | Sí | Qué se admite. |
+| Lista | No | Archivos (`FileUploadItem`). |
+| Progreso | No | Avance de cada uno. |
+| Quitar | No | IconButton. |
+
 ## Ejemplo
 
 ```tsx

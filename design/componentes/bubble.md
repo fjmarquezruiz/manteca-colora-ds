@@ -20,6 +20,20 @@ Respecto a shadcn: sin `secondary` (igual que muted) ni `tinted` (pedía token n
 - Para el texto de un mensaje de conversación.
 - Con autor y avatar, dentro de [Message](message.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Alinea a la derecha lo que escribe la persona. | No distingas quién habla solo por el color. |
+| Usa `ghost` en respuestas largas. | No metas formularios dentro. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Globo | Sí | Contiene el texto (`BubbleContent`). |
+| Reacciones | No | Debajo del globo (`BubbleReactions`). |
+
 ## Ejemplo
 
 ```tsx

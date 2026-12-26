@@ -16,6 +16,21 @@ Panel flotante con contenido interactivo.
 - Contenido interactivo breve junto a su botón.
 - Solo texto de ayuda, [Tooltip](tooltip.md). Una tarea completa, [Dialog](dialog.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Ponle nombre accesible. | No lo uses solo para texto de ayuda. |
+| Que la tarea sea breve. | No abras un popover desde otro. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Disparador | Sí | Botón. |
+| Panel | Sí | `PopoverContent`. |
+| Cerrar | No | `PopoverClose`. |
+
 ## Ejemplo
 
 ```tsx

@@ -19,6 +19,21 @@ Acción conocida y repetida (cerrar, editar) cuando hay poco espacio.
 - Para acciones conocidas y repetidas cuando falta espacio.
 - Si el icono no se entiende solo, usa un [Button](button.md) con texto.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Pon siempre `aria-label`. | No uses un icono ambiguo sin Tooltip. |
+| Úsalo en acciones repetidas. | No lo hagas la acción principal de un formulario. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Contenedor | Sí | Zona pulsable. |
+| Icono | Sí | La acción. |
+| Spinner | No | Mientras carga. |
+
 ## Ejemplo
 
 ```tsx

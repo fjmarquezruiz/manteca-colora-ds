@@ -17,6 +17,22 @@ Confirmar acciones importantes.
 - Para confirmar algo que borra o no se puede deshacer.
 - Para una tarea o un formulario, [Dialog](dialog.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di en el título qué se va a borrar. | No preguntes solo «¿Estás seguro?». |
+| Nombra el botón con la acción: «Borrar proyecto». | No uses «Aceptar» u «OK». |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Título | Sí | La pregunta o la acción (`AlertDialogTitle`). |
+| Descripción | No | Consecuencias (`AlertDialogDescription`). |
+| Cancelar | Sí | Salida segura, con el foco inicial. |
+| Acción | Sí | Confirma (`AlertDialogAction`). |
+
 ## Ejemplo
 
 ```tsx

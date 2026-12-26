@@ -19,6 +19,22 @@ Item: type trigger, link × state default, hover, focus, open o active. Link de 
 - Navegación principal de un sitio, con paneles de enlaces.
 - Navegación lateral de una aplicación, [Sidebar](sidebar.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Limita los destinos principales. | No lo uses para acciones. |
+| Marca la página actual. | No abras paneles solo al pasar el ratón. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Lista | Sí | Elementos. |
+| Disparador | No | Abre un panel. |
+| Enlace | Sí | Destino. |
+| Panel | No | Enlaces con descripción. |
+
 ## Ejemplo
 
 ```tsx

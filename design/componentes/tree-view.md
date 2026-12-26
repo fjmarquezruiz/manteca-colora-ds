@@ -24,6 +24,23 @@ Tree Branch es una pieza de Tree View.
 - Para jerarquías, como carpetas y archivos.
 - Con un solo nivel, una lista de [Item](item.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Usa nombres cortos. | No la uses para un solo nivel. |
+| Muestra ramas si hay varios niveles. | No la uses como navegación principal. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Fila | Sí | Un nodo. |
+| Chevron | No | Abre o cierra. |
+| Icono | No | Carpeta o archivo. |
+| Texto | Sí | Nombre. |
+| Ramas | No | Líneas de jerarquía. |
+
 ## Ejemplo
 
 ```tsx

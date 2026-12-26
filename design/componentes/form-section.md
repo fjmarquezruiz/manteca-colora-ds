@@ -19,6 +19,23 @@ Agrupa campos con un título dentro de un formulario y resume sus errores. Cada 
 - Para agrupar campos relacionados en un formulario largo.
 - Con uno o dos campos no hace falta.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Resume los errores arriba al enviar. | No muestres el resumen mientras se escribe. |
+| Agrupa campos relacionados. | No crees secciones de un solo campo. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Título | Sí | Nombre del grupo. |
+| Descripción | No | Contexto. |
+| Campos | Sí | [Field](field.md). |
+| Acciones | No | `FormActions`. |
+| Resumen de errores | No | `ErrorSummary`. |
+
 ## Ejemplo
 
 ```tsx

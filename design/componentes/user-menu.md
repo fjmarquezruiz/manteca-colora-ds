@@ -20,6 +20,22 @@ Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
 - Acceso a la cuenta y cierre de sesión, en la cabecera o la barra lateral.
 - Para otras acciones, [Dropdown Menu](dropdown-menu.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Muestra de quién es la cuenta. | No mezcles acciones que no son de la cuenta. |
+| Deja «Cerrar sesión» al final. | No cierres sesión sin indicarlo en el texto. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Disparador | Sí | Avatar, solo o con nombre. |
+| Identidad | Sí | Nombre y detalle. |
+| Acciones | Sí | Ajustes. |
+| Cerrar sesión | Sí | Última acción. |
+
 ## Ejemplo
 
 ```tsx

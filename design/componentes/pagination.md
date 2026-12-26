@@ -18,6 +18,22 @@ Pagination Item: size × type page, current, previous, next, ellipsis × state d
 - Para listas largas divididas en páginas.
 - Si todo cabe en una, no la muestres.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Mantén la posición de los controles. | No la muestres con una sola página. |
+| Usa la compacta en móvil. | No la mezcles con scroll infinito. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Anterior | Sí | Flecha. |
+| Páginas | No | Números. |
+| Puntos suspensivos | No | Páginas omitidas. |
+| Siguiente | Sí | Flecha. |
+
 ## Ejemplo
 
 ```tsx

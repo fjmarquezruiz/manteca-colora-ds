@@ -17,6 +17,21 @@ Cambia entre vistas del mismo contexto.
 - Para alternar vistas del mismo nivel sin cambiar de página.
 - Para pasos en orden, [Stepper](stepper.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Usa nombres cortos. | No las uses para pasos en orden. |
+| Mantén el mismo nivel de contenido. | No anides pestañas. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Lista | Sí | `TabsList`. |
+| Pestaña | Sí | `TabsTrigger`. |
+| Panel | Sí | `TabsContent`. |
+
 ## Ejemplo
 
 ```tsx

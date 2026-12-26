@@ -17,6 +17,20 @@ Desplazamiento propio en paneles y listas acotadas, no en la página.
 - Para una zona con scroll propio y barra del sistema de diseño.
 - La página entera usa el scroll del navegador.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Deja ver que hay más contenido. | No la uses para la página entera. |
+| Ponle nombre a la región. | No anides zonas con scroll. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Zona | Sí | Contenido visible. |
+| Barra | No | Posición. |
+
 ## Ejemplo
 
 ```tsx

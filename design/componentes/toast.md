@@ -15,6 +15,23 @@ Aviso temporal.
 - Confirmación breve de algo que acaba de pasar.
 - Si la persona debe actuar o no puede perderlo, [Alert](alert.md) o [Dialog](dialog.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Confirma en una frase. | No pongas nada que no se pueda perder. |
+| Ofrece una sola acción. | No apiles varios a la vez. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Icono | No | Tipo. |
+| Título | Sí | Qué ha pasado. |
+| Descripción | No | Detalle. |
+| Acción | No | Deshacer u otra. |
+| Cerrar | Sí | IconButton. |
+
 ## Ejemplo
 
 Pon `<Toaster />` una vez, en la raíz, y llama a `toast()` desde cualquier parte:

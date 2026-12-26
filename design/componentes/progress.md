@@ -19,6 +19,20 @@ Figma: `label`, `showLabel`. En código la etiqueta y el valor se componen apart
 - Para el avance de una tarea.
 - Si no sabes cuánto falta y es breve, [Spinner](spinner.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di qué está avanzando. | No finjas un porcentaje. |
+| Usa indeterminado si no sabes cuánto falta. | No lo uses para pasos de un proceso. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Pista | Sí | El total. |
+| Indicador | Sí | Lo avanzado. |
+
 ## Ejemplo
 
 ```tsx

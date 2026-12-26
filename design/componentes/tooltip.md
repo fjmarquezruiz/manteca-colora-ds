@@ -15,6 +15,20 @@ Texto breve al pasar o enfocar.
 - Para nombrar un botón de icono o dar una ayuda muy breve.
 - Sin enlaces ni botones dentro: usa [Popover](popover.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Sé muy breve. | No metas enlaces o botones. |
+| Úsalo para nombrar iconos. | No pongas información imprescindible. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Disparador | Sí | El control. |
+| Contenido | Sí | El texto. |
+
 ## Ejemplo
 
 ```tsx

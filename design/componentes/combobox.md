@@ -21,6 +21,22 @@ Margen lateral: 12 px; 16 px en `lg`.
 - Para elegir uno de una lista larga, escribiendo para filtrar.
 - Con pocas opciones, [Select](select.md). Para varias, [Multi Select](multi-select.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di qué se busca en el placeholder. | No lo uses con menos de 10 opciones. |
+| Muestra «Sin resultados». | No uses el placeholder como etiqueta. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Campo | Sí | Valor elegido. |
+| Búsqueda | Sí | Filtra la lista. |
+| Opciones | Sí | Lista filtrada. |
+| Sin resultados | Sí | Mensaje cuando no hay coincidencias. |
+
 ## Ejemplo
 
 ```tsx

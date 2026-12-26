@@ -15,6 +15,20 @@ Mantiene una proporción al cambiar el ancho (imágenes, vídeo, mapas).
 - Para imágenes, vídeos y mapas que deben conservar su proporción.
 - No lo uses con texto: se cortaría al crecer.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Úsalo con imágenes, vídeos y mapas. | No metas texto que pueda cortarse. |
+| Ajusta la imagen con `object-cover`. | No deformes la imagen para que encaje. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Marco | Sí | Fija la proporción. |
+| Contenido | Sí | Imagen, vídeo o mapa. |
+
 ## Ejemplo
 
 ```tsx

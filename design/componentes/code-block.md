@@ -17,6 +17,22 @@ Código con copiar y sintaxis coloreada. Pasa `language` (`ts`, `python`, `bash`
 - Para código o comandos que se leen o se copian.
 - Para una palabra suelta dentro de un texto, basta `font-mono`.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Indica el lenguaje para colorear. | No lo uses para una palabra dentro de un texto. |
+| Deja copiar el código. | No pegues capturas de código. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Cabecera | No | Nombre del archivo o lenguaje. |
+| Código | Sí | El contenido. |
+| Números de línea | No | Para referirse a una línea. |
+| Copiar | Sí | IconButton. |
+
 ## Ejemplo
 
 ```tsx

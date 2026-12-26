@@ -16,6 +16,23 @@ Ventana modal para una tarea corta.
 - Para una tarea corta sin salir de la página.
 - Confirmar un borrado: [Alert Dialog](alert-dialog.md). Panel largo o de filtros: [Sheet](sheet.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Pon un título que diga la tarea. | No abras un diálogo desde otro. |
+| Deja la acción principal al final. | No metas procesos largos. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Título | Sí | `DialogTitle`. |
+| Descripción | No | `DialogDescription`. |
+| Cuerpo | No | Contenido, con scroll (`DialogBody`). |
+| Pie | No | Acciones (`DialogFooter`). |
+| Cerrar | Sí | IconButton. |
+
 ## Ejemplo
 
 ```tsx

@@ -25,6 +25,21 @@ Margen lateral, también del icono: 12 px; 16 px en `lg`.
 - Para una fecha o un rango dentro de un formulario.
 - Para fechas conocidas y lejanas, como un nacimiento, un [Input](input.md) puede ser más rápido.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Indica el formato o un ejemplo. | No la uses para fechas de nacimiento si basta un [Input](input.md). |
+| Deshabilita fechas no válidas. | No uses el placeholder como etiqueta. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Campo | Sí | Fecha elegida. |
+| Icono | Sí | Calendario. |
+| Panel | Sí | [Calendar](calendar.md) en un Popover. |
+
 ## Ejemplo
 
 ```tsx

@@ -20,6 +20,22 @@ Elegir varios valores de una lista con búsqueda; cada uno queda como un Tag. Pa
 - Para elegir varios de una lista larga.
 - Con pocas opciones, casillas ([Checkbox](checkbox.md)).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Muestra lo elegido como Tag. | No lo uses con menos de cinco opciones. |
+| Permite quitar cada valor. | No trunques todas las etiquetas elegidas. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Campo | Sí | Con los Tag elegidos. |
+| Tags | No | Un valor cada uno. |
+| Búsqueda | Sí | Filtra. |
+| Opciones | Sí | Con marca. |
+
 ## Ejemplo
 
 ```tsx

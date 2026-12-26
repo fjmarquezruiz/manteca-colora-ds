@@ -15,6 +15,20 @@ Lista de mensajes que sigue al final mientras llega contenido; si subes, ofrece 
 - Para una lista de mensajes que crece y sigue al último.
 - Para otros contenidos con scroll, [Scroll Area](scroll-area.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Respeta la posición si la persona sube. | No la arrastres al final mientras lee. |
+| Ofrece «Ir al final». | No la uses fuera de listas que crecen. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Zona de scroll | Sí | Los mensajes. |
+| Ir al final | No | IconButton. |
+
 ## Ejemplo
 
 ```tsx

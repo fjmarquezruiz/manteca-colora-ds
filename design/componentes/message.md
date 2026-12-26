@@ -17,6 +17,22 @@ Propiedades `header` y `showFooter`.
 - Una fila de conversación con avatar, autor y pie.
 - Solo el globo de texto, [Bubble](bubble.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Escribe siempre el autor. | No dependas del avatar para identificar. |
+| Agrupa mensajes seguidos del mismo autor. | No ocultes acciones solo al pasar el ratón. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Avatar | No | `MessageAvatar`. |
+| Autor | Sí | `MessageHeader`. |
+| Contenido | Sí | [Bubble](bubble.md). |
+| Pie | No | Hora y acciones (`MessageFooter`). |
+
 ## Ejemplo
 
 ```tsx

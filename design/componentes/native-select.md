@@ -19,6 +19,21 @@ Margen lateral, también del icono: 12 px; 16 px en `lg`.
 - Lista nativa del sistema: la mejor opción en móvil y formularios sencillos.
 - Si las opciones necesitan icono o estilo propio, [Select](select.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Úsalo en móvil y formularios sencillos. | No intentes estilar la lista. |
+| Ordena las opciones con lógica. | No lo uses con dos opciones. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Campo | Sí | Valor elegido. |
+| Chevron | Sí | Indica lista. |
+| Lista | Sí | La del sistema. |
+
 ## Ejemplo
 
 ```tsx

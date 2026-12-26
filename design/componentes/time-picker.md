@@ -19,6 +19,21 @@ Textos: `placeholder`, `value`. En código hay además `readOnly`.
 - Para una hora, escrita o elegida en el panel.
 - Para fecha y hora, combínalo con [Date Picker](date-picker.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Permite teclear la hora. | No obligues a usar el panel. |
+| Ajusta `step` a las franjas válidas. | No lo uses para duraciones. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Campo | Sí | Horas y minutos. |
+| Botón de reloj | Sí | IconButton. |
+| Panel | No | Columnas de hora y minuto. |
+
 ## Ejemplo
 
 ```tsx

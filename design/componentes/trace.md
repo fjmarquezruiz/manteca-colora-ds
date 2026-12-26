@@ -18,6 +18,22 @@ Las variantes son de Trace Step.
 - Para mostrar los pasos que sigue un agente o un proceso automático.
 - Para un historial de personas, [Timeline](timeline.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di el estado con texto. | No lo uses para historial de personas. |
+| Deja el detalle plegado. | No muestres registros en bruto como título. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Estado | Sí | Icono y texto. |
+| Título | Sí | El paso. |
+| Dato | No | Resumen breve. |
+| Detalle | No | Desplegable. |
+
 ## Ejemplo
 
 ```tsx

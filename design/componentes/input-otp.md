@@ -18,6 +18,21 @@ Input OTP Slot: size × default, filled, focus, error, disabled.
 - Para códigos de verificación de longitud fija.
 - No lo uses para contraseñas ni teléfonos.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Permite pegar el código. | No lo uses para contraseñas. |
+| Explica dónde llega el código. | No borres todo al fallar. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Casillas | Sí | Un carácter por casilla (`InputOTPSlot`). |
+| Grupo | Sí | `InputOTPGroup`. |
+| Separador | No | Divide grupos. |
+
 ## Ejemplo
 
 ```tsx

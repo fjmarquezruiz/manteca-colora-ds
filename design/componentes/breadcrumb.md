@@ -18,6 +18,22 @@ Breadcrumb Item: size × type link, current, ellipsis × state default, hover, f
 - Para jerarquías de tres niveles o más.
 - No lo uses como historial ni para pasos de un proceso ([Stepper](stepper.md)).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Empieza en el nivel más alto. | No lo uses como historial de navegación. |
+| Colapsa los niveles intermedios si no caben. | No pongas enlace en la página actual. |
+
+## Anatomía
+
+| Elemento | Obligatorio | Qué es |
+| --- | --- | --- |
+| Enlace | Sí | Cada nivel superior (`BreadcrumbLink`). |
+| Separador | Sí | Entre niveles. |
+| Página actual | Sí | Sin enlace (`BreadcrumbPage`). |
+| Puntos suspensivos | No | Niveles ocultos. |
+
 ## Ejemplo
 
 ```tsx
