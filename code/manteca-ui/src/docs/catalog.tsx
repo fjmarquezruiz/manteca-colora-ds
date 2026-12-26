@@ -11,10 +11,10 @@ import { Separator } from "@/components/ui/separator"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
 import { cn, plain } from "@/lib/utils"
 import { groups, pages, read, type Page } from "./content"
+import { ComponentSheet } from "./component"
 import { colorNames, foundationViews } from "./foundations"
 import { Home } from "./home"
 import { Markdown } from "./markdown"
-import { Preview } from "./preview"
 import { useRoute } from "./router"
 
 const contentId = "contenido"
@@ -108,7 +108,7 @@ function Navigation({ path }: { path: string }) {
         {groups.map(([group, list]) => (
           <SidebarGroup key={group} label={group}>
             {list.map((p) => (
-              <SidebarItem key={p.path} ref={p.path === path ? reveal : undefined} href={`#/${p.path}`} icon={null} label={p.title} active={p.path === path} className={cn("h-8", p.path === path && current)} />
+              <SidebarItem key={p.path} ref={p.path === path ? reveal : undefined} href={`#/${p.path}`} icon={null} label={p.title} active={p.path === path} className={cn("h-8 text-xs", p.path === path && current)} />
             ))}
           </SidebarGroup>
         ))}
@@ -127,7 +127,7 @@ function Pager({ page }: { page: Page }) {
       <nav aria-label="Páginas contiguas" className="grid gap-4 sm:grid-cols-2">
       {around.map(([label, to]) => to && (
         <Item key={label} asChild className={label === "Siguiente" ? "text-right sm:col-start-2" : undefined}>
-          <a href={`#/${to.path}`}><ItemContent><ItemDescription>{label}</ItemDescription><ItemTitle className="text-2xl">{to.title}</ItemTitle></ItemContent></a>
+          <a href={`#/${to.path}`}><ItemContent><ItemDescription className="text-xs">{label}</ItemDescription><ItemTitle className="text-base">{to.title}</ItemTitle></ItemContent></a>
         </Item>
       ))}
       </nav>
@@ -135,20 +135,21 @@ function Pager({ page }: { page: Page }) {
   )
 }
 
-function Document({ page, dark }: { page: Page; dark: boolean }) {
+function Document({ page, section, dark }: { page: Page; section?: string; dark: boolean }) {
   const { links, lead, body } = read(page)
   const Foundation = foundationViews[page.path]
   return (
     <>
       <div className="mx-auto w-full max-w-6xl px-4 pt-8 md:px-8">
         <PageHeader
-          className="px-0 pb-6 [&_h1]:text-2xl [&_h1]:font-bold"
+          size="sm"
+          className="px-0 pb-8 [&_h1]:text-2xl"
           title={page.title}
           description={
             lead ? (
               <>
                 <Markdown inline file={page.file}>{lead}</Markdown>
-                <span className="mt-2 block text-sm"><Markdown inline file={page.file}>{links!}</Markdown></span>
+                <span className="mt-3 block text-xs"><Markdown inline file={page.file}>{links!}</Markdown></span>
               </>
             ) : (
               page.summary
@@ -157,8 +158,7 @@ function Document({ page, dark }: { page: Page; dark: boolean }) {
         />
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-8 p-4 md:p-8">
-        {page.demo && <Preview demo={page.demo} title={page.title} dark={dark} />}
-        {Foundation ? <Foundation page={page} /> : <Markdown file={page.file}>{body}</Markdown>}
+        {page.demo ? <ComponentSheet page={page} section={section} dark={dark} /> : Foundation ? <Foundation page={page} /> : <Markdown file={page.file}>{body}</Markdown>}
         <Pager page={page} />
       </div>
     </>
@@ -212,7 +212,7 @@ export default function Catalog() {
           <Navigation path={path} />
           <SidebarInset>
             <main ref={main} id={contentId} tabIndex={-1} className="outline-none">
-              {page ? <Document key={page.path} page={page} dark={dark} /> : path ? <NotFound /> : <Home />}
+              {page ? <Document key={page.path} page={page} section={section} dark={dark} /> : path ? <NotFound /> : <Home />}
             </main>
           </SidebarInset>
         </div>

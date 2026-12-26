@@ -15,6 +15,23 @@ Mensaje en contexto.
 - Para un mensaje ligado a una parte de la página.
 - Aviso de toda la aplicación: [Banner](banner.md). Confirmación pasajera: [Toast](toast.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Explica qué ha pasado y cómo arreglarlo. | No lo uses para confirmar algo pasajero. |
+| Ponlo junto a lo que afecta. | No apiles varios avisos seguidos. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Icono | Opcional. Refuerza el tipo. |
+| Título | Opcional. Resume el aviso. |
+| Mensaje | El detalle. |
+| Acción | Opcional. Un paso para resolverlo. |
+| Cerrar | Opcional. Descarta el aviso. |
+
 ## Ejemplo
 
 ```tsx

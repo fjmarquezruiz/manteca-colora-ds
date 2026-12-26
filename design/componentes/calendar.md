@@ -21,6 +21,21 @@ Calendar Day (16): size sm/md × state default, hover, focus, selected, today, r
 - Para elegir fechas a la vista.
 - En un formulario, [Date Picker](date-picker.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Deshabilita los días que no valen. | No lo uses para fechas muy lejanas sin desplegables. |
+| Muestra dos meses para intervalos largos. | No marques la selección solo con color. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Cabecera | Mes y año, como título o como dos desplegables (caption=dropdown), con anterior y siguiente. |
+| Días de la semana | Abreviados. |
+| Día | Calendar Day: un estado por día. |
+
 ## Ejemplo
 
 ```tsx

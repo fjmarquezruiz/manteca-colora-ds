@@ -19,6 +19,23 @@ Historial de actividad, del suceso más reciente al más antiguo. Para los pasos
 - Para un historial ordenado en el tiempo.
 - Para pasos pendientes de completar, [Stepper](stepper.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Pon lo más reciente arriba. | No la uses para pasos pendientes. |
+| Escribe qué pasó y quién. | No dependas del color de la marca. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Marca | Punto o círculo con icono. |
+| Línea | Une los sucesos. El último no la lleva. |
+| Título | Qué ha pasado, en pocas palabras. |
+| Fecha | Opcional. Baja de línea si no cabe (en código). |
+| Descripción | Opcional. |
+
 ## Ejemplo
 
 ```tsx

@@ -18,6 +18,23 @@ Cabecera de la aplicación, fija arriba: marca, navegación, búsqueda y cuenta.
 - Cabecera única de la aplicación, con marca, navegación y acciones.
 - Para el título de una pantalla, [Page Header](page-header.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Deja la navegación principal y la cuenta. | No la llenes de acciones de una sola pantalla. |
+| Marca la página actual. | No repitas la cabecera dentro del contenido. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Marca | Logotipo o nombre, con enlace al inicio. |
+| Navegación | Navigation Menu, de dos a cinco entradas. |
+| Búsqueda | Opcional. Search Field sm. |
+| Acciones | Hasta tres: Notification Center, User Menu u otro IconButton. |
+| Menú | En estrecho, IconButton que abre un Sheet. |
+
 ## Ejemplo
 
 ```tsx

@@ -20,6 +20,23 @@ Escribir y enviar un mensaje a una persona o a un asistente. Va debajo de [Messa
 - Para escribir y enviar un mensaje en una conversación o a un asistente.
 - Para texto largo de un formulario, [Textarea](textarea.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Envía con Intro y salta línea con Mayús + Intro. | No permitas enviar mensajes vacíos. |
+| Muestra los adjuntos antes de enviar. | No borres lo escrito si el envío falla. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Adjuntos | Opcional. Attachment sm, uno por archivo. |
+| Texto | Crece con lo escrito hasta un máximo; después, scroll. |
+| Adjuntar | Opcional. IconButton ghost. |
+| Acciones | Opcional, en código: modelo o herramientas, junto a adjuntar. |
+| Enviar | IconButton primary. Con la respuesta en curso, detener. |
+
 ## Ejemplo
 
 ```tsx

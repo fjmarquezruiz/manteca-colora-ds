@@ -18,6 +18,23 @@ Acciones sobre varios elementos seleccionados. En [Data Table](data-table.md) su
 - Aparece al seleccionar varios elementos.
 - Para acciones sobre uno solo, ponlas en su fila.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di cuántos elementos hay seleccionados. | No la muestres sin selección. |
+| Confirma antes de borrar. | No pongas acciones de un solo elemento. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Checkbox | Parcial: selecciona todo. Marcada: quita la selección. |
+| Recuento | Cuántas hay seleccionadas del total. |
+| Acciones | Button ghost sm. Dos o tres. |
+| Más | IconButton con Dropdown Menu para el resto. |
+| Quitar selección | IconButton, siempre a la derecha. |
+
 ## Ejemplo
 
 ```tsx

@@ -18,6 +18,22 @@ Figma: `message`, `actionLabel`, `showIcon`, `showAction`, `showClose`. Código:
 - Para avisos que afectan a toda la aplicación, como un corte o un mantenimiento.
 - Si afecta a una sección, [Alert](alert.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Resérvalo para avisos de toda la aplicación. | No muestres más de uno a la vez. |
+| Di el plazo o el alcance. | No lo uses para publicidad. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Icono | Refuerza el tipo (showIcon). |
+| Mensaje | Una o dos frases. |
+| Acción | Un enlace o botón link (showAction). |
+| Cerrar | Solo si el aviso se puede descartar (showClose). |
+
 ## Ejemplo
 
 ```tsx

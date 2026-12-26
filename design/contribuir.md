@@ -59,12 +59,16 @@ Título, enlaces a Figma y código y uso en un párrafo (el catálogo lee los tr
 | --- | --- | --- |
 | `## Variantes (N)` | Propiedades y valores | Sí |
 | `## Uso` | Cuándo usarlo y qué usar si no | Sí |
+| `## Sí y no` | Tabla de pares: qué hacer y qué evitar, igual que en Figma | Sí |
+| `## Anatomía` | Tabla de elementos y su función, igual que en Figma | Sí |
 | `## Ejemplo` | Bloque `tsx` con sus `import`; se compila | Sí |
 | `## Comportamiento y accesibilidad` | Teclado, foco, nombres y estados | Sí |
 | (propias) | Lo específico del componente | No |
 | `## Redimensionado (Figma)`, `## Composición` | | No |
 | `## Tokens` | Variables y estilos | Sí |
 | `## Pendientes` | | No |
+
+El catálogo reparte las secciones en pestañas: `Variantes` y `Tokens` van en «Propiedades», `Comportamiento y accesibilidad` en «Accesibilidad» y el resto en «Resumen». La tabla de props no se escribe en la ficha: sale de los tipos del componente.
 
 El enlace de Figma apunta al set de componentes, no a su documentación. `npm run check:docs` comprueba el orden y compila los ejemplos.
 

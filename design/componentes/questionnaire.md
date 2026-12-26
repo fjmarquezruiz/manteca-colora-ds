@@ -18,6 +18,23 @@ Sin atajos de teclado numéricos.
 - Para preguntas guiadas con opciones, de una en una.
 - Para un formulario normal, [Field](field.md) y [Form Section](form-section.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Pregunta una cosa por paso. | No la uses como formulario largo. |
+| Deja volver atrás. | No obligues a responder sin necesidad. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Progreso | Opcional. Paso actual. |
+| Pregunta | `legend`. |
+| Opciones | Respuestas. |
+| Error | Opcional. Con `role="alert"`. |
+| Navegación | Atrás y siguiente. |
+
 ## Ejemplo
 
 ```tsx

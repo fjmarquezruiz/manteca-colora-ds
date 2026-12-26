@@ -16,6 +16,20 @@ Nombra un control de formulario.
 - Nombra un control de formulario.
 - Para un título de sección usa un encabezado.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Sé breve y concreto. | No termines con dos puntos. |
+| Marca lo opcional. | No marques solo con asterisco. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Texto | Nombre del control. |
+| Opcional | Opcional. «(opcional)». |
+
 ## Ejemplo
 
 ```tsx

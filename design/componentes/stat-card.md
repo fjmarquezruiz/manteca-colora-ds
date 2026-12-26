@@ -20,6 +20,23 @@ Una cifra clave con su cambio. Para leer valores en el tiempo, [Chart](chart.md)
 - Para una cifra clave con su cambio.
 - Varias series o evolución detallada, [Chart](chart.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di el periodo del cambio. | No indiques subida o bajada solo con color. |
+| Redondea la cifra. | No metas varias cifras en una. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Etiqueta | Qué se mide. |
+| Valor | Ya formateado, con su unidad. |
+| Tendencia | Opcional. Tag con flecha y diferencia. |
+| Descripción | Opcional. Con qué se compara. |
+| Línea | Opcional. Evolución sin ejes ni valores. |
+
 ## Ejemplo
 
 ```tsx

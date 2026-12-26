@@ -19,6 +19,24 @@ Agrupa campos con un título dentro de un formulario y resume sus errores. Cada 
 - Para agrupar campos relacionados en un formulario largo.
 - Con uno o dos campos no hace falta.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Resume los errores arriba al enviar. | No muestres el resumen mientras se escribe. |
+| Agrupa campos relacionados. | No crees secciones de un solo campo. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Separator | Desde la segunda sección. |
+| Título | Obligatorio. Da nombre al grupo. |
+| Descripción | Opcional. Por qué se pide. |
+| Campos | Uno o más Field, en una columna. |
+| Error Summary | Sobre el formulario: título y un enlace por error. |
+| Botones | Al final: principal y, si hace falta, cancelar. |
+
 ## Ejemplo
 
 ```tsx

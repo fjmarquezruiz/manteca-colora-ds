@@ -21,6 +21,20 @@ Margen lateral: 12 px; 16 px en `lg`.
 - Para elegir uno de una lista larga, escribiendo para filtrar.
 - Con pocas opciones, [Select](select.md). Para varias, [Multi Select](multi-select.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Di qué se busca en el placeholder. | No lo uses con menos de 10 opciones. |
+| Muestra «Sin resultados». | No uses el placeholder como etiqueta. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Disparador | Muestra el valor o el placeholder. |
+| Panel | Popover con Command: búsqueda, lista y «Sin resultados». |
+
 ## Ejemplo
 
 ```tsx

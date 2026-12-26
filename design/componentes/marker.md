@@ -15,6 +15,21 @@ Estado, hito o separador de fecha en una conversación.
 - Para marcar un estado o separar tramos de una conversación.
 - Para separar contenido general, [Separator](separator.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Sé breve. | No lo uses fuera de una conversación. |
+| Separa por fechas o estados. | No lo uses como mensaje. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Texto | Estado o fecha. |
+| Icono | Opcional. Decorativo. |
+| Líneas | Opcional. En el tipo separador. |
+
 ## Ejemplo
 
 ```tsx

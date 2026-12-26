@@ -20,6 +20,20 @@ Caja de texto largo. Es solo el control. Altura mínima 80, 96 y 112 px.
 - Para texto de varias líneas.
 - Para una línea, [Input](input.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Da altura según lo esperado. | No impidas pegar texto. |
+| Muestra el límite de caracteres. | No lo uses para una línea. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Control | Área de escritura, crece con el contenido. |
+| Placeholder o valor | El texto. |
+
 ## Ejemplo
 
 ```tsx

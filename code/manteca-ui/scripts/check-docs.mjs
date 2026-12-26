@@ -7,12 +7,12 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 
 const sheets = "../../design/componentes"
 const out = "tmp-docs"
-const required = ["Variantes", "Uso", "Ejemplo", "Comportamiento y accesibilidad", "Tokens"]
+const required = ["Variantes", "Uso", "Sí y no", "Anatomía", "Ejemplo", "Comportamiento y accesibilidad", "Tokens"]
 const last = ["Redimensionado (Figma)", "Composición", "Tokens", "Pendientes"]
-/** Posición en la plantilla. Las secciones propias de un componente van en el 4. */
+/** Posición en la plantilla. Las secciones propias de un componente van en el 6. */
 const rank = (title) => {
-  const start = required.slice(0, 4).indexOf(title.replace(/ \(.*\)$/, ""))
-  return start >= 0 ? start : last.includes(title) ? 5 + last.indexOf(title) : 4
+  const start = required.slice(0, 6).indexOf(title.replace(/ \(.*\)$/, ""))
+  return start >= 0 ? start : last.includes(title) ? 7 + last.indexOf(title) : 6
 }
 
 const failures = []

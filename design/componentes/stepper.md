@@ -20,6 +20,22 @@ Step: size × orientation × status complete, current, upcoming, error; `complet
 - Para procesos de varios pasos en orden.
 - Para secciones sin orden, [Tabs](tabs.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Usa de 3 a 5 pasos. | No lo uses para secciones sin orden. |
+| Deja volver a pasos completados. | No permitas saltar pasos pendientes. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Indicador | Número, check o aviso según el estado. |
+| Conector | Línea entre pasos; se rellena al completar. |
+| Título | Nombre del paso. |
+| Descripción | Opcional. |
+
 ## Ejemplo
 
 ```tsx

@@ -17,6 +17,22 @@ Propiedades: `title`, `description`, `showFooter`.
 - Panel inferior para móvil, que se cierra arrastrando.
 - En escritorio, [Dialog](dialog.md) o [Sheet](sheet.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Incluye siempre un botón para cancelar. | No dependas solo del gesto de arrastrar. |
+| Úsalo en móvil. | No metas formularios largos. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Asa | Indica que se puede arrastrar hacia abajo. |
+| Cabecera | Título y descripción. |
+| Contenido | Con scroll propio. |
+| Pie | Acciones apiladas en móvil. |
+
 ## Ejemplo
 
 ```tsx

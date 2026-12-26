@@ -21,6 +21,21 @@ Una diapositiva por vista, con deslizamiento, posición (contador o bullets) y f
 - Para recorrer elementos del mismo tipo, como fotos.
 - No escondas en él contenido imprescindible.
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Indica cuántas diapositivas hay. | No avances solo, sin que la persona lo pida. |
+| Usa elementos del mismo tipo. | No escondas contenido imprescindible. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Diapositiva | Un elemento por vista. |
+| Anterior y siguiente | Opcionales (showArrows). Desactivados en los extremos. |
+| Posición | «2 de 3» (indicator=counter) o un punto por diapositiva (indicator=bullets). |
+
 ## Ejemplo
 
 ```tsx

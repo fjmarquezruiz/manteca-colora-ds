@@ -16,6 +16,19 @@ Marcador de carga con la forma del contenido. Sin forma conocida, Spinner.
 - Mientras carga contenido cuya forma conoces.
 - Para una acción corta, [Spinner](spinner.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Imita la forma del contenido. | No lo uses sin conocer la forma. |
+| Anuncia la carga. | No lo dejes si falla la carga. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Forma | Texto, círculo o bloque. |
+
 ## Ejemplo
 
 ```tsx

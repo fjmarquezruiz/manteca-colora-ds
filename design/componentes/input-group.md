@@ -22,6 +22,22 @@ Input con icono, prefijo, sufijo, acción de texto o uno o dos IconButton.
 - Para un campo con prefijo, sufijo, icono o botón dentro.
 - Sin añadidos, [Input](input.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Enlaza prefijo y sufijo con el campo. | No metas más de dos botones. |
+| Usa el sufijo para la unidad. | No pongas la etiqueta como prefijo. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Campo | `InputGroupInput`. |
+| Prefijo o sufijo | Opcional. `InputGroupText`. |
+| Icono | Opcional. Decorativo. |
+| Botón | Opcional. `InputGroupButton`. |
+
 ## Ejemplo
 
 ```tsx

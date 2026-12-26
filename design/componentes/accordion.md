@@ -23,6 +23,23 @@ Muestra y oculta contenido secundario relacionado. No usar para información que
 - Para secciones largas e independientes, como preguntas frecuentes.
 - Si el contenido es imprescindible, muéstralo sin plegar. Para un solo bloque, [Collapsible](collapsible.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Titula cada sección con lo que contiene. | No escondas ahí información imprescindible. |
+| Agrupa contenidos del mismo nivel. | No metas un acordeón dentro de otro. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Trigger | Botón que abre o cierra la sección. |
+| Title | Texto del trigger, en una o varias líneas. |
+| Chevron | Indica el estado (abajo cerrado, arriba abierto). |
+| Content | Visible solo con open=true. |
+| Separador o borde | Según el tipo. |
+
 ## Ejemplo
 
 ```tsx

@@ -18,6 +18,22 @@ Título: 16 px en `sm` y 18 px en `md`. La descripción va en `text-03` y el con
 - Para agrupar contenido sobre un mismo tema.
 - No metas una Card dentro de otra: separa con [Separator](separator.md).
 
+## Sí y no
+
+| Sí | No |
+| --- | --- |
+| Agrupa un solo tema. | No metas una tarjeta dentro de otra. |
+| Haz pulsable toda la tarjeta si es un enlace. | No pongas sombra para destacarla. |
+
+## Anatomía
+
+| Elemento | Función |
+| --- | --- |
+| Título | Nombre del contenido. |
+| Descripción | Contexto. |
+| Contenido | Lo principal. |
+| Pie | Acciones, opcional. |
+
 ## Ejemplo
 
 ```tsx
