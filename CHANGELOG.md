@@ -4,6 +4,14 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 1.3.1 · 2026-12-26
+
+Revisión de coherencia visual del catálogo y de Figma.
+
+- Input OTP: si no cabe, las casillas se estrechan (a 360 px `lg` se salía).
+- Catálogo a 360 px: ya no se cortan los ejemplos de Button Group ni las muestras de tipografía.
+- Figma: textos de Containers, Grids y Breakpoints alineados con la guía de Layout; corregidos solapes en Progress, Multi Select y la portada.
+
 ## 1.3.0 · 2026-12-26
 
 - Nueva guía de Layout en Figma y en el catálogo: principios, espacio en blanco, escala de espaciado, cuadrícula, alineación, jerarquía y puntos de corte.

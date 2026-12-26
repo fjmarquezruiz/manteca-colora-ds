@@ -24,7 +24,7 @@ export function InputOTP({ size = "md", containerClassName, className, ...own }:
       <OTPInput
         data-slot="input-otp"
         autoComplete="one-time-code"
-        containerClassName={cn("flex items-center gap-2", containerClassName)}
+        containerClassName={cn("flex max-w-full items-center gap-2", containerClassName)}
         className={cn("disabled:cursor-default", className)}
         {...(rest as React.ComponentProps<typeof OTPInput>)}
         value={value ?? inner}
@@ -37,7 +37,7 @@ export function InputOTP({ size = "md", containerClassName, className, ...own }:
   )
 }
 export function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex items-center gap-2", className)} {...props} />
+  return <div className={cn("flex min-w-0 items-center gap-2", className)} {...props} />
 }
 export function InputOTPSlot({ index, className, ...props }: React.ComponentProps<"div"> & { index: number }) {
   const { slots } = React.useContext(OTPInputContext)
@@ -47,7 +47,7 @@ export function InputOTPSlot({ index, className, ...props }: React.ComponentProp
     <div
       data-active={isActive || undefined}
       className={cn(
-        "relative flex items-center justify-center rounded-lg border border-input bg-field text-field-foreground",
+        "relative flex min-w-0 items-center justify-center rounded-lg border border-input bg-field text-field-foreground",
         sizes[size],
         invalid && "border-field-border-error",
         disabled && "border-field-border-disabled bg-field-disabled text-field-foreground-disabled",

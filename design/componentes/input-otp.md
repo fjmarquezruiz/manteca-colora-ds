@@ -48,6 +48,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 
 - Es un único input: el lector no anuncia seis campos.
 - Permite pegar y autorrellenar (`one-time-code`).
+- Si no cabe en su contenedor, las casillas se estrechan.
 - El error necesita mensaje visible, `aria-invalid` y `aria-describedby`.
 
 ## Tokens
