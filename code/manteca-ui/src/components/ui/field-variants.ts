@@ -14,7 +14,7 @@ export const fieldVariants = cva(
         success: "border-field-border-success focus-visible:ring-field-border-success",
         warning: "border-field-border-warning focus-visible:ring-field-border-warning",
       },
-      size: { sm: "px-3 py-1.5 text-sm", md: "px-3 py-2 text-base", lg: "px-4 py-2.5 text-lg" },
+      size: { sm: "px-3 py-1.5 text-xs pointer-coarse:text-base", md: "px-3 py-2 text-sm pointer-coarse:text-base", lg: "px-4 py-2.5 text-base" },
     },
     defaultVariants: { status: "default", size: "md" },
   }

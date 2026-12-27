@@ -9,7 +9,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { NativeSelect } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 
-const cell = { sm: "size-8 text-sm", md: "size-10 text-base" }
+const cell = { sm: "size-8 text-xs", md: "size-10 text-sm" }
 
 const nav = cn(
   buttonVariants({ variant: "ghost", size: "icon-sm" }),
@@ -90,7 +90,7 @@ export function Calendar({ className, size = "md", captionLayout = "label", clas
         classNames={{
           months: "relative flex flex-col gap-4 sm:flex-row",
           month: "flex flex-col gap-1",
-          month_caption: cn("flex h-8 items-center justify-center font-medium first-letter:uppercase", dropdowns ? "px-9" : "px-10", size === "sm" ? "text-sm" : "text-base"),
+          month_caption: cn("flex h-8 items-center justify-center font-medium first-letter:uppercase", dropdowns ? "px-9" : "px-10", size === "sm" ? "text-xs" : "text-sm"),
           dropdowns: "flex items-center gap-1",
           caption_label: "first-letter:uppercase",
           nav: "absolute inset-x-0 top-0 flex justify-between",

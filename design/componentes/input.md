@@ -15,6 +15,8 @@ Caja de una línea. Es solo el control.
 - Figma: `placeholder`, `value`. Código: `<input>` con `size` y `status`.
 - Etiqueta, mensaje y contador: [Field](field.md). Iconos y acciones: [Input Group](input-group.md).
 
+- Texto de 12, 14 y 16 px. En pantallas táctiles (`pointer-coarse`) es de 16 en todos los tamaños para que iOS no haga zoom; vale igual para el resto de campos.
+
 ## Uso
 
 - Para texto de una línea.

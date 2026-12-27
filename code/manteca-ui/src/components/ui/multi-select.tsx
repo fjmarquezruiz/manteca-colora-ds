@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn, plain } from "@/lib/utils"
 
 /** Con una sola fila de tags mide lo mismo que Input: 32, 40 o 48 px. */
-const sizes = { sm: "min-h-8 py-1 pr-9 pl-3 text-sm", md: "min-h-10 py-1.5 pr-9 pl-3 text-base", lg: "min-h-12 py-2 pr-11 pl-4 text-lg" }
+const sizes = { sm: "min-h-8 py-1 pr-9 pl-3 text-xs pointer-coarse:text-base", md: "min-h-10 py-1.5 pr-9 pl-3 text-sm pointer-coarse:text-base", lg: "min-h-12 py-2 pr-11 pl-4 text-base" }
 
 /**
  * Elegir varios valores de una lista con búsqueda. Cada valor se muestra como un tag que se puede quitar.

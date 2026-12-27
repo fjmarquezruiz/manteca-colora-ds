@@ -701,7 +701,6 @@ Hallazgo de axe aceptado: `aria-hidden-focus` en Context Menu y Navigation Menu 
 
 - Figma, Field: al cambiar `type`, un control sustituido vuelve a Input (ver [field.md](design/componentes/field.md)).
 - Probar con lector de pantalla real y en un móvil físico.
-- Los campos `size="sm"` usan 14 px: iOS hace zoom al enfocarlos. En móvil usa `md`.
 - Select no tiene animación de salida (limitación de Radix).
 - Quitar (Tag) y «más niveles» (Breadcrumb) miden 24 px y siguen hechos a mano: IconButton no tiene ese tamaño.
 - No existe `border/danger/default` (Alert usa `border/form/error`).
