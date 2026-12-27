@@ -3,6 +3,7 @@ import { IconCircleCheck } from "@tabler/icons-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Link } from "@/components/ui/link"
 import { NotificationCenter, type Notification } from "@/components/ui/notification-center"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const person = (text: string) => <Avatar size="sm"><AvatarFallback>{text}</AvatarFallback></Avatar>
@@ -15,7 +16,7 @@ export const sample: Notification[] = [
 function Examples() {
   const [items, setItems] = React.useState(sample)
   return (
-    <div className="flex min-h-96 w-full max-w-md justify-end gap-4">
+    <div className="flex min-h-96 w-full max-w-md gap-4">
       <NotificationCenter aria-label="Notificaciones de prueba" notifications={[]} onSelect={() => {}} onReadAll={() => {}} />
       <NotificationCenter
         notifications={items}
@@ -38,7 +39,7 @@ export default function Demo() {
         <NotificationCenter notifications={sample.slice(0, notifications)} onSelect={() => {}} onReadAll={() => {}} footer={footer ? <Link href="#avisos">Ver todas</Link> : undefined} />
         )}
       />
-      <Examples />
+      <Example title="Sin avisos y con avisos"><Examples /></Example>
     </>
   )
 }

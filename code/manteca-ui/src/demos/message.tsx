@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "@/components/ui/message"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -45,7 +46,7 @@ export default function Demo() {
         </Message>
         )}
       />
-      <Examples />
+      <Example title="Conversación"><Examples /></Example>
     </>
   )
 }

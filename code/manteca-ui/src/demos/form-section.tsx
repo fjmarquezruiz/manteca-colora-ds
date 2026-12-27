@@ -5,6 +5,7 @@ import { ErrorSummary, FormActions, FormSection, type FormError } from "@/compon
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const required = [
@@ -70,7 +71,7 @@ export default function Demo() {
         <FormSection className="w-full" {...args}><Field className="max-w-sm"><Label>NIF</Label><Input /></Field>{actions && <FormActions><Button>Guardar cambios</Button></FormActions>}</FormSection>
         )}
       />
-      <Examples />
+      <Example title="Con resumen de errores"><Examples /></Example>
     </>
   )
 }

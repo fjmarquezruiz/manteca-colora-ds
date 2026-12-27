@@ -2,6 +2,7 @@ import * as React from "react"
 import { IconAlignCenter, IconAlignLeft, IconAlignRight, IconArrowBackUp, IconArrowForwardUp, IconBold, IconChevronDown, IconItalic } from "@tabler/icons-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Toolbar, ToolbarButton, ToolbarIconButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "@/components/ui/toolbar"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -64,7 +65,7 @@ export default function Demo() {
         </Toolbar>
         )}
       />
-      <Examples />
+      <Example title="Tamaños y vertical"><Examples /></Example>
     </>
   )
 }

@@ -1,5 +1,6 @@
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -44,7 +45,7 @@ export default function Demo() {
         </AlertDialog>
         )}
       />
-      <Examples />
+      <Example title="Destructivo (md) y normal (sm)"><Examples /></Example>
     </>
   )
 }

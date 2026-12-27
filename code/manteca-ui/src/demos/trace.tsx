@@ -1,4 +1,5 @@
 import { Trace, TraceStep } from "@/components/ui/trace"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -24,7 +25,7 @@ export default function Demo() {
         <Trace aria-label="Paso de ejemplo" className="w-full max-w-md"><TraceStep key={String(args.defaultOpen)} {...args} /></Trace>
         )}
       />
-      <Examples />
+      <Example title="Estados"><Examples /></Example>
     </>
   )
 }

@@ -1,12 +1,19 @@
 import { Spinner } from "@/components/ui/spinner"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-6">{(["sm", "md", "lg", "xl"] as const).map((size) => <Spinner key={size} size={size} />)}</div>
-      <p className="flex items-center gap-2 text-sm text-foreground-subtle"><Spinner size="sm" aria-hidden />Cargando facturas…</p>
-    </div>
+    <>
+      <Example title="Tamaños">
+        <div className="flex flex-wrap items-center gap-6">
+          {(["sm", "md", "lg", "xl"] as const).map((size) => <Spinner key={size} size={size} />)}
+        </div>
+      </Example>
+      <Example title="Con texto">
+        <p className="flex items-center gap-2 text-sm text-foreground-subtle"><Spinner size="sm" aria-hidden />Cargando facturas…</p>
+      </Example>
+    </>
   )
 }
 

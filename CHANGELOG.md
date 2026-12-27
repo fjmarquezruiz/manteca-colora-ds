@@ -4,6 +4,20 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 2.6.0 · 2026-12-27
+
+Guías y catálogo. No cambia ningún componente.
+
+- Layout: las reglas viven solo en `design/layout.md`. `AGENTS.md` y la skill copian su resumen con `npm run agents`, y `check:docs` avisa si se separan.
+- Inventario: sin historial ni columnas Estado y Prioridad, también en Figma. Todo existe ya.
+- Fichas: «Anatomía» solo en piezas compuestas. Se quita de 29 simples, también en Figma.
+- Catálogo:
+  - Los ejemplos van agrupados y con rótulo: «Variantes», «Tamaños», «Estados»…
+  - Colores enseña primero los diez de cada día; el resto, plegado por tipo.
+  - En móvil, los nombres de token ya no se parten a mitad de palabra.
+  - Los iconos `eye` y `eye-off`, que faltaban.
+- Se borran las páginas de prueba `App.tsx` y `AppP1.tsx` (`?inicio` y `?p1`).
+
 ## 2.5.0 · 2026-12-27
 
 - Password Input, componente nuevo: contraseña con un botón para mostrarla u ocultarla. Al enviar el formulario se oculta sola. Ya está en Login y Ajustes.

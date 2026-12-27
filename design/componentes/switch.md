@@ -24,14 +24,6 @@ Ajuste con efecto inmediato.
 | Nombra lo que se activa. | No cambies la etiqueta según el estado. |
 | Aplica el cambio al momento. | No lo uses si hay que guardar. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Pista | Fondo. |
-| Tirador | Posición. |
-| Etiqueta | `Label`. |
-
 ## Ejemplo
 
 ```tsx

@@ -47,10 +47,8 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 - Placeholder: `text/form/placeholder`; en campos de solo lectura, `text/form/secondary`.
 - Iconos dentro de un campo: `text/form/secondary`.
 - En Dev Mode, cada variable de color muestra su nombre de `globals.css`. No tienen equivalente en código `text/default/text-02`, `icon/default/icon-02` ni `shadow/color-*`.
-- `primary`: acciones y estados seleccionados. `accent` es el gris de hover de shadcn, no un color de acento.
-- `brand` (Untada `#E0742A`, texto oscuro) y `brand-secondary` (`#034CFD`, texto claro): identidad, nunca botones ni controles. Nunca texto de uno sobre el otro.
+- Cuándo usar `primary`, `accent`, `brand` y `link`: [Color en design.md](../design.md#colors).
 - Proporción orientativa: 85 % neutros, 10 % `brand-secondary`, 5 % `brand`.
-- Los enlaces usan `link`, no `brand` ni `brand-secondary`.
 - Los tokens `icon/*` no tienen variable CSS propia: el icono hereda el color del texto, y Dev Mode muestra esa variable.
 - `shadow/color-*` se usa desde los estilos de sombra.
 

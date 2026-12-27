@@ -1,4 +1,5 @@
 import { InputOTP, type InputOTPProps, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Code(props: Partial<Pick<InputOTPProps, "aria-label" | "aria-invalid" | "aria-describedby" | "defaultValue" | "disabled" | "size">>) {
@@ -13,14 +14,20 @@ function Code(props: Partial<Pick<InputOTPProps, "aria-label" | "aria-invalid" |
 
 function Examples() {
   return (
-    <div className="flex w-full flex-col gap-4">
-      <Code aria-label="Código sm" size="sm" />
-      <Code aria-label="Código" />
-      <Code aria-label="Código lg" size="lg" />
-      <Code aria-label="Código con error" aria-invalid aria-describedby="otp-error" defaultValue="481920" />
-      <p id="otp-error" className="text-sm text-danger-link">El código no es correcto.</p>
-      <Code aria-label="Código desactivado" disabled defaultValue="481920" />
-    </div>
+    <>
+      <Example title="Tamaños">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          {(["sm", "md", "lg"] as const).map((size) => <Code key={size} size={size} aria-label={`Código ${size}`} />)}
+        </div>
+      </Example>
+      <Example title="Con error y desactivado">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          <Code aria-label="Código con error" aria-invalid aria-describedby="otp-error" defaultValue="481920" />
+          <p id="otp-error" className="text-sm text-danger-link">El código no es correcto.</p>
+          <Code aria-label="Código desactivado" disabled defaultValue="481920" />
+        </div>
+      </Example>
+    </>
   )
 }
 

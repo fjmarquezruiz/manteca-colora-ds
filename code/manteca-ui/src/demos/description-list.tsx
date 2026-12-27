@@ -1,15 +1,16 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
-    <div className="flex w-full max-w-xl flex-col gap-10">
-      {(["horizontal", "vertical"] as const).map((orientation) =>
-        (["default", "divided"] as const).map((variant) =>
-          (["md", "sm"] as const).map((size) => (
-            <DescriptionList key={orientation + variant + size} orientation={orientation} variant={variant} size={size}>
+    <>
+      <Example title="Variantes">
+        <div className="flex w-full max-w-xl flex-col gap-10">
+          {(["default", "divided"] as const).map((variant) => (
+            <DescriptionList key={variant} variant={variant}>
               <DescriptionItem term="Nombre">Ana García</DescriptionItem>
               <DescriptionItem term="Correo electrónico" action={variant === "divided" && <Button variant="link" size="sm" aria-label="Cambiar correo electrónico" className="h-auto">Cambiar</Button>}>
                 nombre-de-usuario-muy-largo@departamento.ejemplo.com
@@ -17,10 +18,38 @@ function Examples() {
               <DescriptionItem term="Estado"><Badge variant="success">Activo</Badge></DescriptionItem>
               <DescriptionItem term="Teléfono" />
             </DescriptionList>
-          ))
-        )
-      )}
-    </div>
+          ))}
+        </div>
+      </Example>
+      <Example title="Vertical">
+        <div className="flex w-full max-w-xl flex-col gap-10">
+          {(["default", "divided"] as const).map((variant) => (
+            <DescriptionList key={variant} variant={variant} orientation="vertical">
+              <DescriptionItem term="Nombre">Ana García</DescriptionItem>
+              <DescriptionItem term="Correo electrónico" action={variant === "divided" && <Button variant="link" size="sm" aria-label="Cambiar correo electrónico" className="h-auto">Cambiar</Button>}>
+                nombre-de-usuario-muy-largo@departamento.ejemplo.com
+              </DescriptionItem>
+              <DescriptionItem term="Estado"><Badge variant="success">Activo</Badge></DescriptionItem>
+              <DescriptionItem term="Teléfono" />
+            </DescriptionList>
+          ))}
+        </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex w-full max-w-xl flex-col gap-10">
+          {(["md", "sm"] as const).map((size) => (
+            <DescriptionList key={size} size={size}>
+              <DescriptionItem term="Nombre">Ana García</DescriptionItem>
+              <DescriptionItem term="Correo electrónico">
+                nombre-de-usuario-muy-largo@departamento.ejemplo.com
+              </DescriptionItem>
+              <DescriptionItem term="Estado"><Badge variant="success">Activo</Badge></DescriptionItem>
+              <DescriptionItem term="Teléfono" />
+            </DescriptionList>
+          ))}
+        </div>
+      </Example>
+    </>
   )
 }
 

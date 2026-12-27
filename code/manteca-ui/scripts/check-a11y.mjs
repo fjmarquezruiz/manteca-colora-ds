@@ -11,7 +11,7 @@ import { preview } from "vite"
 const only = process.argv.slice(2)
 const catalog = ["", "fundamentos/colores", "fundamentos/medidas", "fundamentos/tipografia-e-iconos", "guias/sistema", "guias/contribuir", "guias/inventario", "guias/agentes", "guias/plan-de-plantillas", "guias/cambios", "guias/codigo", "componentes/button", "componentes/button/propiedades", "componentes/button/accesibilidad", "componentes/data-table/propiedades", "componentes/toast"]
 const templates = readdirSync("src/templates").map((f) => f.replace(".tsx", "")).filter((t) => t !== "app-shell")
-const all = [...templates.map((t) => `t=${t}`), ...templates.map((t) => `catalogo#/plantillas/${t}`), ...readdirSync("src/demos").map((f) => `c=${f.replace(".tsx", "")}`), "p1", "inicio", ...catalog.map((path) => `catalogo#/${path}`)]
+const all = [...templates.map((t) => `t=${t}`), ...templates.map((t) => `catalogo#/plantillas/${t}`), ...readdirSync("src/demos").map((f) => `c=${f.replace(".tsx", "")}`), ...catalog.map((path) => `catalogo#/${path}`)]
 const pages = only.length ? all.filter((p) => only.includes(p.replace(/^[ct]=|#.*/g, ""))) : all
 if (!pages.length) throw new Error(`No hay demos con ese nombre: ${only.join(", ")}`)
 

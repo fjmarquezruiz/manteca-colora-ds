@@ -2,6 +2,7 @@ import * as React from "react"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { MessageScroller } from "@/components/ui/message-scroller"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -32,7 +33,7 @@ export default function Demo() {
         <MessageScroller aria-label="Conversación de ejemplo" className="h-48 w-72 max-w-full rounded-lg border" {...args}><div className="flex flex-col gap-2">{Array.from({ length: messages }, (_, i) => <Bubble key={i} variant="muted"><BubbleContent>Mensaje {i + 1}</BubbleContent></Bubble>)}</div></MessageScroller>
         )}
       />
-      <Examples />
+      <Example title="Conversación"><Examples /></Example>
     </>
   )
 }

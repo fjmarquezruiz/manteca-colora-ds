@@ -8,11 +8,13 @@ import { readProps } from "./props.mjs"
 
 const sheets = "../../design/componentes"
 const out = "tmp-docs"
-const required = ["Variantes", "Uso", "Sí y no", "Anatomía", "Ejemplo", "Comportamiento y accesibilidad", "Tokens"]
+const first = ["Variantes", "Uso", "Sí y no", "Anatomía", "Ejemplo", "Comportamiento y accesibilidad"]
+/** «Anatomía» solo hace falta en piezas compuestas. */
+const required = [...first.filter((t) => t !== "Anatomía"), "Tokens"]
 const last = ["Redimensionado (Figma)", "Composición", "Tokens", "Pendientes"]
 /** Posición en la plantilla. Las secciones propias de un componente van en el 6. */
 const rank = (title) => {
-  const start = required.slice(0, 6).indexOf(title.replace(/ \(.*\)$/, ""))
+  const start = first.indexOf(title.replace(/ \(.*\)$/, ""))
   return start >= 0 ? start : last.includes(title) ? 7 + last.indexOf(title) : 6
 }
 

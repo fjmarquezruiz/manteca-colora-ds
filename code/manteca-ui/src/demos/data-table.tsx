@@ -3,6 +3,7 @@ import { IconDots, IconFile } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { DataTable, type ColumnDef, type DataTableQuery } from "@/components/ui/data-table"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 type Invoice = { client: string; status: string; amount: number }
@@ -76,14 +77,38 @@ const empty = (
 
 function Examples() {
   return (
-    <div className="flex w-[640px] max-w-full flex-col gap-10">
-      <DataTable label="Facturas" columns={columns} data={data} rowLabel={(r) => r.client} filterLabel="Filtrar clientes" pageSize={3} />
-      <DataTable label="Facturas cargando" columns={columns} data={[]} rowLabel={(r) => r.client} filterLabel="Filtrar cargando" loading />
-      <Editable />
-      <Server />
-      <Failing />
-      <DataTable label="Sin facturas" columns={columns} data={[]} rowLabel={(r) => r.client} showSearch={false} empty={empty} />
-    </div>
+    <>
+      <Example title="Buscar, ordenar y paginar">
+        <div className="w-[640px] max-w-full">
+          <DataTable label="Facturas" columns={columns} data={data} rowLabel={(r) => r.client} filterLabel="Filtrar clientes" pageSize={3} />
+        </div>
+      </Example>
+      <Example title="Cargando">
+        <div className="w-[640px] max-w-full">
+          <DataTable label="Facturas cargando" columns={columns} data={[]} rowLabel={(r) => r.client} filterLabel="Filtrar cargando" loading />
+        </div>
+      </Example>
+      <Example title="Celdas editables y acciones fijas">
+        <div className="w-[640px] max-w-full">
+          <Editable />
+        </div>
+      </Example>
+      <Example title="Datos del servidor">
+        <div className="w-[640px] max-w-full">
+          <Server />
+        </div>
+      </Example>
+      <Example title="Error al cargar">
+        <div className="w-[640px] max-w-full">
+          <Failing />
+        </div>
+      </Example>
+      <Example title="Sin datos">
+        <div className="w-[640px] max-w-full">
+          <DataTable label="Sin facturas" columns={columns} data={[]} rowLabel={(r) => r.client} showSearch={false} empty={empty} />
+        </div>
+      </Example>
+    </>
   )
 }
 

@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/ui/button-group"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const actions = ["Copiar", "Editar", "Archivar"]
@@ -8,26 +9,39 @@ const actions = ["Copiar", "Editar", "Archivar"]
 function Examples() {
   return (
     <>
-      {(["secondary", "primary"] as const).map((v) =>
-        (["sm", "md", "lg"] as const).map((s) => (
-          <ButtonGroup key={v + s} aria-label={`Acciones ${v} ${s}`}>
+      <Example title="Variantes">
+        {(["secondary", "primary"] as const).map((v) => (
+          <ButtonGroup key={v} aria-label={`Acciones ${v}`}>
             {actions.map((a, i) => [
               v === "primary" && i > 0 && <ButtonGroupSeparator key={"s" + i} />,
-              <Button key={a} variant={v} size={s}>{a}</Button>,
+              <Button key={a} variant={v}>{a}</Button>,
             ])}
           </ButtonGroup>
-        ))
-      )}
-      <ButtonGroup orientation="vertical" aria-label="Acciones en vertical">
-        {actions.map((a) => <Button key={a} variant="secondary">{a}</Button>)}
-      </ButtonGroup>
-      <ButtonGroup aria-label="Acciones desactivadas">
-        {actions.map((a) => <Button key={a} variant="secondary" disabled>{a}</Button>)}
-      </ButtonGroup>
-      <ButtonGroup aria-label="Dirección web">
-        <ButtonGroupText>https://</ButtonGroupText>
-        <Button variant="secondary">Copiar</Button>
-      </ButtonGroup>
+        ))}
+      </Example>
+      <Example title="Tamaños">
+        {(["sm", "md", "lg"] as const).map((s) => (
+          <ButtonGroup key={s} aria-label={`Acciones ${s}`}>
+            {actions.map((a) => <Button key={a} variant="secondary" size={s}>{a}</Button>)}
+          </ButtonGroup>
+        ))}
+      </Example>
+      <Example title="Vertical">
+        <ButtonGroup orientation="vertical" aria-label="Acciones en vertical">
+          {actions.map((a) => <Button key={a} variant="secondary">{a}</Button>)}
+        </ButtonGroup>
+      </Example>
+      <Example title="Con texto">
+        <ButtonGroup aria-label="Dirección web">
+          <ButtonGroupText>https://</ButtonGroupText>
+          <Button variant="secondary">Copiar</Button>
+        </ButtonGroup>
+      </Example>
+      <Example title="Desactivado">
+        <ButtonGroup aria-label="Acciones desactivadas">
+          {actions.map((a) => <Button key={a} variant="secondary" disabled>{a}</Button>)}
+        </ButtonGroup>
+      </Example>
     </>
   )
 }

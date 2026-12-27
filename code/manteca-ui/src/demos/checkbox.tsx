@@ -1,22 +1,28 @@
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field } from "@/components/ui/field"
 import { Label } from "@/components/ui/label"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
-    <div className="flex flex-wrap gap-12">
-      {(["sm", "md", "lg"] as const).map((size) => (
-        <div key={size} className="flex flex-col gap-3">
-          <Label><Checkbox size={size} />Sin marcar</Label>
-          <Label><Checkbox size={size} defaultChecked />Marcado</Label>
-          <Label><Checkbox size={size} checked="indeterminate" />Parcial</Label>
-          <Label><Checkbox size={size} aria-invalid />Con error</Label>
-          <Field disabled orientation="horizontal" className="justify-start gap-2"><Checkbox size={size} /><Label>Desactivado</Label></Field>
-          <Field disabled orientation="horizontal" className="justify-start gap-2"><Checkbox size={size} defaultChecked /><Label>Desactivado y marcado</Label></Field>
+    <>
+      <Example title="Estados">
+        <div className="flex flex-wrap items-center gap-6">
+          <Label><Checkbox />Sin marcar</Label>
+          <Label><Checkbox defaultChecked />Marcado</Label>
+          <Label><Checkbox checked="indeterminate" />Parcial</Label>
+          <Label><Checkbox aria-invalid />Con error</Label>
+          <Field disabled orientation="horizontal" className="w-auto justify-start gap-2"><Checkbox /><Label>Desactivado</Label></Field>
+          <Field disabled orientation="horizontal" className="w-auto justify-start gap-2"><Checkbox defaultChecked /><Label>Desactivado y marcado</Label></Field>
         </div>
-      ))}
-    </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex flex-wrap items-center gap-6">
+          {(["sm", "md", "lg"] as const).map((size) => <Label key={size}><Checkbox size={size} defaultChecked />{size}</Label>)}
+        </div>
+      </Example>
+    </>
   )
 }
 

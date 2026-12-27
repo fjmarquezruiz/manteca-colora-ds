@@ -40,8 +40,9 @@ const cells = (row: string) => row.split("|").slice(1, -1).map((c) => c.trim())
 /** Grupo y uso de cada componente, en el orden del inventario. */
 const listed = inventory.split(/^## /m).slice(1).flatMap((section) => {
   const group = section.split("\n")[0].replace(/ \(.*\)/, "")
-  return section.split("\n").filter((l) => /\| Existe \|/.test(l)).map((l) => {
-    const [name, , , , summary] = cells(l)
+  if (!section.includes("\n| Componente |")) return []
+  return section.split("\n").filter((l) => /^\| (?!Componente|---)/.test(l)).map((l) => {
+    const [name, summary] = cells(l)
     return { name: name.split(" / ")[0], group, summary }
   })
 })
@@ -77,7 +78,7 @@ export const guides: Page[] = [
   { path: "guias/usar-en-otros-proyectos", title: "Usar en otros proyectos", file: "design/usar-en-otros-proyectos.md", group: "Guías", summary: "Instalar y personalizar el sistema" },
   { path: "guias/agentes", title: "Agentes", file: "design/agentes.md", group: "Guías", summary: "AGENTS.md y la skill de diseño" },
   { path: "guias/contribuir", title: "Contribuir", file: "design/contribuir.md", group: "Guías", summary: "Cómo crear o modificar un componente" },
-  { path: "guias/inventario", title: "Inventario", file: "inventario/componentes.md", group: "Guías", summary: "Componentes, prioridad y referencias" },
+  { path: "guias/inventario", title: "Inventario", file: "inventario/componentes.md", group: "Guías", summary: "Componentes, para qué sirven y referencias" },
   { path: "guias/plan-de-plantillas", title: "Plan de plantillas", file: "inventario/plantillas.md", group: "Guías", summary: "Las 58 plantillas, por fases" },
   { path: "guias/cambios", title: "Registro de cambios", file: "CHANGELOG.md", group: "Guías", summary: "Qué cambia en cada versión" },
   { path: "guias/codigo", title: "Proyecto en código", file: "code/manteca-ui/README.md", group: "Guías", summary: "Instalación, demos y comprobaciones" },

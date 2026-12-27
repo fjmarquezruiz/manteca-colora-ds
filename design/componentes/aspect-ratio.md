@@ -22,13 +22,6 @@ Mantiene una proporción al cambiar el ancho (imágenes, vídeo, mapas).
 | Úsalo con imágenes, vídeos y mapas. | No metas texto que pueda cortarse. |
 | Ajusta la imagen con `object-cover`. | No deformes la imagen para que encaje. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Marco | Fija la proporción. |
-| Contenido | Imagen, vídeo o mapa. |
-
 ## Ejemplo
 
 ```tsx

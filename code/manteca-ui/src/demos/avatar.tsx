@@ -1,5 +1,6 @@
 import { IconUser } from "@tabler/icons-react"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -41,7 +42,7 @@ export default function Demo() {
           return group ? <AvatarGroup>{one}<Avatar size={size} aria-label="Luis Gil"><AvatarFallback>LG</AvatarFallback></Avatar></AvatarGroup> : one
         }}
       />
-      <Examples />
+      <Example title="Tamaños"><Examples /></Example>
     </>
   )
 }

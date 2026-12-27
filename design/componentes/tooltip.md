@@ -22,13 +22,6 @@ Texto breve al pasar o enfocar.
 | Sé muy breve. | No metas enlaces o botones. |
 | Úsalo para nombrar iconos. | No pongas información imprescindible. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Disparador | El control. |
-| Contenido | El texto. |
-
 ## Ejemplo
 
 ```tsx

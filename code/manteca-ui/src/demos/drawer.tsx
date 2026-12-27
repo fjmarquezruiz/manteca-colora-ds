@@ -3,6 +3,7 @@ import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, Draw
 import { Field } from "@/components/ui/field"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -51,7 +52,7 @@ export default function Demo() {
         </Drawer>
         )}
       />
-      <Examples />
+      <Example title="Con un formulario"><Examples /></Example>
     </>
   )
 }

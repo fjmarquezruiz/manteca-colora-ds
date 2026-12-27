@@ -1,4 +1,5 @@
 import { Carousel } from "@/components/ui/carousel"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Sample({ label, indicator, arrows }: { label: string; indicator?: "counter" | "bullets"; arrows?: boolean }) {
@@ -16,11 +17,17 @@ function Sample({ label, indicator, arrows }: { label: string; indicator?: "coun
 
 function Examples() {
   return (
-    <div className="flex w-full flex-col items-center gap-8">
-      <Sample label="Novedades" />
-      <Sample label="Destacados" indicator="bullets" />
-      <Sample label="Galería" indicator="bullets" arrows={false} />
-    </div>
+    <>
+      <Example title="Con contador">
+        <Sample label="Novedades" />
+      </Example>
+      <Example title="Con puntos">
+        <Sample label="Destacados" indicator="bullets" />
+      </Example>
+      <Example title="Sin flechas">
+        <Sample label="Galería" indicator="bullets" arrows={false} />
+      </Example>
+    </>
   )
 }
 

@@ -1,4 +1,5 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const ratios = { "16 / 9": 16 / 9, "4 / 3": 4 / 3, "1 / 1": 1, "9 / 16": 9 / 16 }
@@ -26,7 +27,7 @@ export default function Demo() {
         <div className="w-48"><AspectRatio ratio={ratios[args.ratio]}><div className="flex size-full items-center justify-center rounded-lg border bg-layer-02 text-sm text-foreground-subtle">{args.ratio}</div></AspectRatio></div>
         )}
       />
-      <Examples />
+      <Example title="Proporciones"><Examples /></Example>
     </>
   )
 }

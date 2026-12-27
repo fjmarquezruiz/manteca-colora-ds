@@ -1,5 +1,6 @@
 import { IconCalendar, IconHome, IconSettings, IconUsers } from "@tabler/icons-react"
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Bar() {
@@ -47,7 +48,7 @@ export default function Demo() {
         </SidebarProvider>
         )}
       />
-      <Examples />
+      <Example title="En una aplicación"><Examples /></Example>
     </>
   )
 }

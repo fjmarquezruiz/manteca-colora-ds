@@ -68,7 +68,7 @@ Si trabajas con un agente (Claude Code, Cursor, Copilot…), añade el `AGENTS.m
 npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/agents
 ```
 
-Lleva las reglas, la lista de componentes y plantillas y el enlace a cada ficha. Si ya tienes un `AGENTS.md`, no lo sobrescribas: copia el contenido de [AGENTS.md](../code/agents/AGENTS.md) donde te convenga. Claude Code lee `CLAUDE.md`: añade en él la línea `@AGENTS.md`.
+Qué lleva y qué hacer si ya tienes uno: [Agentes](agentes.md).
 
 ## 5. Personalizar la marca
 

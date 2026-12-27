@@ -28,13 +28,6 @@ Navega a otra página o sección. Para acciones, Button.
 | Di a dónde lleva. | No escribas «aquí» o «ver más» sin contexto. |
 | Mantén el subrayado. | No lo uses para ejecutar acciones. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Texto | El destino. |
-| Icono | Opcional. Enlace externo u otro apoyo. 14, 16 y 20 px en `sm`, `md` y `lg`. |
-
 ## Ejemplo
 
 ```tsx
@@ -45,7 +38,7 @@ import { Link } from "@/components/ui/link"
 
 ## Comportamiento y accesibilidad
 
-Siempre subrayado (2 px en hover). `aria-disabled` para desactivar. En código no hay prop de icono: se pasa como hijo.
+Siempre subrayado (2 px en hover). `aria-disabled` para desactivar. En código no hay prop de icono: se pasa como hijo. Mide 14, 16 y 20 px en `sm`, `md` y `lg`.
 
 Con `aria-disabled` se quita el `href`: no recibe foco ni navega.
 

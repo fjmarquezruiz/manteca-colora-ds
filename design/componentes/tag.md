@@ -27,15 +27,6 @@ Comunica estado, categoría o atributo. No sustituye a un botón.
 | Usa una o dos palabras, sin puntuación. | No lo uses como botón. |
 | Acompaña el color con texto. | No pongas más de tres juntos. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Contenedor | Forma de píldora. |
-| Icono izquierdo | Opcional. |
-| Label | Una o dos palabras. |
-| Icono derecho | Opcional. |
-
 ## Ejemplo
 
 ```tsx

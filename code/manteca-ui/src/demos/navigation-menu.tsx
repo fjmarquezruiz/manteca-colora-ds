@@ -1,4 +1,5 @@
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuPanelLink, NavigationMenuTrigger } from "@/components/ui/navigation-menu"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -50,7 +51,7 @@ export default function Demo() {
         </NavigationMenu>
         )}
       />
-      <Examples />
+      <Example title="Con panel y enlaces"><Examples /></Example>
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { Field } from "@/components/ui/field"
 import { Label } from "@/components/ui/label"
 import { NativeSelect } from "@/components/ui/native-select"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const options = (
@@ -13,16 +14,24 @@ const options = (
 
 function Examples() {
   return (
-    <div className="flex w-60 flex-col gap-4">
-      {(["sm", "md", "lg"] as const).map((s) => <NativeSelect key={s} size={s} aria-label={`País ${s}`}>{options}</NativeSelect>)}
-      <Field>
-        <Label>País de envío</Label>
-        <NativeSelect defaultValue="es">{options}</NativeSelect>
-      </Field>
-      <NativeSelect aria-label="País con error" aria-invalid>{options}</NativeSelect>
-      <NativeSelect aria-label="País desactivado" disabled>{options}</NativeSelect>
-      <NativeSelect aria-label="País desactivado con valor" disabled defaultValue="pt">{options}</NativeSelect>
-    </div>
+    <>
+      <Example title="Tamaños">
+        <div className="flex w-full max-w-xs flex-col gap-4">
+          {(["sm", "md", "lg"] as const).map((s) => <NativeSelect key={s} size={s} aria-label={`País ${s}`}>{options}</NativeSelect>)}
+        </div>
+      </Example>
+      <Example title="Estados">
+        <div className="flex w-full max-w-xs flex-col gap-4">
+          <Field>
+            <Label>País de envío</Label>
+            <NativeSelect defaultValue="es">{options}</NativeSelect>
+          </Field>
+          <NativeSelect aria-label="País con error" aria-invalid>{options}</NativeSelect>
+          <NativeSelect aria-label="País desactivado" disabled>{options}</NativeSelect>
+          <NativeSelect aria-label="País desactivado con valor" disabled defaultValue="pt">{options}</NativeSelect>
+        </div>
+      </Example>
+    </>
   )
 }
 

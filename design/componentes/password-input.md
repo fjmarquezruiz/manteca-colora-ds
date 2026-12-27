@@ -25,13 +25,6 @@ Código: `size`, `status` y las props de un `<input>`, salvo `type`. Figma: `pla
 | Usa el mismo campo en inicio de sesión, registro y ajustes. | No pidas la contraseña dos veces. |
 | Di los requisitos antes de escribir, en la descripción. | No la muestres al abrir la pantalla. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Campo | El de [Input Group](input-group.md). |
-| Botón | IconButton ghost: `eye` la muestra y `eye-off` la oculta. |
-
 ## Ejemplo
 
 ```tsx

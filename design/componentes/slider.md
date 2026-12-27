@@ -26,14 +26,6 @@ Código: `thumbLabels`, `getValueText`.
 | Muestra el valor elegido. | No lo uses si importa la cifra exacta. |
 | Indica mínimo y máximo. | No uses rangos enormes. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Pista | Todo el rango. |
-| Intervalo | Lo seleccionado. |
-| Tirador | Uno (single) o dos (range). |
-
 ## Ejemplo
 
 ```tsx

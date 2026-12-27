@@ -36,15 +36,6 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 | Pon iconos solo cuando aporten significado. | No los uses de adorno. |
 | Explica junto al botón por qué está desactivado. | No lo cuentes solo con el color. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Contenedor | Altura, padding, radio y borde según tipo y tamaño. |
-| Icono izquierdo | Opcional. Propiedad showIconLeft + iconLeft. |
-| Etiqueta | Texto corto con estilo medium (xs, sm o base según tamaño). |
-| Icono derecho | Opcional. Propiedad showIconRight + iconRight. |
-
 ## Ejemplo
 
 ```tsx

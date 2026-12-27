@@ -3,6 +3,7 @@ import { IconSettings } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Body({ onSelect }: { onSelect: (v: string) => void }) {
@@ -26,12 +27,18 @@ function Examples() {
   const [last, setLast] = React.useState("")
   const [open, setOpen] = React.useState(false)
   return (
-    <div className="flex w-full max-w-sm flex-col gap-4">
-      {(["sm", "md"] as const).map((s) => <Command key={s} size={s} label={`Comandos ${s}`}><Body onSelect={setLast} /></Command>)}
-      <Button onClick={() => setOpen(true)}>Abrir paleta</Button>
-      <CommandDialog open={open} onOpenChange={setOpen}><Body onSelect={(v) => { setLast(v); setOpen(false) }} /></CommandDialog>
-      <output>{last}</output>
-    </div>
+    <>
+      <Example title="Tamaños">
+        <div className="flex w-full max-w-sm flex-col gap-4">
+          {(["sm", "md"] as const).map((s) => <Command key={s} size={s} label={`Comandos ${s}`}><Body onSelect={setLast} /></Command>)}
+        </div>
+      </Example>
+      <Example title="En un diálogo">
+        <Button onClick={() => setOpen(true)}>Abrir paleta</Button>
+        <CommandDialog open={open} onOpenChange={setOpen}><Body onSelect={(v) => { setLast(v); setOpen(false) }} /></CommandDialog>
+        <output className="text-sm">{last}</output>
+      </Example>
+    </>
   )
 }
 

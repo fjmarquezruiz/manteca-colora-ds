@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Attachment } from "@/components/ui/attachment"
 import { ChatComposer } from "@/components/ui/chat-composer"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -8,25 +9,37 @@ function Examples() {
   const [sent, setSent] = React.useState<string[]>([])
   const [streaming, setStreaming] = React.useState(false)
   return (
-    <div className="flex w-[640px] max-w-full flex-col gap-8">
-      <ChatComposer
-        streaming={streaming}
-        onStop={() => setStreaming(false)}
-        onAttach={(added) => setFiles((f) => [...f, ...added.map((a) => a.name)])}
-        attachments={files.map((name) => (
-          <Attachment key={name} size="sm" name={name} description="PDF · 1,2 MB" onRemove={() => setFiles((f) => f.filter((x) => x !== name))} />
-        ))}
-        onSend={(text) => {
-          setSent((s) => [...s, text])
-          setFiles([])
-          setStreaming(true)
-        }}
-      />
-      <ChatComposer aria-label="Mensaje corto" size="sm" defaultValue="Resume las ventas del trimestre." onSend={() => {}} />
-      <ChatComposer aria-label="Mensaje en curso" streaming onSend={() => {}} onAttach={() => {}} />
-      <ChatComposer aria-label="Mensaje desactivado" disabled onSend={() => {}} onAttach={() => {}} />
-      <ul aria-label="Enviados" className="text-sm">{sent.map((s, i) => <li key={i} className="whitespace-pre-wrap">{s}</li>)}</ul>
-    </div>
+    <>
+      <Example title="Con adjuntos">
+        <div className="flex w-[640px] max-w-full flex-col gap-4">
+          <ChatComposer
+            streaming={streaming}
+            onStop={() => setStreaming(false)}
+            onAttach={(added) => setFiles((f) => [...f, ...added.map((a) => a.name)])}
+            attachments={files.map((name) => (
+              <Attachment key={name} size="sm" name={name} description="PDF · 1,2 MB" onRemove={() => setFiles((f) => f.filter((x) => x !== name))} />
+            ))}
+            onSend={(text) => {
+              setSent((s) => [...s, text])
+              setFiles([])
+              setStreaming(true)
+            }}
+          />
+          <ul aria-label="Enviados" className="text-sm">{sent.map((s, i) => <li key={i} className="whitespace-pre-wrap">{s}</li>)}</ul>
+        </div>
+      </Example>
+      <Example title="Tamaño sm">
+        <div className="flex w-[640px] max-w-full flex-col gap-4">
+          <ChatComposer aria-label="Mensaje corto" size="sm" defaultValue="Resume las ventas del trimestre." onSend={() => {}} />
+        </div>
+      </Example>
+      <Example title="Estados: respuesta en curso y desactivado">
+        <div className="flex w-[640px] max-w-full flex-col gap-4">
+          <ChatComposer aria-label="Mensaje en curso" streaming onSend={() => {}} onAttach={() => {}} />
+          <ChatComposer aria-label="Mensaje desactivado" disabled onSend={() => {}} onAttach={() => {}} />
+        </div>
+      </Example>
+    </>
   )
 }
 

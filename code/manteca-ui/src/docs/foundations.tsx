@@ -1,7 +1,8 @@
 import * as React from "react"
 import {
-  IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPackage, IconPaperclip, IconPhoto, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
+  IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconEye, IconEyeOff, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPackage, IconPaperclip, IconPhoto, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
 } from "@tabler/icons-react"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -66,32 +67,90 @@ function useCopy() {
 }
 type Copy = ReturnType<typeof useCopy>
 
-function Semantics() {
+/** Los de cada día, con su clase de Tailwind. El resto se busca cuando hace falta. */
+const daily = [
+  ["background/default/layer-01", "bg-background", "Fondo de la página y de Card"],
+  ["background/default/layer-03", "bg-secondary", "Superficie que se distingue del fondo"],
+  ["text/default/text-01", "text-foreground", "Títulos y contenido"],
+  ["text/default/text-03", "text-foreground-subtle", "Descripciones y celdas"],
+  ["background/primary/default", "bg-primary", "Acción principal y selección"],
+  ["border/default/default", "border-border", "Líneas y bordes de Card"],
+  ["border/form/default", "border-input", "Borde de los campos"],
+  ["border/focus", "outline-ring", "Anillo de foco"],
+  ["text/link/default", "text-link", "Enlaces"],
+  ["background/danger/default", "bg-destructive", "Acciones que eliminan"],
+] as const
+const byToken = new Map(colors.map((c) => [c.token, c]))
+
+/** Los nombres largos saltan de línea tras una barra, no a mitad de palabra. */
+const Token = ({ children }: { children: string }) => children.split(/(?<=\/)/).map((part) => <React.Fragment key={part}>{part}<wbr /></React.Fragment>)
+
+function Daily() {
+  return (
+    <section aria-labelledby="cada-dia" className="flex flex-col gap-4">
+      <h2 id="cada-dia" className={heading}>Los de cada día</h2>
+      <Table label="Los colores de cada día">
+        <TableHeader>
+          <TableRow><TableHead>Clase</TableHead><TableHead>Para qué</TableHead><TableHead>Claro</TableHead><TableHead>Oscuro</TableHead><TableHead>Token en Figma</TableHead></TableRow>
+        </TableHeader>
+        <TableBody>
+          {daily.map(([token, name, use]) => (
+            <TableRow key={token}>
+              <TableCell className="py-2 font-mono whitespace-nowrap text-foreground">{name}</TableCell>
+              <TableCell className="min-w-40">{use}</TableCell>
+              <TableCell><Swatch value={byToken.get(token)!.light} /></TableCell>
+              <TableCell><Swatch value={byToken.get(token)!.dark} /></TableCell>
+              <TableCell className="whitespace-nowrap">{token}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </section>
+  )
+}
+
+/** Todos los semánticos, plegados por tipo. `section` es el token que se busca: abre su tipo. */
+function Semantics({ section }: { section?: string }) {
+  const wanted = colors.find((c) => c.token === section)?.token.split("/")[0]
+  const [open, setOpen] = React.useState<string[]>(wanted ? [wanted] : [])
+  const [seen, setSeen] = React.useState(section)
+  if (section !== seen) {
+    setSeen(section)
+    if (wanted && !open.includes(wanted)) setOpen([...open, wanted])
+  }
   return (
     <>
-      {byKind.map(([kind, list]) => (
-        <section key={kind} aria-labelledby={kind} className="flex flex-col gap-4">
-          <h2 id={kind} className={heading}>{titles[kind] ?? kind}</h2>
-          <Table label={titles[kind] ?? kind}>
-            <TableHeader>
-              <TableRow><TableHead>Token en Figma</TableHead><TableHead className="max-sm:hidden">Variable CSS</TableHead><TableHead>Claro</TableHead><TableHead>Oscuro</TableHead></TableRow>
-            </TableHeader>
-            <TableBody>
-              {list.map((c) => (
-                <TableRow key={c.token} id={c.token} className="scroll-mt-20">
-                  <TableCell className="py-2 wrap-anywhere text-foreground">
-                    {c.token}
-                    <span className="block font-mono text-xs text-foreground-subtle sm:hidden">{c.name}</span>
-                  </TableCell>
-                  <TableCell className="font-mono whitespace-nowrap max-sm:hidden">{c.name}</TableCell>
-                  <TableCell><Swatch value={c.light} /></TableCell>
-                  <TableCell><Swatch value={c.dark} /></TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </section>
-      ))}
+      <Daily />
+      <section aria-labelledby="todos" className="flex flex-col gap-4">
+        <h2 id="todos" className={heading}>Todos los semánticos</h2>
+        <Accordion type="multiple" value={open} onValueChange={setOpen}>
+          {byKind.map(([kind, list]) => (
+            <AccordionItem key={kind} value={kind}>
+              <AccordionTrigger>{titles[kind] ?? kind} ({list.length})</AccordionTrigger>
+              <AccordionContent>
+                <Table label={titles[kind] ?? kind}>
+                  <TableHeader>
+                    <TableRow><TableHead>Token en Figma</TableHead><TableHead className="max-sm:hidden">Variable CSS</TableHead><TableHead>Claro</TableHead><TableHead>Oscuro</TableHead></TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {list.map((c) => (
+                      <TableRow key={c.token} id={c.token} className="scroll-mt-20">
+                        <TableCell className="py-2 wrap-break-word text-foreground">
+                          <Token>{c.token}</Token>
+                          <span className="block font-mono text-xs text-foreground-subtle sm:hidden">{c.name}</span>
+                        </TableCell>
+                        <TableCell className="font-mono whitespace-nowrap max-sm:hidden">{c.name}</TableCell>
+                        <TableCell><Swatch value={c.light} /></TableCell>
+                        <TableCell><Swatch value={c.dark} /></TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
     </>
   )
 }
@@ -140,7 +199,7 @@ function Colors({ page }: { page: Page }) {
           <TabsTrigger value="semanticos">Semánticos</TabsTrigger>
           <TabsTrigger value="primitivos">Primitivos</TabsTrigger>
         </TabsList>
-        <TabsContent value="semanticos" className="flex flex-col gap-8"><Semantics /></TabsContent>
+        <TabsContent value="semanticos" className="flex flex-col gap-8"><Semantics section={section} /></TabsContent>
         <TabsContent value="primitivos"><Primitives copy={copy} /></TabsContent>
       </Tabs>
       <span role="status" className="sr-only">{copy[0] && `${copy[0]} copiado`}</span>
@@ -199,7 +258,7 @@ const families = [["Sans", "font-sans"], ["Mono", "font-mono"]]
 const sizes = [["xs", "text-xs"], ["sm", "text-sm"], ["base", "text-base"], ["lg", "text-lg"], ["xl", "text-xl"], ["2xl", "text-2xl"], ["3xl", "text-3xl"], ["4xl", "text-4xl"], ["5xl", "text-5xl"], ["6xl", "text-6xl"], ["7xl", "text-7xl"], ["8xl", "text-8xl"], ["9xl", "text-9xl"]]
 
 const catalog = {
-  IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPackage, IconPaperclip, IconPhoto, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
+  IconAlertTriangle, IconArrowDown, IconArrowLeft, IconArrowNarrowLeft, IconArrowNarrowRight, IconArrowRight, IconArrowsSort, IconArrowUp, IconBell, IconBoxMargin, IconBraces, IconCalendar, IconCheck, IconChevronDown, IconChevronRight, IconChevronUp, IconCircleCheck, IconCircleDashed, IconCircleX, IconClock, IconCopy, IconDots, IconDownload, IconEye, IconEyeOff, IconFile, IconFileText, IconFolderFilled, IconFolderOpenFilled, IconHeart, IconHome, IconInfoCircle, IconLayoutSidebar, IconLoader2, IconLogout, IconMail, IconMarkdown, IconMenu2, IconMinus, IconPackage, IconPaperclip, IconPhoto, IconPlayerStopFilled, IconPlus, IconSearch, IconSettings, IconTrash, IconUpload, IconUser, IconUsers, IconX,
 }
 /** `arrow-narrow-left` pasa a `IconArrowNarrowLeft`. */
 const component = (name: string) => `Icon${name.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase())}`

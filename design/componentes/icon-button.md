@@ -18,6 +18,7 @@ Acción conocida y repetida (cerrar, editar) cuando hay poco espacio.
 
 - Para acciones conocidas y repetidas cuando falta espacio.
 - Si el icono no se entiende solo, usa un [Button](button.md) con texto.
+- El icono mide 16, 20 y 24 px (`space/4`, `5` y `6`) en `sm`, `md` y `lg`.
 
 ## Sí y no
 
@@ -27,13 +28,6 @@ Acción conocida y repetida (cerrar, editar) cuando hay poco espacio.
 | Úsalo en acciones repetidas. | No lo hagas la acción principal de un formulario. |
 | En móvil, prefiere md o lg. | No bajes de 32 px de área táctil. |
 | Usa un solo icono. | No le añadas texto: usa [Button](button.md). |
-
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Contenedor | Cuadrado: `space/8`, `space/10` o `space/12` según tamaño. |
-| Icono | Intercambiable con la propiedad icon (`space/4`, `space/5` o `space/6`). |
 
 ## Ejemplo
 

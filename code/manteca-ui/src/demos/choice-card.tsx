@@ -1,6 +1,7 @@
 import { Checkbox } from "@/components/ui/checkbox"
 import { ChoiceCard, ChoiceCardContent, ChoiceCardDescription, ChoiceCardTitle } from "@/components/ui/choice-card"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const plans = [
@@ -16,30 +17,36 @@ const extras = [
 
 function Examples() {
   return (
-    <div className="grid w-full max-w-3xl items-start gap-6 md:grid-cols-2">
-      <RadioGroup aria-label="Plan" defaultValue="equipo">
-        {plans.map(([value, title, description]) => (
-          <ChoiceCard key={value}>
-            <RadioGroupItem value={value} disabled={value === "empresa"} />
-            <ChoiceCardContent><ChoiceCardTitle>{title}</ChoiceCardTitle><ChoiceCardDescription>{description}</ChoiceCardDescription></ChoiceCardContent>
+    <>
+      <Example title="Elegir una">
+        <RadioGroup className="w-full max-w-sm" aria-label="Plan" defaultValue="equipo">
+          {plans.map(([value, title, description]) => (
+            <ChoiceCard key={value}>
+              <RadioGroupItem value={value} disabled={value === "empresa"} />
+              <ChoiceCardContent><ChoiceCardTitle>{title}</ChoiceCardTitle><ChoiceCardDescription>{description}</ChoiceCardDescription></ChoiceCardContent>
+            </ChoiceCard>
+          ))}
+        </RadioGroup>
+      </Example>
+      <Example title="Elegir varias, tamaño sm">
+        <div role="group" aria-label="Extras" className="grid w-full max-w-sm gap-2">
+          {extras.map(([value, title, description]) => (
+            <ChoiceCard key={value} size="sm">
+              <Checkbox size="sm" defaultChecked={value === "copias"} />
+              <ChoiceCardContent><ChoiceCardTitle>{title}</ChoiceCardTitle><ChoiceCardDescription>{description}</ChoiceCardDescription></ChoiceCardContent>
+            </ChoiceCard>
+          ))}
+        </div>
+      </Example>
+      <Example title="Con error">
+        <RadioGroup className="w-full max-w-sm" aria-label="Forma de pago" aria-invalid>
+          <ChoiceCard>
+            <RadioGroupItem value="tarjeta" />
+            <ChoiceCardContent><ChoiceCardTitle>Tarjeta</ChoiceCardTitle><ChoiceCardDescription>Elige una forma de pago.</ChoiceCardDescription></ChoiceCardContent>
           </ChoiceCard>
-        ))}
-      </RadioGroup>
-      <div role="group" aria-label="Extras" className="grid gap-2">
-        {extras.map(([value, title, description]) => (
-          <ChoiceCard key={value} size="sm">
-            <Checkbox size="sm" defaultChecked={value === "copias"} />
-            <ChoiceCardContent><ChoiceCardTitle>{title}</ChoiceCardTitle><ChoiceCardDescription>{description}</ChoiceCardDescription></ChoiceCardContent>
-          </ChoiceCard>
-        ))}
-      </div>
-      <RadioGroup aria-label="Forma de pago" aria-invalid>
-        <ChoiceCard>
-          <RadioGroupItem value="tarjeta" />
-          <ChoiceCardContent><ChoiceCardTitle>Tarjeta</ChoiceCardTitle><ChoiceCardDescription>Elige una forma de pago.</ChoiceCardDescription></ChoiceCardContent>
-        </ChoiceCard>
-      </RadioGroup>
-    </div>
+        </RadioGroup>
+      </Example>
+    </>
   )
 }
 

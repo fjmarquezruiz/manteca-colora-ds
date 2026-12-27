@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { Link } from "@/components/ui/link"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -36,7 +37,7 @@ export default function Demo() {
         <HoverCard openDelay={200}><HoverCardTrigger asChild><Link href="#luis">Luis Gil</Link></HoverCardTrigger><HoverCardContent {...args}><p className="font-medium">Luis Gil, desarrollo</p></HoverCardContent></HoverCard>
         )}
       />
-      <Examples />
+      <Example title="En un texto"><Examples /></Example>
     </>
   )
 }

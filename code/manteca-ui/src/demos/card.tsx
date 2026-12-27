@@ -1,21 +1,28 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
-    <div className="grid w-full max-w-3xl gap-6 md:grid-cols-2">
-      {(["sm", "md"] as const).map((size) => (
-        <Card key={size} size={size}>
-          <CardHeader><CardTitle>Plan Equipo</CardTitle><CardDescription>Hasta diez personas.</CardDescription></CardHeader>
-          <CardContent>Se renueva el 1 de enero.</CardContent>
-          <CardFooter><Button size={size}>Cambiar plan</Button><Button size={size} variant="ghost">Cancelar</Button></CardFooter>
+    <>
+      <Example title="Tamaños">
+        <div className="grid w-full max-w-3xl items-start gap-6 md:grid-cols-2">
+          {(["sm", "md"] as const).map((size) => (
+            <Card key={size} size={size}>
+              <CardHeader><CardTitle>Plan Equipo</CardTitle><CardDescription>Hasta diez personas.</CardDescription></CardHeader>
+              <CardContent>Se renueva el 1 de enero.</CardContent>
+              <CardFooter><Button size={size}>Cambiar plan</Button><Button size={size} variant="ghost">Cancelar</Button></CardFooter>
+            </Card>
+          ))}
+        </div>
+      </Example>
+      <Example title="Toda la tarjeta es un enlace">
+        <Card asChild className="w-full max-w-sm">
+          <a href="#facturas"><CardHeader><CardTitle>Facturas</CardTitle><CardDescription>Las de los últimos doce meses.</CardDescription></CardHeader></a>
         </Card>
-      ))}
-      <Card asChild>
-        <a href="#facturas"><CardHeader><CardTitle>Facturas</CardTitle><CardDescription>Toda la tarjeta es un enlace.</CardDescription></CardHeader></a>
-      </Card>
-    </div>
+      </Example>
+    </>
   )
 }
 

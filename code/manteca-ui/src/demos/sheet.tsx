@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -45,7 +46,7 @@ export default function Demo() {
         </Sheet>
         )}
       />
-      <Examples />
+      <Example title="Lados"><Examples /></Example>
     </>
   )
 }

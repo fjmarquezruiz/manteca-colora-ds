@@ -1,4 +1,5 @@
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const items = ["Día", "Semana", "Mes"]
@@ -7,14 +8,21 @@ const list = items.map((i) => <ToggleGroupItem key={i} value={i}>{i}</ToggleGrou
 function Examples() {
   return (
     <>
-      {(["outline", "default"] as const).map((v) =>
-        (["sm", "md", "lg"] as const).map((s) => (
-          <ToggleGroup key={v + s} type="single" variant={v} size={s} defaultValue="Semana" aria-label={`Vista ${v} ${s}`}>{list}</ToggleGroup>
-        ))
-      )}
-      <ToggleGroup type="multiple" variant="outline" orientation="vertical" defaultValue={["Día", "Mes"]} aria-label="Periodos">{list}</ToggleGroup>
-      <ToggleGroup type="single" variant="outline" disabled defaultValue="Semana" aria-label="Desactivado">{list}</ToggleGroup>
-      <ToggleGroup type="multiple" variant="outline" defaultValue={["Día", "Semana"]} aria-label="Varios">{list}</ToggleGroup>
+      <Example title="Variantes">
+        {(["outline", "default"] as const).map((v) => <ToggleGroup key={v} type="single" variant={v} defaultValue="Semana" aria-label={`Vista ${v}`}>{list}</ToggleGroup>)}
+      </Example>
+      <Example title="Tamaños">
+        {(["sm", "md", "lg"] as const).map((s) => <ToggleGroup key={s} type="single" variant="outline" size={s} defaultValue="Semana" aria-label={`Vista ${s}`}>{list}</ToggleGroup>)}
+      </Example>
+      <Example title="Varias a la vez">
+        <ToggleGroup type="multiple" variant="outline" defaultValue={["Día", "Semana"]} aria-label="Varios">{list}</ToggleGroup>
+      </Example>
+      <Example title="Vertical">
+        <ToggleGroup type="multiple" variant="outline" orientation="vertical" defaultValue={["Día", "Mes"]} aria-label="Periodos">{list}</ToggleGroup>
+      </Example>
+      <Example title="Desactivado">
+        <ToggleGroup type="single" variant="outline" disabled defaultValue="Semana" aria-label="Desactivado">{list}</ToggleGroup>
+      </Example>
     </>
   )
 }

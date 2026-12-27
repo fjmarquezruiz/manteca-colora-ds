@@ -26,13 +26,6 @@ Desplazamiento propio en paneles y listas acotadas, no en la página.
 | Deja ver que hay más contenido. | No la uses para la página entera. |
 | Ponle nombre a la región. | No anides zonas con scroll. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Zona | Contenido visible. |
-| Barra | Opcional. Posición. |
-
 ## Ejemplo
 
 ```tsx

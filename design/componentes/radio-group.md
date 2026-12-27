@@ -24,14 +24,6 @@ Elegir una opción entre pocas.
 | Ordena las opciones con lógica. | No la uses con muchas opciones. |
 | Deja una marcada si hay un valor habitual. | No permitas marcar dos. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Grupo | Con nombre. |
-| Círculo | `RadioGroupItem`. |
-| Etiqueta | `Label`. |
-
 ## Ejemplo
 
 ```tsx

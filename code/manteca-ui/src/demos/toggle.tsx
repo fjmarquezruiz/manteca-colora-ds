@@ -1,21 +1,35 @@
 import { IconHeart } from "@tabler/icons-react"
 import { Toggle } from "@/components/ui/toggle"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
     <>
-      {(["default", "outline"] as const).map((v) =>
-        (["sm", "md", "lg"] as const).map((s) => (
-          <div key={v + s} className="flex flex-wrap items-center gap-3">
-            <Toggle variant={v} size={s}><IconHeart aria-hidden />Favorito</Toggle>
-            <Toggle variant={v} size={s} defaultPressed><IconHeart aria-hidden />Favorito</Toggle>
-            <Toggle variant={v} size={`icon-${s}`} aria-label={`Favorito ${v} ${s}`}><IconHeart aria-hidden /></Toggle>
-            <Toggle variant={v} size={s} disabled>Desactivado</Toggle>
-            <Toggle variant={v} size={s} disabled defaultPressed>Activado</Toggle>
-          </div>
-        ))
-      )}
+      <Example title="Variantes">
+        <div className="flex flex-wrap items-center gap-3">
+          {(["default", "outline"] as const).map((v) => [
+            <Toggle key={v} variant={v}><IconHeart aria-hidden />Favorito</Toggle>,
+            <Toggle key={`${v}-on`} variant={v} defaultPressed><IconHeart aria-hidden />Favorito</Toggle>,
+          ])}
+        </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex flex-wrap items-center gap-3">
+          {(["sm", "md", "lg"] as const).map((s) => [
+            <Toggle key={s} variant="outline" size={s}><IconHeart aria-hidden />Favorito</Toggle>,
+            <Toggle key={`icon-${s}`} variant="outline" size={`icon-${s}`} aria-label={`Favorito ${s}`}><IconHeart aria-hidden /></Toggle>,
+          ])}
+        </div>
+      </Example>
+      <Example title="Desactivado">
+        <div className="flex flex-wrap items-center gap-3">
+          {(["default", "outline"] as const).map((v) => [
+            <Toggle key={v} variant={v} disabled>Desactivado</Toggle>,
+            <Toggle key={`${v}-on`} variant={v} disabled defaultPressed>Activado</Toggle>,
+          ])}
+        </div>
+      </Example>
     </>
   )
 }

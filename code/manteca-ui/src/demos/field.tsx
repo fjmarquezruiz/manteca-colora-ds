@@ -19,6 +19,7 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { TimePicker } from "@/components/ui/time-picker"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 /** Cada control, en su Field y sin `id`. El botón muestra y quita los errores. */
@@ -42,44 +43,54 @@ function Examples() {
     ["Radio Group", <RadioGroup><Label><RadioGroupItem value="a" />Uno</Label><Label><RadioGroupItem value="b" />Dos</Label></RadioGroup>],
   ]
   return (
-    <div className="flex w-full flex-col items-start gap-6">
-      <Button variant="secondary" size="sm" onClick={() => setError(!error)}>{error ? "Quitar errores" : "Mostrar errores"}</Button>
-      <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {controls.map(([name, control]) => (
-          <Field key={name}>
-            <Label>{name}</Label>
-            <FieldDescription>Ayuda de {name}</FieldDescription>
-            {control}
-            {error && <FieldMessage>Revisa {name}</FieldMessage>}
+    <>
+      <Example title="Con cada control">
+        <Button variant="secondary" size="sm" onClick={() => setError(!error)}>{error ? "Quitar errores" : "Mostrar errores"}</Button>
+        <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {controls.map(([name, control]) => (
+            <Field key={name}>
+              <Label>{name}</Label>
+              <FieldDescription>Ayuda de {name}</FieldDescription>
+              {control}
+              {error && <FieldMessage>Revisa {name}</FieldMessage>}
+            </Field>
+          ))}
+        </div>
+      </Example>
+      <Example title="Estados">
+        <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Field status="success">
+            <Label>Usuario</Label>
+            <Input defaultValue="manteca" />
+            <FieldMessage>Está disponible</FieldMessage>
           </Field>
-        ))}
-        <Field>
-          <Label>Comentario</Label>
-          <Textarea value={text} onChange={(e) => setText(e.target.value)} />
-          <FieldFooter><FieldCounter current={text.length} max={20} /></FieldFooter>
-        </Field>
-        <Field status="success">
-          <Label>Usuario</Label>
-          <Input defaultValue="manteca" />
-          <FieldMessage>Está disponible</FieldMessage>
-        </Field>
-        <Field status="warning">
-          <Label>Contraseña</Label>
-          <PasswordInput defaultValue="manteca" />
-          <FieldMessage>Es fácil de adivinar</FieldMessage>
-        </Field>
-        <Field disabled>
-          <Label>Desactivado</Label>
-          <FieldDescription>No se puede editar</FieldDescription>
-          <NumberInput />
-        </Field>
-        <Field orientation="horizontal">
-          <FieldContent><Label>Avisos por correo</Label><FieldDescription>Un resumen al día</FieldDescription></FieldContent>
-          <Switch />
-        </Field>
-        <Field><Label>Solo lectura</Label><Input readOnly placeholder="Sin datos" /></Field>
-      </div>
-    </div>
+          <Field status="warning">
+            <Label>Contraseña</Label>
+            <PasswordInput defaultValue="manteca" />
+            <FieldMessage>Es fácil de adivinar</FieldMessage>
+          </Field>
+          <Field disabled>
+            <Label>Desactivado</Label>
+            <FieldDescription>No se puede editar</FieldDescription>
+            <NumberInput />
+          </Field>
+          <Field><Label>Solo lectura</Label><Input readOnly placeholder="Sin datos" /></Field>
+        </div>
+      </Example>
+      <Example title="Con contador y en horizontal">
+        <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Field>
+            <Label>Comentario</Label>
+            <Textarea value={text} onChange={(e) => setText(e.target.value)} />
+            <FieldFooter><FieldCounter current={text.length} max={20} /></FieldFooter>
+          </Field>
+          <Field orientation="horizontal">
+            <FieldContent><Label>Avisos por correo</Label><FieldDescription>Un resumen al día</FieldDescription></FieldContent>
+            <Switch />
+          </Field>
+        </div>
+      </Example>
+    </>
   )
 }
 

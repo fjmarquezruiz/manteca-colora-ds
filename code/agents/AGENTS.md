@@ -9,17 +9,27 @@ Este proyecto usa el sistema de diseño Manteca Colora (React, Tailwind v4 y sha
 1. Antes de crear un componente, busca en las tablas de abajo. Si existe, instálalo y úsalo; no lo reescribas.
 2. Lee su ficha antes de usarlo: `https://raw.githubusercontent.com/fjmarquezruiz/manteca-colora-ds/main/design/componentes/<ficha>.md`.
 3. Colores solo con las clases de los tokens (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `bg-primary`, `border-border`…). Sin valores sueltos.
-4. Espaciado con la escala de Tailwind (4 px). Menos dentro de un grupo que entre grupos.
-5. Inter en 400, 500 y 600. Iconos solo de Tabler (`@tabler/icons-react`); un botón de solo icono lleva nombre accesible.
-6. Una acción principal por vista. El color nunca es la única señal.
-7. `brand` y `brand-secondary` son de identidad: nunca en botones ni controles.
-8. Todo funciona a 360 px, en claro y oscuro y con teclado, con contraste AA.
-9. Textos claros y concretos; los botones dicen la acción.
-10. Si falta un componente o un token, propónlo antes de crearlo.
-11. Barras de scroll: solo las de Scroll Area (`default` y `soft`). El scroll nativo ya es `soft`; no estiles otra.
-12. Los saltos a un sitio (ancla, `scrollIntoView`, `scrollTo`) ya son suaves desde `globals.css`: no lo definas por componente. `behavior: "instant"` solo al cambiar de página o al seguir contenido que llega.
+4. Inter en 400, 500 y 600. Iconos solo de Tabler (`@tabler/icons-react`); un botón de solo icono lleva nombre accesible.
+5. El color nunca es la única señal.
+6. `brand` y `brand-secondary` son de identidad: nunca en botones ni controles.
+7. Todo funciona a 360 px, en claro y oscuro y con teclado, con contraste AA.
+8. Textos claros y concretos; los botones dicen la acción.
+9. Si falta un componente o un token, propónlo antes de crearlo.
 
-Cómo componer pantallas: `https://raw.githubusercontent.com/fjmarquezruiz/manteca-colora-ds/main/design/layout.md`.
+## Layout
+
+- Una tarea principal y una sola acción `primary` por vista. Antes de añadir una caja, una línea o un tamaño, prueba a quitar.
+- Espaciado con la escala de Tailwind (4 px), con menos espacio dentro de un grupo que entre grupos. Primero espacio, luego filete, al final Card; nunca una Card dentro de otra.
+- 4 columnas (gutter y margen de 16), 8 desde `md` y 12 desde `lg` (gutter y margen de 32). Se diseña primero a 360 px y no se pierden funciones al estrechar.
+- Títulos, texto y campos comparten el borde izquierdo; las cifras de una tabla van a la derecha; las piezas de una fila usan el mismo `size`.
+- Acciones a la izquierda, la principal primero. En la cabecera de página, a la derecha; en diálogos, a la derecha con la principal al final.
+- Jerarquía: posición y espacio, después tamaño y peso, al final color. Máximo cuatro tamaños de texto por vista.
+- Botones `md` dentro de Alert, Dialog, Sheet, Drawer y Card; `sm` solo en una Card `sm`.
+- Las tablas siempre siguen siendo tablas: si no caben, scroll horizontal, sin ocultar columnas.
+- Barras de scroll: solo las de Scroll Area (`default` y `soft`). El scroll nativo ya es `soft`; no estiles otra.
+- Los saltos a un sitio (ancla, `scrollIntoView`, `scrollTo`) ya son suaves desde `globals.css`: no lo definas por componente. `behavior: "instant"` solo al cambiar de página o al seguir contenido que llega.
+
+Completo: `https://raw.githubusercontent.com/fjmarquezruiz/manteca-colora-ds/main/design/layout.md`.
 
 ## Instalar
 

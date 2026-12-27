@@ -3,6 +3,7 @@ import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -37,7 +38,7 @@ export default function Demo() {
         </Popover>
         )}
       />
-      <Examples />
+      <Example title="Tamaños"><Examples /></Example>
     </>
   )
 }

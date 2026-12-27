@@ -1,17 +1,24 @@
 import * as React from "react"
 import { Pagination } from "@/components/ui/pagination"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   const [page, setPage] = React.useState(1)
   return (
-    <div className="flex flex-col items-start gap-6">
-      <Pagination aria-label="Resultados" page={page} pageCount={12} onPageChange={setPage} />
-      <Pagination aria-label="Intermedia sm" size="sm" page={6} pageCount={12} />
-      <Pagination aria-label="Con enlaces" page={12} pageCount={12} getHref={(n) => `#p${n}`} />
-      <Pagination aria-label="Compacta sm" size="sm" layout="compact" page={2} pageCount={12} />
-      <Pagination aria-label="Compacta md" layout="compact" page={1} pageCount={12} />
-    </div>
+    <>
+      <Example title="Completa y con enlaces">
+        <Pagination aria-label="Resultados" page={page} pageCount={12} onPageChange={setPage} />
+        <Pagination aria-label="Con enlaces" page={12} pageCount={12} getHref={(n) => `#p${n}`} />
+      </Example>
+      <Example title="Compacta">
+        <Pagination aria-label="Compacta md" layout="compact" page={1} pageCount={12} />
+      </Example>
+      <Example title="Tamaño sm">
+        <Pagination aria-label="Intermedia sm" size="sm" page={6} pageCount={12} />
+        <Pagination aria-label="Compacta sm" size="sm" layout="compact" page={2} pageCount={12} />
+      </Example>
+    </>
   )
 }
 

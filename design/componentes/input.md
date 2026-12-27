@@ -29,13 +29,6 @@ Caja de una línea. Es solo el control.
 | Ajusta el ancho al dato esperado. | No uses el placeholder como etiqueta. |
 | Usa el `type` correcto en HTML. | No lo uses para varias líneas. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Control | Contenedor con borde. |
-| Placeholder o valor | El texto. |
-
 ## Ejemplo
 
 ```tsx
