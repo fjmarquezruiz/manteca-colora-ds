@@ -14,6 +14,8 @@ Primera pieza del contenido: dónde estás, qué es y qué puedes hacer. Una por
 - Partes opcionales: `breadcrumb`, `tag`, `description`, `actions`.
 - `as`: `h1` por defecto; `h2` dentro de un panel.
 
+Descripción de 12 px en `sm` y 14 en `md`.
+
 ## Uso
 
 - Título, contexto y acciones principales de una pantalla. Uno por página.

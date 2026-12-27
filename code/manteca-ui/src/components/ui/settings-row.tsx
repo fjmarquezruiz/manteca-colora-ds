@@ -28,7 +28,7 @@ export function SettingsGroup({ className, title, as: Title = "h2", description,
       <section data-slot="settings-group" aria-labelledby={title ? id : undefined} className={cn("flex w-full min-w-0 flex-col gap-3", className)} {...props}>
         {title && (
           <div className="flex flex-col gap-1">
-            <Title id={id} className={cn("font-bold", size === "sm" ? "text-base" : "text-lg")}>{title}</Title>
+            <Title id={id} className={cn("font-bold", size === "sm" ? "text-sm" : "text-base")}>{title}</Title>
             {description && <p className="text-sm text-foreground-subtle">{description}</p>}
           </div>
         )}
@@ -57,7 +57,7 @@ export function SettingsRow({ className, title, description, icon, disabled, chi
       {icon && <span aria-hidden className={cn("flex shrink-0 [&>svg]:size-5", disabled && "text-field-foreground-disabled")}>{icon}</span>}
       <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 flex-1 basis-40 flex-col gap-0.5">
-          <Label size={sm ? "md" : "lg"}>{title}</Label>
+          <Label size={sm ? "sm" : "md"}>{title}</Label>
           {description && <FieldDescription className={sm ? "text-xs" : undefined}>{description}</FieldDescription>}
         </div>
         <div className="flex max-w-full shrink-0 items-center gap-2">{children}</div>

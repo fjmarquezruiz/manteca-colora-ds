@@ -15,6 +15,8 @@ Cuenta de la persona: quién es, sus ajustes y cerrar sesión.
 - `children`: `DropdownMenuItem` con icono. `onSignOut` añade «Cerrar sesión» al final.
 - Sin `image`, muestra las iniciales de la primera y la última palabra.
 
+Nombre a 14 px y detalle a 12, como una fila de menú.
+
 ## Uso
 
 - Acceso a la cuenta y cierre de sesión, en la cabecera o la barra lateral.

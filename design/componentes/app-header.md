@@ -13,6 +13,8 @@ Cabecera de la aplicación, fija arriba: marca, navegación, búsqueda y cuenta.
 - `navigation`: enlaces o paneles con `items`. `linkComponent`: el enlace del router.
 - `search`: un Search Field. `actions`: como mucho tres, como Notification Center y User Menu.
 
+Navegación y marca a 14 px; en el menú móvil, los grupos a 12.
+
 ## Uso
 
 - Cabecera única de la aplicación, con marca, navegación y acciones.

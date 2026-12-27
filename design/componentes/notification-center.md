@@ -17,6 +17,8 @@ Campana con las notificaciones sin leer y panel con la lista. Para un aviso que 
 - `notifications`: `{ id, title, description, time, unread, media, href }`. Con `href` la fila es un enlace.
 - `onSelect` y `onReadAll` actualizan los datos: el componente no guarda estado.
 
+Título de cada aviso a 14 px; descripción y hora a 12.
+
 ## Uso
 
 - Para consultar avisos pasados y sin leer.

@@ -30,7 +30,7 @@ export function FormSection({ className, title, as: Title = "h2", description, l
       {divider && <Separator />}
       <div className={cn("grid gap-6", aside && "@2xl:grid-cols-3 @2xl:gap-8")}>
         <div className="flex flex-col gap-1">
-          <Title id={id} className="text-lg font-bold">{title}</Title>
+          <Title id={id} className="text-base font-bold">{title}</Title>
           {description && <p className="max-w-prose text-sm text-foreground-subtle">{description}</p>}
         </div>
         <div className={cn("flex min-w-0 flex-col gap-5", aside && "@2xl:col-span-2")}>{children}</div>

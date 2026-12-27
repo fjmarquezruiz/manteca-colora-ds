@@ -16,6 +16,8 @@ Un ajuste con su control, dentro de `SettingsGroup`. Se aplica al momento; si ha
 
 - `icon`: opcional y decorativo. Select necesita un ancho, por ejemplo `w-44`.
 
+Título de grupo de 14 px en `sm` y 16 en `md`. Título de fila de 12 y 14.
+
 ## Uso
 
 - Para un ajuste con su control: nombre a un lado, control al otro.

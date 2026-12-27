@@ -26,7 +26,7 @@ export interface AppHeaderProps extends React.ComponentProps<"header"> {
   contentId?: string
 }
 
-const row = "flex min-h-10 items-center rounded-lg px-3 text-base outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 aria-[current=page]:bg-accent aria-[current=page]:font-medium"
+const row = "flex min-h-10 items-center rounded-lg px-3 text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 aria-[current=page]:bg-accent aria-[current=page]:font-medium"
 
 /** Cabecera de la aplicación, fija arriba. Por debajo de `lg`, la navegación y la búsqueda pasan a un Sheet. */
 export function AppHeader({ className, brand, navigation = [], linkComponent: A = "a", search, actions, contentId, ...props }: AppHeaderProps) {
@@ -57,7 +57,7 @@ export function AppHeader({ className, brand, navigation = [], linkComponent: A 
                   {navigation.map((item) =>
                     "items" in item ? (
                       <li key={item.label} className="flex flex-col gap-1 py-2">
-                        <span className="px-3 text-sm text-foreground-subtle">{item.label}</span>
+                        <span className="px-3 text-xs text-foreground-subtle">{item.label}</span>
                         <ul aria-label={item.label} className="flex flex-col gap-1">{item.items.map(mobileLink)}</ul>
                       </li>
                     ) : (

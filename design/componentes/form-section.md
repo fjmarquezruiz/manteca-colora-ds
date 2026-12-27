@@ -14,6 +14,8 @@ Agrupa campos con un título dentro de un formulario y resume sus errores. Cada 
 - Código: `FormSection`, `FormActions` y `ErrorSummary`.
 - `divider`: Separator encima, desde la segunda sección.
 
+Título de 16 px; descripción de 14.
+
 ## Uso
 
 - Para agrupar campos relacionados en un formulario largo.
