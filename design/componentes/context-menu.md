@@ -10,6 +10,8 @@ Menú de clic derecho o pulsación larga. Es un atajo: cada acción debe tener o
 | --- | --- |
 | size | sm, md |
 
+Las filas del menú llevan texto de 14 px en `sm` y `md`; cambia el alto. El atajo, 12 px.
+
 ## Uso
 
 - Atajo con clic derecho sobre un elemento.
