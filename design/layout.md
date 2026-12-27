@@ -138,7 +138,9 @@ Al adaptar, en este orden:
 1. **Ajustar:** el contenido se estira o se encoge.
 2. **Reorganizar:** lo que estaba en fila se apila.
 3. **Mostrar u ocultar:** la navegación pasa a un menú.
-4. **Cambiar de pieza:** solo si las anteriores no bastan.
+4. **Cambiar de pieza:** solo si las anteriores no bastan. Nunca en tablas.
+
+**Tablas:** siempre siguen siendo tablas. Si no caben, se desplazan en horizontal con la barra `soft` a la vista. No se cambian por listas o tarjetas ni se ocultan columnas. La columna de acciones fija es opcional; por defecto, no.
 
 Si una pieza depende de su hueco y no de la pantalla, usa container queries (`@container`), como Form Section y Description List.
 
@@ -151,6 +153,7 @@ Si una pieza depende de su hueco y no de la pantalla, usa container queries (`@c
 | Usar valores de la escala | Usar `13px` o `22px` |
 | Una acción principal | Varios botones `primary` juntos |
 | Apilar en móvil | Encoger el texto para que quepa |
+| Desplazar en horizontal una tabla que no cabe | Cambiarla por una lista o tarjetas en móvil |
 | Dejar el scroll nativo o usar Scroll Area | Dibujar o estilar una barra de scroll propia |
 | Dejar que el scroll suave venga de `globals.css` | Saltar de golpe a un apartado de la misma página |
 

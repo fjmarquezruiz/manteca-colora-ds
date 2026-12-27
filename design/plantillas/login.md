@@ -1,16 +1,16 @@
 # Login
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2278-199) · [Código](../../code/manteca-ui/src/templates/login.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2280-1236) · [Código](../../code/manteca-ui/src/templates/login.tsx) · [Plan](../../inventario/plantillas.md)
 
-Marca arriba, Card centrada sobre fondo suave y validación con error de acceso.
+Panel de marca, formulario y validación con error de acceso.
 
 ## Piezas
 
-Card, Field, Input, Button, Link y Alert.
+Field, Input, Button, Link y Alert.
 
 ## Layout
 
-Una columna centrada de 384 px como máximo sobre `background/default/layer-02`. La acción principal ocupa el ancho de la Card. Sigue [layout.md](../layout.md).
+Desde 1024 px, panel `brand` en dos quintos y formulario en tres. Por debajo, solo el formulario, con el punto naranja junto al nombre. El formulario mide 384 px como máximo y la acción principal ocupa todo su ancho. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 

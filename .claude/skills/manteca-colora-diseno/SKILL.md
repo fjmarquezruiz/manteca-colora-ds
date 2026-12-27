@@ -58,6 +58,8 @@ Anchos máximos: lectura `max-w-prose`, formulario `max-w-2xl`, aplicación `max
 
 - Diseña primero a 360 px. Decide por el espacio disponible, no por el dispositivo.
 - Orden: ajustar, reorganizar, mostrar u ocultar, y solo al final cambiar de pieza. No se pierden funciones.
+- Una tabla que no cabe se desplaza en horizontal con la barra `soft` a la vista. Nunca la cambies por lista o tarjetas, ni ocultes columnas.
+- Plantillas: antes de entregar, compáralas con su equivalente de Astryx a 1280 y 360 y adjunta la comparación.
 - Si una pieza depende de su hueco, usa container queries.
 
 ## 6. Accesibilidad

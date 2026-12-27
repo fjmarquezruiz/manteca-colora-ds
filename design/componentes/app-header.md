@@ -31,7 +31,7 @@ Navegación y marca a 14 px; en el menú móvil, los grupos a 12.
 
 | Elemento | Función |
 | --- | --- |
-| Marca | Logotipo o nombre, con enlace al inicio. |
+| Marca | Logotipo o nombre, con enlace al inicio. En Figma, `showMark` añade el punto `brand`; en código va dentro de `brand`. |
 | Navegación | Navigation Menu, de dos a cinco entradas. |
 | Búsqueda | Opcional. Search Field sm. |
 | Acciones | Hasta tres: Notification Center, User Menu u otro IconButton. |

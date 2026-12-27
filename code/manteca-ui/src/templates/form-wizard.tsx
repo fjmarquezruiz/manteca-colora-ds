@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Button } from "@/components/ui/button"
+import { ChoiceCard, ChoiceCardContent, ChoiceCardDescription, ChoiceCardTitle } from "@/components/ui/choice-card"
 import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
 import { Field, FieldDescription, FieldMessage } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -10,12 +11,12 @@ import { Stepper } from "@/components/ui/stepper"
 import { Textarea } from "@/components/ui/textarea"
 import { Toaster, toast } from "@/components/ui/toast"
 
-const steps = [{ label: "Espacio" }, { label: "Equipo" }, { label: "Plan" }, { label: "Revisión" }]
+const steps = [{ label: "Tienda" }, { label: "Equipo" }, { label: "Plan" }, { label: "Revisión" }]
 const titles = [
-  ["Datos del espacio", "Ponle nombre y elige dónde se guardan sus datos."],
+  ["Datos de la tienda", "Ponle nombre y elige dónde se guardan sus datos."],
   ["Invita a tu equipo", "Este paso es opcional: puedes hacerlo más tarde."],
   ["Elige un plan", "Puedes cambiarlo cuando quieras."],
-  ["Revisa y crea", "Comprueba los datos antes de crear el espacio."],
+  ["Revisa y crea", "Comprueba los datos antes de crear la tienda."],
 ]
 const regions = ["Europa (Madrid)", "Europa (Fráncfort)", "América (Virginia)"]
 const access = [
@@ -35,7 +36,7 @@ type Errors = Partial<Values>
 /** Errores de un paso. Vacío si se puede seguir. */
 function validate(step: number, v: Values): Errors {
   const errors: Errors = {}
-  if (step === 0 && !v.name.trim()) errors.name = "Escribe el nombre del espacio"
+  if (step === 0 && !v.name.trim()) errors.name = "Escribe el nombre de la tienda"
   if (step === 0 && !/^[a-z0-9-]+$/.test(v.url)) errors.url = "Usa minúsculas, números y guiones"
   return errors
 }
@@ -46,13 +47,13 @@ function Options({ label, options, value, onValueChange }: { label: string; opti
       <Label>{label}</Label>
       <RadioGroup value={value} onValueChange={onValueChange} className="gap-3">
         {options.map((o) => (
-          <label key={o.value} className="flex items-start gap-3 text-sm">
-            <RadioGroupItem value={o.value} className="mt-0.5" />
-            <span className="flex flex-col">
-              <span className="font-medium">{o.value}</span>
-              <span className="text-foreground-subtle">{o.description}</span>
-            </span>
-          </label>
+          <ChoiceCard key={o.value}>
+            <RadioGroupItem value={o.value} />
+            <ChoiceCardContent>
+              <ChoiceCardTitle>{o.value}</ChoiceCardTitle>
+              <ChoiceCardDescription>{o.description}</ChoiceCardDescription>
+            </ChoiceCardContent>
+          </ChoiceCard>
         ))}
       </RadioGroup>
     </Field>
@@ -91,7 +92,7 @@ export default function FormWizardTemplate() {
     const invalid = Object.keys(next)[0]
     if (invalid) return document.getElementById(invalid)?.focus()
     if (!last) return go(step + 1)
-    toast.success("Espacio creado")
+    toast.success("Tienda creada")
     restart()
   }
 
@@ -99,10 +100,12 @@ export default function FormWizardTemplate() {
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 p-4 md:p-8">
         <header className="flex items-center justify-between gap-4">
-          <h1 className="text-2xl font-bold">Crea un espacio de trabajo</h1>
-          <Button variant="ghost" size="sm" onClick={restart}>Cancelar</Button>
+          <h1 className="text-2xl font-bold">Crea tu tienda</h1>
+          <Button variant="ghost" onClick={restart}>Cancelar</Button>
         </header>
-        <Stepper size="sm" aria-label="Pasos" steps={steps} current={step} onStepClick={go} />
+        {/* En móvil, una línea: los cuatro pasos en vertical empujarían el formulario fuera de la vista. */}
+        <p className="text-sm text-foreground-subtle sm:hidden">Paso {step + 1} de {steps.length}: {steps[step].label}</p>
+        <Stepper size="sm" className="hidden sm:flex" aria-label="Pasos" steps={steps} current={step} onStepClick={go} />
         <form id="wizard" ref={form} noValidate tabIndex={-1} aria-label={`Paso ${step + 1} de ${steps.length}: ${steps[step].label}`} className="flex flex-col gap-6 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" onSubmit={submit}>
           <div className="flex flex-col gap-1">
             <h2 className="text-base font-bold">{titles[step][0]}</h2>
@@ -111,14 +114,14 @@ export default function FormWizardTemplate() {
           {step === 0 && (
             <>
               <Field>
-                <Label>Nombre del espacio</Label>
-                <Input id="name" autoComplete="organization" placeholder="Obrador Manteca" value={values.name} onChange={(e) => set("name")(e.target.value)} />
+                <Label>Nombre de la tienda</Label>
+                <Input id="name" autoComplete="organization" placeholder="Cerámica Alba" value={values.name} onChange={(e) => set("name")(e.target.value)} />
                 {errors.name && <FieldMessage>{errors.name}</FieldMessage>}
               </Field>
               <Field>
                 <Label>Dirección</Label>
-                <FieldDescription>manteca.app/{values.url || "tu-espacio"}</FieldDescription>
-                <Input id="url" placeholder="obrador-manteca" value={values.url} onChange={(e) => set("url")(e.target.value)} />
+                <FieldDescription>manteca.app/{values.url || "tu-tienda"}</FieldDescription>
+                <Input id="url" placeholder="ceramica-alba" value={values.url} onChange={(e) => set("url")(e.target.value)} />
                 {errors.url && <FieldMessage>{errors.url}</FieldMessage>}
               </Field>
               <Field>
@@ -152,12 +155,9 @@ export default function FormWizardTemplate() {
         </form>
       </main>
       <footer className="sticky bottom-0 border-t bg-background">
-        <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-          <p className="text-sm text-foreground-subtle">{step + 1} de {steps.length}</p>
-          <div className="flex gap-2">
-            <Button variant="secondary" disabled={step === 0} onClick={() => go(step - 1)}>Atrás</Button>
-            <Button type="submit" form="wizard">{last ? "Crear espacio" : "Siguiente"}</Button>
-          </div>
+        <div className="mx-auto flex w-full max-w-2xl items-center gap-2 px-4 py-3 md:px-8">
+          {step > 0 && <Button variant="secondary" onClick={() => go(step - 1)}>Atrás</Button>}
+          <Button type="submit" form="wizard" className="ml-auto">{last ? "Crear tienda" : "Siguiente"}</Button>
         </div>
       </footer>
       <Toaster />
