@@ -4,7 +4,7 @@ import { IconX } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
 export const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-[>button:focus-visible]:outline-2 has-[>button:focus-visible]:outline-offset-2 has-[>button:focus-visible]:outline-ring disabled:pointer-events-none disabled:bg-primary-disabled disabled:text-primary-foreground-disabled",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-[>button:focus-visible]:outline-2 has-[>button:focus-visible]:outline-offset-2 has-[>button:focus-visible]:outline-ring disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground",
   {
     variants: {
       /** Color del tag. */
@@ -12,7 +12,7 @@ export const badgeVariants = cva(
         primary: "bg-primary text-primary-foreground interactive:hover:bg-primary-hover",
         secondary: "bg-badge text-foreground interactive:hover:bg-secondary-hover",
         outline:
-          "border border-outline-border text-outline-foreground interactive:hover:border-outline-border-hover interactive:hover:bg-outline-hover disabled:border-outline-border-disabled disabled:bg-transparent disabled:text-outline-foreground-disabled",
+          "border border-outline-border text-foreground interactive:hover:border-outline-border-hover interactive:hover:bg-accent disabled:border-border disabled:bg-transparent disabled:text-disabled-foreground",
         brand: "bg-brand text-brand-foreground interactive:hover:bg-brand-hover",
         "brand-secondary":
           "bg-brand-secondary text-brand-secondary-foreground interactive:hover:bg-brand-secondary-hover",
@@ -20,7 +20,7 @@ export const badgeVariants = cva(
         warning: "bg-warning text-warning-foreground interactive:hover:bg-warning-hover",
         info: "bg-info text-info-foreground interactive:hover:bg-info-hover",
         danger:
-          "bg-destructive text-destructive-foreground interactive:hover:bg-destructive-hover interactive:hover:text-destructive-foreground-hover",
+          "bg-danger text-danger-foreground interactive:hover:bg-danger-hover",
       },
       /** Alto y texto. */
       size: {

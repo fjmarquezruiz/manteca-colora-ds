@@ -86,8 +86,8 @@ export function ChatComposer({
     <form
       data-slot="chat-composer"
       className={cn(
-        "flex w-full min-w-0 flex-col rounded-xl border border-input bg-field text-field-foreground transition-colors hover:border-field-border-hover has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-field-border-focus",
-        disabled && "pointer-events-none border-field-border-disabled bg-field-disabled",
+        "flex w-full min-w-0 flex-col rounded-xl border border-input bg-field text-foreground transition-colors hover:border-field-border-hover has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-ring",
+        disabled && "pointer-events-none border-border bg-disabled",
         className
       )}
       onSubmit={(e) => {

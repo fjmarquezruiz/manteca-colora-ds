@@ -50,7 +50,7 @@ export default function LoginTemplate() {
           </p>
           <div className="flex flex-col gap-1">
             <h1 className="text-xl font-bold">Inicia sesión</h1>
-            <p className="text-sm text-foreground-subtle">Entra con tu correo y tu contraseña.</p>
+            <p className="text-sm text-muted-foreground">Entra con tu correo y tu contraseña.</p>
           </div>
           {errors.access && (
             <Alert variant="danger" role="alert" title="No hemos podido entrar">
@@ -71,7 +71,7 @@ export default function LoginTemplate() {
             <Link href="#recuperar" className="min-h-6 self-end">¿Has olvidado tu contraseña?</Link>
             <Button type="submit" loading={loading}>{loading ? "Entrando…" : "Iniciar sesión"}</Button>
           </form>
-          <p className="text-sm text-foreground-subtle">
+          <p className="text-sm text-muted-foreground">
             ¿No tienes cuenta? <Link href="#registro">Crea una</Link>
           </p>
         </div>

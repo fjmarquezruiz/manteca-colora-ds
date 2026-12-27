@@ -2,7 +2,7 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/componen
 import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
-const Box = ({ t }: { t: string }) => <div className="flex h-full items-center justify-center text-sm text-foreground-subtle">{t}</div>
+const Box = ({ t }: { t: string }) => <div className="flex h-full items-center justify-center text-sm text-muted-foreground">{t}</div>
 
 function Examples() {
   return (

@@ -75,4 +75,4 @@ La barra llena el ancho.
 
 ## Tokens
 
-`background` (barra), `popover` (menús), `border`, `accent`, `ghost-foreground`, `ring`. Sin tokens nuevos.
+`background` (barra), `popover` (menús), `border`, `accent`, `foreground`, `ring`. Sin tokens nuevos.

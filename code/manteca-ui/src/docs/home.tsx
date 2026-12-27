@@ -24,7 +24,7 @@ function Breakfast() {
           {["Mollete", "Viena", "Rebanada"].map((b) => <ToggleGroupItem key={b} value={b}>{b}</ToggleGroupItem>)}
         </ToggleGroup>
         <div className="flex flex-col gap-3">
-          <div className="flex justify-between text-sm"><span className="font-medium">Pimentón</span><span className="text-foreground-subtle">{spice(level)}</span></div>
+          <div className="flex justify-between text-sm"><span className="font-medium">Pimentón</span><span className="text-muted-foreground">{spice(level)}</span></div>
           <Slider value={[level]} onValueChange={([v]) => setLevel(v)} step={10} thumbLabels={["Pimentón"]} getValueText={spice} />
         </div>
         <Field orientation="horizontal">
@@ -48,7 +48,7 @@ export function Home() {
         <div className="grid gap-8 py-12 lg:grid-cols-4">
           {/* La marca ya está en la cabecera: el título queda para el lector de pantalla. */}
           <h1 className="sr-only">Manteca Colora</h1>
-          <p className="max-w-sm self-start text-2xl text-foreground-subtle lg:col-span-2">Un sistema de diseño para untar en cualquier producto: {components.length} componentes, iconos, tokens y cómo usarlos.</p>
+          <p className="max-w-sm self-start text-2xl text-muted-foreground lg:col-span-2">Un sistema de diseño para untar en cualquier producto: {components.length} componentes, iconos, tokens y cómo usarlos.</p>
           <div className="flex justify-end lg:col-span-2"><Breakfast /></div>
         </div>
         {groups.map(([group, list], i) => (

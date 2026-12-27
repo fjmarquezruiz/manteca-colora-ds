@@ -65,7 +65,7 @@ export function Toc({ root, tab, base }: { root: React.RefObject<HTMLElement | n
   if (entries.length < 2) return null
   return (
     <nav aria-label="En esta página" className="flex min-w-0 flex-col gap-2 xl:sticky xl:top-20 xl:col-start-2 xl:row-start-1 xl:max-h-[calc(100svh-(--spacing(24)))] xl:self-start xl:overflow-y-auto xl:p-1">
-      <p className="text-xs font-medium text-foreground-subtle">En esta página</p>
+      <p className="text-xs font-medium text-muted-foreground">En esta página</p>
       <ul className="flex flex-wrap gap-x-4 gap-y-2 xl:flex-col">
         {entries.map((e) => (
           <li key={e.id} className={e.sub ? "xl:pl-3" : undefined}>

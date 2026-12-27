@@ -39,7 +39,7 @@ export function FilterBar({ className, filters = [], onClear, results, children,
       <div className="flex flex-wrap items-center gap-2">{children}</div>
       {(filters.length > 0 || results) && (
         <div className="flex min-h-8 flex-wrap items-center gap-2">
-          {results && <p role="status" className="mr-1 text-sm text-foreground-subtle">{results}</p>}
+          {results && <p role="status" className="mr-1 text-sm text-muted-foreground">{results}</p>}
           {filters.length > 0 && (
             <ul aria-label="Filtros aplicados" className="flex min-w-0 flex-wrap items-center gap-2">
               {filters.map((filter, i) => (

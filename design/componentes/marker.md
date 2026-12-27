@@ -40,4 +40,4 @@ En Figma, las líneas son instancias de Separator.
 
 ## Tokens
 
-`foreground-subtle`, `border`. Sin tokens nuevos.
+`muted-foreground`, `border`. Sin tokens nuevos.

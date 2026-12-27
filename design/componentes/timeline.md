@@ -56,4 +56,4 @@ import { Timeline, TimelineItem } from "@/components/ui/timeline"
 
 ## Tokens
 
-Punto: `input`, `info-border`, `success-border`, `warning-border`, `field-border-error`. Círculo: `muted`, `info`, `success`, `warning`, `destructive` y su texto. Línea: `border`. Sin tokens nuevos.
+Punto: `input`, `info-border`, `success-border`, `warning-border`, `danger-border`. Círculo: `muted`, `info`, `success`, `warning`, `danger` y su texto. Línea: `border`. Sin tokens nuevos.

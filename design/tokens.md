@@ -21,48 +21,49 @@ En Tailwind se usan como `bg-*`, `text-*` o `border-*` (p. ej. `bg-primary-hover
 | --- | --- |
 | `--background`, `--card` | `background/default/layer-01` |
 | `--popover` | `background/default/floating`: blanco en claro, `#171717` en oscuro |
-| `--layer-01…05`, `--inverse-layer-01…05` | `background/default/layer-*`, `inverse-layer-*` |
+| `--layer-02…05` | `background/default/layer-*` |
 | `--secondary`, `--muted` | `background/default/layer-03` |
 | `--badge`, `--secondary-hover` | `background/default/layer-04`, `layer-05` |
 | `--foreground` | `text/default/text-01` |
-| `--foreground-subtle`, `--muted-foreground` | `text/default/text-03`, `text-04` |
+| `--muted-foreground` | `text/default/text-04` |
+| `--disabled`, `--disabled-foreground` | `background/disabled`, `text/disabled` |
 | `--foreground-danger` | `text/default/danger` |
-| `--accent`, `--accent-pressed` | `background/ghost/hover`, `pressed` |
-| `--primary-*`, `--primary-foreground-*` | `background/primary/*`, `text/primary/*` |
-| `--brand-*`, `--brand-foreground-*` | `background/brand/*`, `text/brand/*` |
-| `--brand-secondary-*`, `--brand-secondary-foreground-*` | `background/brand-secondary/*`, `text/brand-secondary/*` |
-| `--destructive-*`, `--destructive-foreground-*` | `background/danger/*`, `text/danger/*` |
+| `--accent`, `--accent-pressed` | `background/ghost/hover`, `pressed`; también en `outline` |
+| `--primary-*`, `--primary-foreground` | `background/primary/*`, `text/primary/default` |
+| `--brand`, `-hover`, `-foreground` | `background/brand/*`, `text/brand/default` |
+| `--brand-secondary`, `-hover`, `-foreground` | `background/brand-secondary/*`, `text/brand-secondary/default` |
+| `--destructive-*`, `--destructive-foreground-*` | `background/destructive/*`, `text/destructive/*` |
 | `--link-*`, `--danger-link-*` | `text/link/*`, `text/danger link/*` |
-| `--outline-foreground-*` | `text/outline/*` |
 | `--outline-border-*` | `border/outline/*` |
-| `--outline-hover`, `--outline-pressed` | `background/outline/*` |
-| `--ghost-foreground-*` | `text/ghost/*` |
-| `--success`, `-hover`, `-foreground`, `-border` (igual warning e info) | `background/success/*`, `text/success/default`, `border/success/default` |
-| `--field-*` | `background/form/*`, `text/form/*`, `border/form/*`, `text/form/helper/*` |
+| `--success`, `-hover`, `-foreground`, `-border` (igual warning, info y danger) | `background/success/*`, `text/success/default`, `border/success/default` |
+| `--field-*` | `background/form/*`, `border/form/*`, `text/form/placeholder`, `text/form/helper/*` |
 | `--border`, `--input`, `--ring` | `border/default/default`, `border/form/default`, `border/focus` |
 | `--overlay` | `overlay/default` |
 
-- Texto secundario (descripciones, celdas, atajos, títulos de grupo): `text/default/text-03`. Texto auxiliar (ayudas, Kbd, Item, Empty): `text-04`. El contenido principal va en `text-01`.
+- Dos tonos de texto: el contenido va en `text/default/text-01`; lo secundario (descripciones, celdas, ayudas, atajos, títulos de grupo, Kbd), en `text-04`.
+- `danger` es el estado de error (Alert, Banner, Tag, Timeline, Bubble, Toast); `destructive`, la acción que elimina (Button y menús).
+- Un solo desactivado para todo: `disabled` y `disabled-foreground`, con `border` si hay borde.
+- Campos: texto en `foreground`, foco en `ring`, borde de estado en `danger-border`, `success-border` o `warning-border`, ayuda de error en `foreground-danger` y solo lectura en `muted`.
 - Paneles flotantes (menús, listas, Popover, Command, Dialog, Sheet, Drawer y Toast): `background/default/floating`. Card, Alert y la barra de Menubar van en `layer-01`.
-- Placeholder: `text/form/placeholder`; en campos de solo lectura, `text/form/secondary`.
-- Iconos dentro de un campo: `text/form/secondary`.
-- En Dev Mode, cada variable de color muestra su nombre de `globals.css`. No tienen equivalente en código `text/default/text-02`, `icon/default/icon-02` ni `shadow/color-*`.
+- Placeholder: `text/form/placeholder`; en campos de solo lectura, `text/default/text-04`.
+- Iconos: el color del texto al que acompañan; dentro de un campo, `text/default/text-04`. No hay tokens propios de icono.
+- En Dev Mode, cada variable de color muestra su nombre de `globals.css`. Solo `shadow/color-*` no tiene equivalente: se usa desde los estilos de sombra.
 - Cuándo usar `primary`, `accent`, `brand` y `link`: [Color en design.md](../design.md#colors).
-- Proporción orientativa: 85 % neutros, 10 % `brand-secondary`, 5 % `brand`.
-- Los tokens `icon/*` no tienen variable CSS propia: el icono hereda el color del texto, y Dev Mode muestra esa variable.
-- `shadow/color-*` se usa desde los estilos de sombra.
 
 ## Marca y estados (24/12/2026)
 
 | Uso | Claro | Oscuro |
 |---|---|---|
-| `brand` default, hover, pressed | manteca/500, 600, 700 | igual |
-| `brand-secondary` default, hover, pressed | blue-brand/500, 600, 700 | igual |
+| `brand` default, hover | manteca/500, 600 | igual |
+| `brand-secondary` default, hover | blue-brand/500, 600 | igual |
 | `link` default, hover, pressed | blue-brand/500, 600, 700 | blue-brand/400, 300, 200 |
 | `border/focus` | blue-brand/500 | blue-brand/400 |
 | `info` fondo, hover, texto, borde | blue-brand/50, 100, 700, 500 | blue-brand/900, 800, 100, 400 |
 | `warning` fondo, hover, texto, borde | amber/50, 200, 700, 600 | amber/900, 800, 100, 300 |
-| Campo en aviso: borde, texto de ayuda | amber/600, 700 | amber/300, 300 |
+| `danger` fondo, hover, texto, borde | red/50, 100, 700, 600 | red/950, 900, 100, 400 |
+| `destructive` fondo, hover, pressed | red/50, 200, 300 | red/800, 900, 950 |
+| `disabled` fondo, texto | neutral/100, 400 | neutral/800, 500 |
+| Ayuda de un campo en aviso | amber/700 | amber/300 |
 
 El aviso usa `amber` para no confundirse con la marca. La escala `blue` queda para `syntax/function`.
 

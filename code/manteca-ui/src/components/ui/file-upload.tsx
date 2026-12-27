@@ -103,7 +103,7 @@ export function FileUpload({
           if (!disabled) receive(e.dataTransfer.files)
         }}
         className={cn(
-          "flex w-full flex-col items-center gap-2 rounded-xl border border-dashed border-input bg-field px-4 text-center text-field-foreground transition-colors motion-reduce:transition-none hover:border-field-border-hover hover:bg-field-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:border-field-border-disabled disabled:bg-field-disabled disabled:text-field-foreground-disabled data-dragging:border-ring data-dragging:bg-field-pressed data-dragging:ring-1 data-dragging:outline-ring data-dragging:-outline-offset-2 data-invalid:border-field-border-error",
+          "flex w-full flex-col items-center gap-2 rounded-xl border border-dashed border-input bg-field px-4 text-center text-foreground transition-colors motion-reduce:transition-none hover:border-field-border-hover hover:bg-field-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:border-border disabled:bg-disabled disabled:text-disabled-foreground data-dragging:border-ring data-dragging:bg-field-pressed data-dragging:ring-1 data-dragging:outline-ring data-dragging:-outline-offset-2 data-invalid:border-danger-border",
           size === "sm" ? "py-4 text-xs" : "py-8 text-sm",
           className
         )}
@@ -112,7 +112,7 @@ export function FileUpload({
         <IconUpload aria-hidden className={size === "sm" ? "size-5" : "size-6"} />
         <span className="font-medium">{dragging ? "Suelta para subir" : children}</span>
         {hint && (
-          <span id={hintId} role={invalid ? "alert" : undefined} className={cn(size === "sm" ? "text-xs" : "text-sm", !disabled && (invalid ? "text-field-helper-error" : "text-field-helper"))}>
+          <span id={hintId} role={invalid ? "alert" : undefined} className={cn(size === "sm" ? "text-xs" : "text-sm", !disabled && (invalid ? "text-foreground-danger" : "text-muted-foreground"))}>
             {hint}
           </span>
         )}
@@ -156,15 +156,15 @@ export function FileUploadItem({
   const uploading = !error && progress !== undefined && progress < 100
   const Icon = error ? IconCircleX : uploading ? IconLoader2 : IconCircleCheck
   return (
-    <li data-slot="file-upload-item" className={cn("flex items-center gap-3 rounded-lg border py-2 pr-2 pl-3", error && "border-field-border-error", className)} {...props}>
+    <li data-slot="file-upload-item" className={cn("flex items-center gap-3 rounded-lg border py-2 pr-2 pl-3", error && "border-danger-border", className)} {...props}>
       <Icon
         aria-hidden
-        className={cn("size-4 shrink-0", error ? "text-field-helper-error" : uploading ? "animate-spin text-muted-foreground motion-reduce:animate-none" : "text-field-helper-success")}
+        className={cn("size-4 shrink-0", error ? "text-foreground-danger" : uploading ? "animate-spin text-muted-foreground motion-reduce:animate-none" : "text-field-helper-success")}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="truncate text-sm font-medium">{name}</span>
         {error ? (
-          <span role="alert" className="text-xs text-field-helper-error">{error}</span>
+          <span role="alert" className="text-xs text-foreground-danger">{error}</span>
         ) : (
           detail && <span className="text-xs text-muted-foreground">{detail}</span>
         )}

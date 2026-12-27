@@ -9,8 +9,8 @@ const choiceCardVariants = cva(
     "group/choice flex w-full cursor-pointer items-start gap-2 rounded-xl border bg-card text-card-foreground transition-colors",
     // La elegida manda sobre hover y error; desactivada manda sobre todo.
     "not-has-data-[state=checked]:hover:border-outline-border-hover has-data-[state=checked]:border-outline-border-pressed",
-    "not-has-data-[state=checked]:has-aria-invalid:border-field-border-error not-has-data-[state=checked]:in-aria-invalid:border-field-border-error",
-    "has-disabled:pointer-events-none has-disabled:text-field-foreground-disabled has-disabled:not-has-data-[state=checked]:border-outline-border-disabled has-disabled:has-data-[state=checked]:border-outline-border-disabled",
+    "not-has-data-[state=checked]:has-aria-invalid:border-danger-border not-has-data-[state=checked]:in-aria-invalid:border-danger-border",
+    "has-disabled:pointer-events-none has-disabled:text-disabled-foreground has-disabled:not-has-data-[state=checked]:border-border has-disabled:has-data-[state=checked]:border-border",
     // El anillo de foco rodea la tarjeta, no el control.
     "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring [&_[data-choice]]:mt-0.5 [&_[data-choice]]:focus-visible:outline-none"
   ),
@@ -45,5 +45,5 @@ export function ChoiceCardTitle({ className, ...props }: React.ComponentProps<"s
 }
 
 export function ChoiceCardDescription({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="choice-card-description" className={cn("text-sm text-field-helper group-has-disabled/choice:text-field-helper-disabled group-data-[size=sm]/choice:text-xs", className)} {...props} />
+  return <span data-slot="choice-card-description" className={cn("text-sm text-muted-foreground group-has-disabled/choice:text-disabled-foreground group-data-[size=sm]/choice:text-xs", className)} {...props} />
 }

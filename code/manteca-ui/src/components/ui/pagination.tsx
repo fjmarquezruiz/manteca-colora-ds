@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 const sizes = { sm: "h-8 min-w-8 text-xs", md: "h-10 min-w-10 text-sm" }
 
 const base =
-  "inline-flex items-center justify-center rounded-lg px-1 text-ghost-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-ghost-foreground-disabled aria-disabled:pointer-events-none aria-disabled:text-ghost-foreground-disabled"
+  "inline-flex items-center justify-center rounded-lg px-1 text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-disabled-foreground aria-disabled:pointer-events-none aria-disabled:text-disabled-foreground"
 
 /** Siempre cinco huecos a partir de cinco páginas, para que los botones no se muevan. */
 function slots(page: number, count: number): (number | "…")[] {
@@ -48,7 +48,7 @@ export function Pagination({
     const shared = {
       "aria-label": label,
       "aria-current": current ? ("page" as const) : undefined,
-      className: cn(base, sizes[size], current && "border border-outline-border-hover font-medium text-outline-foreground hover:border-outline-border-hover hover:bg-outline-hover"),
+      className: cn(base, sizes[size], current && "border border-outline-border-hover font-medium text-foreground hover:border-outline-border-hover hover:bg-accent"),
       onClick: () => !current && onPageChange?.(to),
     }
     if (!getHref) return <button type="button" disabled={disabled} {...shared}>{content}</button>
@@ -60,14 +60,14 @@ export function Pagination({
       <ul className="flex items-center gap-1">
         <li>{item(page - 1, <IconArrowLeft aria-hidden className="size-4" />, "Página anterior")}</li>
         {layout === "compact" ? (
-          <li className={cn("px-2 text-foreground-subtle", size === "sm" ? "text-xs" : "text-sm")} aria-live="polite">
+          <li className={cn("px-2 text-muted-foreground", size === "sm" ? "text-xs" : "text-sm")} aria-live="polite">
             Página {page} de {pageCount}
           </li>
         ) : (
           list.map((n, i) => (
             <li key={n === "…" ? `gap${i}` : n}>
               {n === "…" ? (
-                <span className={cn("inline-flex items-center justify-center text-ghost-foreground", sizes[size])}>
+                <span className={cn("inline-flex items-center justify-center text-foreground", sizes[size])}>
                   <IconDots aria-hidden className="size-4" />
                   <span className="sr-only">Páginas omitidas</span>
                 </span>

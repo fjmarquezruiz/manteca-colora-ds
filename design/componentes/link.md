@@ -44,4 +44,4 @@ Con `aria-disabled` se quita el `href`: no recibe foco ni navega.
 
 ## Tokens
 
-`text/link/*`, `text/danger link/*`, `border/focus`. `neutral`: `text/default/text-01` (hover `text-03`, pressed `text-04`) y `text/link/disabled`.
+`text/link/*`, `text/danger link/*`, `border/focus`. `neutral`: `text/default/text-01` (hover `text-04`). Desactivado: `text/disabled`.

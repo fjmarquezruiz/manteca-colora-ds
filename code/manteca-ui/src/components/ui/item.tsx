@@ -4,7 +4,7 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 export const itemVariants = cva(
-  "group/item flex w-full items-center gap-3 rounded-lg border border-transparent text-left transition-colors motion-reduce:transition-none focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 [a]:hover:bg-accent [a]:active:bg-accent-pressed [button]:hover:bg-accent [button]:active:bg-accent-pressed disabled:pointer-events-none disabled:text-ghost-foreground-disabled",
+  "group/item flex w-full items-center gap-3 rounded-lg border border-transparent text-left transition-colors motion-reduce:transition-none focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 [a]:hover:bg-accent [a]:active:bg-accent-pressed [button]:hover:bg-accent [button]:active:bg-accent-pressed disabled:pointer-events-none disabled:text-disabled-foreground",
   {
     variants: {
       /** Sin caja, con borde o con fondo. */
@@ -61,7 +61,7 @@ export function ItemDescription({ className, ...props }: React.ComponentProps<"s
   return (
     <span
       data-slot="item-description"
-      className={cn("text-sm text-muted-foreground group-disabled/item:text-ghost-foreground-disabled group-data-[size=sm]/item:text-xs", className)}
+      className={cn("text-sm text-muted-foreground group-disabled/item:text-disabled-foreground group-data-[size=sm]/item:text-xs", className)}
       {...props}
     />
   )

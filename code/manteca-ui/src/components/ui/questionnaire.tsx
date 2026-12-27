@@ -79,14 +79,14 @@ export function Questionnaire({ questions, onSubmit, className, ...props }: Ques
       }}
       {...props}
     >
-      <p className="text-xs text-foreground-subtle">
+      <p className="text-xs text-muted-foreground">
         Pregunta {step + 1} de {questions.length}
       </p>
       <fieldset className="flex min-w-0 flex-col gap-2" aria-describedby={error ? `${id}-error` : undefined}>
         <legend ref={legend} tabIndex={-1} className="mb-2 rounded-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           {q.prompt}
         </legend>
-        {q.description && <p className="text-sm text-foreground-subtle">{q.description}</p>}
+        {q.description && <p className="text-sm text-muted-foreground">{q.description}</p>}
         {(() => {
           const rows = q.choices.map((c) => {
             const cid = `${id}-${q.name}-${c.value}`
@@ -100,7 +100,7 @@ export function Questionnaire({ questions, onSubmit, className, ...props }: Ques
                 )}
                 <span className="flex flex-col">
                   <span className={c.description ? "font-medium" : undefined}>{c.label}</span>
-                  {c.description && <span className="text-foreground-subtle">{c.description}</span>}
+                  {c.description && <span className="text-muted-foreground">{c.description}</span>}
                 </span>
               </label>
             )
@@ -128,7 +128,7 @@ export function Questionnaire({ questions, onSubmit, className, ...props }: Ques
         )}
       </fieldset>
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-sm text-field-helper-error">
+        <p id={`${id}-error`} role="alert" className="text-sm text-foreground-danger">
           {error}
         </p>
       )}

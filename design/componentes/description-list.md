@@ -65,4 +65,4 @@ Tag y Button `link`.
 
 ## Tokens
 
-`foreground`, `foreground-subtle`, `border`. Sin tokens nuevos.
+`foreground`, `muted-foreground`, `border`. Sin tokens nuevos.

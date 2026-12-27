@@ -61,11 +61,11 @@ export function Combobox({
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           aria-invalid={status === "error" || undefined}
-          className={cn(fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }), "group flex items-center justify-between gap-2 py-0 text-left read-only:bg-field read-only:hover:bg-field-hover disabled:bg-field-disabled", heights[size], className)}
+          className={cn(fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }), "group flex items-center justify-between gap-2 py-0 text-left read-only:bg-field read-only:hover:bg-field-hover disabled:bg-disabled", heights[size], className)}
           {...props}
         >
-          <span className={cn("truncate", !selected && "text-field-placeholder group-disabled:text-field-foreground-disabled")}>{selected?.label ?? placeholder}</span>
-          <IconChevronDown aria-hidden className="size-4 shrink-0 text-field-foreground-secondary" />
+          <span className={cn("truncate", !selected && "text-field-placeholder group-disabled:text-disabled-foreground")}>{selected?.label ?? placeholder}</span>
+          <IconChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground" />
         </button>
       </PopoverTrigger>
       <PopoverContent aria-label={searchPlaceholder} align="start" className="w-(--radix-popover-trigger-width) min-w-60 border-0 p-0">

@@ -44,4 +44,4 @@ Cada tirador va en una capa «thumb anchor» (restricción Scale) para seguir el
 
 ## Tokens
 
-layer-01, 03, 04, primary, icon/primary/disabled, border/focus.
+layer-01, 03, 04, primary, text/disabled, border/focus.

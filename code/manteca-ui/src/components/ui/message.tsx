@@ -24,10 +24,10 @@ export function MessageContent({ className, ...props }: React.ComponentProps<"di
 
 /** Autor y hora. El autor es obligatorio aunque sea solo para lectores de pantalla. */
 export function MessageHeader({ className, ...props }: React.ComponentProps<"header">) {
-  return <header data-slot="message-header" className={cn("flex gap-2 text-xs text-foreground-subtle", className)} {...props} />
+  return <header data-slot="message-header" className={cn("flex gap-2 text-xs text-muted-foreground", className)} {...props} />
 }
 
 /** Estado o acciones del mensaje. */
 export function MessageFooter({ className, ...props }: React.ComponentProps<"footer">) {
-  return <footer data-slot="message-footer" className={cn("flex items-center gap-1 text-xs text-foreground-subtle", className)} {...props} />
+  return <footer data-slot="message-footer" className={cn("flex items-center gap-1 text-xs text-muted-foreground", className)} {...props} />
 }

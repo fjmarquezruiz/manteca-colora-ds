@@ -29,7 +29,7 @@ export function CollapsibleTrigger({ className, children, asChild, ...props }: R
   return (
     <CollapsiblePrimitive.Trigger
       className={cn(
-        "group flex w-full items-center justify-between gap-2 rounded-lg text-left font-medium text-ghost-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-ghost-foreground-disabled",
+        "group flex w-full items-center justify-between gap-2 rounded-lg text-left font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-disabled-foreground",
         triggerSizes[size],
         className
       )}
@@ -45,7 +45,7 @@ export function CollapsibleContent({ className, children, ...props }: React.Comp
   const size = React.useContext(SizeContext)
   return (
     <CollapsiblePrimitive.Content className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down motion-reduce:animate-none!" {...props}>
-      <div className={cn("mt-2 rounded-lg border text-foreground-subtle", contentSizes[size], className)}>{children}</div>
+      <div className={cn("mt-2 rounded-lg border text-muted-foreground", contentSizes[size], className)}>{children}</div>
     </CollapsiblePrimitive.Content>
   )
 }

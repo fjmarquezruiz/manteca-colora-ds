@@ -48,8 +48,7 @@ La acción es un Button `md` y queda a 12 px de la descripción (`space/1` + `sp
 
 ## Tokens
 
-`background|text|border/{info,success,warning}/default`; danger: `background/danger`, `border/form/error`.
+`background|text|border/{info,success,warning,danger}/default`.
 
 ## Pendientes
 
-- No existe `border/danger/default`.

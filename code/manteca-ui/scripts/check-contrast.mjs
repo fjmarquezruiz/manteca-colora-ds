@@ -21,34 +21,29 @@ const add = (foregrounds, backgrounds, min = 4.5) => {
 
 // Botones: cada estado con su relleno.
 for (const s of states) {
-  for (const type of ["primary", "destructive", "brand", "brand-secondary"]) add(`${type}-foreground${s}`, `${type}${s}`)
+  add("primary-foreground", `primary${s}`)
+  add(`destructive-foreground${s}`, `destructive${s}`)
   add([`link${s}`, `danger-link${s}`], surfaces)
 }
-add("outline-foreground", "background")
-add("outline-foreground-hover", "outline-hover")
-add("outline-foreground-pressed", "outline-pressed")
-add("ghost-foreground", surfaces)
-add("ghost-foreground-hover", "accent")
-add("ghost-foreground-pressed", "accent-pressed")
+for (const type of ["brand", "brand-secondary"]) add(`${type}-foreground`, [type, `${type}-hover`])
 add("secondary-foreground", ["secondary", "secondary-hover"])
 add("accent-foreground", ["accent", "accent-pressed"])
 // Texto sobre superficies y filas resaltadas.
-add(["foreground", "foreground-subtle"], [...surfaces, "muted", "accent", "accent-pressed", "layer-02", "layer-03"])
-add("muted-foreground", [...surfaces, "muted", "accent"])
+add(["foreground", "muted-foreground"], [...surfaces, "muted", "accent", "accent-pressed", "layer-02", "layer-03", "layer-04", "layer-05"])
 add("foreground-danger", surfaces)
 // Campos.
-add("field-foreground", ["field", "field-hover", "field-pressed", "field-readonly"])
-add(["field-foreground-secondary", "field-placeholder"], ["field", "field-hover"])
-add(["field-helper", "field-helper-error", "field-helper-success", "field-helper-warning"], surfaces)
+add("foreground", ["field", "field-hover", "field-pressed"])
+add(["muted-foreground", "field-placeholder"], ["field", "field-hover"])
+add(["field-helper-success", "field-helper-warning"], surfaces)
 // Estados.
-for (const status of ["success", "warning", "info"]) {
+for (const status of ["success", "warning", "info", "danger"]) {
   add(`${status}-foreground`, [status, `${status}-hover`])
   add(`${status}-border`, [status, "background"], 3)
 }
 add(["syntax-keyword", "syntax-string", "syntax-number", "syntax-function"], "layer-02")
 // Límites de control, foco y gráficos.
 add("ring", [...surfaces, "field"], 3)
-add(["input", "field-border-hover", "field-border-pressed", "field-border-focus", "field-border-error", "field-border-success", "field-border-warning"], ["field", "background"], 3)
+add(["input", "field-border-hover", "field-border-pressed", "danger-border", "success-border", "warning-border"], ["field", "background"], 3)
 add(["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"], "background", 3)
 
 const luminance = (hex) => {

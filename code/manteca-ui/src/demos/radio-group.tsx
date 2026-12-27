@@ -24,7 +24,7 @@ function Examples() {
             <Label><RadioGroupItem value="tienda" />En tienda</Label>
           </RadioGroup>
           <Field disabled className="w-auto">
-            <RadioGroup defaultValue="casa" aria-label="Entrega desactivada" className="[&_label]:text-field-foreground-disabled">
+            <RadioGroup defaultValue="casa" aria-label="Entrega desactivada" className="[&_label]:text-disabled-foreground">
               <Label><RadioGroupItem value="casa" />A domicilio</Label>
               <Label><RadioGroupItem value="tienda" />En tienda</Label>
             </RadioGroup>
@@ -45,8 +45,8 @@ export default function Demo() {
         body={'<Label><RadioGroupItem value="casa" />A domicilio</Label>\n  <Label><RadioGroupItem value="tienda" />En tienda</Label>'}
         render={(args) => (
         <RadioGroup defaultValue="casa" aria-label="Recibir el pedido" {...args}>
-          <Label className={args.disabled ? "text-field-foreground-disabled" : undefined} aria-disabled={args.disabled || undefined}><RadioGroupItem value="casa" />A domicilio</Label>
-          <Label className={args.disabled ? "text-field-foreground-disabled" : undefined} aria-disabled={args.disabled || undefined}><RadioGroupItem value="tienda" />En tienda</Label>
+          <Label className={args.disabled ? "text-disabled-foreground" : undefined} aria-disabled={args.disabled || undefined}><RadioGroupItem value="casa" />A domicilio</Label>
+          <Label className={args.disabled ? "text-disabled-foreground" : undefined} aria-disabled={args.disabled || undefined}><RadioGroupItem value="tienda" />En tienda</Label>
         </RadioGroup>
         )}
       />

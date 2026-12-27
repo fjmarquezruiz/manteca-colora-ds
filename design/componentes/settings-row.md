@@ -61,4 +61,4 @@ import { Switch } from "@/components/ui/switch"
 
 ## Tokens
 
-`foreground-subtle`, `border`, `field-foreground-disabled` y los de Field. Radio `lg`. Sin tokens nuevos.
+`muted-foreground`, `border`, `disabled-foreground` y los de Field. Radio `lg`. Sin tokens nuevos.

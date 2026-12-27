@@ -2,7 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
-const markerVariants = cva("flex w-full items-center gap-2 text-sm text-foreground-subtle [&_svg]:size-4 [&_svg]:shrink-0", {
+const markerVariants = cva("flex w-full items-center gap-2 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0", {
   variants: {
     /** Texto suelto, separador o con línea inferior. */
     variant: {

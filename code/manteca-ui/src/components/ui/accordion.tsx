@@ -55,8 +55,8 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 text-left text-ghost-foreground outline-none transition-colors disabled:pointer-events-none disabled:text-ghost-foreground-disabled [&[data-state=open]>svg]:rotate-180",
-          variant === "default" ? "rounded-lg hover:bg-accent active:bg-accent-pressed" : "hover:bg-outline-hover active:bg-outline-pressed",
+          "flex flex-1 items-center justify-between gap-4 text-left text-foreground outline-none transition-colors disabled:pointer-events-none disabled:text-disabled-foreground [&[data-state=open]>svg]:rotate-180",
+          variant === "default" ? "rounded-lg hover:bg-accent active:bg-accent-pressed" : "hover:bg-accent active:bg-accent-pressed",
           trigger[size],
           className
         )}
@@ -73,7 +73,7 @@ export function AccordionContent({ className, children, ...props }: React.Compon
   const { size } = React.useContext(AccordionContext)
   return (
     <AccordionPrimitive.Content className={cn("overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none!", size === "lg" ? "text-base" : "text-sm")} {...props}>
-      <div className={cn("text-foreground-subtle", content[size], className)}>{children}</div>
+      <div className={cn("text-muted-foreground", content[size], className)}>{children}</div>
     </AccordionPrimitive.Content>
   )
 }

@@ -52,4 +52,4 @@ import { StatCard } from "@/components/ui/stat-card"
 
 ## Tokens
 
-`foreground-subtle`, `chart-1` y los de Card, Badge y Skeleton. Sin tokens nuevos.
+`muted-foreground` (también la línea) y los de Card, Badge y Skeleton. Sin tokens nuevos.

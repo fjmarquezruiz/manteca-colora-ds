@@ -68,12 +68,12 @@ const components = ["light", "dark"].flatMap((mode) => {
   const button = { typography: "{typography.label-sm}", height: "40px" }
   return [
     ...component(`button-primary${suffix}`, c("primary"), c("primary-foreground"), "lg", button),
-    ...component(`button-primary-hover${suffix}`, c("primary-hover"), c("primary-foreground-hover"), "lg"),
+    ...component(`button-primary-hover${suffix}`, c("primary-hover"), c("primary-foreground"), "lg"),
     ...component(`button-destructive${suffix}`, c("destructive"), c("destructive-foreground"), "lg", button),
-    ...component(`input${suffix}`, c("field"), c("field-foreground"), "lg", { height: "40px" }),
+    ...component(`input${suffix}`, c("field"), c("foreground"), "lg", { height: "40px" }),
     ...component(`card${suffix}`, c("card"), c("card-foreground"), "xl"),
     ...component(`popover${suffix}`, c("popover"), c("popover-foreground"), "lg"),
-    ...["success", "warning", "info"].flatMap((tone) => component(`tag-${tone}${suffix}`, c(tone), c(`${tone}-foreground`), "full")),
+    ...["success", "warning", "info", "danger"].flatMap((tone) => component(`tag-${tone}${suffix}`, c(tone), c(`${tone}-foreground`), "full")),
   ]
 })
 

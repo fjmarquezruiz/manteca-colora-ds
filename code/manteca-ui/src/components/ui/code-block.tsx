@@ -16,7 +16,7 @@ const tones: Record<string, string> = {
   string: "text-syntax-string", regexp: "text-syntax-string", addition: "text-syntax-string",
   number: "text-syntax-number", literal: "text-syntax-number", symbol: "text-syntax-number", attr: "text-syntax-number", attribute: "text-syntax-number",
   title: "text-syntax-function", type: "text-syntax-function", built_in: "text-syntax-function", "selector-class": "text-syntax-function", "selector-id": "text-syntax-function",
-  comment: "text-foreground-subtle", quote: "text-foreground-subtle", meta: "text-foreground-subtle", deletion: "text-syntax-keyword",
+  comment: "text-muted-foreground", quote: "text-muted-foreground", meta: "text-muted-foreground", deletion: "text-syntax-keyword",
 }
 
 /** Aplana el árbol de highlight.js en líneas de tramos con color. */
@@ -89,7 +89,7 @@ export function CodeBlock({ code, language, title, lineNumbers, className, ...pr
           {lines.map((line, i) => (
             <React.Fragment key={i}>
               {lineNumbers && (
-                <span aria-hidden className="mr-4 inline-block w-6 text-right text-foreground-subtle select-none">
+                <span aria-hidden className="mr-4 inline-block w-6 text-right text-muted-foreground select-none">
                   {i + 1}
                 </span>
               )}

@@ -69,7 +69,7 @@ export function DrawerDescription({ className, ...props }: Omit<React.ComponentP
   /** Clases adicionales. */
   className?: string
 }) {
-  return <DrawerPrimitive.Description className={cn("text-sm text-foreground-subtle", className)} {...props} />
+  return <DrawerPrimitive.Description className={cn("text-sm text-muted-foreground", className)} {...props} />
 }
 export function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("-m-1 p-1 min-h-0 touch-auto overflow-y-auto rounded-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)} {...props} />

@@ -69,4 +69,4 @@ import { Label } from "@/components/ui/label"
 
 ## Tokens
 
-`foreground-subtle`, `ring` y los de Separator, Alert y Link. Sin tokens nuevos.
+`muted-foreground`, `ring` y los de Separator, Alert y Link. Sin tokens nuevos.

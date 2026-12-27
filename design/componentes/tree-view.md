@@ -59,8 +59,8 @@ import { TreeView } from "@/components/ui/tree-view"
 
 Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la propiedad `showIcons` de Tree View (o `showIcon` en un Tree Item suelto).
 
-- Carpetas: `folder-filled` y `folder-open-filled` en `muted-foreground` (`icon/default/icon-04`), como los archivos: la forma las distingue y el azul queda para los enlaces.
-- Archivos: `file` por defecto, o el de su tipo (`braces`, `markdown`, `file-text`) con `icon`, en `muted-foreground` (`icon/default/icon-04`).
+- Carpetas: `folder-filled` y `folder-open-filled` en `muted-foreground` (`text/default/text-04`), como los archivos: la forma las distingue y el azul queda para los enlaces.
+- Archivos: `file` por defecto, o el de su tipo (`braces`, `markdown`, `file-text`) con `icon`, en `muted-foreground` (`text/default/text-04`).
 - Sangría: 24 px por nivel.
 
 ## Ramas
@@ -69,4 +69,4 @@ Con `lines`, unas líneas de 1 px, con el último codo redondeado (radio `md`), 
 
 ## Tokens
 
-`ghost-foreground`, `accent`, `ring`, `muted-foreground` e `input` (ramas; `border` no se ve sobre `accent` en oscuro). Sin tokens nuevos.
+`foreground`, `accent`, `ring`, `muted-foreground` e `input` (ramas; `border` no se ve sobre `accent` en oscuro). Sin tokens nuevos.

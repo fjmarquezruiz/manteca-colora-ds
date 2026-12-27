@@ -61,12 +61,12 @@ export function Carousel({ className, children, "aria-label": label, indicator =
       <div className="flex items-center gap-3">
         {/* aria-disabled en vez de disabled: el foco no se pierde al llegar al extremo */}
         {arrows && (
-          <Button variant="ghost" size="icon-sm" aria-label="Anterior" aria-disabled={index === 0} className="aria-disabled:text-ghost-foreground-disabled aria-disabled:hover:bg-transparent" onClick={() => go(-1)}>
+          <Button variant="ghost" size="icon-sm" aria-label="Anterior" aria-disabled={index === 0} className="aria-disabled:text-disabled-foreground aria-disabled:hover:bg-transparent" onClick={() => go(-1)}>
             <IconArrowLeft aria-hidden />
           </Button>
         )}
         {/* Con bullets el texto sigue presente, oculto, para anunciar la posición */}
-        <p aria-live="polite" className={indicator === "bullets" ? "sr-only" : "text-sm text-foreground-subtle"}>
+        <p aria-live="polite" className={indicator === "bullets" ? "sr-only" : "text-sm text-muted-foreground"}>
           {index + 1} de {slides.length}
         </p>
         {indicator === "bullets" && (
@@ -86,7 +86,7 @@ export function Carousel({ className, children, "aria-label": label, indicator =
           </div>
         )}
         {arrows && (
-          <Button variant="ghost" size="icon-sm" aria-label="Siguiente" aria-disabled={index === slides.length - 1} className="aria-disabled:text-ghost-foreground-disabled aria-disabled:hover:bg-transparent" onClick={() => go(1)}>
+          <Button variant="ghost" size="icon-sm" aria-label="Siguiente" aria-disabled={index === slides.length - 1} className="aria-disabled:text-disabled-foreground aria-disabled:hover:bg-transparent" onClick={() => go(1)}>
             <IconArrowRight aria-hidden />
           </Button>
         )}

@@ -10,7 +10,7 @@ const bubbleVariants = cva("flex w-fit max-w-[80%] min-w-0 flex-col gap-1 data-[
       muted: "[&>[data-slot=bubble-content]]:bg-layer-02",
       outline: "[&>[data-slot=bubble-content]]:border-border",
       ghost: "max-w-full [&>[data-slot=bubble-content]]:p-0",
-      danger: "[&>[data-slot=bubble-content]]:border-field-border-error [&>[data-slot=bubble-content]]:bg-destructive [&>[data-slot=bubble-content]]:text-destructive-foreground",
+      danger: "[&>[data-slot=bubble-content]]:border-danger-border [&>[data-slot=bubble-content]]:bg-danger [&>[data-slot=bubble-content]]:text-danger-foreground",
     },
   },
   defaultVariants: { variant: "default" },

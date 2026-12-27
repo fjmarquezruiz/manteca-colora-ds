@@ -9,7 +9,7 @@ const tones = {
   info: { dot: "bg-info-border", icon: "bg-info text-info-foreground" },
   success: { dot: "bg-success-border", icon: "bg-success text-success-foreground" },
   warning: { dot: "bg-warning-border", icon: "bg-warning text-warning-foreground" },
-  danger: { dot: "bg-field-border-error", icon: "bg-destructive text-destructive-foreground" },
+  danger: { dot: "bg-danger-border", icon: "bg-danger text-danger-foreground" },
 }
 
 const Size = React.createContext<"sm" | "md">("md")
@@ -58,9 +58,9 @@ export function TimelineItem({ className, title, time, dateTime, icon, variant =
       <div className={cn("flex min-w-0 flex-1 flex-col gap-0.5 group-last/timeline:pb-0", sm ? "pt-0.5 pb-4 text-xs" : "pt-1 pb-6 text-sm")}>
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <p className="min-w-0 font-medium wrap-break-word">{title}</p>
-          {time && <time dateTime={dateTime} className={cn("shrink-0 text-foreground-subtle", sm ? "text-xs" : "text-sm")}>{time}</time>}
+          {time && <time dateTime={dateTime} className={cn("shrink-0 text-muted-foreground", sm ? "text-xs" : "text-sm")}>{time}</time>}
         </div>
-        {children && <div className={cn("wrap-break-word text-foreground-subtle", sm ? "text-xs" : "text-sm")}>{children}</div>}
+        {children && <div className={cn("wrap-break-word text-muted-foreground", sm ? "text-xs" : "text-sm")}>{children}</div>}
       </div>
     </li>
   )

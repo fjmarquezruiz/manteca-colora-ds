@@ -68,4 +68,4 @@ El botón es un IconButton ghost sm: `layout-sidebar` para plegar y `menu-2` par
 
 ## Tokens
 
-`layer-02`, `border`, `accent`, `ghost-foreground`, `ring`. No necesita tokens propios.
+`layer-02`, `border`, `accent`, `foreground`, `ring`. No necesita tokens propios.

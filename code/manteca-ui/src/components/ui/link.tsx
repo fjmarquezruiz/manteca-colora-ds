@@ -9,9 +9,9 @@ const linkVariants = cva(
     variants: {
       /** Color según el uso. */
       variant: {
-        default: "text-link hover:text-link-hover active:text-link-pressed aria-disabled:text-link-disabled",
-        neutral: "text-foreground hover:text-foreground-subtle active:text-muted-foreground aria-disabled:text-link-disabled",
-        danger: "text-danger-link hover:text-danger-link-hover active:text-danger-link-pressed aria-disabled:text-danger-link-disabled",
+        default: "text-link hover:text-link-hover active:text-link-pressed aria-disabled:text-disabled-foreground",
+        neutral: "text-foreground hover:text-muted-foreground aria-disabled:text-disabled-foreground",
+        danger: "text-danger-link hover:text-danger-link-hover active:text-danger-link-pressed aria-disabled:text-disabled-foreground",
       },
       /** Tamaño del texto. */
       size: { sm: "text-xs [&_svg]:size-3.5", md: "text-sm", lg: "text-base [&_svg]:size-5" },

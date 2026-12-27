@@ -119,7 +119,7 @@ export function TreeView({
           }}
           style={{ paddingLeft: `calc(var(--spacing) * ${2 + (level - 1) * 6})` }}
           className={cn(
-            "relative flex shrink-0 cursor-default items-center gap-2 rounded-md pr-2 text-ghost-foreground select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:z-10",
+            "relative flex shrink-0 cursor-default items-center gap-2 rounded-md pr-2 text-foreground select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:z-10",
             sizes[rowSize],
             current === node.id && "bg-accent font-medium"
           )}

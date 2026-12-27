@@ -10,7 +10,7 @@ const ToggleGroupContext = React.createContext<VariantProps<typeof toggleVariant
 
 /** `outline` une los elementos, que comparten borde; `default` los separa. */
 const joined =
-  "data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:first-child)]:rounded-l-none data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:last-child)]:rounded-r-none data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:first-child)]:-ml-px data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:first-child)]:rounded-t-none data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:last-child)]:rounded-b-none data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:first-child)]:-mt-px data-[variant=outline]:not-has-[button:enabled]:[&>*]:border-outline-border-disabled!"
+  "data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:first-child)]:rounded-l-none data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:last-child)]:rounded-r-none data-[variant=outline]:data-[orientation=horizontal]:[&>*:not(:first-child)]:-ml-px data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:first-child)]:rounded-t-none data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:last-child)]:rounded-b-none data-[variant=outline]:data-[orientation=vertical]:[&>*:not(:first-child)]:-mt-px data-[variant=outline]:not-has-[button:enabled]:[&>*]:border-border!"
 
 /**
  * Elemento unido: el borde es de un solo color en todos los estados, porque cada lado lo comparte con el vecino.

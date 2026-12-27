@@ -24,7 +24,7 @@ export function BreadcrumbLink({ asChild, className, ...props }: React.Component
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "a"
-  return <Comp className={cn(item, focus, "text-foreground-subtle hover:text-foreground hover:underline", className)} {...props} />
+  return <Comp className={cn(item, focus, "text-muted-foreground hover:text-foreground hover:underline", className)} {...props} />
 }
 /** Página actual: texto, no enlace. */
 export function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
@@ -32,7 +32,7 @@ export function BreadcrumbPage({ className, ...props }: React.ComponentProps<"sp
 }
 export function BreadcrumbSeparator({ className, ...props }: React.ComponentProps<"li">) {
   return (
-    <li role="presentation" aria-hidden className={cn("text-foreground-subtle", className)} {...props}>
+    <li role="presentation" aria-hidden className={cn("text-muted-foreground", className)} {...props}>
       <IconChevronRight className="size-4" />
     </li>
   )
@@ -40,7 +40,7 @@ export function BreadcrumbSeparator({ className, ...props }: React.ComponentProp
 /** Botón de niveles ocultos; úsalo como `DropdownMenuTrigger asChild`. */
 export function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<"button">) {
   return (
-    <button type="button" aria-label="Más niveles" className={cn(item, focus, "min-w-6 justify-center text-foreground-subtle hover:bg-accent hover:text-foreground", className)} {...props}>
+    <button type="button" aria-label="Más niveles" className={cn(item, focus, "min-w-6 justify-center text-muted-foreground hover:bg-accent hover:text-foreground", className)} {...props}>
       <IconDots aria-hidden className="size-4" />
     </button>
   )

@@ -59,4 +59,4 @@ import { Button } from "@/components/ui/button"
 
 ## Tokens
 
-`primary`: primary/\*. `secondary`: outline/\*. `ghost`: ghost/\*. `link`: link/\*. `destructive`: danger/\*. Radio `border/radius/lg`. Foco: `border/focus`, 2 px por fuera y separado 2 px.
+`primary`: primary/\*. `secondary`: outline/\*. `ghost`: ghost/\*. `link`: link/\*. `destructive`: destructive/\*. Desactivado, todos: `background/disabled` y `text/disabled`. Radio `border/radius/lg`. Foco: `border/focus`, 2 px por fuera y separado 2 px.

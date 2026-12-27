@@ -56,4 +56,4 @@ Quitar es un IconButton ghost sm; la carga usa Spinner sm.
 
 ## Tokens
 
-`card`, `layer-02`, `border`, `field-border-error`. Sin tokens nuevos. Icono nuevo: file.
+`card`, `layer-02`, `border`, `danger-border`. Sin tokens nuevos. Icono nuevo: file.

@@ -56,4 +56,4 @@ import { SearchField } from "@/components/ui/search-field"
 
 ## Tokens
 
-`foreground-subtle`, `ring` y los de Search Field, Select, Badge y Button. Sin tokens nuevos.
+`muted-foreground`, `ring` y los de Search Field, Select, Badge y Button. Sin tokens nuevos.

@@ -73,19 +73,19 @@ export function Stepper({
                     s.dot,
                     status === "complete" && "bg-primary text-primary-foreground group-hover:group-[button]:bg-primary-hover",
                     status === "current" && "border-2 border-primary font-medium",
-                    status === "upcoming" && "border border-input text-foreground-subtle",
-                    status === "error" && "border-2 border-field-border-error text-field-helper-error",
+                    status === "upcoming" && "border border-input text-muted-foreground",
+                    status === "error" && "border-2 border-danger-border text-foreground-danger",
                     "group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring"
                   )}
                 >
                   {status === "complete" ? <IconCheck className={s.icon} /> : status === "error" ? <IconAlertTriangle className={s.icon} /> : i + 1}
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className={cn(s.label, status === "current" && "font-medium", status === "upcoming" && "text-foreground-subtle", status === "error" && "text-field-helper-error", clickable && "group-hover:underline")}>
+                  <span className={cn(s.label, status === "current" && "font-medium", status === "upcoming" && "text-muted-foreground", status === "error" && "text-foreground-danger", clickable && "group-hover:underline")}>
                     {step.label}
                     <span className="sr-only">{status === "complete" ? ", completado" : status === "error" ? ", con error" : ""}</span>
                   </span>
-                  {step.description && <span className={cn(s.description, status === "error" ? "text-field-helper-error" : "text-foreground-subtle")}>{step.description}</span>}
+                  {step.description && <span className={cn(s.description, status === "error" ? "text-foreground-danger" : "text-muted-foreground")}>{step.description}</span>}
                 </span>
               </Body>
             </li>
