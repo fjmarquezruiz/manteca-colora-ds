@@ -4,6 +4,12 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 2.1.0 · 2026-12-27
+
+- Botones en Alert, Alert Dialog, Dialog, Sheet, Drawer y Card: `md`; `sm` solo cuando el contenedor es `sm`. Alert Dialog los elige solo según su `size`; en el resto, deja el Button sin `size`.
+- Empty: más aire entre icono, texto y botón (16 px en `sm`, 24 en `md`).
+- Alert: el botón de cerrar queda centrado con el icono y el título.
+
 ## 2.0.0 · 2026-12-27
 
 Texto de 14 px en producto y 16 px en páginas editoriales, con la escala 12 / 14 / 16 en `sm` / `md` / `lg`. No cambia la API, pero cambian medidas visibles: revisa tus pantallas al actualizar.

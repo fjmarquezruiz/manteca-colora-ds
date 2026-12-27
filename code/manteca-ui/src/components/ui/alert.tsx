@@ -41,7 +41,7 @@ export function Alert({ className, variant, title, action, onClose, children, ..
         {action && <div className="pt-2">{action}</div>}
       </div>
       {onClose && (
-        <Button variant="ghost" size="icon-sm" aria-label="Cerrar" className="text-inherit" onClick={onClose}>
+        <Button variant="ghost" size="icon-sm" aria-label="Cerrar" className="-my-1.5 -mr-2 text-inherit" onClick={onClose}>
           <IconX aria-hidden />
         </Button>
       )}

@@ -7,7 +7,7 @@ export const emptyVariants = cva("group/empty flex w-full flex-col items-center 
     /** `outline` añade un borde discontinuo. */
     variant: { default: "", outline: "border border-dashed" },
     /** Espaciado. */
-    size: { sm: "gap-3 px-4 py-6", md: "gap-4 px-8 py-12" },
+    size: { sm: "gap-4 px-4 py-6", md: "gap-6 px-8 py-12" },
   },
   defaultVariants: { variant: "default", size: "md" },
 })
