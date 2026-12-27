@@ -524,6 +524,7 @@
       ],
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/bulk-action-bar",
+        "fjmarquezruiz/manteca-colora-ds/button",
         "fjmarquezruiz/manteca-colora-ds/checkbox",
         "fjmarquezruiz/manteca-colora-ds/data-table-cell",
         "fjmarquezruiz/manteca-colora-ds/empty",
@@ -1063,6 +1064,23 @@
       "files": [
         {
           "path": "code/manteca-ui/src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/field-context",
+        "fjmarquezruiz/manteca-colora-ds/input-group"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/components/ui/password-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1673,6 +1691,7 @@
         "fjmarquezruiz/manteca-colora-ds/number-input",
         "fjmarquezruiz/manteca-colora-ds/page-header",
         "fjmarquezruiz/manteca-colora-ds/pagination",
+        "fjmarquezruiz/manteca-colora-ds/password-input",
         "fjmarquezruiz/manteca-colora-ds/popover",
         "fjmarquezruiz/manteca-colora-ds/progress",
         "fjmarquezruiz/manteca-colora-ds/questionnaire",
@@ -1808,7 +1827,8 @@
         "fjmarquezruiz/manteca-colora-ds/field",
         "fjmarquezruiz/manteca-colora-ds/input",
         "fjmarquezruiz/manteca-colora-ds/label",
-        "fjmarquezruiz/manteca-colora-ds/link"
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/password-input"
       ],
       "files": [
         {
@@ -1831,6 +1851,7 @@
         "fjmarquezruiz/manteca-colora-ds/input",
         "fjmarquezruiz/manteca-colora-ds/label",
         "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/password-input",
         "fjmarquezruiz/manteca-colora-ds/select",
         "fjmarquezruiz/manteca-colora-ds/settings-row",
         "fjmarquezruiz/manteca-colora-ds/switch",
@@ -1848,6 +1869,9 @@
     {
       "name": "table-filter",
       "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/app-shell",
         "fjmarquezruiz/manteca-colora-ds/avatar",
@@ -1856,6 +1880,7 @@
         "fjmarquezruiz/manteca-colora-ds/data-table",
         "fjmarquezruiz/manteca-colora-ds/description-list",
         "fjmarquezruiz/manteca-colora-ds/drawer",
+        "fjmarquezruiz/manteca-colora-ds/empty",
         "fjmarquezruiz/manteca-colora-ds/field",
         "fjmarquezruiz/manteca-colora-ds/filter-bar",
         "fjmarquezruiz/manteca-colora-ds/label",

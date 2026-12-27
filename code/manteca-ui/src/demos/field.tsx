@@ -11,6 +11,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 import { Label } from "@/components/ui/label"
 import { NativeSelect } from "@/components/ui/native-select"
 import { NumberInput } from "@/components/ui/number-input"
+import { PasswordInput } from "@/components/ui/password-input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { SearchField } from "@/components/ui/search-field"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -64,7 +65,7 @@ function Examples() {
         </Field>
         <Field status="warning">
           <Label>Contraseña</Label>
-          <Input type="password" defaultValue="manteca" />
+          <PasswordInput defaultValue="manteca" />
           <FieldMessage>Es fácil de adivinar</FieldMessage>
         </Field>
         <Field disabled>

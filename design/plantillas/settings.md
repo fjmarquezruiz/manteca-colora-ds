@@ -8,7 +8,7 @@ Seis secciones: Perfil, Tienda, Equipo, Seguridad, Avisos y Facturación. Quita 
 
 ## Piezas
 
-App Header, Page Header, Button, Form Section, Field, Input, Textarea, Settings Row, Switch, Select, Avatar, Tag, Alert Dialog y Toast.
+App Header, Page Header, Button, Form Section, Field, Input, Password Input, Textarea, Settings Row, Switch, Select, Avatar, Tag, Alert Dialog y Toast.
 
 ## Layout
 

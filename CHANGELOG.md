@@ -4,6 +4,18 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 2.5.0 · 2026-12-27
+
+- Password Input, componente nuevo: contraseña con un botón para mostrarla u ocultarla. Al enviar el formulario se oculta sola. Ya está en Login y Ajustes.
+- Data Table:
+  - Las casillas salen solo si sirven para algo: con `bulkActions` u `onSelectionChange`. Si las tenías sin usarlas, desaparecen.
+  - `empty` para cuando no hay datos; «Sin resultados» queda solo para la búsqueda.
+  - `error` y `onRetry` para cuando no se pueden cargar.
+  - `server` para pedir los datos por páginas.
+  - La flecha de orden se ve en la columna ordenada; en las demás, al señalar o enfocar (en táctil, siempre).
+- Chart: `showLabel` enseña el título y `format` escribe las cifras. Ejes, ayuda y tabla llevan ya separador de miles.
+- Iconos `eye` y `eye-off` en Figma.
+
 ## 2.4.0 · 2026-12-27
 
 Mismas soluciones para los mismos casos. No cambia ninguna prop.

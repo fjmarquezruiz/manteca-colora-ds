@@ -21,6 +21,7 @@
     "Multi Select": "2168:10021",
     "Native Select": "2092:645",
     "Number Input": "2072:245",
+    "Password Input": "2343:4382",
     "Radio Group Item": "2049:1714",
     "Radio Group": "2195:2778",
     "Search Field": "2071:147",
@@ -144,6 +145,8 @@
     "menu-2": "2174:791",
     "download": "2174:852",
     "trash": "2174:913",
-    "mail": "2174:994"
+    "mail": "2174:994",
+    "eye": "2343:2465",
+    "eye-off": "2343:2511"
   }
 }

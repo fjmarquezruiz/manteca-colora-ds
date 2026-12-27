@@ -8,8 +8,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 type Series = { key: string; label: string }
 
 export interface ChartProps extends Omit<React.ComponentProps<"figure">, "children"> {
-  /** Nombre del gráfico: se usa en el SVG y en la tabla. */
+  /** Nombre del gráfico: qué se mide y en qué unidad. Se usa en el SVG y en la tabla. */
   label: string
+  /** Enseña `label` como título. Actívalo si el gráfico no va en una Card que ya lo diga. */
+  showLabel?: boolean
+  /** Escribe los valores en ejes, ayuda, tabla y total, p. ej. con moneda. Por defecto, número en español. */
+  format?: (value: number) => string
   /** `pie` y `donut` reparten un total: cada fila es un sector y solo usan la primera serie. Con más de cinco filas, agrupan el resto en «Otros». */
   type?: "bar" | "bar-horizontal" | "line" | "pie" | "donut"
   /** Filas de datos: una por categoría. */
@@ -27,7 +31,8 @@ const tick = { fill: "var(--foreground-subtle)", fontSize: 12 }
 /** Entrada de las series: `slow` del sistema (300 ms) con `ease-enter`. Recharts no lee las variables CSS. */
 const motion = { animationDuration: 300, animationBegin: 0, animationEasing: "cubic-bezier(0, 0, 0.2, 1)" } as const
 
-const number = new Intl.NumberFormat("es-ES")
+const number = new Intl.NumberFormat("es-ES", { useGrouping: "always" })
+const plainNumber = (value: number) => number.format(value)
 
 /** Como mucho cinco sectores: con más filas, las cuatro primeras y «Otros». */
 function toSlices(data: ChartProps["data"], category: string, key: string) {
@@ -37,17 +42,18 @@ function toSlices(data: ChartProps["data"], category: string, key: string) {
 }
 
 /** Gráfico de barras (verticales u horizontales), líneas, sectores o dónut (Recharts), con leyenda y tabla equivalente. */
-export function Chart({ label, type = "bar", data, category, series, className, ...props }: ChartProps) {
+export function Chart({ label, showLabel = false, format = plainNumber, type = "bar", data, category, series, className, ...props }: ChartProps) {
   const round = type === "pie" || type === "donut"
   const horizontal = type === "bar-horizontal"
   const slices = round ? toSlices(data, category, series[0].key) : []
   const total = slices.reduce((sum, s) => sum + s.value, 0)
   const percent = (value: number) => `${total ? Math.round((value / total) * 100) : 0} %`
+  const write = (value: unknown) => (typeof value === "number" ? format(value) : (value as React.ReactNode))
   const axes = (
     <>
       <CartesianGrid vertical={horizontal} horizontal={!horizontal} stroke="var(--border)" />
-      {horizontal ? <XAxis type="number" tick={tick} tickLine={false} axisLine={false} /> : <XAxis dataKey={category} tick={tick} tickLine={false} axisLine={false} />}
-      {horizontal ? <YAxis type="category" dataKey={category} tick={tick} tickLine={false} axisLine={false} width="auto" /> : <YAxis tick={tick} tickLine={false} axisLine={false} width={40} />}
+      {horizontal ? <XAxis type="number" tick={tick} tickFormatter={format} tickLine={false} axisLine={false} /> : <XAxis dataKey={category} tick={tick} tickLine={false} axisLine={false} />}
+      {horizontal ? <YAxis type="category" dataKey={category} tick={tick} tickLine={false} axisLine={false} width="auto" /> : <YAxis tick={tick} tickFormatter={format} tickLine={false} axisLine={false} width="auto" />}
       <Tooltip
         cursor={type !== "line" ? { fill: "var(--accent)" } : { stroke: "var(--border)" }}
         isAnimationActive={false}
@@ -58,7 +64,7 @@ export function Chart({ label, type = "bar", data, category, series, className, 
               {series.map((s, i) => (
                 <p key={s.key} className="flex items-center gap-1">
                   <span aria-hidden className={cn("size-2.5 rounded-sm", swatches[i])} />
-                  {s.label}: {payload.find((p) => p.dataKey === s.key)?.value}
+                  {s.label}: {write(payload.find((p) => p.dataKey === s.key)?.value)}
                 </p>
               ))}
             </div>
@@ -70,10 +76,11 @@ export function Chart({ label, type = "bar", data, category, series, className, 
 
   return (
     <figure data-slot="chart" className={cn("flex w-full flex-col gap-2", className)} {...props}>
+      {showLabel && <figcaption className="text-sm font-medium">{label}</figcaption>}
       <div className="relative h-56 w-full [&_svg:focus-visible]:outline-2 [&_svg:focus-visible]:outline-offset-2 [&_svg:focus-visible]:outline-ring">
         {type === "donut" && (
           <p className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-2xl font-medium">{number.format(total)}</span>
+            <span className="text-2xl font-medium">{format(total)}</span>
             <span className="text-xs text-foreground-subtle">{series[0].label}</span>
           </p>
         )}
@@ -87,7 +94,7 @@ export function Chart({ label, type = "bar", data, category, series, className, 
                   active && payload?.length ? (
                     <div className="rounded-md border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
                       <p className="font-medium">{payload[0].name}</p>
-                      <p>{series[0].label}: {number.format(Number(payload[0].value))} ({percent(Number(payload[0].value))})</p>
+                      <p>{series[0].label}: {format(Number(payload[0].value))} ({percent(Number(payload[0].value))})</p>
                     </div>
                   ) : null
                 }
@@ -146,7 +153,7 @@ export function Chart({ label, type = "bar", data, category, series, className, 
               <TableRow key={row[category]}>
                 <TableCell>{row[category]}</TableCell>
                 {(round ? series.slice(0, 1) : series).map((s) => (
-                  <TableCell key={s.key} className="text-right">{row[s.key]}</TableCell>
+                  <TableCell key={s.key} className="text-right tabular-nums">{write(row[s.key])}</TableCell>
                 ))}
               </TableRow>
             ))}

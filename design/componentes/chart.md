@@ -26,6 +26,7 @@ En `pie` y `donut`, cada fila de `data` es un sector y solo se usa la primera se
 
 | Elemento | Función |
 | --- | --- |
+| Título | Opcional, con `showLabel`: enseña `label`. No lo actives dentro de una Card que ya lo diga. |
 | Ejes y rejilla | Barras y líneas: discretos, para leer valores. Sectores y dónut no los llevan. |
 | Marcas | Barras con 2 px de separación, líneas de 2 px y sectores separados 2 px. El dónut muestra el total en el centro. |
 | Leyenda | Con dos o más series. En sectores y dónut siempre, con el porcentaje. |
@@ -46,6 +47,8 @@ import { Chart } from "@/components/ui/chart"
 
 ## Comportamiento y accesibilidad
 
+Ejes, ayuda, tabla y total usan formato español con separador de miles. Para otra unidad, `format={(n) => …}`, p. ej. con moneda.
+
 - Las series entran en 300 ms (`slow`); sin animación con movimiento reducido.
 - Flechas recorren los puntos y muestran el tooltip.
 - Leyenda con 2 o más series y tabla en «Ver datos»: el color nunca va solo.
@@ -55,7 +58,7 @@ import { Chart } from "@/components/ui/chart"
 
 Sigue ancho y alto; en pie y donut el círculo mantiene su tamaño y se centra. Dentro de `plot`, la capa `area` llega hasta la línea base; rejilla, etiquetas del eje Y y puntos van en capas «anchor» (restricción Scale) para no deformarse.
 
-En el set, `showData` enseña el texto «Ver datos».
+En el set, `showLabel` y `label` ponen el título y `showData` enseña el texto «Ver datos».
 
 ## Tokens
 

@@ -21,7 +21,7 @@ Input con icono, prefijo, sufijo, acción de texto o uno o dos IconButton.
 ## Uso
 
 - Para un campo con prefijo, sufijo, icono o botón dentro.
-- Sin añadidos, [Input](input.md).
+- Sin añadidos, [Input](input.md). Contraseñas, [Password Input](password-input.md).
 
 ## Sí y no
 

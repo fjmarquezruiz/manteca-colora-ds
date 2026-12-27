@@ -20,7 +20,7 @@ Caja de una línea. Es solo el control.
 ## Uso
 
 - Para texto de una línea.
-- Varias líneas, [Textarea](textarea.md). Cantidades, [Number Input](number-input.md).
+- Varias líneas, [Textarea](textarea.md). Cantidades, [Number Input](number-input.md). Contraseñas, [Password Input](password-input.md).
 
 ## Sí y no
 

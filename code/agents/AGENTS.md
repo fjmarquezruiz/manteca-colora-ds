@@ -74,6 +74,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Multi Select | `multi-select` | Elegir varios de una lista | `multi-select` |
 | Search Field | `search-field` | Buscar contenido | `search-field` |
 | Number Input | `number-input` | Cantidades | `number-input` |
+| Password Input | `password-input` | Contraseña con mostrar y ocultar | `password-input` |
 | Slider | `slider` | Valor dentro de un rango | `slider` |
 | Input OTP | `input-otp` | Código de verificación | `input-otp` |
 | Calendar | `calendar` | Seleccionar fechas | `calendar` |

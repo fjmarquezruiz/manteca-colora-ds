@@ -2,17 +2,21 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2091-305) · [Código](../../code/manteca-ui/src/components/ui/data-table.tsx) · shadcn: [Data Table](https://ui.shadcn.com/docs/components/data-table)
 
-Table con filtro, orden, selección, paginación, acciones y edición, sobre TanStack Table v8. Sin filtros por columna todavía. Para datos de solo lectura, usa Table.
+Table con filtro, orden, selección, paginación, acciones y edición, sobre TanStack Table v8. Los datos pueden venir enteros o por páginas desde un servidor. Sin filtros por columna todavía. Para datos de solo lectura, usa Table.
 
-## Variantes (4)
+## Variantes (5)
 
 | Propiedad | Valores |
 | --- | --- |
-| state | default, selected, loading, empty |
+| state | default, selected, loading, empty, error |
+
+Figma: `showSearch` y `showSelection`.
 
 - `loading`: tres filas Skeleton y «Cargando…», sin paginación.
-- `empty`: Empty `sm` con icono de búsqueda, «Sin resultados» y «Prueba con otro filtro.».
-- En los dos, la casilla general está desactivada.
+- `empty`: si la búsqueda propia no encuentra nada, «Sin resultados». Si no hay datos, lo que pases en `empty`; por defecto, «Todavía no hay datos».
+- `error`: mensaje en lugar de las filas; con `onRetry`, botón «Reintentar».
+- El aviso va debajo de la cabecera, fuera del scroll: en móvil se lee entero.
+- En los tres, la casilla general está desactivada.
 
 ## Uso
 
@@ -31,8 +35,8 @@ Table con filtro, orden, selección, paginación, acciones y edición, sobre Tan
 | Elemento | Función |
 | --- | --- |
 | Barra | Filtro de texto. Con acciones en bloque, al seleccionar filas lo sustituye Bulk Action Bar. |
-| Selección | Casilla por fila y casilla general. |
-| Cabecera ordenable | Botón con icono. |
+| Selección | Casilla por fila y casilla general. Solo con `bulkActions` u `onSelectionChange`. |
+| Cabecera ordenable | Botón; la flecha marca la columna ordenada. |
 | Pie | Recuento y Pagination compacta. |
 
 ## Ejemplo
@@ -50,10 +54,25 @@ import { DataTable } from "@/components/ui/data-table"
 
 ## Comportamiento y accesibilidad
 
-- Cabeceras ordenables como botones con `aria-sort` e icono: `arrows-sort` (sin orden), `arrow-up` (ascendente) y `arrow-down` (descendente).
+- Cabeceras ordenables como botones con `aria-sort`: `arrow-up` (ascendente) o `arrow-down` (descendente) en la columna ordenada. En las demás, `arrows-sort` sale solo al señalar o enfocar; en táctil, siempre. En columnas a la derecha, la flecha va antes del texto.
 - La celda editable es un botón: su nombre es el valor y «editar {columna} de {fila}». Al cerrar con teclado, el foco vuelve a él.
 - Cada casilla tiene nombre; la general admite estado parcial. Zona táctil de 24 px.
 - El recuento de resultados y selección se anuncia; al cargar dice «Cargando…», con `aria-busy`.
+
+## Sin datos y error
+
+`empty` es un [Empty](empty.md) `sm`: di qué falta y ofrece la acción para crear el primero. Si buscas o filtras fuera de la tabla, úsalo también para «sin resultados».
+
+`error="Comprueba la conexión y vuelve a intentarlo." onRetry={cargar}`. Se anuncia como alerta. Al reintentar, el foco pasa al recuento, que dice «Cargando…».
+
+## Datos del servidor
+
+`data` es solo la página actual y `server={{ rowCount, onQueryChange }}` pide el resto:
+
+- `onQueryChange({ page, pageSize, search, sort })` avisa al cambiar de página, orden o búsqueda; esta espera 300 ms. La primera página la pides tú.
+- Con `loading`, las filas se quedan hasta que llegan las nuevas y la paginación no salta.
+- La selección vale para la página actual y se quita al cambiar. Pasa `getRowId`.
+- Descarta las respuestas viejas: si llegan desordenadas, manda la última petición.
 
 ## Acciones en bloque
 

@@ -6,7 +6,7 @@ Panel de marca, formulario y validación con error de acceso.
 
 ## Piezas
 
-Field, Input, Button, Link y Alert.
+Field, Input, Password Input, Button, Link y Alert.
 
 ## Layout
 
