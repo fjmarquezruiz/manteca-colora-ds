@@ -15,6 +15,8 @@ Para una versión simple, `sm` sin `description`.
 
 Step: size × orientation × status complete, current, upcoming, error; `complete` añade hover y focus.
 
+Texto de 12 px en `sm` y 14 en `md`, en etiqueta y descripción.
+
 ## Uso
 
 - Para procesos de varios pasos en orden.

@@ -6,8 +6,8 @@ export type Step = { label: string; description?: string; error?: boolean }
 
 const dot = "flex shrink-0 items-center justify-center rounded-full"
 const sizes = {
-  sm: { dot: "size-6 text-xs", icon: "size-3", line: "top-8 left-[11px]", lineHz: "sm:top-[11px] sm:left-8", label: "text-sm", description: "text-xs" },
-  md: { dot: "size-8 text-sm", icon: "size-4", line: "top-10 left-[15px]", lineHz: "sm:top-[15px] sm:left-10", label: "", description: "text-sm" },
+  sm: { dot: "size-6 text-xs", icon: "size-3", line: "top-8 left-[11px]", lineHz: "sm:top-[11px] sm:left-8", label: "text-xs", description: "text-xs" },
+  md: { dot: "size-8 text-sm", icon: "size-4", line: "top-10 left-[15px]", lineHz: "sm:top-[15px] sm:left-10", label: "text-sm", description: "text-sm" },
 }
 
 /**

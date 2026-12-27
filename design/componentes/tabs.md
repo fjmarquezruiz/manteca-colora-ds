@@ -12,6 +12,8 @@ Cambia entre vistas del mismo contexto.
 | size | sm 32, md 40 px |
 | state (trigger) | default, hover, focus, active, disabled |
 
+Texto de las pestañas: 12 px en `sm`, 14 en `md`.
+
 ## Uso
 
 - Para alternar vistas del mismo nivel sin cambiar de página.

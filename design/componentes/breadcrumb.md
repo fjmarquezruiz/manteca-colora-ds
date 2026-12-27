@@ -13,6 +13,8 @@ Ruta jerárquica. Para pasos de un proceso, usa Stepper. Los niveles ocultos van
 
 Breadcrumb Item: size × type link, current, ellipsis × state default, hover, focus. Texto `label`.
 
+Texto de 12 px en `sm` y 14 en `md`.
+
 ## Uso
 
 - Para jerarquías de tres niveles o más.

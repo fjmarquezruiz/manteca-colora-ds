@@ -2,7 +2,7 @@ import * as React from "react"
 import { IconArrowLeft, IconArrowRight, IconDots } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
-const sizes = { sm: "h-8 min-w-8 text-sm", md: "h-10 min-w-10 text-base" }
+const sizes = { sm: "h-8 min-w-8 text-xs", md: "h-10 min-w-10 text-sm" }
 
 const base =
   "inline-flex items-center justify-center rounded-lg px-1 text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-ghost-foreground-disabled aria-disabled:pointer-events-none aria-disabled:text-ghost-foreground-disabled"
@@ -60,7 +60,7 @@ export function Pagination({
       <ul className="flex items-center gap-1">
         <li>{item(page - 1, <IconArrowLeft aria-hidden className="size-4" />, "Página anterior")}</li>
         {layout === "compact" ? (
-          <li className={cn("px-2 text-foreground-subtle", size === "sm" ? "text-sm" : "text-base")} aria-live="polite">
+          <li className={cn("px-2 text-foreground-subtle", size === "sm" ? "text-xs" : "text-sm")} aria-live="polite">
             Página {page} de {pageCount}
           </li>
         ) : (

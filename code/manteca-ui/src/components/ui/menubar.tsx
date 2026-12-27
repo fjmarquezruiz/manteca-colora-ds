@@ -10,7 +10,7 @@ export const MenubarMenu = Bar.Menu
 
 type Size = "sm" | "md" | "lg"
 const SizeContext = React.createContext<Size>("sm")
-const triggerSizes = { sm: "h-8 px-3 text-sm", md: "h-10 px-3 text-base", lg: "h-12 px-4 text-lg" }
+const triggerSizes = { sm: "h-8 px-3 text-xs", md: "h-10 px-3 text-sm", lg: "h-12 px-4 text-base" }
 
 /** Tamaño de los ítems: el propio o el que corresponde al de la barra. */
 function useItemSize(own?: keyof typeof menuSizes) {

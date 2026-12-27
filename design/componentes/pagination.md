@@ -13,6 +13,8 @@ Paginación controlada: `page`, `pageCount`, `onPageChange`, o `getHref` para en
 
 Pagination Item: size × type page, current, previous, next, ellipsis × state default, hover, focus, disabled.
 
+Texto de 12 px en `sm` y 14 en `md`.
+
 ## Uso
 
 - Para listas largas divididas en páginas.
