@@ -48,7 +48,7 @@ export function UserMenu({ name, detail, image, variant = "avatar", onSignOut, c
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         {full ? (
-          <Item asChild size="sm" className={cn("gap-2 px-2 data-[state=open]:bg-accent data-[state=open]:active:bg-accent-pressed", className)}>
+          <Item asChild size="sm" className={cn("gap-2 px-2 text-sm data-[state=open]:bg-accent data-[state=open]:active:bg-accent-pressed", className)}>
             <button type="button" data-slot="user-menu" {...props}>
               {person}
               <IconChevronDown aria-hidden className="size-4 shrink-0" />
@@ -64,7 +64,7 @@ export function UserMenu({ name, detail, image, variant = "avatar", onSignOut, c
       <DropdownMenuContent align={full ? "start" : "end"} className="w-64">
         {!full && (
           <>
-            <Item size="sm" className="gap-2 px-2">{person}</Item>
+            <Item size="sm" className="gap-2 px-2 text-sm">{person}</Item>
             <DropdownMenuSeparator />
           </>
         )}

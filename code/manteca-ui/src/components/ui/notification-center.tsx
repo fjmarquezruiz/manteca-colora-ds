@@ -60,7 +60,7 @@ function List({ items, empty, onSelect }: { items: Notification[]; empty: string
           </>
         )
         return (
-          <Item key={n.id} asChild size="sm" className="items-start">
+          <Item key={n.id} asChild size="sm" className="items-start text-sm">
             {n.href ? <a href={n.href} onClick={() => onSelect(n)}>{content}</a> : <button type="button" onClick={() => onSelect(n)}>{content}</button>}
           </Item>
         )

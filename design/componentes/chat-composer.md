@@ -15,6 +15,8 @@ Escribir y enviar un mensaje a una persona o a un asistente. Va debajo de [Messa
 - `onAttach` muestra el botón de adjuntar y acepta archivos pegados. `attachments`: [Attachment](attachment.md) `sm`.
 - `actions`: botones `ghost` `sm` junto a adjuntar. `sendDisabled`: por ejemplo, mientras se sube un archivo.
 
+Texto de 12 px en `sm` y 14 en `md`.
+
 ## Uso
 
 - Para escribir y enviar un mensaje en una conversación o a un asistente.
