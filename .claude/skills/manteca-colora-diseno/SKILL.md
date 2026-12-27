@@ -50,6 +50,9 @@ Anchos máximos: lectura `max-w-prose`, formulario `max-w-2xl`, aplicación `max
 - Una sola acción principal por vista.
 - Jerarquía: posición y espacio, después tamaño y peso, al final color. Máximo 3 o 4 tamaños de texto; una familia; pesos 400, 500 y 600.
 - Elevación: superficie y borde antes que sombra; sombra solo en lo que flota.
+- En Manteca Colora, texto de 14 px en producto y 16 en páginas editoriales; los componentes usan 12, 14 y 16 en `sm`, `md` y `lg`. En pantallas táctiles, los campos a 16.
+- Iconos de Tabler: junto a texto en controles, 14, 16 y 20 px en `sm`, `md` y `lg`; solo icono, 16, 20 y 24.
+- Botones dentro de Alert, Alert Dialog, Dialog, Sheet, Drawer y Card: `md`; `sm` solo en una Card `sm`.
 
 ## 5. Adaptación
 
