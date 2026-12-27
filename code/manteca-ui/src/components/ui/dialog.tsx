@@ -44,7 +44,7 @@ export function DialogContent({ className, size = "md", showClose = true, childr
   )
 }
 export function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title className={cn("pr-10 text-lg font-bold", className)} {...props} />
+  return <DialogPrimitive.Title className={cn("pr-10 text-base font-bold", className)} {...props} />
 }
 export function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return <DialogPrimitive.Description className={cn("text-sm text-foreground-subtle", className)} {...props} />

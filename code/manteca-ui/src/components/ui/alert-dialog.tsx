@@ -24,7 +24,7 @@ export function AlertDialogContent({ className, size = "md", ...props }: React.C
   )
 }
 export function AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof Primitive.Title>) {
-  return <Primitive.Title className={cn("text-lg font-bold", className)} {...props} />
+  return <Primitive.Title className={cn("text-base font-bold", className)} {...props} />
 }
 /** Si no cabe, se desplaza solo el texto: el título y los botones siguen a la vista. */
 export function AlertDialogDescription({ className, ref: forwardedRef, ...props }: React.ComponentProps<typeof Primitive.Description>) {

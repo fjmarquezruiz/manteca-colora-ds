@@ -63,7 +63,7 @@ export function DrawerTitle({ className, ...props }: Omit<React.ComponentProps<t
   /** Clases adicionales. */
   className?: string
 }) {
-  return <DrawerPrimitive.Title className={cn("text-lg font-bold", className)} {...props} />
+  return <DrawerPrimitive.Title className={cn("text-base font-bold", className)} {...props} />
 }
 export function DrawerDescription({ className, ...props }: Omit<React.ComponentProps<typeof DrawerPrimitive.Description>, "className"> & {
   /** Clases adicionales. */

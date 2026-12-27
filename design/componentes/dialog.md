@@ -11,6 +11,8 @@ Ventana modal para una tarea corta.
 | size | sm 384, md 448, lg 512, xl 576 px, fullscreen |
 | viewport | desktop, mobile (solo Figma; en código es automático) |
 
+Título de 16 px; descripción y cuerpo de 14 px.
+
 ## Uso
 
 - Para una tarea corta sin salir de la página.

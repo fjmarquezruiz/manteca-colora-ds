@@ -10,6 +10,7 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 - Acciones (Button, Link, Toggle, Toggle Group, Toolbar): texto de 12, 14 y 16 px en sm, md y lg. Icono junto a texto en `md`, de 16 px. Link `lg` en Figma pasa el icono a 20, como el código.
 - Formularios, menús y Command: texto de 12, 14 y 16 px. En pantallas táctiles los campos usan 16 px en todos los tamaños, así que iOS ya no hace zoom. Texto de ayuda y error, 14 px. Las filas de menú y de Select van a 14 px en sm y md.
 - Feedback: Banner usa 12 y 14 px; Empty, título de 14 y 16 px y descripción de 12 y 14. Alert, Toast y Progress ya iban a 14.
+- Overlays: los títulos de Dialog, Alert Dialog, Sheet y Drawer pasan de 18 a 16 px.
 
 ## 1.7.1 · 2026-12-26
 
