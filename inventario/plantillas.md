@@ -35,7 +35,7 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 | Plantilla | Id | Piezas principales | Falta |
 | --- | --- | --- | --- |
-| Login | `login` | Field, Input, Button, Link, Alert | — |
+| Login | `login` | Field, Input, Password Input, Button, Link, Alert | — |
 | Ajustes | `settings` | App Header, Page Header, Form Section, Field, Textarea, Settings Row, Switch, Select, Avatar, Alert Dialog | — |
 | Dashboard | `dashboard` | App Header, Page Header, Stat Card, Chart, Table, Progress | — |
 | Tabla con filtros | `table-filter` | Page Header, Filter Bar, Select, Data Table, Avatar, Tag, Sheet, Drawer | — |

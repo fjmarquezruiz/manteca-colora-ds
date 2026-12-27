@@ -583,6 +583,7 @@ Breve y funcional: `fast` en menús y tooltips, `base` en diálogos, `slow` en l
 | Banner | `Banner` | `banner.tsx` | [banner.md](design/componentes/banner.md) |
 | Search Field | `Search Field` | `search-field.tsx` | [search-field.md](design/componentes/search-field.md) |
 | Number Input | `Number Input` | `number-input.tsx` | [number-input.md](design/componentes/number-input.md) |
+| Password Input | `Password Input` | `password-input.tsx` | [password-input.md](design/componentes/password-input.md) |
 | Slider | `Slider` | `slider.tsx` | [slider.md](design/componentes/slider.md) |
 | File Upload | `File Upload` | `file-upload.tsx` | [file-upload.md](design/componentes/file-upload.md) |
 | Command | `Command` | `command.tsx` | [command.md](design/componentes/command.md) |

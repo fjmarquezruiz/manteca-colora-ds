@@ -3,7 +3,7 @@
 Actualizado: 2026-12-27. Stack: React, Tailwind, shadcn/ui.
 Figma: [página Inventario](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2030-1459)
 
-Componentes: 89 en total, 89 existen y faltan 0. Plantillas de página: 6 hechas de 58 planificadas ([abajo](#plantillas)).
+Componentes: 90 en total, 90 existen y faltan 0. Plantillas de página: 6 hechas de 58 planificadas ([abajo](#plantillas)).
 
 Prioridad: P1 imprescindible, P2 habitual, P3 según producto. `—` en prioridad = ya existe.
 Si cambia el estado de un componente, actualizar este archivo y la página Inventario de Figma.
@@ -38,6 +38,7 @@ Si cambia el estado de un componente, actualizar este archivo y la página Inven
 | Multi Select | Existe | — | — | Elegir varios de una lista | Spectrum: tags y teclado |
 | Search Field | Existe | — | — | Buscar contenido | Spectrum: limpiar y enviar |
 | Number Input | Existe | — | — | Cantidades | Spectrum: incrementos, límites y formato local |
+| Password Input | Existe | — | — | Contraseña con mostrar y ocultar | GOV.UK: se oculta al enviar y el botón dice qué hace |
 | Slider | Existe | — | [Slider](https://ui.shadcn.com/docs/components/slider) | Valor dentro de un rango | Spectrum: rango, teclado y valor visible |
 | Input OTP | Existe | — | [Input OTP](https://ui.shadcn.com/docs/components/input-otp) | Código de verificación | GOV.UK: redacción de códigos de confirmación |
 | Calendar | Existe | — | [Calendar](https://ui.shadcn.com/docs/components/calendar) | Seleccionar fechas | Spectrum: navegación por teclado y localización |
@@ -226,3 +227,4 @@ Los cambios de cada versión se apuntan en el [registro de cambios](../CHANGELOG
 - 2026-12-27: Combobox, Date Picker y Number Input envían su valor con `name`; Number Input gana `allowEmpty`; Search Field deja de crear un `<form>`; Input Group `lg` usa 16 px de margen lateral. Código y Figma.
 - 2026-12-27: las seis plantillas, rehechas en código y Figma. Stat Card en Figma: la línea sube o baja con `.Stat Card Line` (interna).
 - 2026-12-27: App Header en Figma: `showMark` enseña el punto naranja de marca. En código va dentro de `brand`.
+- 2026-12-27: Password Input (contraseña con mostrar y ocultar) en código y Figma. El total pasa a 90. Data Table gana `error`, `empty` y `server`; Chart, `showLabel` y `format`.

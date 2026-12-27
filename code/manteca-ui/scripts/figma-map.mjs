@@ -27,6 +27,7 @@ export const map = {
   "Multi Select": size(["multi-select", "MultiSelect"]),
   "Native Select": size(["native-select", "NativeSelect"]),
   "Number Input": size(["number-input", "NumberInput"]),
+  "Password Input": size(["password-input", "PasswordInput"]),
   "Radio Group Item": size(["radio-group", "RadioGroupItem"]),
   "Radio Group": size(["radio-group", "RadioGroup"]),
   "Search Field": size(["search-field", "SearchField"]),

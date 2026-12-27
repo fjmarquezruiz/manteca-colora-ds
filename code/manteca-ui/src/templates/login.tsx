@@ -5,6 +5,7 @@ import { Field, FieldMessage } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Link } from "@/components/ui/link"
+import { PasswordInput } from "@/components/ui/password-input"
 
 /**
  * Plantilla de inicio de sesión. Sustituye la espera de ejemplo por tu llamada de acceso.
@@ -64,7 +65,7 @@ export default function LoginTemplate() {
             </Field>
             <Field>
               <Label>Contraseña</Label>
-              <Input name="password" type="password" autoComplete="current-password" placeholder="Tu contraseña" />
+              <PasswordInput name="password" autoComplete="current-password" placeholder="Tu contraseña" />
               {errors.password && <FieldMessage>{errors.password}</FieldMessage>}
             </Field>
             <Link href="#recuperar" className="min-h-6 self-end">¿Has olvidado tu contraseña?</Link>

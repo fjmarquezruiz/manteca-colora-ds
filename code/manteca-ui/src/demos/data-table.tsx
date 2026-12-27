@@ -1,7 +1,8 @@
 import * as React from "react"
-import { IconDots } from "@tabler/icons-react"
+import { IconDots, IconFile } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
-import { DataTable, type ColumnDef } from "@/components/ui/data-table"
+import { DataTable, type ColumnDef, type DataTableQuery } from "@/components/ui/data-table"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Playground } from "@/docs/playground"
 
 type Invoice = { client: string; status: string; amount: number }
@@ -32,12 +33,56 @@ function Editable() {
   return <DataTable label="Facturas editables" columns={editableColumns} data={rows} rowLabel={(r) => r.client} filterLabel="Filtrar editables" pageSize={3} onCellEdit={save} rowActions={rowActions} pinActions />
 }
 
+/** Servidor simulado: filtra, ordena y corta la página, y tarda un poco. */
+const all: Invoice[] = Array.from({ length: 24 }, (_, i) => ({ ...data[i % 5], client: `${names[i % 5]} ${i + 1}`, amount: 40 + ((i * 37) % 300) }))
+function ask({ page, pageSize, search, sort }: DataTableQuery) {
+  const found = all.filter((r) => r.client.toLowerCase().includes(search.toLowerCase()))
+  const key = sort?.id as keyof Invoice | undefined
+  if (key) found.sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0) * (sort?.desc ? -1 : 1))
+  return { rows: found.slice((page - 1) * pageSize, page * pageSize), total: found.length }
+}
+
+function Server() {
+  const [result, setResult] = React.useState(() => ask({ page: 1, pageSize: 3, search: "" }))
+  const [loading, setLoading] = React.useState(false)
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  const load = (query: DataTableQuery) => {
+    setLoading(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => {
+      setResult(ask(query))
+      setLoading(false)
+    }, 400)
+  }
+  return <DataTable label="Facturas del servidor" columns={columns} data={result.rows} rowLabel={(r) => r.client} getRowId={(r) => r.client} filterLabel="Buscar en el servidor" pageSize={3} loading={loading} server={{ rowCount: result.total, onQueryChange: load }} onSelectionChange={() => {}} />
+}
+
+function Failing() {
+  const [state, setState] = React.useState<"error" | "loading" | "ready">("error")
+  const retry = () => {
+    setState("loading")
+    setTimeout(() => setState("ready"), 600)
+  }
+  return <DataTable label="Facturas con error" columns={columns} data={state === "ready" ? data : []} rowLabel={(r) => r.client} showSearch={false} pageSize={3} loading={state === "loading"} error={state === "error" && "Comprueba la conexión y vuelve a intentarlo."} onRetry={retry} />
+}
+
+const empty = (
+  <Empty size="sm">
+    <EmptyMedia><IconFile /></EmptyMedia>
+    <EmptyHeader><EmptyTitle as="h3">Todavía no hay facturas</EmptyTitle><EmptyDescription>Crea la primera y saldrá aquí.</EmptyDescription></EmptyHeader>
+    <EmptyContent><Button variant="secondary" size="sm">Crear factura</Button></EmptyContent>
+  </Empty>
+)
+
 function Examples() {
   return (
     <div className="flex w-[640px] max-w-full flex-col gap-10">
       <DataTable label="Facturas" columns={columns} data={data} rowLabel={(r) => r.client} filterLabel="Filtrar clientes" pageSize={3} />
       <DataTable label="Facturas cargando" columns={columns} data={[]} rowLabel={(r) => r.client} filterLabel="Filtrar cargando" loading />
       <Editable />
+      <Server />
+      <Failing />
+      <DataTable label="Sin facturas" columns={columns} data={[]} rowLabel={(r) => r.client} showSearch={false} empty={empty} />
     </div>
   )
 }

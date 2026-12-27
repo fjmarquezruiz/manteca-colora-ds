@@ -8,6 +8,7 @@ import { FormActions, FormSection } from "@/components/ui/form-section"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { PageHeader } from "@/components/ui/page-header"
+import { PasswordInput } from "@/components/ui/password-input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SettingsGroup, SettingsRow } from "@/components/ui/settings-row"
 import { Switch } from "@/components/ui/switch"
@@ -143,8 +144,8 @@ function Security() {
         <SettingsRow title="Avisar de accesos nuevos" description="Un correo si alguien entra desde otro dispositivo."><Switch /></SettingsRow>
       </Group>
       <Form divider title="Contraseña" description="Cámbiala si crees que alguien más la conoce." action="Cambiar contraseña" done="Contraseña cambiada">
-        <Field><Label>Contraseña actual</Label><Input type="password" autoComplete="current-password" /></Field>
-        <Field><Label>Contraseña nueva</Label><FieldDescription>Al menos 8 caracteres.</FieldDescription><Input type="password" autoComplete="new-password" /></Field>
+        <Field><Label>Contraseña actual</Label><PasswordInput autoComplete="current-password" /></Field>
+        <Field><Label>Contraseña nueva</Label><FieldDescription>Al menos 8 caracteres.</FieldDescription><PasswordInput autoComplete="new-password" /></Field>
       </Form>
       <div ref={heading} tabIndex={-1} className="outline-none">
         <Group divider title="Sesiones abiertas" description="Cierra las que no reconozcas.">

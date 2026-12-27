@@ -1,10 +1,12 @@
 import * as React from "react"
+import { IconSearch } from "@tabler/icons-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DataTable, type ColumnDef } from "@/components/ui/data-table"
 import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field } from "@/components/ui/field"
 import { FilterBar, type ActiveFilter } from "@/components/ui/filter-bar"
 import { Label } from "@/components/ui/label"
@@ -175,6 +177,15 @@ export default function TableFilterTemplate() {
           showSearch={false}
           pageSize={8}
           loading={loading}
+          empty={
+            <Empty size="sm">
+              <EmptyMedia><IconSearch /></EmptyMedia>
+              <EmptyHeader>
+                <EmptyTitle as="h2">Ningún pedido coincide</EmptyTitle>
+                <EmptyDescription>Prueba con otra búsqueda o quita algún filtro.</EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          }
           rowActions={(o) => <OrderSheet order={o}><Button variant="ghost" size="sm" aria-label={`Ver el pedido ${o.id}`}>Ver</Button></OrderSheet>}
           bulkActions={(selected, clear) => (
             <Button
