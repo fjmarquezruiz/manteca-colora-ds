@@ -4,6 +4,15 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 2.2.0 · 2026-12-27
+
+Formularios nativos: cada campo envía su valor.
+
+- Combobox y Date Picker: con `name`, envían su valor (antes no llegaba nada). La fecha va como `2026-12-27`; un intervalo, como dos valores con el mismo nombre.
+- Number Input: envía el número sin formato (`1234.5`, antes «1234,5»). `allowEmpty` permite dejarlo vacío (`null`).
+- Search Field: ya no crea un `<form>`, así que puede ir dentro de otro. Con `onSearch`, Enter busca; sin ella, envía el formulario que lo contenga, como un Input. Si usabas `className` o selectores sobre ese `form`, ahora es un `div`.
+- Input Group `lg`, y con él Search Field y Time Picker: margen lateral de 16 px, como Input `lg`. También en Figma.
+
 ## 2.1.1 · 2026-12-27
 
 - Dialog y Alert Dialog: los botones son `md` también en `size="sm"`, que solo cambia el ancho.

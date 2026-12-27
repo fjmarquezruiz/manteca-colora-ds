@@ -116,7 +116,8 @@ export function DataTable<T>({
           {bulkActions(table.getSelectedRowModel().rows.map((r) => r.original), clear)}
         </BulkActionBar>
       ) : showSearch && (
-        <SearchField size="sm" className={cn("max-w-56", bulkActions && "py-1")} aria-label={filterLabel} placeholder={`${filterLabel}…`} value={globalFilter ?? ""} onValueChange={(v) => { table.setGlobalFilter(v); table.setPageIndex(0) }} />
+        // Filtra al escribir: con `onSearch`, Enter no envía el formulario que contenga la tabla.
+        <SearchField size="sm" onSearch={() => {}} className={cn("max-w-56", bulkActions && "py-1")} aria-label={filterLabel} placeholder={`${filterLabel}…`} value={globalFilter ?? ""} onValueChange={(v) => { table.setGlobalFilter(v); table.setPageIndex(0) }} />
       )}
       <Table label={label} aria-busy={loading || undefined}>
         <TableHeader>

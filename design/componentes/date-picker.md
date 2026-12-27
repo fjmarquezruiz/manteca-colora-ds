@@ -52,6 +52,7 @@ import { DatePicker } from "@/components/ui/date-picker"
 - Enter o Espacio abren con el foco en la fecha elegida; flechas, Av y Re Pág navegan; Enter elige y cierra; Escape cierra. El foco vuelve al campo.
 - Necesita `aria-label` o una etiqueta con `htmlFor`. La fecha se anuncia en el nombre o en la descripción.
 - Con `status="error"` (o `aria-invalid`), el lector anuncia «Con error» en la descripción: un botón no admite `aria-invalid`.
+- Con `name`, el formulario recibe la fecha como `2026-12-27`, o vacío. Un intervalo envía dos valores con el mismo nombre: inicio y fin (`FormData.getAll`).
 - El intervalo se cierra al elegir las dos fechas.
 - Si el calendario no cabe en la pantalla (dos meses en móvil), el Popover hace scroll.
 
