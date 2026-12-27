@@ -11,7 +11,7 @@ Cantidad con botones de restar y sumar.
 | size | sm, md, lg |
 | state | default, hover, focus, error, disabled |
 
-Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale` (es-ES).
+Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale` (es-ES), `allowEmpty`, `name`.
 
 ## Uso
 
@@ -23,6 +23,7 @@ Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale
 | Sí | No |
 | --- | --- |
 | Define mínimo, máximo y paso. | No lo uses para códigos o teléfonos. |
+| Usa `allowEmpty` si la cantidad es opcional. | No uses 0 para decir «sin dato». |
 | Indica la unidad. | No cambies el valor con la rueda sin foco. |
 
 ## Anatomía
@@ -44,7 +45,9 @@ import { NumberInput } from "@/components/ui/number-input"
 
 `spinbutton`: flechas, Re/Av Pág (×10), Inicio y Fin. Botones fuera del Tab; se desactivan en el límite y con `readOnly`.
 
-El valor escrito se ajusta al salir. El punto de miles solo cuenta si agrupa de tres en tres: en español, `1.5` es 1,5 y `1.500` es 1500. Lo que no es un número recupera el valor anterior. `onChange`, `onBlur` y `onKeyDown` propios se suman a los del componente; `preventDefault()` en `onKeyDown` anula el suyo.
+El valor escrito se ajusta al salir. El punto de miles solo cuenta si agrupa de tres en tres: en español, `1.5` es 1,5 y `1.500` es 1500. Lo que no es un número recupera el valor anterior, y también al borrarlo todo, salvo con `allowEmpty`: entonces el valor es `null`. `onChange`, `onBlur` y `onKeyDown` propios se suman a los del componente; `preventDefault()` en `onKeyDown` anula el suyo.
+
+Con `name`, el formulario recibe el número sin formato (`1234.5`), o vacío.
 
 ## Composición
 

@@ -12,6 +12,7 @@ Input con icono, prefijo, sufijo, acción de texto o uno o dos IconButton.
 | size | sm 32, md 40, lg 48 px |
 | state | default, hover, focus, filled, disabled, readonly, error, success, warning |
 
+- Margen lateral: 12 px; 16 px en `lg`, como Input. Junto a un botón, 2 px.
 - Figma (addon=icon): `showIconLeft`, `iconLeft`, `showIconRight`, `iconRight`.
 - Figma (addon=icon-button): `showSecondIconButton` activa el segundo; `showIconLeft` e `iconLeft` para el icono inicial; el icono de cada botón se cambia en su instancia.
 - Código: `status` (default, error, success, warning); readonly sale del atributo del input.

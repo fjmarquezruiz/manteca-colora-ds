@@ -17,6 +17,7 @@ Código: `value`, `onValueChange`, `onSearch`, `clearLabel`.
 ## Uso
 
 - Para buscar contenido, con botón de limpiar.
+- Para buscar en el servidor sin JavaScript, ponlo con `name` dentro de un `<form action="…">`.
 - Con filtros, [Filter Bar](filter-bar.md).
 
 ## Sí y no
@@ -44,7 +45,7 @@ import { SearchField } from "@/components/ui/search-field"
 
 ## Comportamiento y accesibilidad
 
-`role="search"` con nombre. Enter busca, Escape limpia; limpiar devuelve el foco. `onChange` y `onKeyDown` propios se suman a los del componente. Usa md en móvil.
+`role="search"` con nombre. Enter busca, Escape limpia; limpiar devuelve el foco. No crea un `<form>`, así que puede ir dentro de otro: con `onSearch`, Enter busca y no lo envía; sin ella, lo envía como un Input. `onChange` y `onKeyDown` propios se suman a los del componente. Usa md en móvil.
 
 ## Composición
 

@@ -1,6 +1,6 @@
 /**
  * Recorre con el teclado las demos de overlays, menús y controles de formulario: apertura, foco dentro,
- * Escape, devolución del foco y flechas. Necesita la compilación (`npm run build`).
+ * Escape, devolución del foco, flechas y valor que se envía con el formulario. Necesita la compilación (`npm run build`).
  * CHROMIUM_PATH indica un navegador ya instalado.
  */
 import { chromium } from "playwright-core"
@@ -109,6 +109,33 @@ await test("accordion", "Enter abre la sección", async (page) => {
   const handle = await trigger.elementHandle()
   await trigger.press("Enter")
   await expect(page, "no se abre", (e) => e.getAttribute("aria-expanded") === "true", handle)
+})
+
+/** Valores que enviaría un formulario con los controles de la demo que llevan `name`. */
+const sends = (page, name, values) =>
+  expect(page, `«${name}» no envía ${values}`, ([n, v]) => [...document.querySelectorAll(`[name="${n}"]`)].map((e) => e.value).join() === v, [name, values])
+
+await test("combobox", "envía su valor", (page) => sends(page, "ciudad", "madrid"))
+await test("date-picker", "envía la fecha y el intervalo", async (page) => {
+  await sends(page, "entrega", "2026-12-17")
+  await sends(page, "estancia", "2026-12-15,2026-12-19")
+})
+await test("number-input", "envía el número sin formato y se puede vaciar", async (page) => {
+  await sends(page, "importe", "1234.5")
+  const amount = page.getByRole("spinbutton", { name: "Puede ir vacío" })
+  await sends(page, "descuento", "")
+  await amount.fill("2,5")
+  await amount.press("Tab")
+  await sends(page, "descuento", "2.5")
+  await amount.fill("")
+  await amount.press("Tab")
+  await sends(page, "descuento", "")
+})
+await test("search-field", "Enter busca sin crear un formulario", async (page) => {
+  await expect(page, "crea un formulario", () => !document.querySelector("form"))
+  await page.getByRole("searchbox", { name: "Buscar md" }).fill("pan")
+  await page.keyboard.press("Enter")
+  await expect(page, "Enter no busca", () => document.querySelector("output").textContent === "pan")
 })
 
 await browser.close()

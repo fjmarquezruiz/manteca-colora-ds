@@ -8,7 +8,8 @@ import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
 
 /**
- * Campo de búsqueda. Enter envía (`onSearch`), Escape y el botón limpian.
+ * Campo de búsqueda. Enter busca (`onSearch`), Escape y el botón limpian.
+ * No crea un formulario: dentro de uno, Enter solo lo envía si no hay `onSearch`.
  * Pasa `aria-label` si no hay etiqueta visible.
  */
 export function SearchField({
@@ -33,7 +34,7 @@ export function SearchField({
   defaultValue?: string
   /** Al cambiar el texto. */
   onValueChange?: (value: string) => void
-  /** Al pulsar Enter. */
+  /** Al pulsar Enter. Con ella, Enter no envía el formulario que lo contenga. */
   onSearch?: (value: string) => void
   /** Nombre accesible del botón de limpiar. */
   clearLabel?: string
@@ -48,15 +49,7 @@ export function SearchField({
     onValueChange?.(v)
   }
   return (
-    <form
-      role="search"
-      aria-label={props["aria-label"]}
-      className={cn("w-full", className)}
-      onSubmit={(e) => {
-        e.preventDefault()
-        onSearch?.(current)
-      }}
-    >
+    <div role="search" aria-label={props["aria-label"]} className={cn("w-full", className)}>
       <InputGroup size={size}>
         <IconSearch aria-hidden />
         <InputGroupInput
@@ -72,9 +65,15 @@ export function SearchField({
           }}
           onKeyDown={(e) => {
             onKeyDown?.(e)
-            if (!e.defaultPrevented && e.key === "Escape" && current) {
+            if (e.defaultPrevented) return
+            if (e.key === "Escape" && current) {
               e.preventDefault()
               set("")
+            }
+            // Enter también confirma un texto a medio componer (acentos, japonés): eso no es buscar.
+            if (e.key === "Enter" && onSearch && !e.nativeEvent.isComposing) {
+              e.preventDefault()
+              onSearch(current)
             }
           }}
           className="[&::-webkit-search-cancel-button]:appearance-none"
@@ -94,6 +93,6 @@ export function SearchField({
           </Button>
         )}
       </InputGroup>
-    </form>
+    </div>
   )
 }

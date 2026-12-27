@@ -223,3 +223,4 @@ Los cambios de cada versión se apuntan en el [registro de cambios](../CHANGELOG
 - 2026-12-25: Sidebar usa Scroll Area y el scroll nativo pasa a ser fino, con `layer-05`. Pulido del catálogo y formato único de «Variantes» y «shadcn» en las fichas.
 - 2026-12-26: revisión visual de todo el sistema. Input OTP estrecha sus casillas si no cabe; corregidos textos y solapes en Figma.
 - 2026-12-26: Toggle y Toggle Group usan el padding de Button; tamaños `icon-*` para solo icono. Código y Figma.
+- 2026-12-27: Combobox, Date Picker y Number Input envían su valor con `name`; Number Input gana `allowEmpty`; Search Field deja de crear un `<form>`; Input Group `lg` usa 16 px de margen lateral. Código y Figma.

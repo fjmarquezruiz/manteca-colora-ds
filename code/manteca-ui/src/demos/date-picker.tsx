@@ -9,10 +9,10 @@ function Examples() {
       {(["sm", "md", "lg"] as const).map((s) => (
         <DatePicker key={s} size={s} aria-label={`Fecha ${s}`} />
       ))}
-      <DatePicker aria-label="Fecha de entrega" defaultValue={new Date(2026, 11, 17)} disabledDays={new Date(2026, 11, 25)} />
+      <DatePicker name="entrega" aria-label="Fecha de entrega" defaultValue={new Date(2026, 11, 17)} disabledDays={new Date(2026, 11, 25)} />
       <Field>
         <Label>Estancia</Label>
-        <DatePicker mode="range" defaultValue={{ from: new Date(2026, 11, 15), to: new Date(2026, 11, 19) }} />
+        <DatePicker name="estancia" mode="range" defaultValue={{ from: new Date(2026, 11, 15), to: new Date(2026, 11, 19) }} />
       </Field>
       <DatePicker aria-label="Fecha con error" aria-invalid />
       <DatePicker aria-label="Fecha desactivada" disabled />

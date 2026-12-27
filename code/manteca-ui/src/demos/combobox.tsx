@@ -7,7 +7,7 @@ function Examples() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
       {(["sm", "md", "lg"] as const).map((s) => <Combobox key={s} size={s} options={cities} aria-label={`Ciudad ${s}`} placeholder="Elige una ciudad…" />)}
-      <Combobox options={cities} defaultValue="madrid" aria-label="Con valor" />
+      <Combobox options={cities} name="ciudad" defaultValue="madrid" aria-label="Con valor" />
       <Combobox options={cities} status="error" aria-label="Con error" />
       <Combobox options={cities} disabled aria-label="Desactivado" />
     </div>

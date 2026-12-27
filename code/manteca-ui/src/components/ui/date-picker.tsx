@@ -45,6 +45,7 @@ type DatePickerProps = Common &
     }
   )
 
+const iso = (d: Date | undefined) => (d ? format(d, "yyyy-MM-dd") : "")
 const short = (d: Date) => format(d, "d MMM yyyy", { locale: es })
 
 function label(value: Date | DateRange | undefined) {
@@ -57,8 +58,9 @@ function label(value: Date | DateRange | undefined) {
 /**
  * Campo de fecha que abre un Calendar. `mode="range"` elige un intervalo.
  * Necesita nombre: `aria-label` o una etiqueta asociada por `id`.
+ * Con `name`, envía la fecha como `2026-12-27`; un intervalo, dos valores con ese nombre: inicio y fin.
  */
-export function DatePicker({ mode = "single", value, defaultValue, onValueChange, placeholder = "Elige una fecha", disabledDays, calendarSize, captionLayout, numberOfMonths, showOutsideDays, showWeekNumber, startMonth, endMonth, size = "md", ...rest }: DatePickerProps) {
+export function DatePicker({ mode = "single", value, defaultValue, onValueChange, placeholder = "Elige una fecha", disabledDays, calendarSize, captionLayout, numberOfMonths, showOutsideDays, showWeekNumber, startMonth, endMonth, size = "md", name, form, ...rest }: DatePickerProps) {
   const { status, className, ...props } = useFieldControl(rest)
   const [open, setOpen] = React.useState(false)
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(defaultValue)
@@ -71,11 +73,13 @@ export function DatePicker({ mode = "single", value, defaultValue, onValueChange
     setInner(next)
     ;(onValueChange as ((v: typeof next) => void) | undefined)?.(next)
   }
+  const sent = mode === "range" ? [(current as DateRange | undefined)?.from, (current as DateRange | undefined)?.to] : [current as Date | undefined]
   const month = current instanceof Date ? current : current?.from
   const calendar = { className: "border-0 bg-transparent", autoFocus: true, defaultMonth: month, disabled: disabledDays, size: calendarSize, captionLayout, numberOfMonths, showOutsideDays, showWeekNumber, startMonth, endMonth }
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
+      {name && !props.disabled && sent.map((d, i) => <input key={i} type="hidden" name={name} form={form} value={iso(d)} />)}
       <PopoverTrigger asChild>
         <button
           type="button"

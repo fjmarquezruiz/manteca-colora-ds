@@ -12,7 +12,7 @@ Select con búsqueda (Popover + Command). Menos de 10 opciones: Select.
 | filled | false, true |
 | state | default, hover, focus, error, disabled |
 
-Código: `options`, `value`, `onValueChange`, `status`, `placeholder`, `searchPlaceholder`, `emptyText`.
+Código: `options`, `value`, `onValueChange`, `status`, `placeholder`, `searchPlaceholder`, `emptyText`, `name`.
 
 Margen lateral: 12 px; 16 px en `lg`.
 
@@ -45,7 +45,7 @@ import { Combobox } from "@/components/ui/combobox"
 
 ## Comportamiento y accesibilidad
 
-`combobox` con `aria-expanded`; filtra sin acentos; Escape o elegir devuelven el foco. «Sin resultados» va fuera del `listbox`.
+`combobox` con `aria-expanded`; filtra sin acentos; Escape o elegir devuelven el foco. Con `name`, el formulario recibe el `value` elegido, o vacío. «Sin resultados» va fuera del `listbox`.
 
 ## Tokens
 

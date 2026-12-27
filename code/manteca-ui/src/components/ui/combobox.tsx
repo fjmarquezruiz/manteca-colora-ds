@@ -14,7 +14,7 @@ export type ComboboxOption = { value: string; label: string; disabled?: boolean 
 
 /**
  * Select con búsqueda. Nombra el disparador con `aria-label` o una etiqueta (`id`).
- * Para marcar un error usa `status="error"`.
+ * Para marcar un error usa `status="error"`. Con `name`, envía el `value` de la opción.
  */
 export function Combobox({
   options,
@@ -25,6 +25,8 @@ export function Combobox({
   searchPlaceholder = "Buscar…",
   emptyText = "Sin resultados",
   size = "md",
+  name,
+  form,
   ...rest
 }: Omit<React.ComponentProps<"button">, "value" | "defaultValue"> &
   FieldOptions & {
@@ -51,6 +53,7 @@ export function Combobox({
   const selected = options.find((o) => o.value === current)
   return (
     <Popover open={open} onOpenChange={setOpen}>
+      {name && !props.disabled && <input type="hidden" name={name} form={form} value={current} />}
       <PopoverTrigger asChild>
         <button
           type="button"

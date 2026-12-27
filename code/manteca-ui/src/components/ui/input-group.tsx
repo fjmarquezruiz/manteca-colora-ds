@@ -10,7 +10,7 @@ import { useFieldControl, useFieldState } from "./field-context"
 const sizes = {
   sm: "h-8 text-xs pointer-coarse:text-base [&>[data-slot=button]]:h-6.5",
   md: "h-10 text-sm pointer-coarse:text-base [&>[data-slot=button]]:h-8.5",
-  lg: "h-12 text-base [&>[data-slot=button]]:h-10.5",
+  lg: "h-12 px-4 text-base [&>[data-slot=button]]:h-10.5",
 }
 
 const statuses = {
