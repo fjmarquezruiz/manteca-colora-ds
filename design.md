@@ -693,14 +693,14 @@ Siempre por fuera: 2 px en `ring` (Figma: `border/focus`, `border/width/2`), sep
 - Campos: el borde no cambia; el anillo usa `field-border-focus` o el color del estado (error, success, warning).
 - Excepciones: las zonas con scroll (Scroll Area, cuerpo de Dialog, Drawer y Alert Dialog, Table, Code Block, avisos de Toast) lo llevan por dentro porque fuera se recorta; la búsqueda de Command cambia su línea inferior; Banner usa el color de su texto; el tirador de Resizable rodea una línea de 1 px.
 
-Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Sin lector de pantalla real (VoiceOver, NVDA, TalkBack) ni móvil físico.
+Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Lector de pantalla, Safari y Firefox probados a mano el 2026-12-27. Sin probar en móvil físico.
 
 Hallazgo de axe aceptado: `aria-hidden-focus` en Context Menu y Navigation Menu abiertos (proxies de Radix).
 
 ## Pendientes conocidos
 
 - Figma, Field: al cambiar `type`, un control sustituido vuelve a Input (ver [field.md](design/componentes/field.md)).
-- Probar con lector de pantalla real y en un móvil físico.
+- Probar en un móvil físico.
 - Select no tiene animación de salida (limitación de Radix).
 - Quitar (Tag) y «más niveles» (Breadcrumb) miden 24 px y siguen hechos a mano: IconButton no tiene ese tamaño.
 - No existe `border/danger/default` (Alert usa `border/form/error`).
