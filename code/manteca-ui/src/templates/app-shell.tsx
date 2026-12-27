@@ -24,6 +24,42 @@ export function Brand() {
   )
 }
 
+const shapes = {
+  bowl: (
+    <>
+      <path className="fill-brand" d="M50 62h60a30 26 0 0 1-60 0Z" />
+      <rect className="fill-foreground" x="68" y="88" width="24" height="4" rx="2" />
+    </>
+  ),
+  vase: (
+    <>
+      <path className="fill-foreground" d="M72 28h16v14c14 8 20 20 20 30 0 14-12 20-28 20s-28-6-28-20c0-10 6-22 20-30Z" />
+      <rect className="fill-brand" x="69" y="24" width="22" height="6" rx="3" />
+    </>
+  ),
+  cup: (
+    <>
+      <rect className="fill-muted-foreground" x="58" y="52" width="38" height="40" rx="8" />
+      <path className="fill-none stroke-muted-foreground" strokeWidth="6" d="M96 62h4a10 10 0 0 1 0 20h-4" />
+    </>
+  ),
+  plate: (
+    <>
+      <ellipse className="fill-foreground" cx="80" cy="84" rx="46" ry="8" />
+      <circle className="fill-brand" cx="80" cy="56" r="14" />
+    </>
+  ),
+}
+
+/** Dibujo de una pieza, en lugar de la foto del producto. Sustitúyelo por tus imágenes. */
+export function Piece({ shape, className }: { shape: keyof typeof shapes; className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 160 120" className={cn("size-full bg-muted", className)}>
+      {shapes[shape]}
+    </svg>
+  )
+}
+
 /** Menú de cuenta que comparten las plantillas. */
 export function AccountMenu() {
   return (

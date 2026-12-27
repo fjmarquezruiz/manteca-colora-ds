@@ -51,6 +51,15 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Tabla con filtros | `table-filter` | Listado de pedidos con búsqueda, filtros, selección, detalle lateral y acciones en lote. |
 | Detalle de registro | `detail-page` | Un pedido con artículos, envío, factura y actividad. Al lado, su contexto: cliente, notas, pedidos anteriores y documentos. |
 | Asistente paso a paso | `form-wizard` | Alta de una tienda en cuatro pasos, a pantalla completa. |
+| Login en tarjeta | `login-card` | Acceso en una tarjeta centrada, con Google o Apple, o con correo y contraseña. |
+| Login a dos columnas | `login-split` | Acceso sin contraseña, con un enlace por correo, junto a una novedad de la tienda. |
+| Login con SSO | `login-sso` | Acceso de empresa: primero el correo y, según su dominio, inicio único o contraseña. |
+| Ajustes con menú lateral | `settings-sidebar` | Secciones en una barra lateral, datos que se editan en su sitio y opciones que se aplican al momento. |
+| Ajustes en diálogo | `settings-dialog` | Ajustes cortos en un diálogo, sin salir de la página. |
+| Navegación superior | `shell-top-nav` | Cabecera con paneles, búsqueda y cesta sobre la portada de una tienda. |
+| Navegación lateral | `shell-side-nav` | Barra lateral plegable con la lista de pedidos. |
+| Navegación combinada | `shell-nav` | Cabecera, árbol lateral y paleta de comandos para catálogos grandes. |
+| Página en blanco | `blank` | Punto de partida: cabecera, título y la rejilla lista para rellenar. |
 
 ## Componentes
 

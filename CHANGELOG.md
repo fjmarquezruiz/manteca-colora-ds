@@ -4,6 +4,16 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 3.1.0 · 2026-12-27
+
+Plantillas de la fase 2: acceso, ajustes y estructura. Código, registro, fichas y pantallas en Figma a 1280 y 360 px.
+
+- Acceso: Login en tarjeta, Login a dos columnas y Login con SSO.
+- Ajustes: con menú lateral y en diálogo.
+- Estructura: Navegación superior, lateral y combinada, y Página en blanco.
+
+`app-shell` suma `Piece`, un dibujo que ocupa el sitio de la foto de producto.
+
 ## 3.0.0 · 2026-12-27
 
 Color y tokens: menos nombres para los mismos colores. De 128 variables a 85, y de 165 a 81 en la colección `color` de Figma. El paquete de tokens pasa a la 2.0.0.

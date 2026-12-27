@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Solo está aprobada la fase 1. Las fases 2 a 6 (52 plantillas) quedan planificadas y sin fecha: no se empiezan sin pedirlo.
+Están hechas las fases 1 y 2 (15 plantillas). Las fases 3 a 6 (43 plantillas) quedan planificadas y sin fecha: no se empiezan sin pedirlo.
 
 ## Antes de dar una plantilla por buena
 
@@ -44,13 +44,15 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 ## Fase 2. Acceso, ajustes y estructura
 
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px.
+
 | Plantilla | Id | Piezas principales | Falta |
 | --- | --- | --- | --- |
 | Login en tarjeta | `login-card` | Card, Field, Separator | — |
 | Login a dos columnas | `login-split` | Field, Aspect Ratio, Empty | — |
 | Login con SSO | `login-sso` | Card, Button, Avatar | — |
 | Ajustes con menú lateral | `settings-sidebar` | Sidebar, Settings Row, Form Section | — |
-| Ajustes en diálogo | `settings-dialog` | Dialog, Tabs, Settings Row | Tarjeta seleccionable |
+| Ajustes en diálogo | `settings-dialog` | Dialog, Tabs, Settings Row, Choice Card | — |
 | Navegación superior | `shell-top-nav` | App Header, Navigation Menu, User Menu | — |
 | Navegación lateral | `shell-side-nav` | Sidebar, User Menu | — |
 | Navegación combinada | `shell-nav` | App Header, Sidebar, Command | — |
