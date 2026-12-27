@@ -72,7 +72,7 @@ function Semantics() {
       {byKind.map(([kind, list]) => (
         <section key={kind} aria-labelledby={kind} className="flex flex-col gap-4">
           <h2 id={kind} className={heading}>{titles[kind] ?? kind}</h2>
-          <Table className="text-xs" label={titles[kind] ?? kind}>
+          <Table label={titles[kind] ?? kind}>
             <TableHeader>
               <TableRow><TableHead>Token en Figma</TableHead><TableHead className="max-sm:hidden">Variable CSS</TableHead><TableHead>Claro</TableHead><TableHead>Oscuro</TableHead></TableRow>
             </TableHeader>
@@ -100,7 +100,7 @@ function Semantics() {
 function Primitives({ copy: [copied, copy] }: { copy: Copy }) {
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-sm text-foreground-subtle">Colección <code className="font-mono">color primitives</code> de Figma. No se aplican directamente: usa los colores semánticos. Pulsa uno para copiarlo.</p>
+      <p className="text-base text-foreground-subtle">Colección <code className="font-mono">color primitives</code> de Figma. No se aplican directamente: usa los colores semánticos. Pulsa uno para copiarlo.</p>
       {Object.entries(tokens.primitives).map(([scale, steps]) => (
         <section key={scale} aria-labelledby={`escala-${scale}`} className="flex flex-col gap-3">
           <h2 id={`escala-${scale}`} className="text-base font-medium">{scale}</h2>
@@ -135,7 +135,7 @@ function Colors({ page }: { page: Page }) {
   const copy = useCopy()
   return (
     <>
-      <Tabs variant="line" size="sm" value={view.tab} onValueChange={(tab) => setView({ tab, section })} className="gap-10">
+      <Tabs variant="line" value={view.tab} onValueChange={(tab) => setView({ tab, section })} className="gap-10">
         <TabsList aria-label="Tipo de color">
           <TabsTrigger value="semanticos">Semánticos</TabsTrigger>
           <TabsTrigger value="primitivos">Primitivos</TabsTrigger>
@@ -268,7 +268,7 @@ function Layout({ page }: { page: Page }) {
       <Markdown file={page.file}>{body.slice(0, cut)}</Markdown>
       <section aria-labelledby="columnas" className="flex flex-col gap-4">
         <h3 id="columnas" className="text-base font-bold">En esta pantalla</h3>
-        <p className="text-sm text-foreground-subtle"><span className="md:hidden">4 columnas, gutter 16.</span><span className="hidden md:inline lg:hidden">8 columnas, gutter 32.</span><span className="hidden lg:inline">12 columnas, gutter 32.</span></p>
+        <p className="text-base text-foreground-subtle"><span className="md:hidden">4 columnas, gutter 16.</span><span className="hidden md:inline lg:hidden">8 columnas, gutter 32.</span><span className="hidden lg:inline">12 columnas, gutter 32.</span></p>
         <div aria-hidden className="grid grid-cols-4 gap-4 md:grid-cols-8 md:gap-8 lg:grid-cols-12">
           {Array.from({ length: 12 }, (_, i) => <span key={i} className={cn("h-24 rounded-sm bg-layer-03", i >= 4 && "hidden md:block", i >= 8 && "md:hidden lg:block")} />)}
         </div>

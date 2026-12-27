@@ -19,7 +19,7 @@ const tabOf = (title: string): Tab =>
 const blocks = "flex flex-col [&>*+*]:mt-12 [&>*+*]:border-t [&>*+*]:pt-8"
 
 const Code = ({ children }: { children: React.ReactNode }) => (
-  <code className="rounded-sm bg-muted px-1 font-mono text-xs wrap-break-word text-foreground">{children}</code>
+  <code className="rounded-sm bg-muted px-1 font-mono text-sm wrap-break-word text-foreground">{children}</code>
 )
 
 /** Las descripciones marcan el código con `acentos graves`, como en el editor. */
@@ -32,11 +32,11 @@ function Props({ files }: { files: string[] }) {
   return (
     <section aria-labelledby="props" className="flex min-w-0 flex-col gap-4">
       <h2 id="props" data-toc="" className="scroll-mt-20 rounded-sm text-lg font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring">Props</h2>
-      <p className="max-w-prose text-sm">Además, cada pieza admite <Code>className</Code> y los atributos de su elemento.</p>
+      <p className="max-w-prose">Además, cada pieza admite <Code>className</Code> y los atributos de su elemento.</p>
       {components.map(({ name, props }) => (
         <React.Fragment key={name}>
           <h3 id={`props-${name.toLowerCase()}`} data-toc="" className="mt-4 scroll-mt-20 rounded-sm text-base font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring">{name}</h3>
-          <Table className="text-xs" label={`Props de ${name}`}>
+          <Table label={`Props de ${name}`}>
             <TableHeader>
               <TableRow>
                 <TableHead>Prop</TableHead>
@@ -93,7 +93,7 @@ export function ComponentSheet({ page, section, dark }: { page: Page; section?: 
   const tokens = sections(body, (title) => title === "Tokens")
 
   return (
-    <Tabs variant="line" size="sm" ref={root} value={tab} onValueChange={change} className="gap-10">
+    <Tabs variant="line" ref={root} value={tab} onValueChange={change} className="gap-10">
       <TabsList aria-label={`Apartados de ${page.title}`}>
         {Object.entries(tabs).map(([value, label]) => <TabsTrigger key={value} value={value}>{label}</TabsTrigger>)}
       </TabsList>

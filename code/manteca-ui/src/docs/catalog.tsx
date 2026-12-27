@@ -82,7 +82,7 @@ function Header({ dark, onToggleDark, onSearch }: { dark: boolean; onToggleDark:
           {mobile ? (
             <Button variant="ghost" size="icon-md" aria-label="Buscar" onClick={onSearch}><IconSearch aria-hidden /></Button>
           ) : (
-            <Button variant="secondary" size="sm" onClick={onSearch}><IconSearch aria-hidden />Buscar<Kbd size="sm">Ctrl K</Kbd></Button>
+            <Button variant="secondary" onClick={onSearch}><IconSearch aria-hidden />Buscar<Kbd size="sm">Ctrl K</Kbd></Button>
           )}
           <Button variant="ghost" size={mobile ? "icon-md" : "icon-sm"} aria-label={dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"} onClick={onToggleDark}>
             {dark ? <IconSun aria-hidden /> : <IconMoon aria-hidden />}
@@ -109,7 +109,7 @@ function Navigation({ path }: { path: string }) {
         {groups.map(([group, list]) => (
           <SidebarGroup key={group} label={group}>
             {list.map((p) => (
-              <SidebarItem key={p.path} ref={p.path === path ? reveal : undefined} href={`#/${p.path}`} icon={null} label={p.title} active={p.path === path} className={cn("h-8 text-xs", p.path === path && current)} />
+              <SidebarItem key={p.path} ref={p.path === path ? reveal : undefined} href={`#/${p.path}`} icon={null} label={p.title} active={p.path === path} className={cn("h-8", p.path === path && current)} />
             ))}
           </SidebarGroup>
         ))}
@@ -146,13 +146,13 @@ function Document({ page, section, dark }: { page: Page; section?: string; dark:
       <div className={cn("mx-auto w-full px-4 pt-8 md:px-8", width)}>
         <PageHeader
           size="sm"
-          className="px-0 pb-8 [&_h1]:text-2xl"
+          className="px-0 pb-8 [&_h1]:text-2xl [&_p]:text-base"
           title={page.title}
           description={
             lead ? (
               <>
                 <Markdown inline file={page.file}>{lead}</Markdown>
-                <span className="mt-3 block text-xs"><Markdown inline file={page.file}>{links!}</Markdown></span>
+                <span className="mt-3 block text-sm"><Markdown inline file={page.file}>{links!}</Markdown></span>
               </>
             ) : (
               page.summary
