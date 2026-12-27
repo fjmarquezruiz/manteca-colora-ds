@@ -15,6 +15,8 @@ Pares de dato y valor en fichas y resúmenes. Para comparar varios elementos, [T
 - Figma, Description Item: `term`, `value`, `showValue`, `showTag`, `showAction`.
 - Código: `DescriptionList` y `DescriptionItem` (`term`, `action`, valor en `children`).
 
+Texto de 12 px en `sm` y 14 en `md`.
+
 ## Uso
 
 - Para pares de dato y valor, como el resumen de un pedido.

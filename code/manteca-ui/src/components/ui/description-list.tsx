@@ -47,7 +47,7 @@ export function DescriptionItem({
         "grid items-start gap-x-4 gap-y-0.5",
         action && "grid-cols-[minmax(0,1fr)_auto]",
         horizontal && "@sm:flex",
-        size === "sm" ? "text-sm" : "text-base",
+        size === "sm" ? "text-xs" : "text-sm",
         variant === "divided" && ["border-b last:border-b-0", size === "sm" ? "py-2" : "py-3"],
         className
       )}

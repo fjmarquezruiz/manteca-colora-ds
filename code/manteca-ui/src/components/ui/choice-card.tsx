@@ -15,7 +15,7 @@ const choiceCardVariants = cva(
   {
     variants: {
       /** Espaciado y texto. */
-      size: { sm: "p-3 text-sm", md: "p-4 text-base" },
+      size: { sm: "p-3 text-xs", md: "p-4 text-sm" },
     },
     defaultVariants: { size: "md" },
   }
@@ -38,5 +38,5 @@ export function ChoiceCardTitle({ className, ...props }: React.ComponentProps<"s
 }
 
 export function ChoiceCardDescription({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="choice-card-description" className={cn("text-sm text-field-helper group-has-disabled/choice:text-field-helper-disabled", className)} {...props} />
+  return <span data-slot="choice-card-description" className={cn("text-sm text-field-helper group-has-disabled/choice:text-field-helper-disabled group-data-[size=sm]/choice:text-xs", className)} {...props} />
 }

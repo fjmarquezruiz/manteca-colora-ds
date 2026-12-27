@@ -11,7 +11,7 @@ Agrupa contenido relacionado.
 | size | sm (16), md (24) |
 | state | default, hover, focus |
 
-Título: 16 px en `sm` y 18 px en `md`. La descripción va en `text-03` y el contenido en `text-01`.
+Título de 14 px en `sm` y 16 en `md`; texto de 14. La descripción va en `text-03` y el contenido en `text-01`.
 
 ## Uso
 

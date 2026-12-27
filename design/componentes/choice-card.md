@@ -15,6 +15,8 @@ Tarjeta que es una opción: elegir un plan, un método de pago o unos extras.
 
 En Figma, `showDescription` muestra u oculta la descripción. En código, `type` es el control que va dentro.
 
+Texto de 12 px en `sm` y 14 en `md`.
+
 ## Uso
 
 - Para elegir entre pocas opciones que necesitan explicación.

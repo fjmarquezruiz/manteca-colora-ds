@@ -14,7 +14,7 @@ export const itemVariants = cva(
         muted: "bg-muted [a]:hover:bg-accent-pressed [a]:active:bg-layer-05 [button]:hover:bg-accent-pressed [button]:active:bg-layer-05",
       },
       /** Espaciado y texto. */
-      size: { sm: "px-3 py-2 text-sm", md: "p-4 text-base" },
+      size: { sm: "px-3 py-2 text-xs", md: "p-4 text-sm" },
     },
     defaultVariants: { variant: "default", size: "md" },
   }
