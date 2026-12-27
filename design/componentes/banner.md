@@ -13,6 +13,8 @@ Aviso global a todo el ancho. Para una zona, Alert; breve y temporal, Toast.
 
 Figma: `message`, `actionLabel`, `showIcon`, `showAction`, `showClose`. Código: `action` (usa `bannerActionClass`), `onDismiss`, `dismissLabel`, `showIcon`.
 
+Texto de 12 px en `sm` y 14 px en `md`.
+
 ## Uso
 
 - Para avisos que afectan a toda la aplicación, como un corte o un mantenimiento.
