@@ -71,7 +71,7 @@ function Header({ dark, onToggleDark, onSearch }: { dark: boolean; onToggleDark:
       brand={
         <div className="flex items-center gap-2">
           {mobile && <SidebarTrigger className="-ml-1" />}
-          <a href="#/" className="flex items-center gap-2 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <a href="#/" className="flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             <span aria-hidden className="size-3 rounded-full bg-brand" />
             Manteca Colora
           </a>

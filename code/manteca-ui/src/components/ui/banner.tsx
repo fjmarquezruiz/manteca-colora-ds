@@ -24,7 +24,7 @@ const icons = { default: IconInfoCircle, info: IconInfoCircle, success: IconCirc
 
 /** Enlace de la acción del banner: hereda el color del texto. */
 export const bannerActionClass =
-  "inline-flex min-h-6 items-center rounded-sm font-medium underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-current"
+  "inline-flex min-h-6 items-center rounded-sm font-medium underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
 
 /**
  * Aviso global a todo el ancho. Con `onDismiss` muestra el botón de cerrar.
@@ -72,7 +72,7 @@ export function Banner({
           data-slot="banner-dismiss"
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className="text-inherit focus-visible:ring-current focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-current"
+          className="text-inherit focus-visible:outline-current"
         >
           <IconX aria-hidden />
         </Button>

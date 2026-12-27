@@ -35,7 +35,7 @@ Navegación y marca a 14 px; en el menú móvil, los grupos a 12.
 | Navegación | Navigation Menu, de dos a cinco entradas. |
 | Búsqueda | Opcional. Search Field sm. |
 | Acciones | Hasta tres: Notification Center, User Menu u otro IconButton. |
-| Menú | En estrecho, IconButton que abre un Sheet. |
+| Menú | En estrecho, IconButton `menu-2` que abre un Sheet. |
 
 ## Ejemplo
 

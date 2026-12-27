@@ -8,12 +8,21 @@ import { useFieldControl } from "./field-context"
 import { fieldVariants, type FieldOptions } from "./field-variants"
 import { menuItem, menuPanel, menuSizes } from "./menu-variants"
 
-export const Select = SelectPrimitive.Root
+/** El control dice su tamaño y la lista lo hereda. Como en Combobox, las filas de `lg` son `md`. */
+const SelectSizeContext = React.createContext<{ size: keyof typeof menuSizes; setSize: (size: keyof typeof menuSizes) => void }>({ size: "md", setSize: () => {} })
+
+export function Select(props: React.ComponentProps<typeof SelectPrimitive.Root>) {
+  const [size, setSize] = React.useState<keyof typeof menuSizes>("md")
+  const context = React.useMemo(() => ({ size, setSize }), [size])
+  return <SelectSizeContext.Provider value={context}><SelectPrimitive.Root {...props} /></SelectSizeContext.Provider>
+}
 export const SelectValue = SelectPrimitive.Value
 
 /** Control de Select. Mismos tamaños y estados que Input. */
 export function SelectTrigger(input: React.ComponentProps<typeof SelectPrimitive.Trigger> & FieldOptions) {
   const { className, size = "md", status, children, ...props } = useFieldControl(input)
+  const { setSize } = React.useContext(SelectSizeContext)
+  React.useLayoutEffect(() => setSize(size === "sm" ? "sm" : "md"), [size, setSize])
   return (
     <SelectPrimitive.Trigger
       aria-invalid={status === "error" || undefined}
@@ -40,12 +49,13 @@ export function SelectContent({ className, children, ...props }: React.Component
     </SelectPrimitive.Portal>
   )
 }
-export function SelectItem({ className, children, size = "sm", ...props }: React.ComponentProps<typeof SelectPrimitive.Item> & {
-  /** Alto de la fila. */
+export function SelectItem({ className, children, size, ...props }: React.ComponentProps<typeof SelectPrimitive.Item> & {
+  /** Alto de la fila. Por defecto, el del control. */
   size?: keyof typeof menuSizes
 }) {
+  const inherited = React.useContext(SelectSizeContext).size
   return (
-    <SelectPrimitive.Item className={cn(menuItem, menuSizes[size], "pr-8", className)} {...props}>
+    <SelectPrimitive.Item className={cn(menuItem, menuSizes[size ?? inherited], "pr-8", className)} {...props}>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="absolute right-2"><IconCheck aria-hidden /></SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>

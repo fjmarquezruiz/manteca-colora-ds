@@ -4,6 +4,18 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 2.4.0 · 2026-12-27
+
+Mismas soluciones para los mismos casos. No cambia ninguna prop.
+
+- Foco: una sola técnica, `outline`, en todas las piezas. Se ve igual (2 px, por fuera, separado 2), pero el hueco es transparente: ya no hay cerco negro en paneles oscuros. Si cambiabas el foco con `focus-visible:ring-*`, usa ahora `focus-visible:outline-*`.
+- Drawer: textos a la izquierda también en móvil. En escritorio, el contenido mide como mucho 672 px y va centrado; el panel sigue ocupando todo el ancho.
+- Dialog `xl`: 768 px (antes 576). En Figma también.
+- Stepper: pasa a vertical según su hueco (menos de 512 px), no según la ventana. Necesita un contenedor con ancho propio. `className` va ahora en ese contenedor.
+- Select: la lista hereda el tamaño del control. Las filas pasan de 32 a 40 px en `md` y `lg`; en `sm` siguen en 32. `size` en `SelectItem` lo cambia.
+- Sidebar: en móvil abre el menú con el mismo icono que App Header (`menu-2`).
+- Choice Card: se desactiva sola con su control o su grupo; ya no hace falta `aria-disabled`.
+
 ## 2.3.0 · 2026-12-27
 
 Las seis plantillas, rehechas en código y Figma: menos piezas, una acción principal y mejor lectura en móvil. Si ya las copiaste a tu proyecto, no cambian solas.

@@ -22,9 +22,9 @@ export function ResizableHandle({ withHandle, className, ...props }: React.Compo
     <Separator
       data-slot="resizable-handle"
       className={cn(
-        "relative flex w-px items-center justify-center bg-border outline-none transition-colors duration-fast motion-reduce:transition-none",
+        "relative flex w-px items-center justify-center bg-border transition-colors duration-fast motion-reduce:transition-none",
         "after:absolute after:inset-y-0 after:left-1/2 after:w-6 after:-translate-x-1/2",
-        "data-[separator=hover]:bg-field-border-hover data-[separator=active]:bg-field-border-pressed focus-visible:bg-ring focus-visible:ring-2 focus-visible:ring-ring",
+        "data-[separator=hover]:bg-field-border-hover data-[separator=active]:bg-field-border-pressed focus-visible:bg-ring focus-visible:outline-2 focus-visible:outline-ring",
         "aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:inset-x-0 aria-[orientation=horizontal]:after:top-1/2 aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-6 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2",
         "[&[aria-orientation=horizontal]>div]:rotate-90",
         className

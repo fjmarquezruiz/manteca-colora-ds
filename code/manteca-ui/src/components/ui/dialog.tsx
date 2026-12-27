@@ -12,7 +12,7 @@ const sizes = {
   sm: "max-w-sm",
   md: "max-w-md",
   lg: "max-w-lg",
-  xl: "max-w-xl",
+  xl: "max-w-3xl",
   // Toda la pantalla: el pie queda abajo aunque no haya DialogBody.
   fullscreen: "top-0 left-0 h-full max-h-none w-full max-w-none translate-x-0 translate-y-0 rounded-none border-0 [&>[data-slot=dialog-footer]]:mt-auto",
 }
@@ -51,7 +51,7 @@ export function DialogDescription({ className, ...props }: React.ComponentProps<
 }
 /** Contenido con scroll propio entre la cabecera y el pie. */
 export function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("-m-1 min-h-0 flex-1 overflow-y-auto rounded-md p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", className)} {...props} />
+  return <div className={cn("-m-1 min-h-0 flex-1 overflow-y-auto rounded-md p-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)} {...props} />
 }
 /** Acciones: apiladas y a todo el ancho en móvil (la principal arriba), en fila desde `sm`. */
 export function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {

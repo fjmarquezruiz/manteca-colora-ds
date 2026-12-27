@@ -34,6 +34,7 @@ export default {
   "Progress.value": "Avance, de 0 a `max`.",
   "RadioGroup.value": "Opción elegida, controlado.",
   "RadioGroupItem.value": "Valor de esta opción.",
+  "Select.autoComplete": "Pista para que el navegador rellene el valor, p. ej. `country`.",
   "SelectItem.value": "Valor de esta opción.",
   "Slider.value": "Posición de cada tirador, controlado.",
   "Tabs.value": "Pestaña activa, controlado.",

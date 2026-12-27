@@ -474,11 +474,3 @@
     @apply bg-background text-foreground font-sans text-sm;
   }
 }
-
-/* Con contraste forzado (Windows) el sistema quita los anillos de foco: se sustituyen por un contorno. */
-@media (forced-colors: active) {
-  :focus-visible {
-    outline: 2px solid Highlight;
-    outline-offset: -2px;
-  }
-}

@@ -13,7 +13,7 @@ Elegir una opción de una lista. Es solo el control: etiqueta y mensaje con [Fie
 
 Margen lateral: 12 px; 16 px en `lg`.
 
-Las filas del menú llevan texto de 14 px en `sm` y `md`; cambia el alto. El atajo, 12 px.
+La lista hereda el tamaño del control: filas de 32 px en `sm` y de 40 en `md` y `lg`, como Combobox. Para otra densidad, `size` en `SelectItem`. Texto de 14 px en las dos. El atajo, 12 px.
 
 ## Uso
 

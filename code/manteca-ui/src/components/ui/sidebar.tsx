@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Slot } from "radix-ui"
-import { IconLayoutSidebar } from "@tabler/icons-react"
+import { IconLayoutSidebar, IconMenu2 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ScrollArea } from "./scroll-area"
@@ -127,7 +127,7 @@ export function SidebarTrigger({ className, ...props }: React.ComponentProps<"bu
       className={className}
       {...props}
     >
-      <IconLayoutSidebar aria-hidden />
+      {mobile ? <IconMenu2 aria-hidden /> : <IconLayoutSidebar aria-hidden />}
     </Button>
   )
 }
@@ -201,7 +201,7 @@ export function SidebarItem({
     <Comp
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-10 items-center gap-3 rounded-lg text-sm text-ghost-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10",
+        "flex h-10 items-center gap-3 rounded-lg text-sm text-ghost-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10",
         collapsed ? "justify-center" : "px-3",
         active && "bg-accent font-medium",
         className

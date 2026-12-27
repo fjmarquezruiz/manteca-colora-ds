@@ -688,11 +688,11 @@ Cada PR pasa compilación, colores, contraste por estado, variantes y medidas co
 
 Siempre por fuera: 2 px en `ring` (Figma: `border/focus`, `border/width/2`), separado 2 px. Vale igual para piezas sueltas, grupos, listas y campos.
 
-- Código: `focus-visible:ring-2 ring-ring ring-offset-2 ring-offset-background` (`ring-offset-popover` dentro de un menú). En piezas pegadas, `focus-visible:relative z-10` para que no lo tape la vecina.
+- Código: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`, sin `outline-none` en la misma pieza (lo anula). El hueco es transparente, así que vale sobre cualquier fondo, y el contorno sigue con contraste forzado. No uses `ring` para el foco. Si el foco está dentro, lo dibuja el contenedor con `has-[…:focus-visible]:`. En piezas pegadas, `focus-visible:relative z-10` para que no lo tape la vecina.
 - Figma: capa `focus-ring` (`_ButtonFocusRing`), 4 px mayor que la pieza, sin recorte.
 - Un contenedor con `overflow` necesita al menos 4 px de margen interior.
 - Campos: el borde no cambia; el anillo usa `field-border-focus` o el color del estado (error, success, warning).
-- Excepciones: las zonas con scroll (Scroll Area, cuerpo de Dialog, Drawer y Alert Dialog, Table, Code Block, avisos de Toast) lo llevan por dentro porque fuera se recorta; la búsqueda de Command cambia su línea inferior; Banner usa el color de su texto; el tirador de Resizable rodea una línea de 1 px.
+- Excepciones: las zonas con scroll (Scroll Area, cuerpo de Dialog, Drawer y Alert Dialog, Table, Code Block, avisos de Toast) lo llevan por dentro (`-outline-offset-2`) porque fuera se recorta; la búsqueda de Command cambia su línea inferior; Banner usa el color de su texto; el tirador de Resizable rodea una línea de 1 px.
 
 Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Lector de pantalla, Safari y Firefox probados a mano el 2026-12-27. Sin probar en móvil físico.
 

@@ -8,7 +8,7 @@ Ventana modal para una tarea corta.
 
 | Propiedad | Valores |
 | --- | --- |
-| size | sm 384, md 448, lg 512, xl 576 px, fullscreen |
+| size | sm 384, md 448, lg 512, xl 768 px, fullscreen |
 | viewport | desktop, mobile (solo Figma; en código es automático) |
 
 Título de 16 px; descripción y cuerpo de 14 px.

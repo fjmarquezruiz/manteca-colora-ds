@@ -106,7 +106,7 @@ export default function FormWizardTemplate() {
         {/* En móvil, una línea: los cuatro pasos en vertical empujarían el formulario fuera de la vista. */}
         <p className="text-sm text-foreground-subtle sm:hidden">Paso {step + 1} de {steps.length}: {steps[step].label}</p>
         <Stepper size="sm" className="hidden sm:flex" aria-label="Pasos" steps={steps} current={step} onStepClick={go} />
-        <form id="wizard" ref={form} noValidate tabIndex={-1} aria-label={`Paso ${step + 1} de ${steps.length}: ${steps[step].label}`} className="flex flex-col gap-6 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" onSubmit={submit}>
+        <form id="wizard" ref={form} noValidate tabIndex={-1} aria-label={`Paso ${step + 1} de ${steps.length}: ${steps[step].label}`} className="flex flex-col gap-6 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring " onSubmit={submit}>
           <div className="flex flex-col gap-1">
             <h2 className="text-base font-bold">{titles[step][0]}</h2>
             <p className="text-sm text-foreground-subtle">{titles[step][1]}</p>

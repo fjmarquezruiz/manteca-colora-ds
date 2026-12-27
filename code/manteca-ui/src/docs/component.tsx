@@ -31,11 +31,11 @@ function Props({ files }: { files: string[] }) {
   if (!components.length) return null
   return (
     <section aria-labelledby="props" className="flex min-w-0 flex-col gap-4">
-      <h2 id="props" data-toc="" className="scroll-mt-20 rounded-sm text-lg font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring">Props</h2>
+      <h2 id="props" data-toc="" className="scroll-mt-20 rounded-sm text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Props</h2>
       <p className="max-w-prose">Además, cada pieza admite <Code>className</Code> y los atributos de su elemento.</p>
       {components.map(({ name, props }) => (
         <React.Fragment key={name}>
-          <h3 id={`props-${name.toLowerCase()}`} data-toc="" className="mt-4 scroll-mt-20 rounded-sm text-base font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring">{name}</h3>
+          <h3 id={`props-${name.toLowerCase()}`} data-toc="" className="mt-4 scroll-mt-20 rounded-sm text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{name}</h3>
           <Table label={`Props de ${name}`}>
             <TableHeader>
               <TableRow>
@@ -102,7 +102,7 @@ export function ComponentSheet({ page, section, dark }: { page: Page; section?: 
         <div className="min-w-0 xl:col-start-1 xl:row-start-1">
           {/* Siempre montado: cambiar de pestaña no reinicia la demo. */}
           <TabsContent value="resumen" forceMount className={cn(blocks, "data-[state=inactive]:hidden")}>
-            <div id="demo" data-toc="Demo" className="scroll-mt-20 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <div id="demo" data-toc="Demo" className="scroll-mt-20 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               <Preview demo={page.demo!} title={page.title} dark={dark} />
             </div>
             <Markdown file={page.file}>{part("resumen")}</Markdown>

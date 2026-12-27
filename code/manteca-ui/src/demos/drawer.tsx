@@ -15,7 +15,7 @@ function Examples() {
           <DrawerDescription>Elige cómo quieres enviarlo.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody>
-          <Field className="text-left">
+          <Field>
             <Label>Formato</Label>
             <Select defaultValue="pdf">
               <SelectTrigger><SelectValue /></SelectTrigger>

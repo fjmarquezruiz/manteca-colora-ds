@@ -90,7 +90,7 @@ export function ErrorSummary({ errors, title, autoFocus = true, className, ...pr
       data-slot="error-summary"
       variant="danger"
       title={<span id={id}>{title ?? (errors.length === 1 ? "Hay un error en el formulario" : `Hay ${errors.length} errores en el formulario`)}</span>}
-      className={cn("outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", className)}
+      className={cn("focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", className)}
       {...props}
     >
       <ul className="flex flex-col">

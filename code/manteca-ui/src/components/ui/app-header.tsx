@@ -26,7 +26,7 @@ export interface AppHeaderProps extends React.ComponentProps<"header"> {
   contentId?: string
 }
 
-const row = "flex min-h-10 items-center rounded-lg px-3 text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 aria-[current=page]:bg-accent aria-[current=page]:font-medium"
+const row = "flex min-h-10 items-center rounded-lg px-3 text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 aria-[current=page]:bg-accent aria-[current=page]:font-medium"
 
 /** Cabecera de la aplicación, fija arriba. Por debajo de `lg`, la navegación y la búsqueda pasan a un Sheet. */
 export function AppHeader({ className, brand, navigation = [], linkComponent: A = "a", search, actions, contentId, ...props }: AppHeaderProps) {
@@ -39,7 +39,7 @@ export function AppHeader({ className, brand, navigation = [], linkComponent: A 
   return (
     <header data-slot="app-header" className={cn("sticky top-0 z-40 flex h-14 w-full min-w-0 items-center gap-2 border-b bg-background px-4 lg:gap-4", className)} {...props}>
       {contentId && (
-        <a href={`#${contentId}`} className="sr-only rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground outline-none focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:px-3 focus:py-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+        <a href={`#${contentId}`} className="sr-only rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:px-3 focus:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           Saltar al contenido
         </a>
       )}

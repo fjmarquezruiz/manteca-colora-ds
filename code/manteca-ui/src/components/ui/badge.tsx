@@ -4,7 +4,7 @@ import { IconX } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
 export const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background has-[>button:focus-visible]:ring-2 has-[>button:focus-visible]:ring-ring has-[>button:focus-visible]:ring-offset-2 has-[>button:focus-visible]:ring-offset-background disabled:pointer-events-none disabled:bg-primary-disabled disabled:text-primary-foreground-disabled",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-[>button:focus-visible]:outline-2 has-[>button:focus-visible]:outline-offset-2 has-[>button:focus-visible]:outline-ring disabled:pointer-events-none disabled:bg-primary-disabled disabled:text-primary-foreground-disabled",
   {
     variants: {
       /** Color del tag. */

@@ -19,7 +19,7 @@ function Examples() {
     <div className="grid w-full max-w-3xl items-start gap-6 md:grid-cols-2">
       <RadioGroup aria-label="Plan" defaultValue="equipo">
         {plans.map(([value, title, description]) => (
-          <ChoiceCard key={value} aria-disabled={value === "empresa" || undefined}>
+          <ChoiceCard key={value}>
             <RadioGroupItem value={value} disabled={value === "empresa"} />
             <ChoiceCardContent><ChoiceCardTitle>{title}</ChoiceCardTitle><ChoiceCardDescription>{description}</ChoiceCardDescription></ChoiceCardContent>
           </ChoiceCard>
@@ -51,12 +51,12 @@ export default function Demo() {
         controls={{ size: { options: ["sm", "md"], value: "md" }, description: true, disabled: false }}
         slots={["description", "disabled"]}
         code={({ description, disabled }, props) =>
-          `<RadioGroup aria-label="Plan" defaultValue="equipo">\n  <ChoiceCard${props}${disabled ? " aria-disabled" : ""}>\n    <RadioGroupItem value="equipo"${disabled ? " disabled" : ""} />\n    <ChoiceCardContent>\n      <ChoiceCardTitle>Equipo</ChoiceCardTitle>${description ? "\n      <ChoiceCardDescription>Hasta diez personas.</ChoiceCardDescription>" : ""}\n    </ChoiceCardContent>\n  </ChoiceCard>\n</RadioGroup>`
+          `<RadioGroup aria-label="Plan" defaultValue="equipo">\n  <ChoiceCard${props}>\n    <RadioGroupItem value="equipo"${disabled ? " disabled" : ""} />\n    <ChoiceCardContent>\n      <ChoiceCardTitle>Equipo</ChoiceCardTitle>${description ? "\n      <ChoiceCardDescription>Hasta diez personas.</ChoiceCardDescription>" : ""}\n    </ChoiceCardContent>\n  </ChoiceCard>\n</RadioGroup>`
         }
         render={({ description, disabled, ...args }) => (
           <RadioGroup aria-label="Plan" defaultValue="equipo" className="w-full max-w-sm" size={args.size as "sm" | "md"}>
             {plans.slice(0, 2).map(([value, title, text]) => (
-              <ChoiceCard key={value} {...args} aria-disabled={!!disabled || undefined}>
+              <ChoiceCard key={value} {...args}>
                 <RadioGroupItem value={value} disabled={!!disabled} />
                 <ChoiceCardContent><ChoiceCardTitle>{title}</ChoiceCardTitle>{description && <ChoiceCardDescription>{text}</ChoiceCardDescription>}</ChoiceCardContent>
               </ChoiceCard>

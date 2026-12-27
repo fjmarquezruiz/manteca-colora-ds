@@ -83,7 +83,7 @@ export function Questionnaire({ questions, onSubmit, className, ...props }: Ques
         Pregunta {step + 1} de {questions.length}
       </p>
       <fieldset className="flex min-w-0 flex-col gap-2" aria-describedby={error ? `${id}-error` : undefined}>
-        <legend ref={legend} tabIndex={-1} className="mb-2 rounded-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+        <legend ref={legend} tabIndex={-1} className="mb-2 rounded-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           {q.prompt}
         </legend>
         {q.description && <p className="text-sm text-foreground-subtle">{q.description}</p>}

@@ -13,7 +13,7 @@ const find = (node: Node | undefined, tag: string): Node[] =>
 
 const base: Components = {
   h1: () => null,
-  h2: ({ node, children }) => <h2 id={slug(text(node as Node))} data-toc="" className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring mt-8 scroll-mt-20 border-t pt-8 text-lg font-bold first:mt-0 first:border-t-0 first:pt-0">{children}</h2>,
+  h2: ({ node, children }) => <h2 id={slug(text(node as Node))} data-toc="" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring mt-8 scroll-mt-20 border-t pt-8 text-lg font-bold first:mt-0 first:border-t-0 first:pt-0">{children}</h2>,
   h3: ({ node, children }) => <h3 id={slug(text(node as Node))} className="mt-4 scroll-mt-20 text-base font-bold">{children}</h3>,
   p: ({ children }) => <p className="max-w-prose">{children}</p>,
   ul: ({ children }) => <ul className="flex max-w-prose list-disc flex-col gap-2 pl-5">{children}</ul>,

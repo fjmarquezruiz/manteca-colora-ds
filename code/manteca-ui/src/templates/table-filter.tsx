@@ -151,7 +151,7 @@ export default function TableFilterTemplate() {
             <DrawerTrigger asChild><Button variant="secondary" className="md:hidden">Filtros{filters.length > 0 && ` (${filters.length})`}</Button></DrawerTrigger>
             <DrawerContent>
               <DrawerHeader><DrawerTitle>Filtros</DrawerTitle></DrawerHeader>
-              <DrawerBody className="flex flex-col gap-4 text-left">
+              <DrawerBody className="flex flex-col gap-4">
                 {keys.map((k) => (
                   <Field key={k}>
                     <Label>{names[k]}</Label>

@@ -50,7 +50,7 @@ export function TabsTrigger({ className, children, asChild, ...props }: React.Co
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "inline-flex items-center justify-center px-3 whitespace-nowrap text-foreground-subtle outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-ghost-foreground-disabled data-[state=active]:font-medium data-[state=active]:text-foreground",
+        "inline-flex items-center justify-center px-3 whitespace-nowrap text-foreground-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-ghost-foreground-disabled data-[state=active]:font-medium data-[state=active]:text-foreground",
         size === "sm" ? "h-8 text-xs" : "h-10 text-sm",
         variant === "default" ? "rounded-md data-[state=active]:bg-background data-[state=active]:shadow-xs" : "border-b-2 border-transparent hover:border-border data-[state=active]:border-foreground",
         className
@@ -63,5 +63,5 @@ export function TabsTrigger({ className, children, asChild, ...props }: React.Co
   )
 }
 export function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  return <TabsPrimitive.Content className={cn("rounded-sm text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", className)} {...props} />
+  return <TabsPrimitive.Content className={cn("rounded-sm text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", className)} {...props} />
 }

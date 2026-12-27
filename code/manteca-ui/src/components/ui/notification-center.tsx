@@ -106,10 +106,10 @@ export function NotificationCenter({ notifications, onSelect, onReadAll, footer,
             <TabsTrigger value="all">Todas</TabsTrigger>
             <TabsTrigger value="unread">Sin leer{count > 0 && ` (${count})`}</TabsTrigger>
           </TabsList>
-          <TabsContent value="all" className="max-h-96 min-h-0 overflow-y-auto p-2 focus-visible:ring-inset">
+          <TabsContent value="all" className="max-h-96 min-h-0 overflow-y-auto p-2 focus-visible:-outline-offset-2">
             <List items={notifications} empty="No tienes notificaciones" onSelect={onSelect} />
           </TabsContent>
-          <TabsContent value="unread" className="max-h-96 min-h-0 overflow-y-auto p-2 focus-visible:ring-inset">
+          <TabsContent value="unread" className="max-h-96 min-h-0 overflow-y-auto p-2 focus-visible:-outline-offset-2">
             <List items={unread} empty="Estás al día" onSelect={onSelect} />
           </TabsContent>
         </Tabs>

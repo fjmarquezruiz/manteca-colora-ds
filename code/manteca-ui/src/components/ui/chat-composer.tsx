@@ -86,7 +86,7 @@ export function ChatComposer({
     <form
       data-slot="chat-composer"
       className={cn(
-        "flex w-full min-w-0 flex-col rounded-xl border border-input bg-field text-field-foreground transition-colors hover:border-field-border-hover has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-field-border-focus has-[textarea:focus-visible]:ring-offset-2 has-[textarea:focus-visible]:ring-offset-background",
+        "flex w-full min-w-0 flex-col rounded-xl border border-input bg-field text-field-foreground transition-colors hover:border-field-border-hover has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-field-border-focus",
         disabled && "pointer-events-none border-field-border-disabled bg-field-disabled",
         className
       )}
@@ -106,7 +106,7 @@ export function ChatComposer({
         aria-label={label}
         disabled={disabled}
         enterKeyHint="enter"
-        className={cn("field-sizing-content resize-none border-0 bg-transparent hover:bg-transparent focus-visible:ring-0 disabled:bg-transparent", size === "sm" ? "max-h-32 min-h-8" : "max-h-48 min-h-10")}
+        className={cn("field-sizing-content resize-none border-0 bg-transparent hover:bg-transparent focus-visible:outline-none disabled:bg-transparent", size === "sm" ? "max-h-32 min-h-8" : "max-h-48 min-h-10")}
         onChange={(e) => change(e.target.value)}
         onKeyDown={(e) => {
           // `isComposing`: Intro confirma el carácter en teclados como el japonés.

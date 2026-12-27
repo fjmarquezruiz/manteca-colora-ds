@@ -9,7 +9,7 @@ function Examples() {
   return (
     <div className="flex flex-col gap-3">
       <ContextMenu>
-        <ContextMenuTrigger tabIndex={0} className="flex h-40 w-80 max-w-full items-center justify-center rounded-lg border border-dashed border-input text-sm text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <ContextMenuTrigger tabIndex={0} className="flex h-40 w-80 max-w-full items-center justify-center rounded-lg border border-dashed border-input text-sm text-foreground-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           Clic derecho aquí
         </ContextMenuTrigger>
         <ContextMenuContent aria-label="Acciones">
@@ -54,7 +54,7 @@ export default function Demo() {
         }}
         render={({ item, size, variant, disabled, label, icon, shortcut, heading }) => (
         <ContextMenu>
-          <ContextMenuTrigger tabIndex={0} className="flex h-24 w-64 max-w-full items-center justify-center rounded-lg border border-dashed border-input text-sm text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-ring">Clic derecho aquí</ContextMenuTrigger>
+          <ContextMenuTrigger tabIndex={0} className="flex h-24 w-64 max-w-full items-center justify-center rounded-lg border border-dashed border-input text-sm text-foreground-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Clic derecho aquí</ContextMenuTrigger>
           <ContextMenuContent aria-label="Opciones de ejemplo">
             {heading && <><ContextMenuLabel>Acciones</ContextMenuLabel><ContextMenuSeparator /></>}
             {item === "item" && <ContextMenuItem size={size} variant={variant} disabled={disabled}>{icon && <IconCopy aria-hidden />}{label}{shortcut && <ContextMenuShortcut>Ctrl D</ContextMenuShortcut>}</ContextMenuItem>}
