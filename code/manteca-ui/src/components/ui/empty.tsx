@@ -35,10 +35,10 @@ export function EmptyTitle({ className, as: Tag = "h2", ...props }: React.Compon
   /** Nivel del título según la página. */
   as?: "h2" | "h3" | "h4"
 }) {
-  return <Tag data-slot="empty-title" className={cn("text-lg font-bold group-data-[size=sm]/empty:text-base", className)} {...props} />
+  return <Tag data-slot="empty-title" className={cn("text-base font-bold group-data-[size=sm]/empty:text-sm", className)} {...props} />
 }
 export function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="empty-description" className={cn("text-base text-muted-foreground group-data-[size=sm]/empty:text-sm", className)} {...props} />
+  return <p data-slot="empty-description" className={cn("text-sm text-muted-foreground group-data-[size=sm]/empty:text-xs", className)} {...props} />
 }
 export function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="empty-content" className={cn("flex flex-wrap items-center justify-center gap-2", className)} {...props} />
