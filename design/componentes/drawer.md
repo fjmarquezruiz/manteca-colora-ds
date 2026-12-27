@@ -33,7 +33,7 @@ Título de 16 px; descripción y cuerpo de 14 px.
 | Asa | Indica que se puede arrastrar hacia abajo. |
 | Cabecera | Título y descripción. |
 | Contenido | Con scroll propio. |
-| Pie | Acciones apiladas en móvil. |
+| Pie | Acciones apiladas en móvil, con botones `md`. |
 
 ## Ejemplo
 

@@ -13,7 +13,7 @@ Estado sin contenido: qué pasa y qué hacer.
 
 Figma: `title`, `description`, `showMedia`, `showDescription`, `showActions`, `icon`. Código: `EmptyMedia`, `EmptyHeader`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`.
 
-Título de 14 px en `sm` y 16 px en `md`; descripción de 12 y 14 px.
+Título de 14 px en `sm` y 16 px en `md`; descripción de 12 y 14 px. Entre icono, texto y botón hay 16 px en `sm` y 24 en `md`.
 
 ## Uso
 

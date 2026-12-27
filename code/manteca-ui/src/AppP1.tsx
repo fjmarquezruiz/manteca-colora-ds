@@ -94,7 +94,7 @@ export default function AppP1() {
             </div>
           </section>
           <section className="flex flex-col items-start gap-4">
-            <Card className="w-80"><CardHeader><CardTitle>Título</CardTitle><CardDescription>Descripción breve.</CardDescription></CardHeader><CardContent>Contenido.</CardContent><CardFooter><Button size="sm">Guardar</Button><Button size="sm" variant="ghost">Cancelar</Button></CardFooter></Card>
+            <Card className="w-80"><CardHeader><CardTitle>Título</CardTitle><CardDescription>Descripción breve.</CardDescription></CardHeader><CardContent>Contenido.</CardContent><CardFooter><Button>Guardar</Button><Button variant="ghost">Cancelar</Button></CardFooter></Card>
             {(["default", "line"] as const).map((v) => (
               <Tabs key={v} variant={v} defaultValue="a"><TabsList><TabsTrigger value="a">Cuenta</TabsTrigger><TabsTrigger value="b">Seguridad</TabsTrigger><TabsTrigger value="c" disabled>Avisos</TabsTrigger></TabsList><TabsContent value="a">Contenido.</TabsContent></Tabs>
             ))}
@@ -102,7 +102,7 @@ export default function AppP1() {
               <Alert key={v} variant={v} title={`Aviso ${v}`} onClose={v === "warning" ? () => {} : undefined}>Explica qué ha pasado.</Alert>
             ))}
             <div className="flex gap-3">
-              <Dialog open={is("dialog")}><DialogTrigger asChild><Button>Dialog</Button></DialogTrigger><DialogContent><DialogTitle>Editar perfil</DialogTitle><DialogDescription>Cambia tus datos.</DialogDescription><Input aria-label="Nombre" /><DialogFooter><Button size="sm" variant="secondary">Cancelar</Button><Button size="sm">Guardar</Button></DialogFooter></DialogContent></Dialog>
+              <Dialog open={is("dialog")}><DialogTrigger asChild><Button>Dialog</Button></DialogTrigger><DialogContent><DialogTitle>Editar perfil</DialogTitle><DialogDescription>Cambia tus datos.</DialogDescription><Input aria-label="Nombre" /><DialogFooter><Button variant="secondary">Cancelar</Button><Button>Guardar</Button></DialogFooter></DialogContent></Dialog>
               <AlertDialog open={is("alert")}><AlertDialogTrigger asChild><Button variant="destructive">Eliminar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogTitle>¿Eliminar el proyecto?</AlertDialogTitle><AlertDialogDescription>No se puede deshacer.</AlertDialogDescription><AlertDialogFooter><AlertDialogCancel /><AlertDialogAction variant="destructive">Eliminar proyecto</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
               <Button variant="secondary" onClick={() => setToast(true)}>Toast</Button>
             </div>

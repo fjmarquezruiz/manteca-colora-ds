@@ -15,8 +15,8 @@ function Examples() {
               {Array.from({ length: 20 }, (_, i) => <p key={i} className="py-1 text-base">Opción {i + 1}</p>)}
             </SheetBody>
             <SheetFooter>
-              <SheetClose asChild><Button size="sm" variant="secondary">Cancelar</Button></SheetClose>
-              <SheetClose asChild><Button size="sm">Guardar</Button></SheetClose>
+              <SheetClose asChild><Button variant="secondary">Cancelar</Button></SheetClose>
+              <SheetClose asChild><Button>Guardar</Button></SheetClose>
             </SheetFooter>
           </SheetContent>
         </Sheet>
@@ -32,7 +32,7 @@ export default function Demo() {
         name="SheetContent"
         controls={{ side: { options: ["right", "left", "top", "bottom"], value: "right" }, description: true, body: false, footer: false }}
         slots={["description", "body", "footer"]}
-        code={({ description, body, footer }, props) => `<Sheet>\n  <SheetTrigger asChild><Button>Abrir</Button></SheetTrigger>\n  <SheetContent${props}${description ? "" : " aria-describedby={undefined}"}>\n    <SheetTitle>Detalle</SheetTitle>${description ? "\n    <SheetDescription>Entra desde el borde que elijas.</SheetDescription>" : ""}${body ? "\n    <SheetBody>Pedido 1042</SheetBody>" : ""}${footer ? '\n    <SheetFooter>\n      <SheetClose asChild><Button size="sm">Cerrar</Button></SheetClose>\n    </SheetFooter>' : ""}\n  </SheetContent>\n</Sheet>`}
+        code={({ description, body, footer }, props) => `<Sheet>\n  <SheetTrigger asChild><Button>Abrir</Button></SheetTrigger>\n  <SheetContent${props}${description ? "" : " aria-describedby={undefined}"}>\n    <SheetTitle>Detalle</SheetTitle>${description ? "\n    <SheetDescription>Entra desde el borde que elijas.</SheetDescription>" : ""}${body ? "\n    <SheetBody>Pedido 1042</SheetBody>" : ""}${footer ? '\n    <SheetFooter>\n      <SheetClose asChild><Button>Cerrar</Button></SheetClose>\n    </SheetFooter>' : ""}\n  </SheetContent>\n</Sheet>`}
         render={({ side, description, body, footer }) => (
         <Sheet>
           <SheetTrigger asChild><Button>Abrir</Button></SheetTrigger>
@@ -40,7 +40,7 @@ export default function Demo() {
             <SheetTitle>Detalle</SheetTitle>
             {description && <SheetDescription>Entra desde el borde que elijas.</SheetDescription>}
             {body && <SheetBody>Pedido 1042</SheetBody>}
-            {footer && <SheetFooter><SheetClose asChild><Button size="sm">Cerrar</Button></SheetClose></SheetFooter>}
+            {footer && <SheetFooter><SheetClose asChild><Button>Cerrar</Button></SheetClose></SheetFooter>}
           </SheetContent>
         </Sheet>
         )}

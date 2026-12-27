@@ -44,7 +44,7 @@ import { Alert } from "@/components/ui/alert"
 
 `title`, `children`, `action`, `onClose`. Por defecto `role="status"`; pasar `role="alert"` si es urgente.
 
-La acción queda a 12 px de la descripción (`space/1` + `space/2`).
+La acción es un Button `md` y queda a 12 px de la descripción (`space/1` + `space/2`). El botón de cerrar queda centrado con el icono y el título.
 
 ## Tokens
 

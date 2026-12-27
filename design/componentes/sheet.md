@@ -13,7 +13,7 @@ Panel modal que entra desde un borde: filtros, detalle o edición rápida. Parte
 
 Propiedades: `title`, `description`, `showFooter`.
 
-`SheetFooter` y `SheetBody` son los de [Dialog](dialog.md): en móvil las acciones se apilan a todo el ancho, con la principal arriba.
+`SheetFooter` y `SheetBody` son los de [Dialog](dialog.md): en móvil las acciones se apilan a todo el ancho, con la principal arriba. Los botones son `md`.
 
 Título de 16 px; descripción y cuerpo de 14 px.
 
