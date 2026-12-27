@@ -12,6 +12,8 @@ Confirmar acciones importantes.
 | size | sm 384, md 448 px |
 | viewport | desktop, mobile (solo Figma; en código es automático) |
 
+Título de 16 px; descripción y cuerpo de 14 px.
+
 ## Uso
 
 - Para confirmar algo que borra o no se puede deshacer.

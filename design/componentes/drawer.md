@@ -12,6 +12,8 @@ Panel inferior arrastrable, para móvil. Usa Base UI (`@base-ui/react`), como la
 
 Propiedades: `title`, `description`, `showFooter`.
 
+Título de 16 px; descripción y cuerpo de 14 px.
+
 ## Uso
 
 - Panel inferior para móvil, que se cierra arrastrando.

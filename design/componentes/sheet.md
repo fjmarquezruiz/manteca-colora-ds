@@ -15,6 +15,8 @@ Propiedades: `title`, `description`, `showFooter`.
 
 `SheetFooter` y `SheetBody` son los de [Dialog](dialog.md): en móvil las acciones se apilan a todo el ancho, con la principal arriba.
 
+Título de 16 px; descripción y cuerpo de 14 px.
+
 ## Uso
 
 - Panel lateral para detalles, filtros o ediciones sin perder el contexto.
