@@ -15,6 +15,7 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 - Datos y contenido: Choice Card, Item, Description List y Timeline usan 12 / 14 px; Card, título de 14 / 16; Collapsible `lg`, 16. Las filas de Accordion, Table y Tree View siguen en 14.
 - Moléculas: App Header, Form Section, Page Header, Settings Row y Chat Composer a la escala; User Menu y Notification Center, filas a 14.
 - Plantillas: los títulos de sección pasan de 18 a 16 px.
+- Iconos junto a texto en Button, Toggle y Link: 14 / 16 / 20 px. Los de solo icono no cambian.
 
 ## 1.7.1 · 2026-12-26
 

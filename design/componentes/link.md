@@ -33,7 +33,7 @@ Navega a otra página o sección. Para acciones, Button.
 | Elemento | Función |
 | --- | --- |
 | Texto | El destino. |
-| Icono | Opcional. Enlace externo u otro apoyo. |
+| Icono | Opcional. Enlace externo u otro apoyo. 14, 16 y 20 px en `sm`, `md` y `lg`. |
 
 ## Ejemplo
 
