@@ -58,4 +58,4 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 
 ## Tokens
 
-`foreground`, `foreground-subtle`, `accent`, `ring`. Sin tokens nuevos.
+`foreground`, `muted-foreground`, `accent`, `ring`. Sin tokens nuevos.

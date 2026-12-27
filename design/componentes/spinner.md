@@ -40,4 +40,4 @@ El icono sigue el tamaño del componente.
 
 ## Tokens
 
-`icon/default/icon-01`; en código hereda el color.
+Hereda el color del texto; por defecto, `text/default/text-01`.

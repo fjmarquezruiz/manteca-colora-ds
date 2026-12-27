@@ -29,7 +29,7 @@ export function SettingsGroup({ className, title, as: Title = "h2", description,
         {title && (
           <div className="flex flex-col gap-1">
             <Title id={id} className={cn("font-bold", size === "sm" ? "text-sm" : "text-base")}>{title}</Title>
-            {description && <p className="text-sm text-foreground-subtle">{description}</p>}
+            {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>
         )}
         <div className={cn("flex flex-col divide-y", variant === "outline" && cn("rounded-lg border", size === "sm" ? "*:px-3" : "*:px-4"))}>{children}</div>
@@ -54,7 +54,7 @@ export function SettingsRow({ className, title, description, icon, disabled, chi
   const sm = React.useContext(Size) === "sm"
   return (
     <Field data-slot="settings-row" orientation="horizontal" disabled={disabled} className={cn("w-full min-w-0 items-center gap-3", sm ? "py-2" : "py-4", className)} {...props}>
-      {icon && <span aria-hidden className={cn("flex shrink-0 [&>svg]:size-5", disabled && "text-field-foreground-disabled")}>{icon}</span>}
+      {icon && <span aria-hidden className={cn("flex shrink-0 [&>svg]:size-5", disabled && "text-disabled-foreground")}>{icon}</span>}
       <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 flex-1 basis-40 flex-col gap-0.5">
           <Label size={sm ? "sm" : "md"}>{title}</Label>

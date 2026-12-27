@@ -45,7 +45,7 @@ export function Section({ title, description, tag, actions, divider, className, 
             <h2 id={id} className="text-base font-bold">{title}</h2>
             {tag}
           </div>
-          {description && <p className="text-sm text-foreground-subtle">{description}</p>}
+          {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </div>
         {actions}
       </div>

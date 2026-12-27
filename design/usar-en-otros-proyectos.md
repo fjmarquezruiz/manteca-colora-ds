@@ -80,8 +80,6 @@ Redefine las variables después del `@import`. Define siempre `:root` y `.dark`:
   --primary-hover: #5b21b6;
   --primary-pressed: #4c1d95;
   --primary-foreground: #ffffff;
-  --primary-foreground-hover: #ffffff;
-  --primary-foreground-pressed: #ffffff;
 }
 
 .dark {
@@ -89,8 +87,6 @@ Redefine las variables después del `@import`. Define siempre `:root` y `.dark`:
   --primary-hover: #a78bfa;
   --primary-pressed: #8b5cf6;
   --primary-foreground: #0a0a0a;
-  --primary-foreground-hover: #0a0a0a;
-  --primary-foreground-pressed: #0a0a0a;
 }
 
 @theme {
@@ -99,12 +95,12 @@ Redefine las variables después del `@import`. Define siempre `:root` y `.dark`:
 }
 ```
 
-- Cambia cada color con sus estados (`-hover`, `-pressed`, `-foreground`…). La lista está en [tokens.md](tokens.md).
+- Cambia cada color con sus estados (`-hover`, `-pressed`) y su texto (`-foreground`). La lista está en [tokens.md](tokens.md).
 - Comprueba el contraste en claro y oscuro: el sistema solo verifica sus propios colores.
 
 ## 6. Actualizar
 
-- **Tokens:** `npm update @fjmarquezruiz/manteca-colora-tokens`.
+- **Tokens:** `npm update @fjmarquezruiz/manteca-colora-tokens`. Para pasar de la 1 a la 2 (sistema 3.0), `npm install @fjmarquezruiz/manteca-colora-tokens@2` y cambia los nombres de la [tabla de migración](../CHANGELOG.md#300--2026-12-27).
 - **Componentes:** no se actualizan solos. Mira los cambios con `npx shadcn@latest add fjmarquezruiz/manteca-colora-ds/button --diff` y aplícalos con `--overwrite`, que **borra tus cambios** en ese archivo. Haz antes un commit.
 - **Instrucciones para agentes:** vuelve a ejecutar el comando del paso 4 y acepta sobrescribir.
 - Para fijar una versión, añade una etiqueta, rama o commit: `…/button#v1.0.0`. Las dependencias de ese componente salen siempre de `main`.

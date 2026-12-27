@@ -50,7 +50,7 @@ function Props({ files }: { files: string[] }) {
                 <TableRow key={p.name}>
                   <TableCell className="py-2 align-top">
                     <Code>{p.name}</Code>
-                    {p.required && <span className="block text-foreground-subtle">obligatoria</span>}
+                    {p.required && <span className="block text-muted-foreground">obligatoria</span>}
                   </TableCell>
                   <TableCell className="min-w-56 py-2 align-top whitespace-normal text-foreground">{inline(p.description)}</TableCell>
                   <TableCell className="min-w-48 py-2 align-top font-mono whitespace-normal wrap-anywhere">{p.type}</TableCell>

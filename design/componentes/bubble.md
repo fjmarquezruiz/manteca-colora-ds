@@ -50,4 +50,4 @@ Quién habla no puede depender del color: usa Message con nombre.
 
 ## Tokens
 
-`primary`, `layer-02`, `destructive`, `border`. Sin tokens nuevos.
+`primary`, `layer-02`, `danger`, `border`. Sin tokens nuevos.

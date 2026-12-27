@@ -31,7 +31,7 @@ export function Menubar({ className, size = "sm", ...props }: React.ComponentPro
 }
 export function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Bar.Trigger>) {
   const size = React.useContext(SizeContext)
-  return <Bar.Trigger className={cn(triggerSizes[size], "flex items-center rounded-md font-medium text-ghost-foreground select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 data-[state=open]:bg-accent", className)} {...props} />
+  return <Bar.Trigger className={cn(triggerSizes[size], "flex items-center rounded-md font-medium text-foreground select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 data-[state=open]:bg-accent", className)} {...props} />
 }
 export function MenubarContent({ className, align = "start", sideOffset = 4, ...props }: React.ComponentProps<typeof Bar.Content>) {
   return (
@@ -94,7 +94,7 @@ export function MenubarSubContent({ className, ...props }: React.ComponentProps<
   )
 }
 export function MenubarShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={cn("ml-auto text-xs text-foreground-subtle", className)} {...props} />
+  return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
 }
 export function MenubarSeparator({ className, ...props }: React.ComponentProps<typeof Bar.Separator>) {
   return <Bar.Separator className={cn("my-1 h-px bg-border", className)} {...props} />

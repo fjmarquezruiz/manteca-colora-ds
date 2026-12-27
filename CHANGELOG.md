@@ -4,6 +4,48 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 3.0.0 · 2026-12-27
+
+Color y tokens: menos nombres para los mismos colores. De 128 variables a 85, y de 165 a 81 en la colección `color` de Figma. El paquete de tokens pasa a la 2.0.0.
+
+**Rompe:** si usas alguno de los nombres de la tabla, cámbialo. Vale igual para la variable (`--field-disabled`) y para la clase (`bg-field-disabled`).
+
+Qué se ve distinto:
+
+- Texto secundario: un solo gris, `muted-foreground`. Antes había dos casi iguales.
+- `danger`, familia nueva para los avisos de error: Alert, Banner, Tag, Timeline, Bubble y Toast. En claro solo cambia el hover, algo más suave; en oscuro, el fondo es más sobrio y deja de parecer un botón. `destructive` queda para las acciones que eliminan.
+- Botón `destructive` en oscuro: al pulsar se oscurece, como al pasar el ratón. Antes se aclaraba.
+- Stat Card: la línea va en gris. El color queda para la tendencia.
+
+### Migración
+
+| Antes | Ahora |
+| --- | --- |
+| `foreground-subtle`, `field-helper`, `field-foreground-secondary` | `muted-foreground` |
+| `ghost-foreground`, `outline-foreground`, `field-foreground`, `ghost-foreground-hover`, `ghost-foreground-pressed`, `outline-foreground-hover`, `outline-foreground-pressed` | `foreground` |
+| `primary-disabled`, `destructive-disabled`, `field-disabled`, `brand-disabled`, `brand-secondary-disabled` | `disabled` |
+| `primary-foreground-disabled`, `destructive-foreground-disabled`, `ghost-foreground-disabled`, `outline-foreground-disabled`, `link-disabled`, `danger-link-disabled`, `field-foreground-disabled`, `field-helper-disabled`, `brand-foreground-disabled`, `brand-secondary-foreground-disabled` | `disabled-foreground` |
+| `outline-border-disabled`, `field-border-disabled` | `border` |
+| `outline-hover` | `accent` |
+| `outline-pressed` | `accent-pressed` |
+| `field-readonly` | `muted` |
+| `field-border-focus` | `ring` |
+| `field-border-error` | `danger-border` |
+| `field-border-success` | `success-border` |
+| `field-border-warning` | `warning-border` |
+| `field-helper-error` | `foreground-danger` |
+| `primary-foreground-hover`, `primary-foreground-pressed` | `primary-foreground` |
+| `brand-foreground-hover` | `brand-foreground` |
+| `brand-secondary-foreground-hover` | `brand-secondary-foreground` |
+| `destructive` en avisos (no en botones ni menús) | `danger`, `danger-foreground`, `danger-border` |
+| `layer-01` | `background` |
+| `inverse-layer-01…05`, `brand-pressed`, `brand-foreground-pressed`, `brand-secondary-pressed`, `brand-secondary-foreground-pressed` | Se borran: no se usaban |
+
+En Figma:
+
+- `background/danger/*` y `text/danger/*` de los botones pasan a llamarse `background/destructive/*` y `text/destructive/*`. `danger` es ahora el estado.
+- Se borran los `icon/*`: el icono usa el color de su texto.
+
 ## 2.6.0 · 2026-12-27
 
 Guías y catálogo. No cambia ningún componente.

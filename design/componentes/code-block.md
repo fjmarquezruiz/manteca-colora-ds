@@ -55,4 +55,4 @@ Copiar es un IconButton ghost sm.
 
 ## Tokens
 
-`layer-02`, `border`, `font-mono`, `syntax-keyword`, `syntax-string`, `syntax-number`, `syntax-function`, `foreground-subtle` (comentarios).
+`layer-02`, `border`, `font-mono`, `syntax-keyword`, `syntax-string`, `syntax-number`, `syntax-function`, `muted-foreground` (comentarios).

@@ -47,7 +47,7 @@ export function DialogTitle({ className, ...props }: React.ComponentProps<typeof
   return <DialogPrimitive.Title className={cn("pr-10 text-base font-bold", className)} {...props} />
 }
 export function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description className={cn("text-sm text-foreground-subtle", className)} {...props} />
+  return <DialogPrimitive.Description className={cn("text-sm text-muted-foreground", className)} {...props} />
 }
 /** Contenido con scroll propio entre la cabecera y el pie. */
 export function DialogBody({ className, ...props }: React.ComponentProps<"div">) {

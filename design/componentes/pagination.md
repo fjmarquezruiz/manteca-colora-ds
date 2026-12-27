@@ -52,4 +52,4 @@ import { Pagination } from "@/components/ui/pagination"
 
 ## Tokens
 
-`ghost-foreground`, `outline-*`, `accent`, `ring`. Sin tokens nuevos.
+`foreground`, `outline-*`, `accent`, `ring`. Sin tokens nuevos.

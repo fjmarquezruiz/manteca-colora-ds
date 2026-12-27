@@ -106,7 +106,7 @@ export default function DetailPageTemplate() {
                     </ItemContent>
                     <ItemActions className="flex-col items-end gap-0.5 tabular-nums">
                       <span className="font-medium">{a.total}</span>
-                      <span className="text-foreground-subtle">{a.units} × {a.price}</span>
+                      <span className="text-muted-foreground">{a.units} × {a.price}</span>
                     </ItemActions>
                   </Item>
                 ))}

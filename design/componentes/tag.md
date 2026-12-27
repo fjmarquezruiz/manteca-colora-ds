@@ -43,4 +43,4 @@ import { Badge } from "@/components/ui/badge"
 
 ## Tokens
 
-primary, brand, brand-secondary, danger: `background/*` y `text/*`. secondary: `layer-04` (hover `layer-05`). outline: `outline/*`. success, warning, info: `background/*/default` y `hover`. Radio `full`.
+primary, brand, brand-secondary: `background/*` y `text/*`. secondary: `layer-04` (hover `layer-05`). outline: `outline/*`. success, warning, info, danger: `background/*/default` y `hover`. Radio `full`.

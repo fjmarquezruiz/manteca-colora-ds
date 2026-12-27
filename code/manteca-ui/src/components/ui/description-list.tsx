@@ -53,7 +53,7 @@ export function DescriptionItem({
       )}
       {...props}
     >
-      <dt className={cn("min-w-0 wrap-break-word text-foreground-subtle", horizontal ? "@sm:w-1/3 @sm:shrink-0" : size === "sm" ? "text-xs" : "text-sm")}>{term}</dt>
+      <dt className={cn("min-w-0 wrap-break-word text-muted-foreground", horizontal ? "@sm:w-1/3 @sm:shrink-0" : size === "sm" ? "text-xs" : "text-sm")}>{term}</dt>
       <dd className={cn("col-start-1 min-w-0 wrap-break-word", horizontal && "@sm:flex-1")}>
         {empty ? <><span aria-hidden>—</span><span className="sr-only">Sin dato</span></> : children}
       </dd>

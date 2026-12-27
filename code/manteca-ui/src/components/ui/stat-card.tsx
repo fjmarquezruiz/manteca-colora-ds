@@ -29,7 +29,7 @@ function Sparkline({ data }: { data: number[] }) {
   const range = Math.max(...data) - min || 1
   const points = data.map((n, i) => `${(i / (data.length - 1)) * 100},${100 - ((n - min) / range) * 100}`).join(" ")
   return (
-    <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="my-px h-10 w-full overflow-visible text-chart-1">
+    <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="my-px h-10 w-full overflow-visible text-muted-foreground">
       <polyline points={points} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </svg>
   )
@@ -42,7 +42,7 @@ export function StatCard({ className, label, value, trend, description, series, 
   return (
     <Card data-slot="stat-card" size={size} aria-busy={loading || undefined} className={cn("w-full min-w-0 gap-3", className)} {...props}>
       <div className="flex flex-col gap-1">
-        <p className="text-sm text-foreground-subtle">{label}</p>
+        <p className="text-sm text-muted-foreground">{label}</p>
         {loading ? (
           <>
             <span className="sr-only">Cargando</span>
@@ -56,7 +56,7 @@ export function StatCard({ className, label, value, trend, description, series, 
         <span className="flex h-5 items-center"><Skeleton size="sm" className="w-40" /></span>
       ) : (
         (trend || description) && (
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-foreground-subtle">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             {trend && (
               <Badge variant={trend.tone ?? (up ? "success" : "danger")}>
                 {up ? <IconArrowUp aria-hidden /> : <IconArrowDown aria-hidden />}

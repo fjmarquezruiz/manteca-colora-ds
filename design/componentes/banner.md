@@ -58,4 +58,4 @@ Cerrar es un IconButton ghost sm, con el color del texto en código.
 
 ## Tokens
 
-info/success/warning/danger (background, hover, text, icon), layer-03.
+info/success/warning/danger (background, hover, text), layer-03.

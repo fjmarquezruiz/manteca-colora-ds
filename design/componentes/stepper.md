@@ -53,4 +53,4 @@ import { Stepper } from "@/components/ui/stepper"
 
 ## Tokens
 
-`primary`, `border`, `input`, `field-border-error`, `field-helper-error`, `ring`. Sin tokens nuevos.
+`primary`, `border`, `input`, `danger-border`, `foreground-danger`, `ring`. Sin tokens nuevos.

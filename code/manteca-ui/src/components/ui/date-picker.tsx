@@ -92,12 +92,12 @@ export function DatePicker({ mode = "single", value, defaultValue, onValueChange
           aria-describedby={[props["aria-describedby"], !props["aria-label"] && textId, invalid && errorId].filter(Boolean).join(" ") || undefined}
           className={cn(
             fieldVariants({ size, status: invalid ? "error" : status }),
-            "flex items-center justify-between gap-2 text-left read-only:bg-field read-only:hover:bg-field-hover data-[state=open]:border-field-border-focus [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary disabled:[&>svg]:text-field-foreground-disabled",
+            "flex items-center justify-between gap-2 text-left read-only:bg-field read-only:hover:bg-field-hover data-[state=open]:border-ring [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground disabled:[&>svg]:text-disabled-foreground",
             { sm: "h-8", md: "h-10", lg: "h-12" }[size ?? "md"],
             className
           )}
         >
-          <span id={textId} className={cn("truncate", !text && "text-field-placeholder", !text && props.disabled && "text-field-foreground-disabled")}>
+          <span id={textId} className={cn("truncate", !text && "text-field-placeholder", !text && props.disabled && "text-disabled-foreground")}>
             {text ?? placeholder}
           </span>
           {invalid && <span id={errorId} hidden>Con error</span>}

@@ -77,7 +77,7 @@ export function MultiSelect({
             aria-invalid={status === "error" || undefined}
             aria-describedby={[current.length > 0 && summaryId, describedBy].filter(Boolean).join(" ") || undefined}
             disabled={disabled}
-            className={cn(fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }), "absolute inset-0 read-only:bg-field read-only:hover:bg-field-hover disabled:bg-field-disabled")}
+            className={cn(fieldVariants({ size, status: props["aria-invalid"] ? "error" : status }), "absolute inset-0 read-only:bg-field read-only:hover:bg-field-hover disabled:bg-disabled")}
             {...props}
           />
         </PopoverTrigger>
@@ -104,7 +104,7 @@ export function MultiSelect({
               <Badge
                 variant="secondary"
                 size={size === "sm" ? "sm" : "md"}
-                className={cn("max-w-full min-w-0 shrink [&>button]:pointer-events-auto", disabled && "text-field-foreground-disabled")}
+                className={cn("max-w-full min-w-0 shrink [&>button]:pointer-events-auto", disabled && "text-disabled-foreground")}
                 removeLabel={`Quitar ${label(v)}`}
                 onRemove={
                   disabled
@@ -121,9 +121,9 @@ export function MultiSelect({
           ))}
         </ul>
       ) : (
-        <span aria-hidden className={cn("pointer-events-none relative truncate", disabled ? "text-field-foreground-disabled" : "text-field-placeholder")}>{placeholder}</span>
+        <span aria-hidden className={cn("pointer-events-none relative truncate", disabled ? "text-disabled-foreground" : "text-field-placeholder")}>{placeholder}</span>
       )}
-      <IconChevronDown aria-hidden className={cn("pointer-events-none absolute size-4 text-field-foreground-secondary", size === "lg" ? "right-4" : "right-3")} />
+      <IconChevronDown aria-hidden className={cn("pointer-events-none absolute size-4 text-muted-foreground", size === "lg" ? "right-4" : "right-3")} />
       <span id={summaryId} hidden>Seleccionados: {current.map(label).join(", ")}</span>
       <span role="status" className="sr-only">{notice}</span>
       {name && !disabled && current.map((v) => <input key={v} type="hidden" name={name} value={v} />)}

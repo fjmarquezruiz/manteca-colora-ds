@@ -56,4 +56,4 @@ import { PageHeader } from "@/components/ui/page-header"
 
 ## Tokens
 
-`foreground`, `foreground-subtle`, `border` y los de Breadcrumb, Badge, Button y Tabs. Sin tokens nuevos.
+`foreground`, `muted-foreground`, `border` y los de Breadcrumb, Badge, Button y Tabs. Sin tokens nuevos.

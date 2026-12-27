@@ -46,4 +46,4 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 
 ## Tokens
 
-`ghost-foreground`, `accent`, `border`, `ring`. Sin tokens nuevos.
+`foreground`, `accent`, `border`, `ring`. Sin tokens nuevos.

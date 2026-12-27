@@ -13,7 +13,7 @@ const cell = { sm: "size-8 text-xs", md: "size-10 text-sm" }
 
 const nav = cn(
   buttonVariants({ variant: "ghost", size: "icon-sm" }),
-  "aria-disabled:pointer-events-none aria-disabled:text-ghost-foreground-disabled"
+  "aria-disabled:pointer-events-none aria-disabled:text-disabled-foreground"
 )
 
 const SizeContext = React.createContext<keyof typeof cell>("md")
@@ -31,7 +31,7 @@ function DayButton({ day, modifiers, className, ...props }: DayButtonProps) {
       ref={ref}
       data-day={day.isoDate}
       className={cn(
-        "flex items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-ghost-foreground-disabled disabled:line-through",
+        "flex items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-disabled-foreground disabled:line-through",
         cell[size],
         !selected && !middle && "hover:bg-accent",
         modifiers.outside && "text-muted-foreground",

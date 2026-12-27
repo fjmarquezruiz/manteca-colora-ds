@@ -4,10 +4,10 @@ import { Collapsible as Primitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const states = {
-  pending: { icon: IconCircleDashed, label: "Pendiente", tone: "text-foreground-subtle" },
+  pending: { icon: IconCircleDashed, label: "Pendiente", tone: "text-muted-foreground" },
   running: { icon: IconLoader2, label: "En curso", tone: "animate-spin motion-reduce:animate-none" },
   done: { icon: IconCircleCheck, label: "Hecho", tone: "" },
-  error: { icon: IconCircleX, label: "Error", tone: "text-field-helper-error" },
+  error: { icon: IconCircleX, label: "Error", tone: "text-foreground-danger" },
 }
 
 /** Pasos de un agente. `aria-label` nombra la traza. */
@@ -39,8 +39,8 @@ export function TraceStep({ title, description, status = "done", defaultOpen, ch
     <>
       <Icon aria-hidden className={cn("size-4 shrink-0", tone)} />
       <span className="sr-only">{label}: </span>
-      <span className={cn("min-w-0 truncate", status === "pending" && "text-foreground-subtle")}>{title}</span>
-      {description && <span className={cn("min-w-0 truncate", status === "error" ? "text-field-helper-error" : "text-foreground-subtle")}>{description}</span>}
+      <span className={cn("min-w-0 truncate", status === "pending" && "text-muted-foreground")}>{title}</span>
+      {description && <span className={cn("min-w-0 truncate", status === "error" ? "text-foreground-danger" : "text-muted-foreground")}>{description}</span>}
     </>
   )
   const rowClass = "flex min-h-8 w-full items-center gap-2 rounded-md px-2 text-left text-sm"
@@ -59,7 +59,7 @@ export function TraceStep({ title, description, status = "done", defaultOpen, ch
         <IconChevronDown aria-hidden className="ml-auto size-4 shrink-0 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
       </Primitive.Trigger>
       <Primitive.Content className="overflow-hidden">
-        <div className="ml-4 border-l py-1 pl-4 text-sm text-foreground-subtle">{children}</div>
+        <div className="ml-4 border-l py-1 pl-4 text-sm text-muted-foreground">{children}</div>
       </Primitive.Content>
     </Primitive.Root>
   )

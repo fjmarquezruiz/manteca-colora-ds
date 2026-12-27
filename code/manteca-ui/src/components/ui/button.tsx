@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils"
 import { Spinner } from "./spinner"
 
 const primary =
-  "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground-hover active:bg-primary-pressed active:text-primary-foreground-pressed disabled:bg-primary-disabled disabled:text-primary-foreground-disabled"
+  "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-pressed disabled:bg-disabled disabled:text-disabled-foreground"
 const secondary =
-  "border border-outline-border text-outline-foreground hover:border-outline-border-hover hover:bg-outline-hover active:border-outline-border-pressed active:bg-outline-pressed disabled:border-outline-border-disabled disabled:bg-transparent disabled:text-outline-foreground-disabled"
+  "border border-outline-border text-foreground hover:border-outline-border-hover hover:bg-accent active:border-outline-border-pressed active:bg-accent-pressed disabled:border-border disabled:bg-transparent disabled:text-disabled-foreground"
 
 export const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -18,10 +18,10 @@ export const buttonVariants = cva(
         primary,
         secondary,
         ghost:
-          "text-ghost-foreground hover:bg-accent active:bg-accent-pressed disabled:text-ghost-foreground-disabled",
-        link: "text-link hover:text-link-hover active:text-link-pressed disabled:text-link-disabled",
+          "text-foreground hover:bg-accent active:bg-accent-pressed disabled:text-disabled-foreground",
+        link: "text-link hover:text-link-hover active:text-link-pressed disabled:text-disabled-foreground",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive-hover hover:text-destructive-foreground-hover active:bg-destructive-pressed active:text-destructive-foreground-pressed disabled:bg-destructive-disabled disabled:text-destructive-foreground-disabled",
+          "bg-destructive text-destructive-foreground hover:bg-destructive-hover hover:text-destructive-foreground-hover active:bg-destructive-pressed active:text-destructive-foreground-pressed disabled:bg-disabled disabled:text-disabled-foreground",
       },
       /** Alto. `icon-*` es cuadrado y `field-*` va dentro de un campo. */
       size: {

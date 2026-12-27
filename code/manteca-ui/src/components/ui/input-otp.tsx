@@ -53,18 +53,18 @@ export function InputOTPSlot({ index, className, ...props }: React.ComponentProp
     <div
       data-active={isActive || undefined}
       className={cn(
-        "relative flex min-w-0 items-center justify-center rounded-lg border border-input bg-field text-field-foreground",
+        "relative flex min-w-0 items-center justify-center rounded-lg border border-input bg-field text-foreground",
         sizes[size],
-        invalid && "border-field-border-error",
-        disabled && "border-field-border-disabled bg-field-disabled text-field-foreground-disabled",
-        isActive && "z-10 outline-2 outline-offset-2 outline-field-border-focus",
-        isActive && invalid && "border-field-border-error outline-field-border-error",
+        invalid && "border-danger-border",
+        disabled && "border-border bg-disabled text-disabled-foreground",
+        isActive && "z-10 outline-2 outline-offset-2 outline-ring",
+        isActive && invalid && "border-danger-border outline-danger-border",
         className
       )}
       {...props}
     >
       {char}
-      {hasFakeCaret && <span aria-hidden className={cn("absolute w-px animate-caret-blink bg-field-foreground motion-reduce:animate-none", size === "lg" ? "h-5" : "h-4")} />}
+      {hasFakeCaret && <span aria-hidden className={cn("absolute w-px animate-caret-blink bg-foreground motion-reduce:animate-none", size === "lg" ? "h-5" : "h-4")} />}
     </div>
   )
 }

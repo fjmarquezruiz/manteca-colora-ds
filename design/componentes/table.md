@@ -65,4 +65,4 @@ Las filas llenan el ancho; crecen todas las columnas menos la última. Las celda
 
 ## Tokens
 
-`foreground-subtle`, `layer-02`, `accent`, `border`, `ring`. Sin tokens nuevos.
+`muted-foreground`, `layer-02`, `accent`, `border`, `ring`. Sin tokens nuevos.

@@ -27,7 +27,7 @@ export function CommandInput({ className, ...props }: React.ComponentProps<typeo
   const size = React.useContext(CommandContext)
   return (
     <div className="flex items-center gap-2 border-b px-3 has-focus-visible:border-ring">
-      <IconSearch aria-hidden className="size-4 shrink-0 text-field-foreground-secondary" />
+      <IconSearch aria-hidden className="size-4 shrink-0 text-muted-foreground" />
       <CommandPrimitive.Input
         className={cn("w-full bg-transparent outline-none placeholder:text-field-placeholder", size === "sm" ? "py-2" : "py-3", "pointer-coarse:text-base", className)}
         {...props}
@@ -58,7 +58,7 @@ export function CommandItem({ className, ...props }: React.ComponentProps<typeof
   return (
     <CommandPrimitive.Item
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md px-2 outline-none select-none data-[selected=true]:bg-accent data-[disabled=true]:pointer-events-none data-[disabled=true]:text-ghost-foreground-disabled [&_svg]:size-4 [&_svg]:shrink-0",
+        "relative flex cursor-default items-center gap-2 rounded-md px-2 outline-none select-none data-[selected=true]:bg-accent data-[disabled=true]:pointer-events-none data-[disabled=true]:text-disabled-foreground [&_svg]:size-4 [&_svg]:shrink-0",
         size === "sm" ? "h-8" : "h-10",
         className
       )}

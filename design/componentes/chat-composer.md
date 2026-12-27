@@ -56,4 +56,4 @@ import { ChatComposer } from "@/components/ui/chat-composer"
 
 ## Tokens
 
-`field`, `input`, `field-border-hover`, `field-border-focus`, `field-disabled` y los de Button. Radio `xl`. Sin tokens nuevos.
+`field`, `input`, `field-border-hover`, `ring`, `disabled` y los de Button. Radio `xl`. Sin tokens nuevos.

@@ -11,7 +11,7 @@ function Examples() {
         </div>
       </Example>
       <Example title="Con texto">
-        <p className="flex items-center gap-2 text-sm text-foreground-subtle"><Spinner size="sm" aria-hidden />Cargando facturas…</p>
+        <p className="flex items-center gap-2 text-sm text-muted-foreground"><Spinner size="sm" aria-hidden />Cargando facturas…</p>
       </Example>
     </>
   )

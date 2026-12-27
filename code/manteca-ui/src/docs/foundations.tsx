@@ -72,13 +72,13 @@ const daily = [
   ["background/default/layer-01", "bg-background", "Fondo de la página y de Card"],
   ["background/default/layer-03", "bg-secondary", "Superficie que se distingue del fondo"],
   ["text/default/text-01", "text-foreground", "Títulos y contenido"],
-  ["text/default/text-03", "text-foreground-subtle", "Descripciones y celdas"],
+  ["text/default/text-04", "text-muted-foreground", "Descripciones y celdas"],
   ["background/primary/default", "bg-primary", "Acción principal y selección"],
   ["border/default/default", "border-border", "Líneas y bordes de Card"],
   ["border/form/default", "border-input", "Borde de los campos"],
   ["border/focus", "outline-ring", "Anillo de foco"],
   ["text/link/default", "text-link", "Enlaces"],
-  ["background/danger/default", "bg-destructive", "Acciones que eliminan"],
+  ["background/destructive/default", "bg-destructive", "Acciones que eliminan"],
 ] as const
 const byToken = new Map(colors.map((c) => [c.token, c]))
 
@@ -137,7 +137,7 @@ function Semantics({ section }: { section?: string }) {
                       <TableRow key={c.token} id={c.token} className="scroll-mt-20">
                         <TableCell className="py-2 wrap-break-word text-foreground">
                           <Token>{c.token}</Token>
-                          <span className="block font-mono text-xs text-foreground-subtle sm:hidden">{c.name}</span>
+                          <span className="block font-mono text-xs text-muted-foreground sm:hidden">{c.name}</span>
                         </TableCell>
                         <TableCell className="font-mono whitespace-nowrap max-sm:hidden">{c.name}</TableCell>
                         <TableCell><Swatch value={c.light} /></TableCell>
@@ -159,7 +159,7 @@ function Semantics({ section }: { section?: string }) {
 function Primitives({ copy: [copied, copy] }: { copy: Copy }) {
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-base text-foreground-subtle">Colección <code className="font-mono">color primitives</code> de Figma. No se aplican directamente: usa los colores semánticos. Pulsa uno para copiarlo.</p>
+      <p className="text-base text-muted-foreground">Colección <code className="font-mono">color primitives</code> de Figma. No se aplican directamente: usa los colores semánticos. Pulsa uno para copiarlo.</p>
       {Object.entries(tokens.primitives).map(([scale, steps]) => (
         <section key={scale} aria-labelledby={`escala-${scale}`} className="flex flex-col gap-3">
           <h2 id={`escala-${scale}`} className="text-base font-medium">{scale}</h2>
@@ -173,7 +173,7 @@ function Primitives({ copy: [copied, copy] }: { copy: Copy }) {
                   </span>
                   <span className="flex flex-col p-2">
                     <span className="flex items-center justify-between text-xs font-medium">{step}{copied === value && <IconCheck aria-hidden className="size-4" />}</span>
-                    <span className="truncate font-mono text-xs text-foreground-subtle">{short(value)}</span>
+                    <span className="truncate font-mono text-xs text-muted-foreground">{short(value)}</span>
                   </span>
                 </button>
               </li>
@@ -222,7 +222,7 @@ function Samples({ id, title, token, list, className }: { id: string; title: str
           <li key={name} className="flex flex-col items-center gap-2 text-xs">
             <span aria-hidden className={`size-20 ${className} ${sample}`} />
             <span className="font-medium">{token}{name}</span>
-            <span className="font-mono text-foreground-subtle">{sample}</span>
+            <span className="font-mono text-muted-foreground">{sample}</span>
           </li>
         ))}
       </ul>
@@ -240,7 +240,7 @@ function Measures({ page }: { page: Page }) {
           {spaces.map(([name, px, sample]) => (
             <li key={name} className="flex items-center gap-4">
               <span className="w-20 font-medium">space/{name}</span>
-              <span className="w-14 text-foreground-subtle">{px}</span>
+              <span className="w-14 text-muted-foreground">{px}</span>
               <span aria-hidden className={`h-4 bg-primary ${sample}`} />
             </li>
           ))}
@@ -279,7 +279,7 @@ function Typography({ page }: { page: Page }) {
               <li>
               <span aria-hidden className={`text-4xl ${sample}`}>Aa {sample === "font-sans" && <span className="font-medium">Aa </span>}<strong className="font-bold">Aa</strong></span>
               <span className="text-xs font-medium">{name}</span>
-              <span className="font-mono text-xs text-foreground-subtle">{sample}</span>
+              <span className="font-mono text-xs text-muted-foreground">{sample}</span>
               </li>
             </Card>
           ))}
@@ -290,7 +290,7 @@ function Typography({ page }: { page: Page }) {
         <ul className="flex flex-col">
           {sizes.map(([name, sample]) => (
             <li key={name} className="flex min-w-0 items-baseline gap-4 border-b py-3">
-              <span className="w-12 shrink-0 text-xs text-foreground-subtle">{name}</span>
+              <span className="w-12 shrink-0 text-xs text-muted-foreground">{name}</span>
               {/* A partir de 6xl no caben los tres pesos en 360 px: en móvil queda el regular. */}
               <span className={`truncate ${sample}`}>Aa <span className={cn("font-medium", /^[6-9]/.test(name) && "max-sm:hidden")}>Aa</span> <strong className={cn("font-bold", /^[6-9]/.test(name) && "max-sm:hidden")}>Aa</strong></span>
             </li>
@@ -303,7 +303,7 @@ function Typography({ page }: { page: Page }) {
           {names.map((name) => {
             const Icon = catalog[component(name) as keyof typeof catalog]
             return (
-              <Card asChild key={name} size="sm" className="min-w-0 items-center gap-2 text-center text-xs text-foreground-subtle">
+              <Card asChild key={name} size="sm" className="min-w-0 items-center gap-2 text-center text-xs text-muted-foreground">
               <li>
                 {Icon && <Icon aria-hidden className="size-6 text-foreground" />}
                 <span className="max-w-full wrap-break-word">{name}</span>
@@ -327,7 +327,7 @@ function Layout({ page }: { page: Page }) {
       <Markdown file={page.file}>{body.slice(0, cut)}</Markdown>
       <section aria-labelledby="columnas" className="flex flex-col gap-4">
         <h3 id="columnas" className="text-base font-bold">En esta pantalla</h3>
-        <p className="text-base text-foreground-subtle"><span className="md:hidden">4 columnas, gutter 16.</span><span className="hidden md:inline lg:hidden">8 columnas, gutter 32.</span><span className="hidden lg:inline">12 columnas, gutter 32.</span></p>
+        <p className="text-base text-muted-foreground"><span className="md:hidden">4 columnas, gutter 16.</span><span className="hidden md:inline lg:hidden">8 columnas, gutter 32.</span><span className="hidden lg:inline">12 columnas, gutter 32.</span></p>
         <div aria-hidden className="grid grid-cols-4 gap-4 md:grid-cols-8 md:gap-8 lg:grid-cols-12">
           {Array.from({ length: 12 }, (_, i) => <span key={i} className={cn("h-24 rounded-sm bg-layer-03", i >= 4 && "hidden md:block", i >= 8 && "md:hidden lg:block")} />)}
         </div>

@@ -32,7 +32,7 @@ export function PageHeader({ className, title, as: Title = "h1", size = "md", br
             <Title className={cn("min-w-0 font-bold wrap-break-word", sm ? "text-xl" : "text-2xl")}>{title}</Title>
             {tag}
           </div>
-          {description && <p className={cn("max-w-prose text-foreground-subtle", sm ? "text-xs" : "text-sm")}>{description}</p>}
+          {description && <p className={cn("max-w-prose text-muted-foreground", sm ? "text-xs" : "text-sm")}>{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>

@@ -56,4 +56,4 @@ En `field-*`, hover usa `background/ghost/pressed` y pressed `background/default
 
 ## Tokens
 
-Los mismos que [Button](button.md), con `icon/*` para el icono.
+Los mismos que [Button](button.md); el icono usa el color del texto.

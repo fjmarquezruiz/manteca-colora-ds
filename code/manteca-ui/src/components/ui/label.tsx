@@ -6,7 +6,7 @@ import { Label as LabelPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { useFieldPart } from "./field-context"
 
-const labelVariants = cva("inline-flex items-center gap-1 font-medium text-field-foreground peer-disabled:text-field-foreground-disabled has-data-choice:gap-2", {
+const labelVariants = cva("inline-flex items-center gap-1 font-medium text-foreground peer-disabled:text-disabled-foreground has-data-choice:gap-2", {
   variants: {
     /** Tamaño del texto. */
     size: { sm: "text-xs", md: "text-sm", lg: "text-base" },
@@ -30,10 +30,10 @@ export function Label({ className, size, optional, id, htmlFor, children, ...pro
       data-slot="label"
       id={id ?? (linked ? auto : undefined)}
       htmlFor={htmlFor ?? (control?.group ? undefined : control?.id)}
-      className={cn(labelVariants({ size }), linked?.disabled && "text-field-foreground-disabled", className)}
+      className={cn(labelVariants({ size }), linked?.disabled && "text-disabled-foreground", className)}
       {...props}>
       {children}
-      {optional && <span className={cn("font-normal", linked?.disabled ? "text-field-foreground-disabled" : "text-field-foreground-secondary")}>(opcional)</span>}
+      {optional && <span className={cn("font-normal", linked?.disabled ? "text-disabled-foreground" : "text-muted-foreground")}>(opcional)</span>}
     </LabelPrimitive.Root>
   )
 }

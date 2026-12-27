@@ -26,7 +26,7 @@ export interface ChartProps extends Omit<React.ComponentProps<"figure">, "childr
 
 const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"]
 const swatches = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5"]
-const tick = { fill: "var(--foreground-subtle)", fontSize: 12 }
+const tick = { fill: "var(--muted-foreground)", fontSize: 12 }
 
 /** Entrada de las series: `slow` del sistema (300 ms) con `ease-enter`. Recharts no lee las variables CSS. */
 const motion = { animationDuration: 300, animationBegin: 0, animationEasing: "cubic-bezier(0, 0, 0.2, 1)" } as const
@@ -81,7 +81,7 @@ export function Chart({ label, showLabel = false, format = plainNumber, type = "
         {type === "donut" && (
           <p className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-2xl font-medium">{format(total)}</span>
-            <span className="text-xs text-foreground-subtle">{series[0].label}</span>
+            <span className="text-xs text-muted-foreground">{series[0].label}</span>
           </p>
         )}
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 480, height: 224 }}>
@@ -122,7 +122,7 @@ export function Chart({ label, showLabel = false, format = plainNumber, type = "
           {slices.map((s) => (
             <li key={s.name} className="flex items-center gap-1">
               <span aria-hidden className={cn("size-2.5 rounded-sm", s.swatch)} />
-              {s.name} <span className="text-foreground-subtle">{percent(s.value)}</span>
+              {s.name} <span className="text-muted-foreground">{percent(s.value)}</span>
             </li>
           ))}
         </ul>
@@ -138,7 +138,7 @@ export function Chart({ label, showLabel = false, format = plainNumber, type = "
         </ul>
       )}
       <details className="text-sm">
-        <summary className="w-fit cursor-pointer rounded-sm py-1 text-foreground-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Ver datos</summary>
+        <summary className="w-fit cursor-pointer rounded-sm py-1 text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Ver datos</summary>
         <Table size="sm" label={label}>
           <TableHeader>
             <TableRow>

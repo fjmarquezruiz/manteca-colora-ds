@@ -165,7 +165,7 @@ export function SidebarGroup({ label, children, className }: {
   const id = React.useId()
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      {label && <div id={id} className={cn("text-xs text-foreground-subtle", collapsed && "sr-only")}>{label}</div>}
+      {label && <div id={id} className={cn("text-xs text-muted-foreground", collapsed && "sr-only")}>{label}</div>}
       <ul aria-labelledby={label ? id : undefined} className="flex flex-col gap-1">{children}</ul>
     </div>
   )
@@ -201,7 +201,7 @@ export function SidebarItem({
     <Comp
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-10 items-center gap-3 rounded-lg text-sm text-ghost-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10",
+        "flex h-10 items-center gap-3 rounded-lg text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10",
         collapsed ? "justify-center" : "px-3",
         active && "bg-accent font-medium",
         className

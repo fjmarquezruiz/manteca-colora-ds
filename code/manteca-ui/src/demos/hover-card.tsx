@@ -15,8 +15,8 @@ function Examples() {
             <Avatar><AvatarFallback>AR</AvatarFallback></Avatar>
             <div className="flex flex-col gap-1">
               <p className="font-medium">Ana Ruiz</p>
-              <p className="text-foreground-subtle">Diseñadora de producto. Trabaja en el sistema de diseño.</p>
-              <p className="text-xs text-foreground-subtle">En el equipo desde 2024</p>
+              <p className="text-muted-foreground">Diseñadora de producto. Trabaja en el sistema de diseño.</p>
+              <p className="text-xs text-muted-foreground">En el equipo desde 2024</p>
             </div>
           </HoverCardContent>
         </HoverCard>

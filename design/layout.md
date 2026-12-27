@@ -115,7 +115,7 @@ Primero posición y espacio, después tamaño y peso, al final color.
 | Título de página | `2xl/bold` (`xl/bold` compacto) | `text/default/text-01` |
 | Título de sección o contenedor | `base/bold` (`sm/bold` compacto) | `text/default/text-01` |
 | Contenido | `sm/regular` (`base/regular` en páginas editoriales) | `text/default/text-01` |
-| Descripción | `sm/regular` | `text/default/text-03` |
+| Descripción | `sm/regular` | `text/default/text-04` |
 | Ayuda | `sm/regular` o `xs/regular` | `text/default/text-04` |
 
 | Elevación | Superficie | Separación |

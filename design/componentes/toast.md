@@ -64,4 +64,4 @@ Con movimiento reducido no hay animación de entrada ni de salida.
 
 ## Tokens
 
-`background/default/floating`, `shadow/lg`; icono con `icon/info`, `success`, `warning` y `danger/default` (default, `icon/default/icon-01`). En código, el icono usa `text-*`, con el mismo valor: `icon/*` no tiene variable CSS.
+`background/default/floating`, `shadow/lg`; icono con `text/{info,success,warning,danger}/default` (default, `text/default/text-01`).

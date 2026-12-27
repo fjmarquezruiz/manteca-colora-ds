@@ -52,4 +52,4 @@ import { Questionnaire } from "@/components/ui/questionnaire"
 
 ## Tokens
 
-`card`, `border`, `primary`, `field-helper-error`. Sin tokens nuevos.
+`card`, `border`, `primary`, `foreground-danger`. Sin tokens nuevos.

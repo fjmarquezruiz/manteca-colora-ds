@@ -60,4 +60,4 @@ Barra, panel y enlaces llenan el ancho.
 
 ## Tokens
 
-`ghost-foreground`, `accent`, `popover`, `border`, `ring`, `shadow-md`. Sin tokens nuevos.
+`foreground`, `accent`, `popover`, `border`, `ring`, `shadow-md`. Sin tokens nuevos.

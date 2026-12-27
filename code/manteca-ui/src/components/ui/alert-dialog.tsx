@@ -41,7 +41,7 @@ export function AlertDialogDescription({ className, ref: forwardedRef, ...props 
     <Primitive.Description
       ref={ref}
       tabIndex={scrolls ? 0 : undefined}
-      className={cn("min-h-5 shrink overflow-y-auto rounded-sm text-sm text-foreground-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)}
+      className={cn("min-h-5 shrink overflow-y-auto rounded-sm text-sm text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)}
       {...props}
     />
   )

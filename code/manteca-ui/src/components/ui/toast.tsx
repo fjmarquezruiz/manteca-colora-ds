@@ -20,7 +20,7 @@ const icons = {
   info: [IconInfoCircle, "text-info-foreground"],
   success: [IconCircleCheck, "text-success-foreground"],
   warning: [IconAlertTriangle, "text-warning-foreground"],
-  danger: [IconCircleX, "text-destructive-foreground"],
+  danger: [IconCircleX, "text-danger-foreground"],
 } as const
 
 type ToastProps = Omit<React.ComponentProps<typeof ToastPrimitive.Root>, "title"> & {
@@ -46,7 +46,7 @@ export function Toast({ className, variant = "default", title, description, acti
       <Icon aria-hidden className={cn("size-5 shrink-0", tone)} />
       <div className="flex flex-1 flex-col gap-0.5">
         <ToastPrimitive.Title className="text-sm font-medium">{title}</ToastPrimitive.Title>
-        {description && <ToastPrimitive.Description className="text-sm text-foreground-subtle">{description}</ToastPrimitive.Description>}
+        {description && <ToastPrimitive.Description className="text-sm text-muted-foreground">{description}</ToastPrimitive.Description>}
         {action && (
           <ToastPrimitive.Action asChild altText={action.altText}>
             <Button variant="secondary" size="sm" className="mt-2.5 self-start" onClick={action.onClick}>{action.label}</Button>

@@ -19,7 +19,7 @@ export function ContextMenuContent({ className, ...props }: React.ComponentProps
   )
 }
 export function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof Menu.Label>) {
-  return <Menu.Label className={cn("px-2 py-1.5 text-xs font-medium text-foreground-subtle", className)} {...props} />
+  return <Menu.Label className={cn("px-2 py-1.5 text-xs font-medium text-muted-foreground", className)} {...props} />
 }
 export function ContextMenuItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Menu.Item> & {
   /** Alto de la fila. */
@@ -75,7 +75,7 @@ export function ContextMenuSubContent({ className, ...props }: React.ComponentPr
   )
 }
 export function ContextMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={cn("ml-auto text-xs text-foreground-subtle", className)} {...props} />
+  return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
 }
 export function ContextMenuSeparator({ className, ...props }: React.ComponentProps<typeof Menu.Separator>) {
   return <Menu.Separator className={cn("my-1 h-px bg-border", className)} {...props} />

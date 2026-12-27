@@ -4,7 +4,7 @@ import { IconChevronDown, IconChevronUp } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
 const item =
-  "inline-flex h-10 items-center gap-1 rounded-lg px-3 text-ghost-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10"
+  "inline-flex h-10 items-center gap-1 rounded-lg px-3 text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10"
 
 /** Navegación principal con paneles. Los paneles se alinean con el inicio del menú. */
 export function NavigationMenu({ className, ...props }: React.ComponentProps<typeof Nav.Root>) {
@@ -49,7 +49,7 @@ export function NavigationMenuPanelLink({ className, title, asChild, children, .
   const content = (
     <>
       <span className="font-medium">{title}</span>
-      {description && <span className="text-foreground-subtle">{description}</span>}
+      {description && <span className="text-muted-foreground">{description}</span>}
     </>
   )
   return (

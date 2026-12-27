@@ -46,7 +46,7 @@ export function Slider({
       className={cn("group/slider relative flex w-full touch-none items-center select-none", size === "sm" ? "h-5" : "h-6", className)}
     >
       <SliderPrimitive.Track className={cn("relative grow overflow-hidden rounded-full bg-layer-04", sizes[size].track)}>
-        <SliderPrimitive.Range className="absolute h-full bg-primary group-data-disabled/slider:bg-primary-foreground-disabled" />
+        <SliderPrimitive.Range className="absolute h-full bg-primary group-data-disabled/slider:bg-disabled-foreground" />
       </SliderPrimitive.Track>
       {values.map((v, i) => (
         <SliderPrimitive.Thumb
@@ -56,7 +56,7 @@ export function Slider({
           aria-describedby={describedBy}
           aria-valuetext={getValueText?.(v)}
           className={cn(
-            "relative block shrink-0 rounded-full border-2 border-primary bg-background after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2 hover:bg-muted focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:border-primary-foreground-disabled",
+            "relative block shrink-0 rounded-full border-2 border-primary bg-background after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2 hover:bg-muted focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:border-disabled-foreground",
             sizes[size].thumb
           )}
         />

@@ -11,7 +11,6 @@ colors:
     info-hover: "#D6E2FF"
     secondary-hover: "#D4D4D4"
     badge: "#E5E5E5"
-    foreground-subtle: "#404040"
     background: "#FFFFFF"
     chart-1: "#034CFD"
     chart-2: "#E0742A"
@@ -31,11 +30,7 @@ colors:
     primary: "#0A0A0A"
     primary-hover: "#262626"
     primary-pressed: "#404040"
-    primary-disabled: "#F5F5F5"
     primary-foreground: "#FAFAFA"
-    primary-foreground-hover: "#FAFAFA"
-    primary-foreground-pressed: "#FAFAFA"
-    primary-foreground-disabled: "#A3A3A3"
     secondary: "#F5F5F5"
     secondary-foreground: "#0A0A0A"
     muted: "#F5F5F5"
@@ -46,49 +41,30 @@ colors:
     destructive: "#FEF2F2"
     destructive-hover: "#FECBCA"
     destructive-pressed: "#FCA6A5"
-    destructive-disabled: "#F5F5F5"
     destructive-foreground: "#B81F1D"
     destructive-foreground-hover: "#981D1C"
     destructive-foreground-pressed: "#7F1E1D"
-    destructive-foreground-disabled: "#A3A3A3"
+    disabled: "#F5F5F5"
+    disabled-foreground: "#A3A3A3"
+    danger: "#FEF2F2"
+    danger-hover: "#FEE2E2"
+    danger-foreground: "#B81F1D"
+    danger-border: "#DB2927"
     brand: "#E0742A"
     brand-hover: "#D2671F"
-    brand-pressed: "#C2601C"
-    brand-disabled: "#F5F5F5"
     brand-foreground: "#0A0A0A"
-    brand-foreground-hover: "#0A0A0A"
-    brand-foreground-pressed: "#0A0A0A"
-    brand-foreground-disabled: "#A3A3A3"
     brand-secondary: "#034CFD"
     brand-secondary-hover: "#023FD5"
-    brand-secondary-pressed: "#0133AC"
-    brand-secondary-disabled: "#F5F5F5"
     brand-secondary-foreground: "#FAFAFA"
-    brand-secondary-foreground-hover: "#FAFAFA"
-    brand-secondary-foreground-pressed: "#FAFAFA"
-    brand-secondary-foreground-disabled: "#A3A3A3"
     link: "#034CFD"
     link-hover: "#023FD5"
     link-pressed: "#0133AC"
-    link-disabled: "#A3A3A3"
     danger-link: "#B81F1D"
     danger-link-hover: "#981D1C"
     danger-link-pressed: "#7F1E1D"
-    danger-link-disabled: "#A3A3A3"
-    outline-foreground: "#0A0A0A"
-    outline-foreground-hover: "#0A0A0A"
-    outline-foreground-pressed: "#0A0A0A"
-    outline-foreground-disabled: "#A3A3A3"
     outline-border: "#D4D4D4"
     outline-border-hover: "#737373"
     outline-border-pressed: "#171717"
-    outline-border-disabled: "#E5E5E5"
-    outline-hover: "#F5F5F5"
-    outline-pressed: "#E5E5E5"
-    ghost-foreground: "#0A0A0A"
-    ghost-foreground-hover: "#0A0A0A"
-    ghost-foreground-pressed: "#0A0A0A"
-    ghost-foreground-disabled: "#A3A3A3"
     border: "#E5E5E5"
     input: "#737373"
     ring: "#034CFD"
@@ -104,34 +80,15 @@ colors:
     field: "#FFFFFF"
     field-hover: "#FAFAFA"
     field-pressed: "#F5F5F5"
-    field-disabled: "#F5F5F5"
-    field-readonly: "#F5F5F5"
-    field-foreground: "#0A0A0A"
-    field-foreground-secondary: "#525252"
-    field-foreground-disabled: "#A3A3A3"
     field-placeholder: "#737373"
     field-border-hover: "#404040"
     field-border-pressed: "#171717"
-    field-border-disabled: "#E5E5E5"
-    field-border-focus: "#034CFD"
-    field-border-error: "#DB2927"
-    field-border-success: "#3F800B"
-    field-border-warning: "#A47704"
-    field-helper: "#525252"
-    field-helper-error: "#B81F1D"
     field-helper-success: "#3F800B"
     field-helper-warning: "#775403"
-    field-helper-disabled: "#A3A3A3"
-    layer-01: "#FFFFFF"
     layer-02: "#FAFAFA"
     layer-03: "#F5F5F5"
     layer-04: "#E5E5E5"
     layer-05: "#D4D4D4"
-    inverse-layer-01: "#0C0C0D"
-    inverse-layer-02: "#171717"
-    inverse-layer-03: "#262626"
-    inverse-layer-04: "#404040"
-    inverse-layer-05: "#525252"
     overlay: "rgb(12 12 13 / 0.5)"
   dark:
     success-hover: "#34650F"
@@ -139,7 +96,6 @@ colors:
     info-hover: "#1C376F"
     secondary-hover: "#525252"
     badge: "#404040"
-    foreground-subtle: "#E5E5E5"
     background: "#0C0C0D"
     chart-1: "#709BFF"
     chart-2: "#D2671F"
@@ -159,11 +115,7 @@ colors:
     primary: "#FAFAFA"
     primary-hover: "#E5E5E5"
     primary-pressed: "#D4D4D4"
-    primary-disabled: "#262626"
     primary-foreground: "#0A0A0A"
-    primary-foreground-hover: "#0A0A0A"
-    primary-foreground-pressed: "#0A0A0A"
-    primary-foreground-disabled: "#737373"
     secondary: "#262626"
     secondary-foreground: "#FAFAFA"
     muted: "#262626"
@@ -173,50 +125,31 @@ colors:
     accent-foreground: "#FAFAFA"
     destructive: "#981D1C"
     destructive-hover: "#7F1E1D"
-    destructive-pressed: "#B81F1D"
-    destructive-disabled: "#262626"
+    destructive-pressed: "#450B0A"
     destructive-foreground: "#FEF2F2"
     destructive-foreground-hover: "#FEF2F2"
     destructive-foreground-pressed: "#FEF2F2"
-    destructive-foreground-disabled: "#737373"
+    disabled: "#262626"
+    disabled-foreground: "#737373"
+    danger: "#450B0A"
+    danger-hover: "#7F1E1D"
+    danger-foreground: "#FEE2E2"
+    danger-border: "#F77472"
     brand: "#E0742A"
     brand-hover: "#D2671F"
-    brand-pressed: "#C2601C"
-    brand-disabled: "#262626"
     brand-foreground: "#0A0A0A"
-    brand-foreground-hover: "#0A0A0A"
-    brand-foreground-pressed: "#0A0A0A"
-    brand-foreground-disabled: "#737373"
     brand-secondary: "#034CFD"
     brand-secondary-hover: "#023FD5"
-    brand-secondary-pressed: "#0133AC"
-    brand-secondary-disabled: "#262626"
     brand-secondary-foreground: "#FAFAFA"
-    brand-secondary-foreground-hover: "#FAFAFA"
-    brand-secondary-foreground-pressed: "#FAFAFA"
-    brand-secondary-foreground-disabled: "#737373"
     link: "#709BFF"
     link-hover: "#99B8FF"
     link-pressed: "#C2D4FF"
-    link-disabled: "#737373"
     danger-link: "#F77472"
     danger-link-hover: "#FCA6A5"
     danger-link-pressed: "#FECBCA"
-    danger-link-disabled: "#737373"
-    outline-foreground: "#FAFAFA"
-    outline-foreground-hover: "#FAFAFA"
-    outline-foreground-pressed: "#FAFAFA"
-    outline-foreground-disabled: "#737373"
     outline-border: "#404040"
     outline-border-hover: "#737373"
     outline-border-pressed: "#F5F5F5"
-    outline-border-disabled: "#262626"
-    outline-hover: "#262626"
-    outline-pressed: "#404040"
-    ghost-foreground: "#FAFAFA"
-    ghost-foreground-hover: "#FAFAFA"
-    ghost-foreground-pressed: "#FAFAFA"
-    ghost-foreground-disabled: "#737373"
     border: "#262626"
     input: "#737373"
     ring: "#709BFF"
@@ -232,34 +165,15 @@ colors:
     field: "#171717"
     field-hover: "#262626"
     field-pressed: "#404040"
-    field-disabled: "#262626"
-    field-readonly: "#262626"
-    field-foreground: "#FAFAFA"
-    field-foreground-secondary: "#D4D4D4"
-    field-foreground-disabled: "#737373"
     field-placeholder: "#A3A3A3"
     field-border-hover: "#D4D4D4"
     field-border-pressed: "#F5F5F5"
-    field-border-disabled: "#262626"
-    field-border-focus: "#709BFF"
-    field-border-error: "#F77472"
-    field-border-success: "#97EE43"
-    field-border-warning: "#FAD038"
-    field-helper: "#D4D4D4"
-    field-helper-error: "#F77472"
     field-helper-success: "#97EE43"
     field-helper-warning: "#FAD038"
-    field-helper-disabled: "#737373"
-    layer-01: "#0C0C0D"
     layer-02: "#171717"
     layer-03: "#262626"
     layer-04: "#404040"
     layer-05: "#525252"
-    inverse-layer-01: "#FFFFFF"
-    inverse-layer-02: "#FAFAFA"
-    inverse-layer-03: "#F5F5F5"
-    inverse-layer-04: "#E5E5E5"
-    inverse-layer-05: "#D4D4D4"
     overlay: "rgb(12 12 13 / 0.7)"
 typography:
   body-xs:
@@ -374,7 +288,7 @@ components:
     height: "40px"
   button-primary-hover:
     backgroundColor: "{colors.light.primary-hover}"
-    textColor: "{colors.light.primary-foreground-hover}"
+    textColor: "{colors.light.primary-foreground}"
     rounded: "{rounded.lg}"
   button-destructive:
     backgroundColor: "{colors.light.destructive}"
@@ -384,7 +298,7 @@ components:
     height: "40px"
   input:
     backgroundColor: "{colors.light.field}"
-    textColor: "{colors.light.field-foreground}"
+    textColor: "{colors.light.foreground}"
     rounded: "{rounded.lg}"
     height: "40px"
   card:
@@ -407,6 +321,10 @@ components:
     backgroundColor: "{colors.light.info}"
     textColor: "{colors.light.info-foreground}"
     rounded: "{rounded.full}"
+  tag-danger:
+    backgroundColor: "{colors.light.danger}"
+    textColor: "{colors.light.danger-foreground}"
+    rounded: "{rounded.full}"
   button-primary-dark:
     backgroundColor: "{colors.dark.primary}"
     textColor: "{colors.dark.primary-foreground}"
@@ -415,7 +333,7 @@ components:
     height: "40px"
   button-primary-hover-dark:
     backgroundColor: "{colors.dark.primary-hover}"
-    textColor: "{colors.dark.primary-foreground-hover}"
+    textColor: "{colors.dark.primary-foreground}"
     rounded: "{rounded.lg}"
   button-destructive-dark:
     backgroundColor: "{colors.dark.destructive}"
@@ -425,7 +343,7 @@ components:
     height: "40px"
   input-dark:
     backgroundColor: "{colors.dark.field}"
-    textColor: "{colors.dark.field-foreground}"
+    textColor: "{colors.dark.foreground}"
     rounded: "{rounded.lg}"
     height: "40px"
   card-dark:
@@ -447,6 +365,10 @@ components:
   tag-info-dark:
     backgroundColor: "{colors.dark.info}"
     textColor: "{colors.dark.info-foreground}"
+    rounded: "{rounded.full}"
+  tag-danger-dark:
+    backgroundColor: "{colors.dark.danger}"
+    textColor: "{colors.dark.danger-foreground}"
     rounded: "{rounded.full}"
 ---
 # Manteca Colora · Sistema de diseño
@@ -496,9 +418,10 @@ Semánticos, en claro y oscuro (`colors.light.*`, `colors.dark.*`; en CSS, `--no
 - `primary`: acciones y estados seleccionados. Es neutro.
 - `brand` (Untada `#E0742A`, texto oscuro): color de marca. `brand-secondary` (`#034CFD`, texto claro): secundario. Solo identidad (marca junto al nombre, panel de Login), nunca botones ni controles, ni texto de una sobre la otra. Los enlaces usan `link`.
 - `accent` es el gris de hover de shadcn, no el color de acento.
-- `destructive`, `success`, `warning`, `info`: estados. El color nunca va solo.
+- `danger`, `success`, `warning`, `info`: estados. El color nunca va solo. `destructive`: solo acciones que eliminan.
+- `disabled` y `disabled-foreground`: lo desactivado, igual en todas las piezas.
 - Superficies: `background` y `card`; paneles flotantes, `popover`.
-- Texto: `foreground`; secundario, `foreground-subtle`; auxiliar, `muted-foreground`.
+- Texto: `foreground`; secundario, `muted-foreground`.
 
 ## Typography
 
@@ -683,7 +606,7 @@ Siempre por fuera: 2 px en `ring` (Figma: `border/focus`, `border/width/2`), sep
 - Código: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`, sin `outline-none` en la misma pieza (lo anula). El hueco es transparente, así que vale sobre cualquier fondo, y el contorno sigue con contraste forzado. No uses `ring` para el foco. Si el foco está dentro, lo dibuja el contenedor con `has-[…:focus-visible]:`. En piezas pegadas, `focus-visible:relative z-10` para que no lo tape la vecina.
 - Figma: capa `focus-ring` (`_ButtonFocusRing`), 4 px mayor que la pieza, sin recorte.
 - Un contenedor con `overflow` necesita al menos 4 px de margen interior.
-- Campos: el borde no cambia; el anillo usa `field-border-focus` o el color del estado (error, success, warning).
+- Campos: el borde no cambia; el anillo usa `ring` o el color del estado (error, success, warning).
 - Excepciones: las zonas con scroll (Scroll Area, cuerpo de Dialog, Drawer y Alert Dialog, Table, Code Block, avisos de Toast) lo llevan por dentro (`-outline-offset-2`) porque fuera se recorta; la búsqueda de Command cambia su línea inferior; Banner usa el color de su texto; el tirador de Resizable rodea una línea de 1 px.
 
 Revisados en Chrome: teclado, axe en claro y oscuro y 360 px. Lector de pantalla, Safari y Firefox probados a mano el 2026-12-27. Sin probar en móvil físico.
@@ -696,8 +619,6 @@ Hallazgo de axe aceptado: `aria-hidden-focus` en Context Menu y Navigation Menu 
 - Probar en un móvil físico.
 - Select no tiene animación de salida (limitación de Radix).
 - Quitar (Tag) y «más niveles» (Breadcrumb) miden 24 px y siguen hechos a mano: IconButton no tiene ese tamaño.
-- No existe `border/danger/default` (Alert usa `border/form/error`).
-- `icon/*` no tiene variables CSS: en código el icono hereda el color del texto.
 
 ## Límites y archivo
 

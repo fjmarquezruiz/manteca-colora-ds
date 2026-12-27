@@ -12,7 +12,7 @@ export const bannerVariants = cva("flex w-full items-center gap-3 pr-2 pl-4", {
       info: "bg-info text-info-foreground [&_[data-slot=banner-dismiss]]:hover:bg-info-hover",
       success: "bg-success text-success-foreground [&_[data-slot=banner-dismiss]]:hover:bg-success-hover",
       warning: "bg-warning text-warning-foreground [&_[data-slot=banner-dismiss]]:hover:bg-warning-hover",
-      danger: "bg-destructive text-destructive-foreground [&_[data-slot=banner-dismiss]]:hover:bg-destructive-hover",
+      danger: "bg-danger text-danger-foreground [&_[data-slot=banner-dismiss]]:hover:bg-danger-hover",
     },
     /** Alto y texto. */
     size: { sm: "min-h-10 py-1 text-xs", md: "min-h-12 py-2 text-sm" },

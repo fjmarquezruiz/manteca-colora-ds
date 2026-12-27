@@ -18,7 +18,7 @@ export function DropdownMenuContent({ className, sideOffset = 4, align = "start"
   )
 }
 export function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof Menu.Label>) {
-  return <Menu.Label className={cn("px-2 py-1.5 text-xs font-medium text-foreground-subtle", className)} {...props} />
+  return <Menu.Label className={cn("px-2 py-1.5 text-xs font-medium text-muted-foreground", className)} {...props} />
 }
 export function DropdownMenuItem({ className, size = "sm", variant = "default", ...props }: React.ComponentProps<typeof Menu.Item> & {
   /** Alto de la fila. */
@@ -74,7 +74,7 @@ export function DropdownMenuSubContent({ className, ...props }: React.ComponentP
   )
 }
 export function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={cn("ml-auto text-xs text-foreground-subtle", className)} {...props} />
+  return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
 }
 export function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof Menu.Separator>) {
   return <Menu.Separator className={cn("my-1 h-px bg-border", className)} {...props} />

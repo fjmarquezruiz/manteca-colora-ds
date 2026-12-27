@@ -23,7 +23,7 @@ export function Switch(input: React.ComponentProps<typeof SwitchPrimitive.Root> 
       data-choice={size}
       aria-invalid={status === "error" || undefined}
       className={cn(
-        "peer group relative after:absolute after:inset-x-0 after:top-1/2 after:h-6 after:-translate-y-1/2 inline-flex shrink-0 items-center rounded-full bg-input px-0.5 transition-colors hover:bg-field-border-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:bg-layer-04 data-[state=checked]:bg-primary data-[state=checked]:hover:bg-primary-hover disabled:data-[state=checked]:bg-primary-disabled",
+        "peer group relative after:absolute after:inset-x-0 after:top-1/2 after:h-6 after:-translate-y-1/2 inline-flex shrink-0 items-center rounded-full bg-input px-0.5 transition-colors hover:bg-field-border-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:bg-layer-04 data-[state=checked]:bg-primary data-[state=checked]:hover:bg-primary-hover disabled:data-[state=checked]:bg-disabled",
         sizes[size][0],
         className
       )}
@@ -31,7 +31,7 @@ export function Switch(input: React.ComponentProps<typeof SwitchPrimitive.Root> 
     >
       <SwitchPrimitive.Thumb
         className={cn(
-          "block rounded-full bg-background transition-transform group-disabled:data-[state=checked]:bg-primary-foreground-disabled",
+          "block rounded-full bg-background transition-transform group-disabled:data-[state=checked]:bg-disabled-foreground",
           sizes[size][1]
         )}
       />

@@ -282,7 +282,7 @@ export function DataTable<T>({
         )
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p ref={status} role="status" tabIndex={-1} className="rounded-sm text-sm text-foreground-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+        <p ref={status} role="status" tabIndex={-1} className="rounded-sm text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           {loading ? "Cargando…" : failed ? "" : selected && !bulkActions ? `${selected} de ${available} ${available === 1 ? "seleccionada" : "seleccionadas"}` : `${total} ${total === 1 ? "resultado" : "resultados"}`}
         </p>
         {!pending && !failed && pageCount > 1 && (

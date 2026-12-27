@@ -29,7 +29,7 @@ export function Attachment({ name, description, state = "done", size = "md", ima
       data-slot="attachment"
       data-state={state}
       className={cn(
-        "relative flex w-64 max-w-full min-w-0 items-center rounded-xl border bg-card text-card-foreground data-[state=error]:border-field-border-error",
+        "relative flex w-64 max-w-full min-w-0 items-center rounded-xl border bg-card text-card-foreground data-[state=error]:border-danger-border",
         sm ? "gap-2 p-1.5" : "gap-3 p-2",
         href && "has-[a:hover]:bg-accent has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
         className
@@ -40,7 +40,7 @@ export function Attachment({ name, description, state = "done", size = "md", ima
         {state === "uploading" ? (
           <Spinner size="sm" aria-label={`Subiendo ${name}`} />
         ) : state === "error" ? (
-          <IconAlertTriangle aria-hidden className="size-4 text-field-helper-error" />
+          <IconAlertTriangle aria-hidden className="size-4 text-foreground-danger" />
         ) : image ? (
           <img src={image} alt="" className="size-full object-cover" />
         ) : (
@@ -53,7 +53,7 @@ export function Attachment({ name, description, state = "done", size = "md", ima
         ) : (
           <span title={name} className="truncate text-sm font-medium">{name}</span>
         )}
-        <span role={state === "error" ? "alert" : undefined} className={cn("truncate text-xs", state === "error" ? "text-field-helper-error" : "text-foreground-subtle")}>
+        <span role={state === "error" ? "alert" : undefined} className={cn("truncate text-xs", state === "error" ? "text-foreground-danger" : "text-muted-foreground")}>
           {description}
         </span>
       </div>

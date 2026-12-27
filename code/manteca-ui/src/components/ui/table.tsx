@@ -66,8 +66,8 @@ export function TableCell({ className, pinned, ...props }: React.ComponentProps<
   /** Deja la columna fija a la derecha. */
   pinned?: boolean
 }) {
-  return <td data-pinned={pinned || undefined} className={cn("px-3 align-middle text-foreground-subtle", pinned && pin, className)} {...props} />
+  return <td data-pinned={pinned || undefined} className={cn("px-3 align-middle text-muted-foreground", pinned && pin, className)} {...props} />
 }
 export function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
-  return <caption className={cn("px-3 py-2 text-left text-foreground-subtle", className)} {...props} />
+  return <caption className={cn("px-3 py-2 text-left text-muted-foreground", className)} {...props} />
 }

@@ -40,10 +40,10 @@ export function FieldContent({ className, ...props }: React.ComponentProps<"div"
 export function FieldDescription({ className, id, ...props }: React.ComponentProps<"p">) {
   const auto = React.useId()
   const { field } = useFieldPart("description", id ?? auto)
-  return <p id={id ?? auto} className={cn("text-sm", field?.disabled ? "text-field-helper-disabled" : "text-field-helper", className)} {...props} />
+  return <p id={id ?? auto} className={cn("text-sm", field?.disabled ? "text-disabled-foreground" : "text-muted-foreground", className)} {...props} />
 }
 
-const tones = { error: "text-field-helper-error", success: "text-field-helper-success", warning: "text-field-helper-warning" }
+const tones = { error: "text-foreground-danger", success: "text-field-helper-success", warning: "text-field-helper-warning" }
 
 /** Mensaje de validación. Sin `status` usa el del Field o, si no tiene, `error`. */
 export function FieldMessage({ className, id, status, ...props }: React.ComponentProps<"p"> & {
@@ -55,7 +55,7 @@ export function FieldMessage({ className, id, status, ...props }: React.Componen
   const inherited = context?.status
   const shown = status ?? (inherited && inherited !== "default" ? inherited : "error")
   useFieldPart("message", id ?? auto, { status: shown })
-  return <p id={id ?? auto} role={shown === "error" ? "alert" : "status"} className={cn("text-sm", context?.disabled ? "text-field-helper-disabled" : tones[shown], className)} {...props} />
+  return <p id={id ?? auto} role={shown === "error" ? "alert" : "status"} className={cn("text-sm", context?.disabled ? "text-disabled-foreground" : tones[shown], className)} {...props} />
 }
 
 /** Fila bajo el control: mensaje a la izquierda y contador a la derecha. */
@@ -77,7 +77,7 @@ export function FieldCounter({ className, id, current, max, ...props }: React.Co
   const auto = React.useId()
   const { field } = useFieldPart("counter", id ?? auto)
   return (
-    <p id={id ?? auto} className={cn("text-sm tabular-nums", field?.disabled ? "text-field-helper-disabled" : over ? "text-field-helper-error" : "text-field-helper", className)} {...props}>
+    <p id={id ?? auto} className={cn("text-sm tabular-nums", field?.disabled ? "text-disabled-foreground" : over ? "text-foreground-danger" : "text-muted-foreground", className)} {...props}>
       <span aria-hidden>{current}/{max}</span>
       <span className="sr-only">{current} de {max} caracteres</span>
       <span className="sr-only" aria-live="polite">{over ? ". Has superado el límite" : ""}</span>

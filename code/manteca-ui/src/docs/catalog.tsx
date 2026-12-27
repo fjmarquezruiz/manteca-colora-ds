@@ -54,7 +54,7 @@ function Search({ open, onOpenChange }: { open: boolean; onOpenChange: (open: bo
           {colorNames.map(({ token, name }) => (
             <CommandItem key={token} value={token} keywords={[name]} onSelect={() => go(`/fundamentos/colores/${encodeURIComponent(token)}`)}>
               <span className="truncate">{token}</span>
-              <CommandShortcut className="hidden font-mono text-sm text-foreground-subtle sm:flex">{name}</CommandShortcut>
+              <CommandShortcut className="hidden font-mono text-sm text-muted-foreground sm:flex">{name}</CommandShortcut>
             </CommandItem>
           ))}
         </CommandGroup>
