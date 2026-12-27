@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 3.1.0 · 2026-12-27
+
+Catálogo: índice de plantillas con vista previa de cada una, enlace a su página y filtro por categorías.
+
 ## 3.0.0 · 2026-12-27
 
 Color y tokens: menos nombres para los mismos colores. De 128 variables a 85, y de 165 a 81 en la colección `color` de Figma. El paquete de tokens pasa a la 2.0.0.

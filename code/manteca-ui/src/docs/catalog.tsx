@@ -10,12 +10,13 @@ import { PageHeader } from "@/components/ui/page-header"
 import { Separator } from "@/components/ui/separator"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
 import { cn, plain } from "@/lib/utils"
-import { groups, pages, read, type Page } from "./content"
+import { groups, pages, read, templateIndex, type Page } from "./content"
 import { ComponentSheet } from "./component"
 import { Preview } from "./preview"
 import { colorNames, foundationViews } from "./foundations"
 import { Home } from "./home"
 import { Markdown } from "./markdown"
+import { TemplateGallery } from "./templates"
 import { useRoute } from "./router"
 
 const contentId = "contenido"
@@ -161,7 +162,7 @@ function Document({ page, section, dark }: { page: Page; section?: string; dark:
         />
       </div>
       <div className={cn("mx-auto flex flex-col gap-8 p-4 md:p-8", width)}>
-        {page.template ? (
+        {page === templateIndex ? <TemplateGallery dark={dark} /> : page.template ? (
           <>
             <Preview demo={page.template} title={page.title} dark={dark} template />
             <Markdown file={page.file}>{body}</Markdown>

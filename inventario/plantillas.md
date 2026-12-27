@@ -22,6 +22,7 @@ La primera versión de la fase 1 usaba bien los componentes, pero quedó visualm
 - Código en `code/manteca-ui/src/templates/<id>.tsx`, con datos de ejemplo en español.
 - Entrada en `registry.json` (bloque de shadcn) para instalarla en otro proyecto.
 - Vista en el catálogo y ficha en `design/plantillas/<id>.md`.
+- Categoría en la tabla de su fase: con ella el [índice de plantillas](../code/manteca-ui/README.md#catálogo) la filtra. Aparece allí sola.
 - Pantalla en Figma (página «Plantillas»), con instancias del sistema y documentación en español.
 - Revisión a 360, 768 y 1280 px, en claro y oscuro, con teclado y contraste.
 
@@ -33,88 +34,88 @@ Reglas: solo componentes y tokens existentes, siguiendo [design/layout.md](../de
 
 Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px.
 
-| Plantilla | Id | Piezas principales | Falta |
-| --- | --- | --- | --- |
-| Login | `login` | Field, Input, Password Input, Button, Link, Alert | — |
-| Ajustes | `settings` | App Header, Page Header, Form Section, Field, Textarea, Settings Row, Switch, Select, Avatar, Alert Dialog | — |
-| Dashboard | `dashboard` | App Header, Page Header, Stat Card, Chart, Table, Progress | — |
-| Tabla con filtros | `table-filter` | Page Header, Filter Bar, Select, Data Table, Avatar, Tag, Sheet, Drawer | — |
-| Detalle de registro | `detail-page` | Page Header, Tabs, Item, Description List, Timeline, Field, Textarea, Tag, Alert Dialog | — |
-| Asistente paso a paso | `form-wizard` | Stepper, Field, Select, Choice Card, Radio Group, Description List, Toast | — |
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Login | `login` | Acceso | Field, Input, Password Input, Button, Link, Alert | — |
+| Ajustes | `settings` | Ajustes | App Header, Page Header, Form Section, Field, Textarea, Settings Row, Switch, Select, Avatar, Alert Dialog | — |
+| Dashboard | `dashboard` | Dashboards | App Header, Page Header, Stat Card, Chart, Table, Progress | — |
+| Tabla con filtros | `table-filter` | Tablas | Page Header, Filter Bar, Select, Data Table, Avatar, Tag, Sheet, Drawer | — |
+| Detalle de registro | `detail-page` | Detalle | Page Header, Tabs, Item, Description List, Timeline, Field, Textarea, Tag, Alert Dialog | — |
+| Asistente paso a paso | `form-wizard` | Formularios | Stepper, Field, Select, Choice Card, Radio Group, Description List, Toast | — |
 
 ## Fase 2. Acceso, ajustes y estructura
 
-| Plantilla | Id | Piezas principales | Falta |
-| --- | --- | --- | --- |
-| Login en tarjeta | `login-card` | Card, Field, Separator | — |
-| Login a dos columnas | `login-split` | Field, Aspect Ratio, Empty | — |
-| Login con SSO | `login-sso` | Card, Button, Avatar | — |
-| Ajustes con menú lateral | `settings-sidebar` | Sidebar, Settings Row, Form Section | — |
-| Ajustes en diálogo | `settings-dialog` | Dialog, Tabs, Settings Row | Tarjeta seleccionable |
-| Navegación superior | `shell-top-nav` | App Header, Navigation Menu, User Menu | — |
-| Navegación lateral | `shell-side-nav` | Sidebar, User Menu | — |
-| Navegación combinada | `shell-nav` | App Header, Sidebar, Command | — |
-| Página en blanco | `blank` | Rejilla de layout | — |
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Login en tarjeta | `login-card` | Acceso | Card, Field, Separator | — |
+| Login a dos columnas | `login-split` | Acceso | Field, Aspect Ratio, Empty | — |
+| Login con SSO | `login-sso` | Acceso | Card, Button, Avatar | — |
+| Ajustes con menú lateral | `settings-sidebar` | Ajustes | Sidebar, Settings Row, Form Section | — |
+| Ajustes en diálogo | `settings-dialog` | Ajustes | Dialog, Tabs, Settings Row | Tarjeta seleccionable |
+| Navegación superior | `shell-top-nav` | Estructura | App Header, Navigation Menu, User Menu | — |
+| Navegación lateral | `shell-side-nav` | Estructura | Sidebar, User Menu | — |
+| Navegación combinada | `shell-nav` | Estructura | App Header, Sidebar, Command | — |
+| Página en blanco | `blank` | Estructura | Rejilla de layout | — |
 
 ## Fase 3. Tablas y formularios
 
-| Plantilla | Id | Piezas principales | Falta |
-| --- | --- | --- | --- |
-| Tabla básica | `table` | Table, Dropdown Menu, Tag | — |
-| Tabla a página completa | `table-page` | Data Table, Filter Bar, Hover Card | Búsqueda avanzada |
-| Tabla agrupada | `table-grouped` | Data Table, Popover, Dialog | Búsqueda avanzada |
-| Tabla en árbol | `table-tree` | Table, Tree View, Breadcrumb | Render de Markdown |
-| Tabla desplegable | `table-collapsible` | Table, Collapsible, Progress | — |
-| Tabla comparativa | `table-comparison` | Table, Switch, Tooltip | — |
-| Bandeja de entrada | `table-inbox` | Table, Resizable, Attachment, Drawer | Lightbox |
-| Contacto | `contact-form` | Field, Textarea, Checkbox | — |
-| Formulario a dos columnas | `form-two-column` | Form Section, Field, Aspect Ratio | — |
-| Pago | `payment-form` | Field, Radio Group, Collapsible | — |
-| Asistente en diálogo | `form-wizard-dialog` | Dialog, Stepper, Date Picker | — |
-| Asistente en línea | `form-wizard-inline` | Stepper, Collapsible, Spinner | — |
-| Asistente vertical | `form-wizard-vertical` | Stepper, File Upload, Progress | — |
-| Compra por pasos | `checkout-wizard` | Stepper, Number Input, Banner | — |
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Tabla básica | `table` | Tablas | Table, Dropdown Menu, Tag | — |
+| Tabla a página completa | `table-page` | Tablas | Data Table, Filter Bar, Hover Card | Búsqueda avanzada |
+| Tabla agrupada | `table-grouped` | Tablas | Data Table, Popover, Dialog | Búsqueda avanzada |
+| Tabla en árbol | `table-tree` | Tablas | Table, Tree View, Breadcrumb | Render de Markdown |
+| Tabla desplegable | `table-collapsible` | Tablas | Table, Collapsible, Progress | — |
+| Tabla comparativa | `table-comparison` | Tablas | Table, Switch, Tooltip | — |
+| Bandeja de entrada | `table-inbox` | Tablas | Table, Resizable, Attachment, Drawer | Lightbox |
+| Contacto | `contact-form` | Formularios | Field, Textarea, Checkbox | — |
+| Formulario a dos columnas | `form-two-column` | Formularios | Form Section, Field, Aspect Ratio | — |
+| Pago | `payment-form` | Formularios | Field, Radio Group, Collapsible | — |
+| Asistente en diálogo | `form-wizard-dialog` | Formularios | Dialog, Stepper, Date Picker | — |
+| Asistente en línea | `form-wizard-inline` | Formularios | Stepper, Collapsible, Spinner | — |
+| Asistente vertical | `form-wizard-vertical` | Formularios | Stepper, File Upload, Progress | — |
+| Compra por pasos | `checkout-wizard` | Formularios | Stepper, Number Input, Banner | — |
 
 ## Fase 4. Dashboards y detalle
 
-| Plantilla | Id | Piezas principales | Falta |
-| --- | --- | --- | --- |
-| Alertas | `dashboard-alert-rail` | Card, Item, Toggle Group, Empty | Punto de estado |
-| Embudo por cohortes | `dashboard-cohort-funnel` | Card, Table, Select | — |
-| Comparativa | `dashboard-comparison` | Card, Table, Progress | — |
-| Composición | `dashboard-composition` | Card, Chart, Table | — |
-| Progreso | `dashboard-progress` | Progress, Hover Card, Table | — |
-| Scorecard | `dashboard-scorecard` | Stat Card, Progress, Avatar | — |
-| Producto | `product-detail` | Carousel, Number Input, Toggle Group | Tarjeta seleccionable |
-| Curso | `course-detail` | Progress, Collapsible, Radio Group | — |
-| Tarea | `work-item-detail` | Description List, Avatar, Multi Select | Punto de estado |
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Alertas | `dashboard-alert-rail` | Dashboards | Card, Item, Toggle Group, Empty | Punto de estado |
+| Embudo por cohortes | `dashboard-cohort-funnel` | Dashboards | Card, Table, Select | — |
+| Comparativa | `dashboard-comparison` | Dashboards | Card, Table, Progress | — |
+| Composición | `dashboard-composition` | Dashboards | Card, Chart, Table | — |
+| Progreso | `dashboard-progress` | Dashboards | Progress, Hover Card, Table | — |
+| Scorecard | `dashboard-scorecard` | Dashboards | Stat Card, Progress, Avatar | — |
+| Producto | `product-detail` | Detalle | Carousel, Number Input, Toggle Group | Tarjeta seleccionable |
+| Curso | `course-detail` | Detalle | Progress, Collapsible, Radio Group | — |
+| Tarea | `work-item-detail` | Detalle | Description List, Avatar, Multi Select | Punto de estado |
 
 ## Fase 5. Documentación, galerías y portadas
 
-| Plantilla | Id | Piezas principales | Falta |
-| --- | --- | --- | --- |
-| Documentación | `documentation` | Card, Link | Tarjeta pulsable |
-| Documentación de diseño | `documentation-design` | Code Block, Tabs, Table | Índice «En esta página» |
-| Documentación técnica | `documentation-technical` | Code Block, Scroll Area | Índice «En esta página» |
-| Muestrario de temas | `theme-showcase` | Casi todo el sistema | — |
-| Galería clásica | `classic-gallery` | Aspect Ratio, Tabs | — |
-| Galería mixta | `mixed-gallery` | Aspect Ratio | — |
-| Galería lateral | `side-gallery` | Aspect Ratio, Separator | — |
-| Galería de producto | `product-gallery` | Card, Aspect Ratio | — |
-| Portada con galería | `gallery-hero` | Aspect Ratio, Button | — |
-| Portada centrada | `centered-hero` | Button, Aspect Ratio | — |
-| Biblioteca | `library` | Search Field, Toggle Group, Card | — |
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Documentación | `documentation` | Documentación | Card, Link | Tarjeta pulsable |
+| Documentación de diseño | `documentation-design` | Documentación | Code Block, Tabs, Table | Índice «En esta página» |
+| Documentación técnica | `documentation-technical` | Documentación | Code Block, Scroll Area | Índice «En esta página» |
+| Muestrario de temas | `theme-showcase` | Documentación | Casi todo el sistema | — |
+| Galería clásica | `classic-gallery` | Galerías | Aspect Ratio, Tabs | — |
+| Galería mixta | `mixed-gallery` | Galerías | Aspect Ratio | — |
+| Galería lateral | `side-gallery` | Galerías | Aspect Ratio, Separator | — |
+| Galería de producto | `product-gallery` | Galerías | Card, Aspect Ratio | — |
+| Portada con galería | `gallery-hero` | Portadas | Aspect Ratio, Button | — |
+| Portada centrada | `centered-hero` | Portadas | Button, Aspect Ratio | — |
+| Biblioteca | `library` | Galerías | Search Field, Toggle Group, Card | — |
 
 ## Fase 6. Aplicaciones
 
-| Plantilla | Id | Piezas principales | Falta |
-| --- | --- | --- | --- |
-| Chat de IA | `ai-chat` | Message Scroller, Chat Composer, Bubble, Code Block | Render de Markdown |
-| Inicio de chat de IA | `ai-chat-landing` | Chat Composer, Card | Tarjeta pulsable |
-| Mensajería | `messaging-shell` | Sidebar, Message, Chat Composer | Punto de estado |
-| Editor | `editor` | Toolbar, Textarea, Table | — |
-| IDE | `ide` | Resizable, Tree View, Code Block | — |
-| Editor de lienzo | `canvas-editor` | Toolbar, Resizable, Slider | Lienzo |
-| Explorador de archivos | `file-explorer` | Tree View, Item, Description List | — |
-| Kanban | `kanban-board` | Card, Tag, Dropdown Menu | Arrastrar y soltar, punto de estado |
-| Consola de incidencias | `incident-console` | Resizable, Item, Drawer | Búsqueda avanzada, punto de estado |
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Chat de IA | `ai-chat` | Aplicaciones | Message Scroller, Chat Composer, Bubble, Code Block | Render de Markdown |
+| Inicio de chat de IA | `ai-chat-landing` | Aplicaciones | Chat Composer, Card | Tarjeta pulsable |
+| Mensajería | `messaging-shell` | Aplicaciones | Sidebar, Message, Chat Composer | Punto de estado |
+| Editor | `editor` | Aplicaciones | Toolbar, Textarea, Table | — |
+| IDE | `ide` | Aplicaciones | Resizable, Tree View, Code Block | — |
+| Editor de lienzo | `canvas-editor` | Aplicaciones | Toolbar, Resizable, Slider | Lienzo |
+| Explorador de archivos | `file-explorer` | Aplicaciones | Tree View, Item, Description List | — |
+| Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | Arrastrar y soltar, punto de estado |
+| Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | Búsqueda avanzada, punto de estado |
