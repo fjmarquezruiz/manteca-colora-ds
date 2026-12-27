@@ -18,7 +18,7 @@ Dispara una acción. Etiquetas cortas que empiecen por verbo.
 - Código: los mismos nombres que en Figma. Admite `asChild`.
 - `link` (sm, md, lg) deja 4 px a cada lado: no tiene fondo.
 - `loading` (código: `loading`): un Spinner ocupa el sitio del icono. Conserva el color, no responde ni envía el formulario y mantiene el foco. Cambia el texto: «Guardando…». No se aplica con `asChild`.
-- Texto `xs/medium`, `sm/medium`, `base/medium` (12, 14 y 16 px). Iconos de 16, 16 y 24 px; solo con icono, 16, 20 y 24.
+- Texto `xs/medium`, `sm/medium`, `base/medium` (12, 14 y 16 px). Iconos de 14, 16 y 20 px (`icon/2xs`, `xs`, `sm`); solo con icono, 16, 20 y 24.
 
 ## Uso
 

@@ -33,7 +33,7 @@ En Figma, el set tiene además `type=joined` y `grouped` (60 variantes más, 120
 
 | Elemento | Función |
 | --- | --- |
-| Contenedor | Alto 32, 40 o 48 px; padding lateral 12, 16 o 20 px (`space/3`, `4`, `5`), como Button. Texto `xs`, `sm` o `base`. Solo con icono, cuadrado; en `md` el icono mide 20 px (en Figma, `icon/sm`) y con texto, 16. |
+| Contenedor | Alto 32, 40 o 48 px; padding lateral 12, 16 o 20 px (`space/3`, `4`, `5`), como Button. Texto `xs`, `sm` o `base`. Solo con icono, cuadrado; en `md` el icono mide 20 px (en Figma, `icon/sm`) y con texto, 14, 16 y 20 en `sm`, `md` y `lg`. |
 | Icono | Opcional (showIcon + icon). Sigue el color del texto. |
 | Etiqueta | Opcional (showLabel). Sin ella, da un nombre accesible. |
 
