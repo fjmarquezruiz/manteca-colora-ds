@@ -28,13 +28,6 @@ Texto de 14 px en `sm` y `md`, y 16 en `lg`.
 | Titula diciendo qué se abre. | No escondas algo necesario para decidir. |
 | Usa un solo bloque. | No lo encadenes como acordeón. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Disparador | Botón con etiqueta y chevron. |
-| Contenido | Bloque que aparece debajo. |
-
 ## Ejemplo
 
 ```tsx

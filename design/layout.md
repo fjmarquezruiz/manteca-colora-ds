@@ -2,6 +2,21 @@
 
 Cómo componer una pantalla con lo que ya existe: cuadrícula, espaciado, alineación, jerarquía y adaptación. No añade tokens. La idea de fondo es la de Dieter Rams: **menos, pero mejor**.
 
+Estas reglas viven solo aquí. `design.md` enlaza; `AGENTS.md` y la skill copian «En corto» con `npm run agents`.
+
+## En corto
+
+- Una tarea principal y una sola acción `primary` por vista. Antes de añadir una caja, una línea o un tamaño, prueba a quitar.
+- Espaciado con la escala de Tailwind (4 px), con menos espacio dentro de un grupo que entre grupos. Primero espacio, luego filete, al final Card; nunca una Card dentro de otra.
+- 4 columnas (gutter y margen de 16), 8 desde `md` y 12 desde `lg` (gutter y margen de 32). Se diseña primero a 360 px y no se pierden funciones al estrechar.
+- Títulos, texto y campos comparten el borde izquierdo; las cifras de una tabla van a la derecha; las piezas de una fila usan el mismo `size`.
+- Acciones a la izquierda, la principal primero. En la cabecera de página, a la derecha; en diálogos, a la derecha con la principal al final.
+- Jerarquía: posición y espacio, después tamaño y peso, al final color. Máximo cuatro tamaños de texto por vista.
+- Botones `md` dentro de Alert, Dialog, Sheet, Drawer y Card; `sm` solo en una Card `sm`.
+- Las tablas siempre siguen siendo tablas: si no caben, scroll horizontal, sin ocultar columnas.
+- Barras de scroll: solo las de Scroll Area (`default` y `soft`). El scroll nativo ya es `soft`; no estiles otra.
+- Los saltos a un sitio (ancla, `scrollIntoView`, `scrollTo`) ya son suaves desde `globals.css`: no lo definas por componente. `behavior: "instant"` solo al cambiar de página o al seguir contenido que llega.
+
 ## Principios
 
 Los diez principios del buen diseño de Dieter Rams, aplicados a una pantalla.
@@ -143,6 +158,11 @@ Al adaptar, en este orden:
 **Tablas:** siempre siguen siendo tablas. Si no caben, se desplazan en horizontal con la barra `soft` a la vista. No se cambian por listas o tarjetas ni se ocultan columnas. La columna de acciones fija es opcional; por defecto, no.
 
 Si una pieza depende de su hueco y no de la pantalla, usa container queries (`@container`), como Form Section y Description List.
+
+## Scroll
+
+- **Barras:** solo hay dos, las de [Scroll Area](componentes/scroll-area.md): `default` y `soft`. El scroll nativo (tablas, diálogos, listas, código) ya es `soft` desde `globals.css`; si hace falta la `default`, usa Scroll Area. Ningún componente ni plantilla define la suya, en código ni en Figma.
+- **Saltos:** todo salto a un sitio (índice «En esta página», ancla, «Ir al final») es suave, desde `globals.css`. Sin animación: con movimiento reducido, al cambiar de página, al seguir contenido que va llegando y al recorrer con las flechas una lista o un menú.
 
 ## Sí y no
 

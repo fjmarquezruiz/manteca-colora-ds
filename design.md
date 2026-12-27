@@ -473,15 +473,15 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 | --- | --- |
 | [design/tokens.md](design/tokens.md) | Color, espaciado, radios, bordes, breakpoints, grids y efectos |
 | [design/tipografia-e-iconos.md](design/tipografia-e-iconos.md) | Fuentes, estilos de texto e iconos |
-| [design/layout.md](design/layout.md) | Cómo componer pantallas: cuadrícula, espaciado, alineación, jerarquía y puntos de corte |
+| [design/layout.md](design/layout.md) | Cómo componer pantallas. Única fuente de las reglas de layout |
 | [design/contribuir.md](design/contribuir.md) | Cómo crear o modificar y qué actualizar |
-| [Skill `manteca-colora-diseno`](.claude/skills/manteca-colora-diseno/SKILL.md) | Reglas de layout y pasos de la revisión visual, reutilizables en otros proyectos |
+| [Skill `manteca-colora-diseno`](.claude/skills/manteca-colora-diseno/SKILL.md) | Cómo trabajar y revisar una interfaz, también en otros proyectos |
 | [design/agentes.md](design/agentes.md) | AGENTS.md y la skill de diseño |
 | [design/usar-en-otros-proyectos.md](design/usar-en-otros-proyectos.md) | Instalar y personalizar el sistema en otro proyecto |
 | [registry.json](registry.json) | Registro de shadcn (generado) |
 | [code/agents/AGENTS.md](code/agents/AGENTS.md) | Instrucciones para agentes de otros proyectos (generado) |
 | [code/manteca-tokens/](code/manteca-tokens/package.json) | Paquete npm de tokens |
-| [inventario/componentes.md](inventario/componentes.md) | Componentes existentes y pendientes, con prioridad y referencias |
+| [inventario/componentes.md](inventario/componentes.md) | Componentes por grupo, para qué sirve cada uno y qué mirar en otros sistemas |
 | [inventario/plantillas.md](inventario/plantillas.md) | Plan de plantillas de página, por fases |
 | [globals.css](code/manteca-ui/src/styles/globals.css) | Tokens para Tailwind y shadcn (claro y oscuro) |
 | [code/tokens.figma.json](code/tokens.figma.json) | Colores de Figma, para comprobar que el código coincide |
@@ -494,7 +494,7 @@ Ante una duda que no resuelva este archivo, elige la opción con menos piezas y 
 Semánticos, en claro y oscuro (`colors.light.*`, `colors.dark.*`; en CSS, `--nombre` y la clase `.dark`). Detalle: [design/tokens.md](design/tokens.md).
 
 - `primary`: acciones y estados seleccionados. Es neutro.
-- `brand` (Untada `#E0742A`, texto oscuro): color de marca. `brand-secondary` (`#034CFD`, texto claro): secundario. Solo identidad (marca junto al nombre, panel de Login), nunca botones ni controles. Los enlaces usan `link`.
+- `brand` (Untada `#E0742A`, texto oscuro): color de marca. `brand-secondary` (`#034CFD`, texto claro): secundario. Solo identidad (marca junto al nombre, panel de Login), nunca botones ni controles, ni texto de una sobre la otra. Los enlaces usan `link`.
 - `accent` es el gris de hover de shadcn, no el color de acento.
 - `destructive`, `success`, `warning`, `info`: estados. El color nunca va solo.
 - Superficies: `background` y `card`; paneles flotantes, `popover`.
@@ -506,13 +506,7 @@ Inter, solo regular (400), medium (500) y bold (600). Cuerpo en 400; controles y
 
 ## Layout
 
-- Espaciado con la escala de Tailwind (4 px).
-- Scroll: solo hay dos barras, las de [Scroll Area](design/componentes/scroll-area.md): `default` y `soft`. El scroll nativo (tablas, diálogos, listas, código) ya es `soft` desde `globals.css`; si hace falta la `default`, usa Scroll Area. Ningún componente ni plantilla define su propia barra, en código ni en Figma.
-- Tablas: siempre siguen siendo tablas. Si no caben, scroll horizontal con la barra `soft` a la vista; no se cambian por listas o tarjetas ni se ocultan columnas. Acciones fijas: opcional, por defecto no.
-- Desplazamiento: todo salto a un sitio (índice «En esta página», ancla, «Ir al final») es suave, desde `globals.css`; no se define por componente. Sin animación: con movimiento reducido, al cambiar de página, al seguir contenido que va llegando y al recorrer con las flechas una lista o un menú.
-- Breakpoints: 2xs 360, xs 480, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 4xl 1920. Todo debe funcionar a 360 px.
-- Cuadrícula: 4 columnas (gutter 16, margen 16), 8 desde `md` y 12 desde `lg` (gutter 32, margen 32). Contenedores de Tailwind, más `8xl` y `9xl`.
-- Antes de componer una pantalla, lee [design/layout.md](design/layout.md): principios, espaciado, alineación, jerarquía y puntos de corte.
+Espaciado de 4 px; cuadrícula de 4, 8 y 12 columnas; todo funciona a 360 px. Las reglas de composición, alineación, jerarquía, tablas y scroll están solo en [design/layout.md](design/layout.md): léelo antes de componer una pantalla.
 
 ### Redimensionado
 
@@ -673,11 +667,8 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 **No**
 
 - No poner valores sueltos ni usar primitivos de color en componentes.
-- No usar otros pesos que 400, 500 y 600.
 - No redibujar una pieza que ya existe.
 - No borrar estilos, variables, componentes o páginas sin comprobar usos y pedir confirmación.
-- No usar `brand` ni `brand-secondary` en botones ni controles.
-- No poner texto de `brand` sobre `brand-secondary`, ni al revés.
 
 ## Comprobaciones
 

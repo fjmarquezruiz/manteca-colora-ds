@@ -1,6 +1,7 @@
 import { IconCircleCheck } from "@tabler/icons-react"
 import { Marker } from "@/components/ui/marker"
 import { Spinner } from "@/components/ui/spinner"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -24,7 +25,7 @@ export default function Demo() {
         <Marker className="max-w-sm" {...args} />
         )}
       />
-      <Examples />
+      <Example title="Variantes"><Examples /></Example>
     </>
   )
 }

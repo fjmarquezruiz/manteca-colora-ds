@@ -1,4 +1,5 @@
 import { Chart } from "@/components/ui/chart"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const data = [
@@ -17,15 +18,43 @@ const share = [{ Canal: "Web", n: 660 }, { Canal: "App", n: 420 }, { Canal: "Tie
 
 function Examples() {
   return (
-    <div className="flex w-[480px] max-w-full flex-col gap-8">
-      <Chart label="Pedidos por canal" showLabel data={data} category="Mes" series={[...series] as [typeof series[0], typeof series[1], typeof series[2]]} />
-      <Chart label="Evolución web y app" type="line" data={data} category="Mes" series={[series[0], series[1]]} />
-      <Chart label="Canales en horizontal" type="bar-horizontal" data={data} category="Mes" series={[series[0], series[1]]} />
-      <Chart label="Reparto de pedidos" type="pie" data={share} category="Canal" series={[{ key: "n", label: "Pedidos" }]} />
-      <Chart label="Reparto de pedidos en dónut" type="donut" data={share} category="Canal" series={[{ key: "n", label: "Pedidos" }]} />
-      <Chart label="Ingresos por mes, en euros" showLabel type="line" format={euros} data={data.map((d) => ({ Mes: d.Mes, web: d.web * 125 }))} category="Mes" series={[series[0]]} />
-      <Chart label="Cinco canales" data={more} category="Mes" series={five} />
-    </div>
+    <>
+      <Example title="Barras">
+        <div className="w-[480px] max-w-full">
+          <Chart label="Pedidos por canal" showLabel data={data} category="Mes" series={[...series] as [typeof series[0], typeof series[1], typeof series[2]]} />
+        </div>
+      </Example>
+      <Example title="Líneas">
+        <div className="w-[480px] max-w-full">
+          <Chart label="Evolución web y app" type="line" data={data} category="Mes" series={[series[0], series[1]]} />
+        </div>
+      </Example>
+      <Example title="Barras horizontales">
+        <div className="w-[480px] max-w-full">
+          <Chart label="Canales en horizontal" type="bar-horizontal" data={data} category="Mes" series={[series[0], series[1]]} />
+        </div>
+      </Example>
+      <Example title="Sectores">
+        <div className="w-[480px] max-w-full">
+          <Chart label="Reparto de pedidos" type="pie" data={share} category="Canal" series={[{ key: "n", label: "Pedidos" }]} />
+        </div>
+      </Example>
+      <Example title="Dónut">
+        <div className="w-[480px] max-w-full">
+          <Chart label="Reparto de pedidos en dónut" type="donut" data={share} category="Canal" series={[{ key: "n", label: "Pedidos" }]} />
+        </div>
+      </Example>
+      <Example title="Con unidad">
+        <div className="w-[480px] max-w-full">
+          <Chart label="Ingresos por mes, en euros" showLabel type="line" format={euros} data={data.map((d) => ({ Mes: d.Mes, web: d.web * 125 }))} category="Mes" series={[series[0]]} />
+        </div>
+      </Example>
+      <Example title="Cinco series">
+        <div className="w-[480px] max-w-full">
+          <Chart label="Cinco canales" data={more} category="Mes" series={five} />
+        </div>
+      </Example>
+    </>
   )
 }
 

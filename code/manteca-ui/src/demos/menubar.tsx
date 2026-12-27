@@ -1,11 +1,12 @@
 import * as React from "react"
 import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@/components/ui/menubar"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Sizes() {
   return (
-    <div className="mb-4 flex flex-col items-start gap-4">
-      {(["md", "lg"] as const).map((size) => (
+    <div className="flex flex-col items-start gap-4">
+      {(["sm", "md", "lg"] as const).map((size) => (
         <Menubar key={size} size={size} aria-label={`Editor ${size}`}>
           {["Archivo", "Edición", "Ver"].map((name) => (
             <MenubarMenu key={name}>
@@ -23,7 +24,7 @@ function Examples() {
   const [ruler, setRuler] = React.useState(true)
   const [zoom, setZoom] = React.useState("100")
   return (
-    <div className="min-h-56">
+    <div>
       <Menubar aria-label="Editor">
         {[["Archivo", "Nuevo"], ["Edición", "Deshacer"], ["Ver", "Ampliar"]].map(([name, first]) => (
           <MenubarMenu key={name}>
@@ -93,8 +94,8 @@ export default function Demo() {
           )
         }}
       />
-      <Sizes />
-      <Examples />
+      <Example title="Todas las opciones"><Examples /></Example>
+      <Example title="Tamaños"><Sizes /></Example>
     </>
   )
 }

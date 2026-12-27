@@ -26,13 +26,6 @@ Figma: `value`. Código: `value`, `onValueChange`, `min`, `max`, `step`, `locale
 | Usa `allowEmpty` si la cantidad es opcional. | No uses 0 para decir «sin dato». |
 | Indica la unidad. | No cambies el valor con la rueda sin foco. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Restar y sumar | Botones cuadrados; se desactivan en el límite. |
-| Valor | Editable, centrado, con formato local. |
-
 ## Ejemplo
 
 ```tsx

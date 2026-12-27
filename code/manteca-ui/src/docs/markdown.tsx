@@ -20,7 +20,8 @@ const base: Components = {
   ol: ({ children }) => <ol className="flex max-w-prose list-decimal flex-col gap-2 pl-5">{children}</ol>,
   li: ({ children }) => <li className="[&>ul]:mt-2">{children}</li>,
   strong: ({ children }) => <strong className="font-bold">{children}</strong>,
-  code: ({ children }) => <code className="rounded-sm bg-muted px-1 font-mono text-sm wrap-break-word text-foreground">{children}</code>,
+  // Los tokens saltan de línea tras una barra, no a mitad de palabra.
+  code: ({ children }) => <code className="rounded-sm bg-muted px-1 font-mono text-sm wrap-break-word text-foreground">{typeof children === "string" ? children.split(/(?<=[/_])/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : part)) : children}</code>,
   pre: ({ node }) => {
     const code = find(node as Node, "code")[0] as Node & { properties?: { className?: string[] } }
     return <CodeBlock code={text(code).trimEnd()} language={code.properties?.className?.[0]?.replace("language-", "")} className="text-xs [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word" />
@@ -31,7 +32,7 @@ const base: Components = {
   tr: ({ children }) => <TableRow>{children}</TableRow>,
   th: ({ children }) => <TableHead>{children}</TableHead>,
   // En móvil la primera columna se queda a la vista mientras se desplaza el resto.
-  td: ({ children }) => <TableCell className="py-2 max-sm:first:sticky max-sm:first:left-0 max-sm:first:z-10 max-sm:first:bg-inherit max-sm:first:[&_code]:wrap-anywhere">{children}</TableCell>,
+  td: ({ children }) => <TableCell className="py-2 max-sm:first:sticky max-sm:first:left-0 max-sm:first:z-10 max-sm:first:bg-inherit">{children}</TableCell>,
 }
 
 /** Markdown del repositorio con los componentes del sistema. `inline` quita el párrafo, para usarlo dentro de otro texto. */

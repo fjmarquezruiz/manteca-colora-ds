@@ -24,13 +24,6 @@ Selección múltiple o confirmación.
 | Redacta la etiqueta en positivo. | No la uses para un cambio inmediato. |
 | Agrupa las opciones con un título. | No dejes la casilla sin etiqueta. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Caja | Marcada, vacía o parcial. |
-| Etiqueta | Texto de la opción (`Label`). |
-
 ## Ejemplo
 
 ```tsx

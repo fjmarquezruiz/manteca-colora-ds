@@ -1,13 +1,13 @@
 # Manteca Colora · Agentes
 
-El sistema trae dos ayudas para trabajar con agentes (Claude Code, Cursor, Copilot…). Las dos dicen lo mismo que esta documentación, en corto.
+El sistema trae dos ayudas para trabajar con agentes (Claude Code, Cursor, Copilot…). Las reglas de layout de las dos son «En corto», de [layout.md](layout.md#en-corto).
 
 | Ayuda | AGENTS.md | Skill `manteca-colora-diseno` |
 | --- | --- | --- |
-| Para qué | Que el agente use los componentes, las plantillas y los tokens del sistema | Reglas de layout y revisión visual antes de entregar |
+| Para qué | Que el agente use los componentes, las plantillas y los tokens del sistema | Cómo trabajar y revisar una interfaz antes de entregarla |
 | Dónde se usa | En los proyectos que instalan el sistema | Al diseñar, maquetar o revisar interfaces y componentes |
 | Archivo | [AGENTS.md](../code/agents/AGENTS.md) | [SKILL.md](../.claude/skills/manteca-colora-diseno/SKILL.md) |
-| Se mantiene | Se genera con `npm run agents`; no se edita a mano | Se edita a mano |
+| Se mantiene | Se genera con `npm run agents`; no se edita a mano | Se edita a mano, salvo «Layout», que lo escribe `npm run agents` |
 
 ## AGENTS.md
 

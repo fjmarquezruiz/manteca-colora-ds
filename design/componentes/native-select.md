@@ -26,13 +26,6 @@ Margen lateral, también del icono: 12 px; 16 px en `lg`.
 | Úsalo en móvil y formularios sencillos. | No intentes estilar la lista. |
 | Ordena las opciones con lógica. | No lo uses con dos opciones. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Campo | Muestra la opción elegida y un chevron. |
-| Lista | La pinta el sistema operativo; no se puede estilar. |
-
 ## Ejemplo
 
 ```tsx

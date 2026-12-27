@@ -15,6 +15,8 @@ Botón activado/desactivado. Para elegir entre opciones, Toggle Group; para un a
 
 Figma: `label`, `showIcon`, `showLabel`, `icon`.
 
+Texto `xs`, `sm` o `base` y padding lateral de 12, 16 o 20 px (`space/3`, `4`, `5`), como Button. El icono mide 14, 16 y 20 px con texto; solo, 20 en `md`.
+
 En Figma, el set tiene además `type=joined` y `grouped` (60 variantes más, 120 en total), solo para Toggle Group.
 
 ## Uso
@@ -28,14 +30,6 @@ En Figma, el set tiene además `type=joined` y `grouped` (60 variantes más, 120
 | --- | --- |
 | Mantén el mismo texto al activar. | No lo uses para ajustes de la aplicación. |
 | Nombra el botón si solo tiene icono. | No marques el estado solo con color sutil. |
-
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Contenedor | Alto 32, 40 o 48 px; padding lateral 12, 16 o 20 px (`space/3`, `4`, `5`), como Button. Texto `xs`, `sm` o `base`. Solo con icono, cuadrado; en `md` el icono mide 20 px (en Figma, `icon/sm`) y con texto, 14, 16 y 20 en `sm`, `md` y `lg`. |
-| Icono | Opcional (showIcon + icon). Sigue el color del texto. |
-| Etiqueta | Opcional (showLabel). Sin ella, da un nombre accesible. |
 
 ## Ejemplo
 

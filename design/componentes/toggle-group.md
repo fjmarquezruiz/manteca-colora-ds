@@ -27,13 +27,6 @@ Elementos: instancias de Toggle (`selected`, hover, pressed, focus). En `outline
 | Usa de 2 a 5 opciones. | No lo uses para ejecutar acciones. |
 | Usa solo iconos o solo texto. | No dejes iconos sin nombre. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Grupo | outline une los elementos, con un solo color de borde; default los separa con `space/1`. En los dos, la opción activada va con relleno primary. |
-| Elemento | Instancia de Toggle. selected indica la opción activa. |
-
 ## Ejemplo
 
 ```tsx

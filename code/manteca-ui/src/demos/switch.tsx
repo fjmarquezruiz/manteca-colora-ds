@@ -1,20 +1,26 @@
 import { Field } from "@/components/ui/field"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
-    <div className="flex flex-wrap gap-12">
-      {(["sm", "md", "lg"] as const).map((size) => (
-        <div key={size} className="flex flex-col gap-3">
-          <Label><Switch size={size} />Avisos por correo</Label>
-          <Label><Switch size={size} defaultChecked />Avisos en el móvil</Label>
-          <Field disabled orientation="horizontal" className="justify-start gap-2"><Switch size={size} /><Label>Desactivado</Label></Field>
-          <Field disabled orientation="horizontal" className="justify-start gap-2"><Switch size={size} defaultChecked /><Label>Desactivado y activo</Label></Field>
+    <>
+      <Example title="Estados">
+        <div className="flex flex-wrap items-center gap-6">
+          <Label><Switch />Apagado</Label>
+          <Label><Switch defaultChecked />Encendido</Label>
+          <Field disabled orientation="horizontal" className="w-auto justify-start gap-2"><Switch /><Label>Desactivado</Label></Field>
+          <Field disabled orientation="horizontal" className="w-auto justify-start gap-2"><Switch defaultChecked /><Label>Desactivado y encendido</Label></Field>
         </div>
-      ))}
-    </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex flex-wrap items-center gap-6">
+          {(["sm", "md", "lg"] as const).map((size) => <Label key={size}><Switch size={size} defaultChecked />{size}</Label>)}
+        </div>
+      </Example>
+    </>
   )
 }
 

@@ -1,14 +1,19 @@
 import { Separator } from "@/components/ui/separator"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-6">
-      <Separator />
-      <Separator>o</Separator>
-      <div className="flex h-10 items-center gap-4 text-sm"><span>Perfil</span><Separator orientation="vertical" /><span>Equipo</span><Separator orientation="vertical" /><span>Ajustes</span></div>
-      <div className="flex h-32 gap-4 text-sm"><span>Entrar</span><Separator orientation="vertical">o</Separator><span>Crear cuenta</span></div>
-    </div>
+    <>
+      <Example title="Horizontal, solo y con texto">
+        <Separator className="max-w-md" />
+        <Separator className="max-w-md">o</Separator>
+      </Example>
+      <Example title="Vertical, solo y con texto">
+        <div className="flex h-10 items-center gap-4 text-sm"><span>Perfil</span><Separator orientation="vertical" /><span>Equipo</span><Separator orientation="vertical" /><span>Ajustes</span></div>
+        <div className="flex h-32 items-center gap-4 text-sm"><span>Entrar</span><Separator orientation="vertical">o</Separator><span>Crear cuenta</span></div>
+      </Example>
+    </>
   )
 }
 

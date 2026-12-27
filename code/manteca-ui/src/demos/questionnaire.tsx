@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Questionnaire, type Question } from "@/components/ui/questionnaire"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const questions: Question[] = [
@@ -28,7 +29,7 @@ export default function Demo() {
         <Questionnaire key={JSON.stringify(args)} className="w-full max-w-md" aria-label="Pregunta de ejemplo" questions={[{ ...questions[0], ...args, name: "ejemplo", other: args.other || undefined, description: args.description || undefined }]} onSubmit={() => {}} />
         )}
       />
-      <Examples />
+      <Example title="Varias preguntas"><Examples /></Example>
     </>
   )
 }

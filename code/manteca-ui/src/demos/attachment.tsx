@@ -1,18 +1,32 @@
 import * as React from "react"
 import { Attachment } from "@/components/ui/attachment"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   const [files, setFiles] = React.useState(["informe-trimestral.pdf", "ventas.csv"])
   return (
-    <div className="flex w-[480px] max-w-full flex-col items-start gap-2">
-      {files.map((f) => (
-        <Attachment key={f} name={f} description="1,2 MB" onRemove={() => setFiles((x) => x.filter((y) => y !== f))} />
-      ))}
-      <Attachment name="captura.png" description="Subiendo…" state="uploading" size="sm" />
-      <Attachment name="video-demo.mp4" description="Supera los 25 MB" state="error" />
-      <Attachment name="acta.docx" description="DOCX · 40 KB" href="#acta" />
-    </div>
+    <>
+      <Example title="Con quitar">
+        <div className="flex w-[480px] max-w-full flex-col items-start gap-2">
+          {files.map((f) => (
+            <Attachment key={f} name={f} description="1,2 MB" onRemove={() => setFiles((x) => x.filter((y) => y !== f))} />
+          ))}
+        </div>
+      </Example>
+      <Example title="Estados">
+        <div className="flex w-[480px] max-w-full flex-col items-start gap-2">
+          <Attachment name="acta.docx" description="DOCX · 40 KB" href="#acta" />
+          <Attachment name="captura.png" description="Subiendo…" state="uploading" />
+          <Attachment name="video-demo.mp4" description="Supera los 25 MB" state="error" />
+        </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex w-[480px] max-w-full flex-col items-start gap-2">
+          {(["sm", "md"] as const).map((s) => <Attachment key={s} name={`informe-${s}.pdf`} description="1,2 MB" size={s} />)}
+        </div>
+      </Example>
+    </>
   )
 }
 

@@ -27,14 +27,6 @@ Código: `value`, `onValueChange`, `onSearch`, `clearLabel`.
 | Di qué se busca. | No borres la búsqueda al cambiar de página. |
 | Muestra el número de resultados. | No busques con cada tecla si es lento. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Lupa | Decorativa. |
-| Texto | Placeholder o búsqueda escrita. |
-| Limpiar | Aparece con texto; devuelve el foco al campo. |
-
 ## Ejemplo
 
 ```tsx
@@ -45,7 +37,7 @@ import { SearchField } from "@/components/ui/search-field"
 
 ## Comportamiento y accesibilidad
 
-`role="search"` con nombre. Enter busca, Escape limpia; limpiar devuelve el foco. No crea un `<form>`, así que puede ir dentro de otro: con `onSearch`, Enter busca y no lo envía; sin ella, lo envía como un Input. `onChange` y `onKeyDown` propios se suman a los del componente. Usa md en móvil.
+`role="search"` con nombre. Enter busca, Escape limpia. El botón de limpiar sale con texto y devuelve el foco. No crea un `<form>`, así que puede ir dentro de otro: con `onSearch`, Enter busca y no lo envía; sin ella, lo envía como un Input. `onChange` y `onKeyDown` propios se suman a los del componente. Usa md en móvil.
 
 ## Composición
 

@@ -4,6 +4,7 @@ import { BulkActionBar } from "@/components/ui/bulk-action-bar"
 import { Button } from "@/components/ui/button"
 import { DataTable, type ColumnDef } from "@/components/ui/data-table"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 type Invoice = { client: string; status: string }
@@ -27,25 +28,33 @@ function Examples() {
   const [count, setCount] = React.useState(3)
   const [data, setData] = React.useState(start)
   return (
-    <div className="flex w-[640px] max-w-full flex-col gap-10">
-      <BulkActionBar count={count} total={24} label={`${count} de 24 seleccionadas`} onSelectAll={() => setCount(24)} onClear={() => setCount(0)}><Actions /></BulkActionBar>
-      <DataTable
-        label="Facturas"
-        columns={columns}
-        data={data}
-        rowLabel={(r) => r.client}
-        filterLabel="Filtrar facturas"
-        pageSize={3}
-        bulkActions={(rows, clear) => (
-          <Actions
-            onDelete={() => {
-              setData((d) => d.filter((r) => !rows.includes(r)))
-              clear()
-            }}
+    <>
+      <Example title="Barra">
+        <div className="w-[640px] max-w-full">
+          <BulkActionBar count={count} total={24} label={`${count} de 24 seleccionadas`} onSelectAll={() => setCount(24)} onClear={() => setCount(0)}><Actions /></BulkActionBar>
+        </div>
+      </Example>
+      <Example title="En una tabla: selecciona una fila">
+        <div className="w-[640px] max-w-full">
+          <DataTable
+            label="Facturas"
+            columns={columns}
+            data={data}
+            rowLabel={(r) => r.client}
+            filterLabel="Filtrar facturas"
+            pageSize={3}
+            bulkActions={(rows, clear) => (
+              <Actions
+                onDelete={() => {
+                  setData((d) => d.filter((r) => !rows.includes(r)))
+                  clear()
+                }}
+              />
+            )}
           />
-        )}
-      />
-    </div>
+        </div>
+      </Example>
+    </>
   )
 }
 

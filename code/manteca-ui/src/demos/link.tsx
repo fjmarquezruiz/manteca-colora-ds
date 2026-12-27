@@ -1,18 +1,28 @@
 import { IconExternalLink } from "@tabler/icons-react"
 import { Link } from "@/components/ui/link"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
-    <div className="flex flex-col gap-4">
-      {(["default", "neutral", "danger"] as const).map((variant) => (
-        <div key={variant} className="flex flex-wrap items-center gap-6">
-          {(["sm", "md", "lg"] as const).map((size) => <Link key={size} href="#detalles" variant={variant} size={size}>Ver detalles</Link>)}
-          <Link href="#ayuda" variant={variant}>Ayuda<IconExternalLink aria-hidden /></Link>
-          <Link href="#detalles" variant={variant} aria-disabled>Desactivado</Link>
+    <>
+      <Example title="Variantes">
+        <div className="flex flex-wrap items-center gap-6">
+          {(["default", "neutral", "danger"] as const).map((v) => <Link key={v} href="#detalles" variant={v}>Ver detalles ({v})</Link>)}
         </div>
-      ))}
-    </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex flex-wrap items-center gap-6">
+          {(["sm", "md", "lg"] as const).map((s) => <Link key={s} href="#detalles" size={s}>Ver detalles ({s})</Link>)}
+        </div>
+      </Example>
+      <Example title="Con icono y desactivado">
+        <div className="flex flex-wrap items-center gap-6">
+          {(["default", "neutral", "danger"] as const).map((v) => <Link key={v} href="#ayuda" variant={v}>Ayuda<IconExternalLink aria-hidden /></Link>)}
+          {(["default", "neutral", "danger"] as const).map((v) => <Link key={v} href="#detalles" variant={v} aria-disabled>Desactivado</Link>)}
+        </div>
+      </Example>
+    </>
   )
 }
 

@@ -1,6 +1,7 @@
 import * as React from "react"
 import { IconCopy } from "@tabler/icons-react"
 import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger, ContextMenuRadioGroup, ContextMenuRadioItem } from "@/components/ui/context-menu"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -65,7 +66,7 @@ export default function Demo() {
         </ContextMenu>
         )}
       />
-      <Examples />
+      <Example title="Menú completo"><Examples /></Example>
     </>
   )
 }

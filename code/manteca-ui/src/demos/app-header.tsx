@@ -3,6 +3,7 @@ import { NotificationCenter } from "@/components/ui/notification-center"
 import { SearchField } from "@/components/ui/search-field"
 import { UserMenu } from "@/components/ui/user-menu"
 import { sample } from "./notification-center"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -40,7 +41,7 @@ export default function Demo() {
         <AppHeader aria-label="Cabecera de ejemplo" brand={args.brand} navigation={[{ label: "Inicio", href: "#inicio", active: true }, { label: "Clientes", href: "#clientes" }]} search={args.search && <SearchField size="sm" aria-label="Buscar en el ejemplo" />} actions={args.actions && <UserMenu name="Ana García" />} />
         )}
       />
-      <Examples />
+      <Example title="Con avisos y cuenta"><Examples /></Example>
     </>
   )
 }

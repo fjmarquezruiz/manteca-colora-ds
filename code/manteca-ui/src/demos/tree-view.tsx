@@ -1,5 +1,6 @@
 import { IconBraces, IconFileText, IconMarkdown } from "@tabler/icons-react"
 import { TreeView } from "@/components/ui/tree-view"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const nodes = [
@@ -12,12 +13,19 @@ const nodes = [
 
 function Examples() {
   return (
-    <div className="flex flex-wrap gap-8">
-      <TreeView aria-label="Archivos" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} />
-      <TreeView aria-label="Archivos sm" size="sm" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
-      <TreeView aria-label="Archivos lg" size="lg" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
-      <TreeView aria-label="Archivos con ramas" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
-    </div>
+    <>
+      <Example title="Sin ramas y con ramas">
+        <div className="flex flex-wrap gap-8">
+          <TreeView aria-label="Archivos" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} />
+          <TreeView aria-label="Archivos con ramas" className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} lines />
+        </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex flex-wrap gap-8">
+          {(["sm", "md", "lg"] as const).map((s) => <TreeView key={s} aria-label={`Archivos ${s}`} size={s} className="w-72" nodes={nodes} defaultExpanded={["p", "m"]} />)}
+        </div>
+      </Example>
+    </>
   )
 }
 

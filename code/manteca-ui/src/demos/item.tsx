@@ -1,6 +1,7 @@
 import { IconChevronRight, IconHeart } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const body = (
@@ -15,21 +16,30 @@ const body = (
 
 function Examples() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
-      {(["default", "outline", "muted"] as const).map((v) =>
-        (["sm", "md"] as const).map((s) => (
-          <Item key={v + s} variant={v} size={s}>
-            {body}
-            <ItemActions><Button variant="secondary" size="sm">Ver</Button></ItemActions>
-          </Item>
-        ))
-      )}
-      <ItemGroup aria-label="Ajustes">
-        <Item asChild variant="outline"><a href="#perfil">{body}<IconChevronRight aria-hidden className="size-5 shrink-0" /></a></Item>
-        <Item asChild variant="muted"><button type="button">{body}</button></Item>
-        <Item asChild variant="outline"><button type="button" disabled>{body}</button></Item>
-      </ItemGroup>
-    </div>
+    <>
+      <Example title="Variantes">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          {(["default", "outline", "muted"] as const).map((v) => (
+            <Item key={v} variant={v}>
+              {body}
+              <ItemActions><Button variant="secondary" size="sm">Ver</Button></ItemActions>
+            </Item>
+          ))}
+        </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          {(["sm", "md"] as const).map((s) => <Item key={s} variant="outline" size={s}>{body}</Item>)}
+        </div>
+      </Example>
+      <Example title="Como enlace o botón, y desactivado">
+        <ItemGroup aria-label="Ajustes" className="max-w-md">
+          <Item asChild variant="outline"><a href="#perfil">{body}<IconChevronRight aria-hidden className="size-5 shrink-0" /></a></Item>
+          <Item asChild variant="muted"><button type="button">{body}</button></Item>
+          <Item asChild variant="outline"><button type="button" disabled>{body}</button></Item>
+        </ItemGroup>
+      </Example>
+    </>
   )
 }
 

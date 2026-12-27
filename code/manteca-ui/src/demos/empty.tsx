@@ -1,27 +1,47 @@
 import { IconSearch } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
-      {(["default", "outline"] as const).map((v) =>
-        (["sm", "md"] as const).map((s) => (
-          <Empty key={v + s} variant={v} size={s}>
-            <EmptyMedia><IconSearch /></EmptyMedia>
-            <EmptyHeader>
-              <EmptyTitle>Sin resultados</EmptyTitle>
-              <EmptyDescription>Prueba con otras palabras o quita algún filtro.</EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <Button size={s}>Quitar filtros</Button>
-              <Button variant="secondary" size={s}>Crear nuevo</Button>
-            </EmptyContent>
-          </Empty>
-        ))
-      )}
-    </div>
+    <>
+      <Example title="Variantes">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          {(["default", "outline"] as const).map((v) => (
+            <Empty key={v} variant={v}>
+              <EmptyMedia><IconSearch /></EmptyMedia>
+              <EmptyHeader>
+                <EmptyTitle>Sin resultados</EmptyTitle>
+                <EmptyDescription>Prueba con otras palabras o quita algún filtro.</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button size="md">Quitar filtros</Button>
+                <Button variant="secondary" size="md">Crear nuevo</Button>
+              </EmptyContent>
+            </Empty>
+          ))}
+        </div>
+      </Example>
+      <Example title="Tamaños">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          {(["sm", "md"] as const).map((s) => (
+            <Empty key={s} size={s}>
+              <EmptyMedia><IconSearch /></EmptyMedia>
+              <EmptyHeader>
+                <EmptyTitle>Sin resultados</EmptyTitle>
+                <EmptyDescription>Prueba con otras palabras o quita algún filtro.</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button size={s}>Quitar filtros</Button>
+                <Button variant="secondary" size={s}>Crear nuevo</Button>
+              </EmptyContent>
+            </Empty>
+          ))}
+        </div>
+      </Example>
+    </>
   )
 }
 

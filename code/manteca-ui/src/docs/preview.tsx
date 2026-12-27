@@ -14,6 +14,10 @@ const widths = { full: ["Completo", "w-full"], tablet: ["768 px", "w-3xl"], mobi
 function usage(source: string) {
   const code = source
     .replace(/^ *<Playground\n[\s\S]*?\n {6}\/>\n/m, "")
+    // El rótulo de cada grupo queda como comentario.
+    .replace(/<Example title="[^"]*">(<\w+ \/>)<\/Example>/g, "$1")
+    .replace(/^ *<Example title="([^"]*)">\n([\s\S]*?)^ *<\/Example>\n/gm, (_, title: string, inner: string) => `      {/* ${title} */}\n${inner.replace(/^ {2}/gm, "")}`)
+    .replace(/^import \{ Example \} from "@\/docs\/example"\n/m, "")
     .replace(/^import \{ Playground \} from "@\/docs\/playground"\n/m, "")
     .replace(/<>\n\s*(<\w+ \/>)\n\s*<\/>/, "$1")
   // Si la demo solo monta `Examples`, esa función es el ejemplo.
@@ -67,10 +71,10 @@ export function Preview({ demo, title, dark, template }: { demo: string; title: 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="demo" className="text-lg font-bold">Demo</h2>
         <div className="flex items-center gap-2">
-          <ToggleGroup className="max-md:hidden" type="single" variant="outline" aria-label="Ancho del ejemplo" value={width} onValueChange={(v) => v && setWidth(v as typeof width)}>
+          <ToggleGroup className="max-md:hidden" type="single" variant="outline" size="sm" aria-label="Ancho del ejemplo" value={width} onValueChange={(v) => v && setWidth(v as typeof width)}>
             {Object.entries(widths).map(([key, [label]]) => <ToggleGroupItem key={key} value={key}>{label}</ToggleGroupItem>)}
           </ToggleGroup>
-          <Button asChild variant="ghost" size="icon-md" aria-label="Abrir el ejemplo en otra pestaña">
+          <Button asChild variant="ghost" size="icon-sm" aria-label="Abrir el ejemplo en otra pestaña">
             <a href={`?${query}${dark ? "&dark" : ""}`} target="_blank" rel="noreferrer"><IconExternalLink aria-hidden /></a>
           </Button>
         </div>

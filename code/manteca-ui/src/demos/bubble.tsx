@@ -1,4 +1,5 @@
 import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/bubble"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -28,7 +29,7 @@ export default function Demo() {
         <div className="flex w-full max-w-sm flex-col"><Bubble {...args}><BubbleContent>¿Lo quieres con más pimentón?</BubbleContent>{reactions && <BubbleReactions>👍 1</BubbleReactions>}</Bubble></div>
         )}
       />
-      <Examples />
+      <Example title="Variantes"><Examples /></Example>
     </>
   )
 }

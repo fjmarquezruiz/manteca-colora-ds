@@ -22,13 +22,6 @@ Carga breve de duración desconocida.
 | Úsalo en cargas breves. | No lo dejes sin fin si algo falla. |
 | Usa `loading` en botones. | No pongas varios a la vez. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Arco | Gira. |
-| Texto oculto | «Cargando». |
-
 ## Ejemplo
 
 ```tsx

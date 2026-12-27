@@ -8,8 +8,7 @@ const name = params.get("c")
 /** Demos por componente en `src/demos/`: `?c=nombre`. Con `&embed`, sin título ni margen, para el marco del catálogo. */
 const demos = import.meta.glob<{ default: React.ComponentType }>("./demos/*.tsx")
 
-/** Sin parámetros, el catálogo. `?t=` abre una plantilla; `?p1` e `?inicio` son páginas de prueba. */
-/** Plantillas de página en `src/templates/`: `?t=id`. */
+/** Plantillas de página en `src/templates/`: `?t=id`. Sin parámetros, el catálogo. */
 const templates = import.meta.glob<{ default: React.ComponentType }>(["./templates/*.tsx", "!./templates/app-shell.tsx"])
 
 async function view() {
@@ -29,7 +28,7 @@ async function view() {
       </main>
     )
   }
-  const { default: Page } = await (params.has("p1") ? import("./AppP1") : params.has("inicio") ? import("./App") : import("./docs/catalog"))
+  const { default: Page } = await import("./docs/catalog")
   return <Page />
 }
 

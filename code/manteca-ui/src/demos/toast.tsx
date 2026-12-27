@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { toast, Toaster } from "@/components/ui/toast"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -38,7 +39,7 @@ export default function Demo() {
         <Button onClick={() => toast(args.title, { variant: args.variant, description: args.description, action: args.action ? { label: "Deshacer", altText: "Deshacer el cambio", onClick: () => {} } : undefined })}>Mostrar aviso</Button>
         )}
       />
-      <Examples />
+      <Example title="Tipos"><Examples /></Example>
     </>
   )
 }

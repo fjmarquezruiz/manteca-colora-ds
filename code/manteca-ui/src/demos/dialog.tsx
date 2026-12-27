@@ -3,6 +3,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 function Examples() {
@@ -51,7 +52,7 @@ export default function Demo() {
         </Dialog>
         )}
       />
-      <Examples />
+      <Example title="Tamaños"><Examples /></Example>
     </>
   )
 }

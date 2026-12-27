@@ -3,6 +3,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { Button } from "@/components/ui/button"
 import { PageHeader } from "@/components/ui/page-header"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const trail = (
@@ -17,23 +18,31 @@ const trail = (
 
 function Examples() {
   return (
-    <div className="flex w-full max-w-4xl flex-col gap-12">
-      <Tabs variant="line" defaultValue="resumen">
-        <PageHeader
-          breadcrumb={trail}
-          title="Ana García"
-          tag={<Badge variant="success" size="md">Activa</Badge>}
-          description="Clienta desde marzo de 2024."
-          actions={<><Button variant="secondary">Exportar</Button><Button>Editar</Button></>}
-        >
-          <TabsList><TabsTrigger value="resumen">Resumen</TabsTrigger><TabsTrigger value="facturas">Facturas</TabsTrigger><TabsTrigger value="actividad">Actividad</TabsTrigger></TabsList>
-        </PageHeader>
-        <TabsContent value="resumen">Resumen de la clienta.</TabsContent>
-        <TabsContent value="facturas">Facturas.</TabsContent>
-        <TabsContent value="actividad">Actividad.</TabsContent>
-      </Tabs>
-      <PageHeader as="h2" size="sm" title="Facturas" description="Emitidas en los últimos 12 meses." actions={<Button size="sm">Nueva factura</Button>} />
-    </div>
+    <>
+      <Example title="Completa, con pestañas">
+        <div className="w-full max-w-4xl">
+          <Tabs variant="line" defaultValue="resumen">
+            <PageHeader
+              breadcrumb={trail}
+              title="Ana García"
+              tag={<Badge variant="success" size="md">Activa</Badge>}
+              description="Clienta desde marzo de 2024."
+              actions={<><Button variant="secondary">Exportar</Button><Button>Editar</Button></>}
+            >
+              <TabsList><TabsTrigger value="resumen">Resumen</TabsTrigger><TabsTrigger value="facturas">Facturas</TabsTrigger><TabsTrigger value="actividad">Actividad</TabsTrigger></TabsList>
+            </PageHeader>
+            <TabsContent value="resumen">Resumen de la clienta.</TabsContent>
+            <TabsContent value="facturas">Facturas.</TabsContent>
+            <TabsContent value="actividad">Actividad.</TabsContent>
+          </Tabs>
+        </div>
+      </Example>
+      <Example title="Tamaño sm">
+        <div className="w-full max-w-4xl">
+          <PageHeader as="h2" size="sm" title="Facturas" description="Emitidas en los últimos 12 meses." actions={<Button size="sm">Nueva factura</Button>} />
+        </div>
+      </Example>
+    </>
   )
 }
 

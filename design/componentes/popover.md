@@ -23,14 +23,6 @@ Panel flotante con contenido interactivo.
 | Ponle nombre accesible. | No lo uses solo para texto de ayuda. |
 | Que la tarea sea breve. | No abras un popover desde otro. |
 
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Disparador | Botón. |
-| Panel | `PopoverContent`. |
-| Cerrar | Opcional. `PopoverClose`. |
-
 ## Ejemplo
 
 ```tsx

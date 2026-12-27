@@ -1,6 +1,7 @@
 import { IconCopy } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const sides = { top: "Arriba", right: "Derecha", bottom: "Abajo", left: "Izquierda" } as const
@@ -35,7 +36,7 @@ export default function Demo() {
         <TooltipProvider><Tooltip><TooltipTrigger asChild><Button variant="secondary">Pasa por aquí</Button></TooltipTrigger><TooltipContent {...args} /></Tooltip></TooltipProvider>
         )}
       />
-      <Examples />
+      <Example title="Posiciones"><Examples /></Example>
     </>
   )
 }

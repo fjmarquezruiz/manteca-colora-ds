@@ -1,6 +1,7 @@
 import { IconSettings, IconUser } from "@tabler/icons-react"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { UserMenu } from "@/components/ui/user-menu"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const options = (
@@ -12,11 +13,17 @@ const options = (
 
 function Examples() {
   return (
-    <div className="flex min-h-64 w-64 max-w-full flex-col items-start gap-6">
-      <UserMenu name="Ana García" detail="ana@ejemplo.com" onSignOut={() => {}}>{options}</UserMenu>
-      <UserMenu variant="full" name="Ana García" detail="ana@ejemplo.com" onSignOut={() => {}}>{options}</UserMenu>
-      <UserMenu variant="full" name="Maximiliano Fernández de la Cueva" detail="maximiliano.fernandez@ejemplo.com" onSignOut={() => {}}>{options}</UserMenu>
-    </div>
+    <>
+      <Example title="Solo avatar">
+        <UserMenu name="Ana García" detail="ana@ejemplo.com" onSignOut={() => {}}>{options}</UserMenu>
+      </Example>
+      <Example title="Con nombre">
+        <div className="flex w-64 max-w-full flex-col gap-4">
+          <UserMenu variant="full" name="Ana García" detail="ana@ejemplo.com" onSignOut={() => {}}>{options}</UserMenu>
+          <UserMenu variant="full" name="Maximiliano Fernández de la Cueva" detail="maximiliano.fernandez@ejemplo.com" onSignOut={() => {}}>{options}</UserMenu>
+        </div>
+      </Example>
+    </>
   )
 }
 

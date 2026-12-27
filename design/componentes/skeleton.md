@@ -14,6 +14,7 @@ Marcador de carga con la forma del contenido. Sin forma conocida, Spinner.
 ## Uso
 
 - Mientras carga contenido cuya forma conoces.
+- Cada Skeleton es una sola forma. Combina varias con las medidas del contenido final, para evitar saltos.
 - Para una acción corta, [Spinner](spinner.md).
 
 ## Sí y no
@@ -22,12 +23,6 @@ Marcador de carga con la forma del contenido. Sin forma conocida, Spinner.
 | --- | --- |
 | Imita la forma del contenido. | No lo uses sin conocer la forma. |
 | Anuncia la carga. | No lo dejes si falla la carga. |
-
-## Anatomía
-
-| Elemento | Función |
-| --- | --- |
-| Forma | Texto, círculo o bloque. |
 
 ## Ejemplo
 

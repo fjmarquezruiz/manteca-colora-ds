@@ -1,9 +1,10 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
 const countries = [["es", "España"], ["fr", "Francia"], ["it", "Italia"], ["pt", "Portugal"]]
 
-function Example({ label, value, disabled, ...props }: { label: string; value?: string; disabled?: boolean } & Pick<React.ComponentProps<typeof SelectTrigger>, "size" | "status">) {
+function Country({ label, value, disabled, ...props }: { label: string; value?: string; disabled?: boolean } & Pick<React.ComponentProps<typeof SelectTrigger>, "size" | "status">) {
   return (
     <Select defaultValue={value} disabled={disabled}>
       <SelectTrigger aria-label={label} {...props}><SelectValue placeholder={label} /></SelectTrigger>
@@ -14,12 +15,20 @@ function Example({ label, value, disabled, ...props }: { label: string; value?: 
 
 function Examples() {
   return (
-    <div className="grid w-full max-w-3xl grid-cols-1 gap-4 md:grid-cols-2">
-      {(["sm", "md", "lg"] as const).map((size) => <Example key={size} label={`País, ${size}`} size={size} />)}
-      <Example label="País elegido" value="es" />
-      {(["error", "success", "warning"] as const).map((status) => <Example key={status} label={`País, ${status}`} status={status} />)}
-      <Example label="País, desactivado" disabled />
-    </div>
+    <>
+      <Example title="Tamaños">
+        <div className="grid w-full max-w-3xl grid-cols-1 items-start gap-4 md:grid-cols-2">
+          {(["sm", "md", "lg"] as const).map((size) => <Country key={size} label={`País, ${size}`} size={size} />)}
+        </div>
+      </Example>
+      <Example title="Estados">
+        <div className="grid w-full max-w-3xl grid-cols-1 items-start gap-4 md:grid-cols-2">
+          <Country label="País elegido" value="es" />
+          {(["error", "success", "warning"] as const).map((status) => <Country key={status} label={`País, ${status}`} status={status} />)}
+          <Country label="País, desactivado" disabled />
+        </div>
+      </Example>
+    </>
   )
 }
 
