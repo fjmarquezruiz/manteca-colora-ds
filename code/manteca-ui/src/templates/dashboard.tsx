@@ -82,7 +82,7 @@ export default function DashboardTemplate() {
               {stats.map((s) => <StatCard key={s.label} size="sm" description="frente al mes anterior" {...s} />)}
             </section>
             <section aria-labelledby="audience" className="flex flex-col gap-4 border-t pt-8">
-              <h2 id="audience" className="text-lg font-bold">Audiencia</h2>
+              <h2 id="audience" className="text-base font-bold">Audiencia</h2>
               <div className="grid gap-4 @3xl:grid-cols-2">
                 {audience.map((a) => (
                   <Card key={a.title} size="sm" className="min-w-0">
@@ -93,7 +93,7 @@ export default function DashboardTemplate() {
               </div>
             </section>
             <section aria-labelledby="engagement" className="flex flex-col gap-4 border-t pt-8">
-              <h2 id="engagement" className="text-lg font-bold">Interacción</h2>
+              <h2 id="engagement" className="text-base font-bold">Interacción</h2>
               <div className="grid gap-4 @3xl:grid-cols-2">
                 {engagement.map((e) => (
                   <Card key={e.title} size="sm" className="min-w-0">
