@@ -97,8 +97,8 @@ Primero posición y espacio, después tamaño y peso, al final color.
 | Nivel | Tipografía | Color |
 | --- | --- | --- |
 | Título de página | `2xl/bold` (`xl/bold` compacto) | `text/default/text-01` |
-| Título de sección o contenedor | `lg/bold` (`base/bold` compacto) | `text/default/text-01` |
-| Contenido | `base/regular` o `sm/regular` | `text/default/text-01` |
+| Título de sección o contenedor | `base/bold` (`sm/bold` compacto) | `text/default/text-01` |
+| Contenido | `sm/regular` (`base/regular` en páginas editoriales) | `text/default/text-01` |
 | Descripción | `sm/regular` | `text/default/text-03` |
 | Ayuda | `sm/regular` o `xs/regular` | `text/default/text-04` |
 
