@@ -179,6 +179,7 @@ Páginas completas hechas con los componentes. Las 52 pendientes están en el [p
 
 Los cambios de cada versión se apuntan en el [registro de cambios](../CHANGELOG.md). Lo de abajo es el historial anterior.
 
+- 2026-12-27: versión 2.1.1, botones `md` en Dialog y Alert Dialog `sm`.
 - 2026-12-27: versión 2.1.0, botones `md` en contenedores, más aire en Empty y cierre de Alert alineado.
 - 2026-12-27: versión 2.0.0, texto base de 14 px y escala 12 / 14 / 16 en código y Figma.
 - 2026-12-26: Choice Card (tarjeta seleccionable) en código y Figma. El total pasa a 89.

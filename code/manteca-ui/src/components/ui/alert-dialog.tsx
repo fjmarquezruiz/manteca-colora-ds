@@ -8,9 +8,6 @@ import { Button } from "./button"
 export const AlertDialog = Primitive.Root
 export const AlertDialogTrigger = Primitive.Trigger
 
-/** Los botones del pie toman el tamaño de la ventana. */
-const SizeContext = React.createContext<"sm" | "md">("md")
-
 /** Confirmación de una acción importante. No se cierra al pulsar fuera. */
 export function AlertDialogContent({ className, size = "md", ...props }: React.ComponentProps<typeof Primitive.Content> & {
   /** Ancho máximo de la ventana. */
@@ -19,12 +16,10 @@ export function AlertDialogContent({ className, size = "md", ...props }: React.C
   return (
     <Primitive.Portal>
       <Primitive.Overlay className="fixed inset-0 z-50 bg-overlay duration-base ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none!" />
-      <SizeContext.Provider value={size}>
       <Primitive.Content
         className={cn("fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-xl border bg-popover p-6 shadow-xl outline-none duration-base ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none! zoom-in-95 data-[state=closed]:zoom-out-95", size === "sm" ? "max-w-sm" : "max-w-md", className)}
         {...props}
       />
-      </SizeContext.Provider>
     </Primitive.Portal>
   )
 }
@@ -56,10 +51,9 @@ export function AlertDialogFooter({ className, ...props }: React.ComponentProps<
   return <div className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end", className)} {...props} />
 }
 export function AlertDialogCancel({ children = "Cancelar", ...props }: React.ComponentProps<typeof Primitive.Cancel>) {
-  const size = React.useContext(SizeContext)
   return (
     <Primitive.Cancel asChild {...props}>
-      <Button variant="secondary" size={size}>{children}</Button>
+      <Button variant="secondary">{children}</Button>
     </Primitive.Cancel>
   )
 }
@@ -67,10 +61,9 @@ export function AlertDialogAction({ variant = "primary", children, ...props }: R
   /** `destructive` para acciones que no se pueden deshacer. */
   variant?: "primary" | "destructive"
 }) {
-  const size = React.useContext(SizeContext)
   return (
     <Primitive.Action asChild {...props}>
-      <Button variant={variant} size={size}>{children}</Button>
+      <Button variant={variant}>{children}</Button>
     </Primitive.Action>
   )
 }

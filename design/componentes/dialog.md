@@ -57,7 +57,7 @@ Foco atrapado, Esc y pulsar fuera cierran. Siempre con `DialogTitle`.
 
 `fullscreen` ocupa toda la pantalla, sin radio ni borde, con el pie abajo. Si solo debe desplazarse el contenido, envuélvelo en `DialogBody`.
 
-`DialogFooter`: por debajo de 640 px (`sm`) las acciones se apilan a todo el ancho, con la principal arriba; desde `sm`, en fila a la derecha. Escribe la principal al final. Los botones son `md`; en `size="sm"`, `sm`.
+`DialogFooter`: por debajo de 640 px (`sm`) las acciones se apilan a todo el ancho, con la principal arriba; desde `sm`, en fila a la derecha. Escribe la principal al final. Los botones son `md` en todos los tamaños: `size` es solo el ancho.
 
 Entra y sale con `motion/duration/base`. Con movimiento reducido no hay animación de entrada ni de salida.
 
