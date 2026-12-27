@@ -21,8 +21,6 @@
 
 Escala de los componentes por tamaño: `sm` 12, `md` 14, `lg` 16. Los campos en pantallas táctiles usan 16 en todos los tamaños para evitar el zoom de iOS.
 
-Los componentes todavía no siguen esta escala: se pasan uno a uno.
-
 ### Pesos
 
 Solo estos tres:
