@@ -14,6 +14,8 @@ Muestra u oculta un bloque secundario. Para varias secciones relacionadas, usa A
 
 En código, `size` se define en `Collapsible`. El contenido usa `sm` en sm y md, y `base` en lg.
 
+Texto de 14 px en `sm` y `md`, y 16 en `lg`.
+
 ## Uso
 
 - Para mostrar u ocultar un único bloque secundario.

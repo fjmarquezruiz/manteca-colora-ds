@@ -14,6 +14,8 @@ Historial de actividad, del suceso más reciente al más antiguo. Para los pasos
 - Figma, Timeline Item (20): además `type` default, info, success, warning, danger; `title`, `time`, `description`, `showTime`, `showDescription`, `showConnector`. El icono se cambia dentro de la marca.
 - Código: `Timeline` (`size`) y `TimelineItem` (`title`, `time`, `dateTime`, `icon`, `variant`, detalle en `children`). Con `icon`, la marca es un círculo; sin él, un punto. El último no lleva línea.
 
+Texto de 12 px en `sm` y 14 en `md`.
+
 ## Uso
 
 - Para un historial ordenado en el tiempo.

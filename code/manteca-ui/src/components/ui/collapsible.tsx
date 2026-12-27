@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 type Size = "sm" | "md" | "lg"
 const SizeContext = React.createContext<Size>("md")
-const triggerSizes = { sm: "h-8 px-2 text-sm", md: "h-10 px-3", lg: "h-12 px-4 text-lg" }
+const triggerSizes = { sm: "h-8 px-2 text-sm", md: "h-10 px-3", lg: "h-12 px-4 text-base" }
 const iconSizes = { sm: "size-4", md: "size-4", lg: "size-5" }
 const contentSizes = { sm: "px-2 py-1.5 text-sm", md: "px-3 py-2 text-sm", lg: "px-4 py-3 text-base" }
 

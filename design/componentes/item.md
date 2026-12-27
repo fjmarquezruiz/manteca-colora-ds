@@ -15,6 +15,8 @@ Fila de lista: media, título, descripción y acciones.
 - Figma: `title`, `description`, `showMedia`, `showDescription`, `showActions`, `media`.
 - Código: `ItemGroup` (lista), `Item`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`.
 
+Texto de 12 px en `sm` y 14 en `md`.
+
 ## Uso
 
 - Para filas de lista con icono o avatar, título, descripción y acción.

@@ -26,7 +26,7 @@ export function CardHeader({ className, ...props }: React.ComponentProps<"div">)
   return <div className={cn("flex flex-col gap-1", className)} {...props} />
 }
 export function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 className={cn("text-lg font-bold group-data-[size=sm]/card:text-base", className)} {...props} />
+  return <h3 className={cn("text-base font-bold group-data-[size=sm]/card:text-sm", className)} {...props} />
 }
 export function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return <p className={cn("text-sm text-foreground-subtle", className)} {...props} />
