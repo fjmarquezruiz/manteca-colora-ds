@@ -26,7 +26,7 @@ Los diez principios del buen diseño de Dieter Rams, aplicados a una pantalla.
 - **El aire da importancia.** Lo principal tiene más espacio alrededor.
 - **Un foco por vista.** Una sola acción `primary`.
 - **La densidad es una elección.** En una vista compacta usa `sm` en todos sus componentes, no solo en algunos.
-- **Botones dentro de un contenedor.** En Alert, Alert Dialog, Dialog, Sheet, Drawer y Card, los botones de acción son `md`; `sm` solo cuando el contenedor es `sm`. El botón de cerrar sigue siendo un IconButton `sm`.
+- **Botones dentro de un contenedor.** En Alert, Alert Dialog, Dialog, Sheet, Drawer y Card, los botones de acción son `md`; `sm` solo en una Card `sm` (densidad). El `size` de Dialog y Alert Dialog es el ancho y no cambia los botones. El botón de cerrar sigue siendo un IconButton `sm`.
 
 ## Escala de espaciado
 

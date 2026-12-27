@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 2.1.1 · 2026-12-27
+
+- Dialog y Alert Dialog: los botones son `md` también en `size="sm"`, que solo cambia el ancho.
+
 ## 2.1.0 · 2026-12-27
 
 - Botones en Alert, Alert Dialog, Dialog, Sheet, Drawer y Card: `md`; `sm` solo cuando el contenedor es `sm`. Alert Dialog los elige solo según su `size`; en el resto, deja el Button sin `size`.

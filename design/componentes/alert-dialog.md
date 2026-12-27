@@ -62,7 +62,7 @@ Si no cabe en pantalla, se desplaza solo la descripción (también con teclado);
 
 Por debajo de 640 px las acciones se apilan a todo el ancho, con la principal arriba.
 
-Cancelar y la acción toman el tamaño de la ventana: `sm` en `size="sm"` y `md` en `md`.
+Cancelar y la acción son `md` en los dos tamaños: `size` es solo el ancho.
 
 No se cierra al pulsar fuera; foco inicial en Cancelar. El tipo se define con `AlertDialogAction variant`.
 
