@@ -21,7 +21,7 @@ export function ScrollArea({ className, children, orientation = "vertical", vari
 }) {
   return (
     <Primitive.Root data-slot="scroll-area" type={visibility === "scroll" ? "scroll" : "auto"} className={cn("relative overflow-hidden", className)} {...props}>
-      <Primitive.Viewport ref={viewportRef} tabIndex={0} role="region" aria-label={label} {...viewportProps} className={cn("size-full rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", viewportProps?.className)}>
+      <Primitive.Viewport ref={viewportRef} tabIndex={0} role="region" aria-label={label} {...viewportProps} className={cn("size-full rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", viewportProps?.className)}>
         {children}
       </Primitive.Viewport>
       {orientation !== "horizontal" && <ScrollBar orientation="vertical" variant={variant} />}

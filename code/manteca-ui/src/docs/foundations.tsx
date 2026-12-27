@@ -36,7 +36,7 @@ function css(value: string) {
 const short = (value: string) => (value.includes("/") ? `${Math.round(Number(value.split("/")[1]) * 100)} %` : value)
 /** Ajedrezado para que se vean las transparencias. */
 const checker = "bg-background bg-[conic-gradient(var(--layer-04)_25%,transparent_0_50%,var(--layer-04)_0_75%,transparent_0)] bg-size-[12px_12px]"
-const tile = "flex w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-lg border bg-card text-left outline-none hover:border-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+const tile = "flex w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-lg border bg-card text-left hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 /** Muestra y valor, para la tabla de semánticos. */
 function Swatch({ value }: { value: string }) {

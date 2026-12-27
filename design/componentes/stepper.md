@@ -49,7 +49,7 @@ import { Stepper } from "@/components/ui/stepper"
 ## Comportamiento y accesibilidad
 
 - Lista ordenada con `aria-current="step"`; «completado» y «con error» se anuncian, además del icono.
-- Horizontal pasa a vertical por debajo de 640 px.
+- Horizontal pasa a vertical si su hueco mide menos de 512 px, sea cual sea la ventana. Dale un contenedor con ancho propio (`w-full`): uno que se ajuste al contenido lo deja sin hueco.
 
 ## Tokens
 

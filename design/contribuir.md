@@ -34,7 +34,7 @@
 - En cada PR, GitHub compara además las demos con las de la rama base. No falla: el resumen lista lo que cambia y las capturas quedan en el artefacto `comparacion-visual`. Revísalas antes de fusionar.
 - Cada componente nuevo lleva una demo en `src/demos/`, con el nombre de su ficha: es lo que muestra el catálogo y revisa `check:a11y`. Empieza con un `Playground` (`src/docs/playground.tsx`) con sus props.
 - El catálogo toma nombre, grupo y ficha de las tablas de `design.md` y del inventario: al añadir ahí el componente, aparece solo.
-- Foco: `outline-none` con anillo `ring`. Con contraste forzado, `globals.css` pone un contorno del sistema.
+- Foco: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`, sin `outline-none` ni `ring`. Con contraste forzado, el contorno se mantiene.
 
 ## Actualizar siempre
 

@@ -4,7 +4,7 @@ import { IconChevronRight, IconDots } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
 const item = "inline-flex min-h-6 items-center rounded-sm px-0.5"
-const focus = "outline-none focus-visible:ring-2 focus-visible:ring-ring ring-offset-background focus-visible:ring-offset-2"
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 /** Ruta jerárquica. `size` sm o md. */
 export function Breadcrumb({ size = "md", className, ...props }: React.ComponentProps<"nav"> & {

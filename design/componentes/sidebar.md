@@ -64,7 +64,7 @@ Las opciones llenan el ancho al expandir.
 
 ## Composición
 
-El botón de plegar es un IconButton ghost sm.
+El botón es un IconButton ghost sm: `layout-sidebar` para plegar y `menu-2` para abrir el menú en móvil, como en [App Header](app-header.md).
 
 ## Tokens
 

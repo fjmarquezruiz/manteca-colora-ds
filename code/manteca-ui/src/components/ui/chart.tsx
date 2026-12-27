@@ -70,7 +70,7 @@ export function Chart({ label, type = "bar", data, category, series, className, 
 
   return (
     <figure data-slot="chart" className={cn("flex w-full flex-col gap-2", className)} {...props}>
-      <div className="relative h-56 w-full [&_svg]:outline-none [&_svg:focus-visible]:ring-2 [&_svg:focus-visible]:ring-ring [&_svg:focus-visible]:ring-offset-2 [&_svg:focus-visible]:ring-offset-background">
+      <div className="relative h-56 w-full [&_svg:focus-visible]:outline-2 [&_svg:focus-visible]:outline-offset-2 [&_svg:focus-visible]:outline-ring">
         {type === "donut" && (
           <p className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-2xl font-medium">{number.format(total)}</span>
@@ -131,7 +131,7 @@ export function Chart({ label, type = "bar", data, category, series, className, 
         </ul>
       )}
       <details className="text-sm">
-        <summary className="w-fit cursor-pointer rounded-sm py-1 text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">Ver datos</summary>
+        <summary className="w-fit cursor-pointer rounded-sm py-1 text-foreground-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Ver datos</summary>
         <Table size="sm" label={label}>
           <TableHeader>
             <TableRow>

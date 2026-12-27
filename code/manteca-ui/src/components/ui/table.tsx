@@ -34,7 +34,7 @@ export function Table({ className, size = "md", label, ...props }: React.Compone
       ref={ref}
       data-slot="table-container"
       data-scrolls={scrolls}
-      className="group/table relative w-full min-w-0 overflow-x-auto overflow-y-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      className="group/table relative w-full min-w-0 overflow-x-auto overflow-y-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       {...(scrolls ? { tabIndex: 0, role: "region", "aria-label": label } : {})}
     >
       <table aria-label={label} className={cn("w-full caption-bottom border-collapse text-sm", sizes[size], className)} {...props} />

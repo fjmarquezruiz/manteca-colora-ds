@@ -12,7 +12,7 @@ export function ToastProvider(props: React.ComponentProps<typeof ToastPrimitive.
 
 /** Zona donde se apilan los avisos. */
 export function ToastViewport({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Viewport>) {
-  return <ToastPrimitive.Viewport label="Avisos ({hotkey})" className={cn("fixed right-0 bottom-0 z-50 flex w-full max-w-[26rem] flex-col gap-2 p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", className)} {...props} />
+  return <ToastPrimitive.Viewport label="Avisos ({hotkey})" className={cn("fixed right-0 bottom-0 z-50 flex w-full max-w-[26rem] flex-col gap-2 p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)} {...props} />
 }
 
 const icons = {

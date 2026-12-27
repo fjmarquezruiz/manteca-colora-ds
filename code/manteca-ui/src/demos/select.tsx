@@ -28,13 +28,13 @@ export default function Demo() {
     <>
       <Playground
         name="SelectTrigger"
-        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false, placeholder: "Elige un país", itemSize: { options: ["sm", "md"], value: "sm" } }}
-        slots={["placeholder", "itemSize"]}
-        code={({ placeholder, itemSize }, props) => `<Select>\n  <SelectTrigger aria-label="País"${props}>\n    <SelectValue placeholder=${JSON.stringify(placeholder)} />\n  </SelectTrigger>\n  <SelectContent>\n${countries.map(([v, name]) => `    <SelectItem value="${v}"${itemSize === "md" ? ' size="md"' : ""}>${name}</SelectItem>`).join("\n")}\n  </SelectContent>\n</Select>`}
-        render={({ placeholder, itemSize, ...args }) => (
+        controls={{ size: { options: ["sm", "md", "lg"], value: "md" }, status: { options: ["default", "error", "success", "warning"], value: "default" }, disabled: false, placeholder: "Elige un país" }}
+        slots={["placeholder"]}
+        code={({ placeholder }, props) => `<Select>\n  <SelectTrigger aria-label="País"${props}>\n    <SelectValue placeholder=${JSON.stringify(placeholder)} />\n  </SelectTrigger>\n  <SelectContent>\n${countries.map(([v, name]) => `    <SelectItem value="${v}">${name}</SelectItem>`).join("\n")}\n  </SelectContent>\n</Select>`}
+        render={({ placeholder, ...args }) => (
         <Select>
           <SelectTrigger aria-label="País" className="max-w-xs" {...args}><SelectValue placeholder={placeholder} /></SelectTrigger>
-          <SelectContent>{countries.map(([v, name]) => <SelectItem key={v} value={v} size={itemSize}>{name}</SelectItem>)}</SelectContent>
+          <SelectContent>{countries.map(([v, name]) => <SelectItem key={v} value={v}>{name}</SelectItem>)}</SelectContent>
         </Select>
         )}
       />

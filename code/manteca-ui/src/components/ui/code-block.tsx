@@ -84,7 +84,7 @@ export function CodeBlock({ code, language, title, lineNumbers, className, ...pr
           {button}
         </figcaption>
       )}
-      <pre tabIndex={0} role="region" aria-label={title ? `Código: ${title}` : language ? `Código ${language}` : "Código"} dir="ltr" className={cn("overflow-x-auto p-4 font-mono outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", !title && "pr-12")}>
+      <pre tabIndex={0} role="region" aria-label={title ? `Código: ${title}` : language ? `Código ${language}` : "Código"} dir="ltr" className={cn("overflow-x-auto p-4 font-mono focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", !title && "pr-12")}>
         <code>
           {lines.map((line, i) => (
             <React.Fragment key={i}>

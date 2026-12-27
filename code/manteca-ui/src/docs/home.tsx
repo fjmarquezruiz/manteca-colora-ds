@@ -61,7 +61,7 @@ export function Home() {
             {/* Cada fila pinta una línea a todo el ancho; el recorte quita la de la primera y lo que sobra por los lados. */}
             <ul className="-ml-1 grid gap-x-4 overflow-clip pl-1 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
               {list.map((p) => (
-                <li key={p.path} className="relative before:absolute before:-top-px before:left-0 before:h-px before:w-screen before:bg-border"><a href={`#/${p.path}`} className="mr-1 block rounded-sm py-2 text-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">{p.title}</a></li>
+                <li key={p.path} className="relative before:absolute before:-top-px before:left-0 before:h-px before:w-screen before:bg-border"><a href={`#/${p.path}`} className="mr-1 block rounded-sm py-2 text-sm hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">{p.title}</a></li>
               ))}
             </ul>
           </section>

@@ -58,7 +58,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 ## Comportamiento y accesibilidad
 
-Pulsar en cualquier punto elige la opción. El título y la descripción son el nombre del control. El teclado es el del control: flechas en Radio Group, Espacio en Checkbox. El foco rodea la tarjeta entera. La elegida se distingue por el control marcado y el borde, no solo por el color. El error se pone en el grupo (`aria-invalid`, o `status="error"` en su Field) y su mensaje va fuera de la tarjeta. Si el control está `disabled`, la tarjeta lleva también `aria-disabled`.
+Pulsar en cualquier punto elige la opción. El título y la descripción son el nombre del control. El teclado es el del control: flechas en Radio Group, Espacio en Checkbox. El foco rodea la tarjeta entera. La elegida se distingue por el control marcado y el borde, no solo por el color. El error se pone en el grupo (`aria-invalid`, o `status="error"` en su Field) y su mensaje va fuera de la tarjeta. Si el control o su grupo están `disabled`, la tarjeta se desactiva sola.
 
 ## Tokens
 

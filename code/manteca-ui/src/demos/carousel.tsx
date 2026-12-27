@@ -7,7 +7,7 @@ function Sample({ label, indicator, arrows }: { label: string; indicator?: "coun
       {[1, 2, 3].map((n) => (
         <div key={n} className="flex h-48 flex-col items-center justify-center gap-2 rounded-lg border bg-layer-02">
           <p className="font-medium">Diapositiva {n}</p>
-          <a href={`#${label}-${n}`} className="rounded-sm text-link underline outline-none focus-visible:ring-2 focus-visible:ring-ring">Ver {n}</a>
+          <a href={`#${label}-${n}`} className="rounded-sm text-link underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Ver {n}</a>
         </div>
       ))}
     </Carousel>

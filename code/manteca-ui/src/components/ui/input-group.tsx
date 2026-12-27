@@ -15,9 +15,9 @@ const sizes = {
 
 const statuses = {
   default: "",
-  error: "border-field-border-error hover:border-field-border-error has-[input:focus-visible]:border-field-border-error has-[input:focus-visible]:ring-field-border-error",
-  success: "border-field-border-success hover:border-field-border-success has-[input:focus-visible]:border-field-border-success has-[input:focus-visible]:ring-field-border-success",
-  warning: "border-field-border-warning hover:border-field-border-warning has-[input:focus-visible]:border-field-border-warning has-[input:focus-visible]:ring-field-border-warning",
+  error: "border-field-border-error hover:border-field-border-error has-[input:focus-visible]:border-field-border-error has-[input:focus-visible]:outline-field-border-error",
+  success: "border-field-border-success hover:border-field-border-success has-[input:focus-visible]:border-field-border-success has-[input:focus-visible]:outline-field-border-success",
+  warning: "border-field-border-warning hover:border-field-border-warning has-[input:focus-visible]:border-field-border-warning has-[input:focus-visible]:outline-field-border-warning",
 }
 
 const InvalidContext = React.createContext(false)
@@ -43,7 +43,7 @@ export function InputGroup({
         <div
           data-slot="input-group"
           className={cn(
-            "flex w-full items-center gap-2 rounded-lg border border-input bg-field px-3 text-field-foreground transition-colors hover:border-field-border-hover hover:bg-field-hover has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-field-border-focus has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-background has-[input[aria-invalid=true]]:border-field-border-error has-[input[readonly]]:bg-field-readonly has-[input:disabled]:border-field-border-disabled has-[input:disabled]:bg-field-disabled has-[input:disabled]:text-field-foreground-disabled has-[>[data-slot=button]:first-child]:pl-0.5 has-[>[data-slot=button]:last-child]:pr-0.5 [&>[data-slot=button]]:rounded-md [&>[data-variant=ghost]]:hover:bg-accent-pressed [&>[data-variant=ghost]]:active:bg-layer-05 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary",
+            "flex w-full items-center gap-2 rounded-lg border border-input bg-field px-3 text-field-foreground transition-colors hover:border-field-border-hover hover:bg-field-hover has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-field-border-focus has-[input[aria-invalid=true]]:border-field-border-error has-[input[readonly]]:bg-field-readonly has-[input:disabled]:border-field-border-disabled has-[input:disabled]:bg-field-disabled has-[input:disabled]:text-field-foreground-disabled has-[>[data-slot=button]:first-child]:pl-0.5 has-[>[data-slot=button]:last-child]:pr-0.5 [&>[data-slot=button]]:rounded-md [&>[data-variant=ghost]]:hover:bg-accent-pressed [&>[data-variant=ghost]]:active:bg-layer-05 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-field-foreground-secondary",
             sizes[size],
             statuses[status],
             className

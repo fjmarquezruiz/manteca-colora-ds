@@ -12,7 +12,7 @@ const steps = [
 function Examples() {
   const [current, setCurrent] = React.useState(2)
   return (
-    <div className="flex max-w-3xl flex-col gap-8">
+    <div className="flex w-full max-w-3xl flex-col gap-8">
       <Stepper aria-label="Pedido" steps={steps} current={current} onStepClick={setCurrent} />
       <Stepper aria-label="Pedido con error" steps={steps.map((s, i) => (i === 2 ? { ...s, description: "Revisa la tarjeta", error: true } : s))} current={2} />
       <Stepper aria-label="Pedido compacto" size="sm" steps={steps} current={2} />

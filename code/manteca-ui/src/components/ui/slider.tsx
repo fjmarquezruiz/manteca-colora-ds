@@ -56,7 +56,7 @@ export function Slider({
           aria-describedby={describedBy}
           aria-valuetext={getValueText?.(v)}
           className={cn(
-            "relative block shrink-0 rounded-full border-2 border-primary bg-background outline-none after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2 hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:pointer-events-none data-disabled:border-primary-foreground-disabled",
+            "relative block shrink-0 rounded-full border-2 border-primary bg-background after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2 hover:bg-muted focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:border-primary-foreground-disabled",
             sizes[size].thumb
           )}
         />

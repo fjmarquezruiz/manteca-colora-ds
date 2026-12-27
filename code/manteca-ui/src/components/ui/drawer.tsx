@@ -33,7 +33,7 @@ export function DrawerClose({ asChild, children, ...props }: AsChild<React.Compo
   return <DrawerPrimitive.Close {...slot(asChild, children)} {...props} />
 }
 
-/** Panel inferior arrastrable. Incluye DrawerTitle y un botón de cierre (el arrastre no es la única vía). */
+/** Panel inferior arrastrable. El panel ocupa todo el ancho y su contenido, como mucho `max-w-2xl`. Incluye DrawerTitle y un botón de cierre (el arrastre no es la única vía). */
 export function DrawerContent({ className, children, ...props }: Omit<React.ComponentProps<typeof DrawerPrimitive.Popup>, "className"> & {
   /** Clases adicionales. */
   className?: string
@@ -44,7 +44,7 @@ export function DrawerContent({ className, children, ...props }: Omit<React.Comp
       <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex items-end">
         <DrawerPrimitive.Popup
           className={cn(
-            "flex max-h-[calc(100%-3rem)] w-full translate-y-(--drawer-swipe-movement-y,0px) touch-none flex-col gap-4 rounded-t-xl border-t bg-popover p-4 shadow-xl outline-none transition-transform duration-slow ease-enter data-ending-style:translate-y-full data-ending-style:ease-exit data-starting-style:translate-y-full data-swiping:select-none data-swiping:duration-0 motion-reduce:transition-none",
+            "flex max-h-[calc(100%-3rem)] w-full translate-y-(--drawer-swipe-movement-y,0px) touch-none flex-col gap-4 rounded-t-xl border-t bg-popover px-[max(--spacing(4),calc(50%-var(--container-2xl)/2))] py-4 shadow-xl outline-none transition-transform duration-slow ease-enter data-ending-style:translate-y-full data-ending-style:ease-exit data-starting-style:translate-y-full data-swiping:select-none data-swiping:duration-0 motion-reduce:transition-none",
             className
           )}
           {...props}
@@ -57,7 +57,7 @@ export function DrawerContent({ className, children, ...props }: Omit<React.Comp
   )
 }
 export function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex flex-col gap-1 text-center sm:text-left", className)} {...props} />
+  return <div className={cn("flex flex-col gap-1", className)} {...props} />
 }
 export function DrawerTitle({ className, ...props }: Omit<React.ComponentProps<typeof DrawerPrimitive.Title>, "className"> & {
   /** Clases adicionales. */
@@ -72,7 +72,7 @@ export function DrawerDescription({ className, ...props }: Omit<React.ComponentP
   return <DrawerPrimitive.Description className={cn("text-sm text-foreground-subtle", className)} {...props} />
 }
 export function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("-m-1 p-1 min-h-0 touch-auto overflow-y-auto rounded-md text-center outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:text-left", className)} {...props} />
+  return <div className={cn("-m-1 p-1 min-h-0 touch-auto overflow-y-auto rounded-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)} {...props} />
 }
 /** Acciones: apiladas en móvil (la principal arriba), en fila desde `sm`. */
 export function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
