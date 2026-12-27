@@ -16,6 +16,7 @@ Guías y catálogo. No cambia ningún componente.
   - Colores enseña primero los diez de cada día; el resto, plegado por tipo.
   - En móvil, los nombres de token ya no se parten a mitad de palabra.
   - Los iconos `eye` y `eye-off`, que faltaban.
+  - Sobre cada ejemplo, el selector de ancho y el botón de abrir aparte pasan a `sm`.
 - Se borran las páginas de prueba `App.tsx` y `AppP1.tsx` (`?inicio` y `?p1`).
 
 ## 2.5.0 · 2026-12-27

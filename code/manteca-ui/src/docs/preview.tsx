@@ -71,10 +71,10 @@ export function Preview({ demo, title, dark, template }: { demo: string; title: 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="demo" className="text-lg font-bold">Demo</h2>
         <div className="flex items-center gap-2">
-          <ToggleGroup className="max-md:hidden" type="single" variant="outline" aria-label="Ancho del ejemplo" value={width} onValueChange={(v) => v && setWidth(v as typeof width)}>
+          <ToggleGroup className="max-md:hidden" type="single" variant="outline" size="sm" aria-label="Ancho del ejemplo" value={width} onValueChange={(v) => v && setWidth(v as typeof width)}>
             {Object.entries(widths).map(([key, [label]]) => <ToggleGroupItem key={key} value={key}>{label}</ToggleGroupItem>)}
           </ToggleGroup>
-          <Button asChild variant="ghost" size="icon-md" aria-label="Abrir el ejemplo en otra pestaña">
+          <Button asChild variant="ghost" size="icon-sm" aria-label="Abrir el ejemplo en otra pestaña">
             <a href={`?${query}${dark ? "&dark" : ""}`} target="_blank" rel="noreferrer"><IconExternalLink aria-hidden /></a>
           </Button>
         </div>
