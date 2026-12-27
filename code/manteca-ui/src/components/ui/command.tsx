@@ -17,7 +17,7 @@ export function Command({ className, size = "md", ...props }: React.ComponentPro
     <CommandContext.Provider value={size}>
       <CommandPrimitive
         data-slot="command"
-        className={cn("flex w-full flex-col overflow-hidden rounded-lg border bg-popover text-popover-foreground", size === "sm" ? "text-sm" : "text-base", className)}
+        className={cn("flex w-full flex-col overflow-hidden rounded-lg border bg-popover text-popover-foreground", size === "sm" ? "text-xs" : "text-sm", className)}
         {...props}
       />
     </CommandContext.Provider>
@@ -29,7 +29,7 @@ export function CommandInput({ className, ...props }: React.ComponentProps<typeo
     <div className="flex items-center gap-2 border-b px-3 has-focus-visible:border-ring">
       <IconSearch aria-hidden className="size-4 shrink-0 text-field-foreground-secondary" />
       <CommandPrimitive.Input
-        className={cn("w-full bg-transparent outline-none placeholder:text-field-placeholder", size === "sm" ? "py-2" : "py-3", className)}
+        className={cn("w-full bg-transparent outline-none placeholder:text-field-placeholder", size === "sm" ? "py-2" : "py-3", "pointer-coarse:text-base", className)}
         {...props}
       />
     </div>

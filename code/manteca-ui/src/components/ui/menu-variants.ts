@@ -5,7 +5,7 @@ export const menuItem =
 /** Ítem con marca: reserva el hueco de la marca a la derecha. */
 export const menuCheckItem = `${menuItem} pr-8`
 export const menuIndicator = "absolute right-2 flex"
-export const menuSizes = { sm: "h-8 text-sm", md: "h-10 text-base" }
+export const menuSizes = { sm: "h-8 text-sm", md: "h-10 text-sm" }
 /** Ítem que abre un submenú; sigue resaltado mientras está abierto. */
 export const menuSubTrigger = `${menuItem} data-[state=open]:bg-accent`
 /**

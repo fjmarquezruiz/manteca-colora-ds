@@ -13,6 +13,8 @@ Barra de menús de una aplicación de escritorio. Para navegar, Navigation Menu;
 
 Menubar Trigger: size × default, hover, focus, open. En código, `size` en `Menubar`; por defecto `sm`. Con `md` y `lg`, los ítems del menú pasan a `md`.
 
+Las filas del menú llevan texto de 14 px en `sm` y `md`; cambia el alto. El atajo, 12 px.
+
 ## Uso
 
 - Barra de menús de una aplicación de escritorio, como un editor.

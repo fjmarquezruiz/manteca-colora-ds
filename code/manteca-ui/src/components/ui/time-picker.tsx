@@ -42,7 +42,7 @@ function TimeColumn({ label, options, value, onSelect }: { label: string; option
           role="option"
           aria-selected={option === value}
           tabIndex={option === current ? 0 : -1}
-          className="h-10 shrink-0 rounded-md text-base outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover focus-visible:relative focus-visible:z-10 aria-selected:bg-primary aria-selected:text-primary-foreground"
+          className="h-10 shrink-0 rounded-md text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover focus-visible:relative focus-visible:z-10 aria-selected:bg-primary aria-selected:text-primary-foreground"
           onClick={() => onSelect(option)}
         >
           {option}

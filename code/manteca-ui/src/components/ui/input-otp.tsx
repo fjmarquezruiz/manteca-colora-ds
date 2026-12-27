@@ -5,7 +5,7 @@ import { OTPInput, OTPInputContext } from "input-otp"
 import { cn } from "@/lib/utils"
 import { useFieldControl } from "./field-context"
 
-const sizes = { sm: "size-8 text-sm", md: "size-10 text-base", lg: "size-12 text-lg" }
+const sizes = { sm: "size-8 text-xs pointer-coarse:text-base", md: "size-10 text-sm pointer-coarse:text-base", lg: "size-12 text-base" }
 const Ctx = React.createContext<{ size: keyof typeof sizes; invalid: boolean; disabled: boolean }>({ size: "md", invalid: false, disabled: false })
 
 /** Código de verificación. Un único input real; pinta las casillas con InputOTPSlot. */

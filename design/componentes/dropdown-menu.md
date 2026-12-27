@@ -12,6 +12,8 @@ Menú de acciones.
 | Menu Item type | default, destructive |
 | Menu Item state | default, hover, focus, disabled |
 
+Las filas del menú llevan texto de 14 px en `sm` y `md`; cambia el alto. El atajo, 12 px.
+
 ## Uso
 
 - Para acciones secundarias tras un botón.

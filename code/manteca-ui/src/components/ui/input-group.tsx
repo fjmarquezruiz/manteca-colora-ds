@@ -8,9 +8,9 @@ import { useFieldControl, useFieldState } from "./field-context"
 // Dentro del campo, ghost usa fondos más marcados para distinguirse del hover del campo.
 // Los botones hijos dejan 2 px hasta el borde y usan radio `md`, concéntrico con el `lg` del campo.
 const sizes = {
-  sm: "h-8 text-sm [&>[data-slot=button]]:h-6.5",
-  md: "h-10 text-base [&>[data-slot=button]]:h-8.5",
-  lg: "h-12 text-lg [&>[data-slot=button]]:h-10.5",
+  sm: "h-8 text-xs pointer-coarse:text-base [&>[data-slot=button]]:h-6.5",
+  md: "h-10 text-sm pointer-coarse:text-base [&>[data-slot=button]]:h-8.5",
+  lg: "h-12 text-base [&>[data-slot=button]]:h-10.5",
 }
 
 const statuses = {

@@ -13,6 +13,8 @@ Elegir una opción de una lista. Es solo el control: etiqueta y mensaje con [Fie
 
 Margen lateral: 12 px; 16 px en `lg`.
 
+Las filas del menú llevan texto de 14 px en `sm` y `md`; cambia el alto. El atajo, 12 px.
+
 ## Uso
 
 - Para elegir una opción entre 5 y 15.
