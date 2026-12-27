@@ -15,6 +15,8 @@ Menubar Trigger: size × default, hover, focus, open. En código, `size` en `Men
 
 Las filas del menú llevan texto de 14 px en `sm` y `md`; cambia el alto. El atajo, 12 px.
 
+Texto de los triggers: 12 / 14 / 16 px en `sm` / `md` / `lg`.
+
 ## Uso
 
 - Barra de menús de una aplicación de escritorio, como un editor.

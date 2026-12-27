@@ -11,7 +11,7 @@ export function Breadcrumb({ size = "md", className, ...props }: React.Component
   /** Tamaño del texto. */
   size?: "sm" | "md"
 }) {
-  return <nav aria-label="Miga de pan" data-slot="breadcrumb" className={cn(size === "sm" ? "text-sm" : "text-base", className)} {...props} />
+  return <nav aria-label="Miga de pan" data-slot="breadcrumb" className={cn(size === "sm" ? "text-xs" : "text-sm", className)} {...props} />
 }
 export function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return <ol className={cn("flex flex-wrap items-center gap-1.5 wrap-break-word", className)} {...props} />
