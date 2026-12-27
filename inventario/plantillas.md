@@ -35,12 +35,12 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 | Plantilla | Id | Piezas principales | Falta |
 | --- | --- | --- | --- |
-| Login | `login` | Card, Field, Input, Button, Link, Alert | — |
-| Ajustes | `settings` | App Header, Page Header, Search Field, Form Section, Field, Checkbox | — |
-| Dashboard | `dashboard` | App Header, Sidebar, Page Header, Stat Card, Chart, Table, Progress | — |
-| Tabla con filtros | `table-filter` | Page Header, Filter Bar, Select, Data Table, Avatar, Tag, Sheet | — |
-| Detalle de registro | `detail-page` | Page Header, Tabs, Item, Description List, Timeline, Collapsible, Alert Dialog | — |
-| Asistente paso a paso | `form-wizard` | Stepper, Field, Select, Radio Group, Description List, Toast | — |
+| Login | `login` | Field, Input, Button, Link, Alert | — |
+| Ajustes | `settings` | App Header, Page Header, Form Section, Field, Textarea, Settings Row, Switch, Select, Avatar, Alert Dialog | — |
+| Dashboard | `dashboard` | App Header, Page Header, Stat Card, Chart, Table, Progress | — |
+| Tabla con filtros | `table-filter` | Page Header, Filter Bar, Select, Data Table, Avatar, Tag, Sheet, Drawer | — |
+| Detalle de registro | `detail-page` | Page Header, Tabs, Item, Description List, Timeline, Field, Textarea, Tag, Alert Dialog | — |
+| Asistente paso a paso | `form-wizard` | Stepper, Field, Select, Choice Card, Radio Group, Description List, Toast | — |
 
 ## Fase 2. Acceso, ajustes y estructura
 

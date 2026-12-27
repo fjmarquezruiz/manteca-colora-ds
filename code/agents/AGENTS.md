@@ -35,12 +35,12 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 
 | Plantilla | Instalar | Qué es |
 | --- | --- | --- |
-| Login | `login` | Marca arriba, Card centrada sobre fondo suave y validación con error de acceso. |
-| Ajustes | `settings` | Menú de secciones y bloques de ajustes con su propio guardado. |
-| Dashboard | `dashboard` | Evolución, cifras clave con tendencia, audiencia y actividad. |
-| Tabla con filtros | `table-filter` | Listado de trabajos con búsqueda, filtros, selección, detalle lateral y acciones en lote. |
-| Detalle de registro | `detail-page` | Un pedido con artículos, factura y actividad, y su contexto al lado. |
-| Asistente paso a paso | `form-wizard` | Alta de un espacio de trabajo en cuatro pasos, a pantalla completa. |
+| Login | `login` | Panel de marca, formulario y validación con error de acceso. |
+| Ajustes | `settings` | Menú de secciones; cada una es un formulario o ajustes que se aplican al momento. |
+| Dashboard | `dashboard` | Cifras clave con tendencia, visitas del día, de dónde vienen y lo más vendido. |
+| Tabla con filtros | `table-filter` | Listado de pedidos con búsqueda, filtros, selección, detalle lateral y acciones en lote. |
+| Detalle de registro | `detail-page` | Un pedido con artículos, envío, factura y actividad. Al lado, su contexto: cliente, notas, pedidos anteriores y documentos. |
+| Asistente paso a paso | `form-wizard` | Alta de una tienda en cuatro pasos, a pantalla completa. |
 
 ## Componentes
 

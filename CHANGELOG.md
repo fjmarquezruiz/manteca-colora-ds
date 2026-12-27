@@ -4,6 +4,21 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 2.3.0 · 2026-12-27
+
+Las seis plantillas, rehechas en código y Figma: menos piezas, una acción principal y mejor lectura en móvil. Si ya las copiaste a tu proyecto, no cambian solas.
+
+- Mismo negocio de ejemplo (una tienda de cerámica) y misma navegación en todas: Resumen, Pedidos y Ajustes.
+- Dashboard: cifras clave primero y sin menú lateral. Todas las cifras de visitas cuadran.
+- Tabla con filtros: la tabla es la misma en todos los anchos y se desplaza en horizontal con la barra `soft` si no cabe. Columna «Entrega» nueva, porque se puede filtrar por ella. En móvil, filtros en un Drawer.
+- Detalle de registro: envío, pedidos anteriores, documentos y notas para el equipo. Importes a la derecha, total al final y actividad de lo último a lo primero. El envío se puede deshacer.
+- Ajustes: seis secciones (Perfil, Tienda, Equipo, Seguridad, Avisos y Facturación), con el título a un lado y los campos al otro en escritorio. Los Switch se aplican al momento y cada formulario dice qué guarda.
+- Asistente: Choice Card para elegir y, en móvil, una línea en lugar del Stepper vertical.
+- Naranja de marca (`brand`) en las plantillas, solo como identidad: un punto junto al nombre en la cabecera y un panel en Login, que deja de usar Card. Los botones siguen en negro.
+- App Header en Figma: `showMark` enseña ese punto. En código va dentro de `brand`.
+- Regla escrita en la guía de layout: una tabla que no cabe se desplaza; nunca se cambia por una lista o tarjetas.
+- Stat Card en Figma: la línea puede subir o bajar, para que acompañe a la tendencia.
+
 ## 2.2.0 · 2026-12-27
 
 Formularios nativos: cada campo envía su valor.

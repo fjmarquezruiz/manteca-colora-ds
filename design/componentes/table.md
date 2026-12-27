@@ -53,7 +53,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 ## Comportamiento y accesibilidad
 
 - `th scope="col"`, `caption` opcional, números a la derecha.
-- Si no cabe, el contenedor es una región con nombre que se enfoca y hace scroll con flechas. La barra es la nativa, igual que [Scroll Area](scroll-area.md) `soft`.
+- Si no cabe, se desplaza en horizontal; no se cambia por una lista ni se ocultan columnas. El contenedor es una región con nombre que se enfoca y hace scroll con flechas. La barra es la nativa, igual que [Scroll Area](scroll-area.md) `soft`.
 
 ## Columna fija
 

@@ -13,7 +13,7 @@ Una cifra clave con su cambio. Para leer valores en el tiempo, [Chart](chart.md)
 
 - `value`: la cifra ya formateada. `description`: con qué se compara.
 - `trend`: `{ value, direction, tone }`. Subir es `success` y bajar `danger`; si es al revés, como en las bajas, cambia `tone`.
-- `series`: línea sin ejes, decorativa.
+- `series`: línea sin ejes, decorativa. En Figma se elige en la capa `line` (`trend`: up o down), una pieza interna `.Stat Card Line`.
 
 ## Uso
 

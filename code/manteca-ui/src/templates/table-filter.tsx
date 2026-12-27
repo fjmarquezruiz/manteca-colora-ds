@@ -1,117 +1,118 @@
 import * as React from "react"
-import { IconPlus } from "@tabler/icons-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DataTable, type ColumnDef } from "@/components/ui/data-table"
+import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
+import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+import { Field } from "@/components/ui/field"
 import { FilterBar, type ActiveFilter } from "@/components/ui/filter-bar"
+import { Label } from "@/components/ui/label"
 import { PageHeader } from "@/components/ui/page-header"
 import { SearchField } from "@/components/ui/search-field"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Sheet, SheetBody, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetFooter, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Toaster, toast } from "@/components/ui/toast"
 import { AppShell } from "./app-shell"
 
-type Status = "Programado" | "Atrasado" | "En espera" | "Hecho"
-type Priority = "Urgente" | "Alta" | "Normal"
-type Job = { id: string; title: string; client: string; technician: string; status: Status; priority: Priority; date: Date; total: number }
+type Status = "Pendiente" | "Preparando" | "Enviado" | "Cancelado"
+type Payment = "Pagado" | "Sin pagar" | "Devuelto"
+type Order = { id: string; client: string; units: number; status: Status; payment: Payment; delivery: string; date: Date; total: number }
 
-const titles = ["La máquina de hielo no produce", "La cámara frigorífica no enfría", "Revisión anual del horno", "Fuga en el lavavajillas", "La campana hace ruido", "Cambio de filtros"]
-const clients = ["Bar La Parada", "Café Alameda", "Mesón del Puerto", "Panadería Sol"]
-const technicians = ["Luis Camarena", "Marta León", "Iván Mora"]
-const statuses: Status[] = ["Programado", "Atrasado", "En espera", "Hecho"]
-const priorities: Priority[] = ["Urgente", "Alta", "Normal"]
-const jobs: Job[] = Array.from({ length: 24 }, (_, i) => ({
-  id: `T-${2146 - i}`,
-  title: titles[i % titles.length],
-  client: clients[(i * 3) % clients.length],
-  technician: technicians[i % technicians.length],
-  status: statuses[i % statuses.length],
-  priority: priorities[(i + (i >> 2)) % priorities.length],
-  date: new Date(2026, 11, 28 - i),
-  total: 90 + ((i * 137) % 900),
-}))
+const clients = ["Luis Gil", "Marta León", "Iván Mora", "Eva Soto", "Nadia Ruiz", "Pablo Ríos", "Sara Vidal"]
+const statuses: Status[] = ["Pendiente", "Preparando", "Enviado", "Cancelado"]
+const payments: Payment[] = ["Pagado", "Sin pagar", "Devuelto"]
+const deliveries = ["A domicilio", "Recogida en taller"]
+const orders: Order[] = Array.from({ length: 24 }, (_, i) => {
+  const status = statuses[[0, 1, 0, 2, 2, 1, 2, 3][i % 8]]
+  return {
+    id: `P-${1048 - i}`,
+    client: clients[i % clients.length],
+    units: i ? 1 + ((i * 5) % 6) : 7,
+    status,
+    payment: status === "Cancelado" ? "Devuelto" : i % 8 === 2 ? "Sin pagar" : "Pagado",
+    delivery: deliveries[i % 5 === 3 ? 1 : 0],
+    date: new Date(2026, 11, 24 - Math.floor(i / 2)),
+    total: i ? 28 + ((i * 137.5) % 390) : 348.39,
+  }
+})
 
-const tones = { Programado: "info", Atrasado: "danger", "En espera": "secondary", Hecho: "success" } as const
-const priorityTones = { Urgente: "danger", Alta: "warning", Normal: "secondary" } as const
+const tones = { Pendiente: "warning", Preparando: "info", Enviado: "success", Cancelado: "danger" } as const
 const initials = (name: string) => name.split(" ").map((w) => w[0]).join("")
-
 const euros = (n: number) => n.toLocaleString("es-ES", { style: "currency", currency: "EUR" })
 const day = (d: Date) => d.toLocaleDateString("es-ES", { day: "numeric", month: "short" })
+const items = (n: number) => `${n} ${n === 1 ? "artículo" : "artículos"}`
+const count = (n: number) => `${n} ${n === 1 ? "pedido" : "pedidos"}`
+const exportOrders = (n: number) => toast.success(`${count(n)} ${n === 1 ? "exportado" : "exportados"}`)
 
-/** Panel con los datos de un trabajo, sin salir del listado. */
-function JobSheet({ job }: { job: Job }) {
+/** Panel con los datos de un pedido, sin salir del listado. `children` es el botón que lo abre. */
+function OrderSheet({ order, children }: { order: Order; children: React.ReactNode }) {
   return (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label={`Ver el trabajo ${job.id}`}>Ver</Button>
-      </SheetTrigger>
+      <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent>
-        <SheetTitle>{job.title}</SheetTitle>
-        <SheetDescription>Trabajo {job.id}</SheetDescription>
+        <SheetTitle>Pedido {order.id}</SheetTitle>
+        <SheetDescription>{order.client}, {day(order.date)}</SheetDescription>
         <SheetBody>
           <DescriptionList orientation="vertical">
-            <DescriptionItem term="Cliente">{job.client}</DescriptionItem>
-            <DescriptionItem term="Técnico">{job.technician}</DescriptionItem>
-            <DescriptionItem term="Estado"><Badge variant={tones[job.status]}>{job.status}</Badge></DescriptionItem>
-            <DescriptionItem term="Prioridad"><Badge variant={priorityTones[job.priority]}>{job.priority}</Badge></DescriptionItem>
-            <DescriptionItem term="Fecha">{day(job.date)}</DescriptionItem>
-            <DescriptionItem term="Presupuesto">{euros(job.total)}</DescriptionItem>
+            <DescriptionItem term="Estado"><Badge variant={tones[order.status]}>{order.status}</Badge></DescriptionItem>
+            <DescriptionItem term="Pago">{order.payment}</DescriptionItem>
+            <DescriptionItem term="Entrega">{order.delivery}</DescriptionItem>
+            <DescriptionItem term="Contenido">{items(order.units)}</DescriptionItem>
+            <DescriptionItem term="Total">{euros(order.total)}</DescriptionItem>
           </DescriptionList>
         </SheetBody>
+        <SheetFooter><Button asChild><a href="?t=detail-page">Abrir pedido</a></Button></SheetFooter>
       </SheetContent>
     </Sheet>
   )
 }
 
-const columns: ColumnDef<Job>[] = [
+const columns: ColumnDef<Order>[] = [
   {
-    accessorKey: "title",
-    header: "Trabajo",
+    accessorKey: "id",
+    header: "Pedido",
     cell: ({ row }) => (
-      <span className="flex min-w-40 flex-col py-2 sm:min-w-56">
-        <span className="text-foreground">{row.original.title}</span>
-        <span className="text-xs">{row.original.id}</span>
+      <span className="flex flex-col py-2 whitespace-nowrap">
+        <span className="font-medium text-foreground">{row.original.id}</span>
+        <span>{items(row.original.units)}</span>
       </span>
     ),
   },
-  { accessorKey: "client", header: "Cliente", cell: ({ row }) => <span className="whitespace-nowrap">{row.original.client}</span> },
   {
-    accessorKey: "technician",
-    header: "Técnico",
+    accessorKey: "client",
+    header: "Cliente",
     cell: ({ row }) => (
       <span className="flex items-center gap-2 whitespace-nowrap">
-        <Avatar size="sm" aria-hidden><AvatarFallback>{initials(row.original.technician)}</AvatarFallback></Avatar>
-        {row.original.technician}
+        <Avatar size="sm" aria-hidden><AvatarFallback>{initials(row.original.client)}</AvatarFallback></Avatar>
+        {row.original.client}
       </span>
     ),
   },
-  { accessorKey: "status", header: "Estado", cell: ({ row }) => <Badge variant={tones[row.original.status]}>{row.original.status}</Badge> },
-  { accessorKey: "priority", header: "Prioridad", sortingFn: (a, b) => priorities.indexOf(a.original.priority) - priorities.indexOf(b.original.priority), cell: ({ row }) => <Badge variant={priorityTones[row.original.priority]}>{row.original.priority}</Badge> },
+  { accessorKey: "status", header: "Estado", sortingFn: (a, b) => statuses.indexOf(a.original.status) - statuses.indexOf(b.original.status), cell: ({ row }) => <Badge variant={tones[row.original.status]}>{row.original.status}</Badge> },
+  { accessorKey: "payment", header: "Pago", cell: ({ row }) => <span className="whitespace-nowrap">{row.original.payment}</span> },
+  { accessorKey: "delivery", header: "Entrega", cell: ({ row }) => <span className="whitespace-nowrap">{row.original.delivery}</span> },
   { accessorKey: "date", header: "Fecha", sortingFn: "datetime", cell: ({ row }) => <span className="whitespace-nowrap">{day(row.original.date)}</span> },
-  { accessorKey: "total", header: "Presupuesto", meta: { align: "right" }, cell: ({ row }) => <span className="whitespace-nowrap">{euros(row.original.total)}</span> },
+  { accessorKey: "total", header: "Total", meta: { align: "right" }, cell: ({ row }) => <span className="whitespace-nowrap tabular-nums">{euros(row.original.total)}</span> },
 ]
 
-/** Un filtro de lista: nombre, opciones y valor elegido. */
-function Filter({ label, options, value, onValueChange }: { label: string; options: readonly string[]; value: string; onValueChange: (v: string) => void }) {
+const names = { status: "Estado", payment: "Pago", delivery: "Entrega" } as const
+const options = { status: statuses, payment: payments, delivery: deliveries }
+type FilterKey = keyof typeof names
+const none: Record<FilterKey, string> = { status: "", payment: "", delivery: "" }
+const keys = Object.keys(names) as FilterKey[]
+
+function Choice({ options, className, ...props }: { options: readonly string[]; className?: string; placeholder?: string; value: string; onValueChange: (v: string) => void; "aria-label"?: string }) {
+  const { placeholder, "aria-label": label, ...select } = props
   return (
-    <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger size="sm" className="sm:w-40" aria-label={label}><SelectValue placeholder={label} /></SelectTrigger>
-      <SelectContent>
-        {options.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
-      </SelectContent>
+    <Select {...select}>
+      <SelectTrigger className={className} aria-label={label}><SelectValue placeholder={placeholder} /></SelectTrigger>
+      <SelectContent>{options.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
     </Select>
   )
 }
 
-const filterNames = { status: "Estado", client: "Cliente", technician: "Técnico", priority: "Prioridad" } as const
-const filterOptions = { status: statuses, client: clients, technician: technicians, priority: priorities }
-type FilterKey = keyof typeof filterNames
-const none: Record<FilterKey, string> = { status: "", client: "", technician: "", priority: "" }
-const keys = Object.keys(filterNames) as FilterKey[]
-
-/** Plantilla de listado: búsqueda, filtros, selección, detalle lateral y acciones en lote. */
+/** Plantilla de listado: búsqueda, filtros, selección, detalle lateral y acciones en lote. Si no cabe, la tabla se desplaza en horizontal; en móvil, los filtros van en un Drawer. */
 export default function TableFilterTemplate() {
   const [query, setQuery] = React.useState("")
   const [values, setValues] = React.useState(none)
@@ -124,35 +125,63 @@ export default function TableFilterTemplate() {
   const set = (key: FilterKey) => (value: string) => setValues((v) => ({ ...v, [key]: value }))
   const text = query.trim().toLowerCase()
   const rows = React.useMemo(
-    () => jobs.filter((j) => keys.every((k) => !values[k] || j[k] === values[k]) && `${j.id} ${j.title}`.toLowerCase().includes(text)),
+    () => orders.filter((o) => keys.every((k) => !values[k] || o[k] === values[k]) && `${o.id} ${o.client}`.toLowerCase().includes(text)),
     [text, values]
   )
-  const filters: ActiveFilter[] = keys.filter((k) => values[k]).map((k) => ({ id: k, label: `${filterNames[k]}: ${values[k]}`, onRemove: () => set(k)("") }))
+  const filters: ActiveFilter[] = keys.filter((k) => values[k]).map((k) => ({ id: k, label: `${names[k]}: ${values[k]}`, onRemove: () => set(k)("") }))
 
   return (
     <AppShell current="Pedidos" wide>
-      <PageHeader title="Trabajos" actions={<Button><IconPlus aria-hidden />Nuevo trabajo</Button>} />
-      <div className="flex flex-col gap-3">
-        <FilterBar aria-label="Filtrar trabajos" filters={filters} onClear={() => setValues(none)}>
-          <SearchField size="sm" className="sm:w-56" aria-label="Buscar por trabajo o número" placeholder="Trabajo o número…" value={query} onValueChange={setQuery} />
-          {keys.map((k) => <Filter key={k} label={filterNames[k]} options={filterOptions[k]} value={values[k]} onValueChange={set(k)} />)}
+      <PageHeader
+        title="Pedidos"
+        actions={
+          <>
+            <Button variant="secondary" disabled={loading || !rows.length} onClick={() => exportOrders(rows.length)}>Exportar</Button>
+            <Button onClick={() => toast.info("Abre aquí tu formulario de pedido")}>Crear pedido</Button>
+          </>
+        }
+      />
+      <div className="flex flex-col gap-4">
+        <FilterBar aria-label="Filtrar pedidos" filters={filters} onClear={() => setValues(none)}>
+          <SearchField className="w-auto min-w-0 flex-1 md:max-w-72" aria-label="Buscar por pedido o cliente" placeholder="Pedido o cliente…" value={query} onValueChange={setQuery} />
+          <div className="hidden gap-2 md:flex">
+            {keys.map((k) => <Choice key={k} className="w-40" aria-label={names[k]} placeholder={names[k]} options={options[k]} value={values[k]} onValueChange={set(k)} />)}
+          </div>
+          <Drawer>
+            <DrawerTrigger asChild><Button variant="secondary" className="md:hidden">Filtros{filters.length > 0 && ` (${filters.length})`}</Button></DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader><DrawerTitle>Filtros</DrawerTitle></DrawerHeader>
+              <DrawerBody className="flex flex-col gap-4 text-left">
+                {keys.map((k) => (
+                  <Field key={k}>
+                    <Label>{names[k]}</Label>
+                    <Choice placeholder="Cualquiera" options={options[k]} value={values[k]} onValueChange={set(k)} />
+                  </Field>
+                ))}
+              </DrawerBody>
+              <DrawerFooter>
+                <Button variant="ghost" disabled={!filters.length} onClick={() => setValues(none)}>Quitar filtros</Button>
+                <DrawerClose asChild><Button>Ver {count(rows.length)}</Button></DrawerClose>
+              </DrawerFooter>
+            </DrawerContent>
+          </Drawer>
         </FilterBar>
         <DataTable
-          label="Trabajos"
+          label="Pedidos"
           columns={columns}
           data={rows}
-          rowLabel={(j) => `el trabajo ${j.id}`}
-          getRowId={(j) => j.id}
+          rowLabel={(o) => `el pedido ${o.id}`}
+          getRowId={(o) => o.id}
           showSearch={false}
           pageSize={8}
           loading={loading}
-          rowActions={(j) => <JobSheet job={j} />}
+          rowActions={(o) => <OrderSheet order={o}><Button variant="ghost" size="sm" aria-label={`Ver el pedido ${o.id}`}>Ver</Button></OrderSheet>}
           bulkActions={(selected, clear) => (
             <Button
               variant="ghost"
               size="sm"
               onClick={() => {
-                toast.success(`${selected.length} ${selected.length === 1 ? "trabajo exportado" : "trabajos exportados"}`)
+                exportOrders(selected.length)
                 clear()
               }}
             >
