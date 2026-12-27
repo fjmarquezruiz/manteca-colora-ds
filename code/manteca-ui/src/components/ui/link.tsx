@@ -14,7 +14,7 @@ const linkVariants = cva(
         danger: "text-danger-link hover:text-danger-link-hover active:text-danger-link-pressed aria-disabled:text-danger-link-disabled",
       },
       /** Tamaño del texto. */
-      size: { sm: "text-sm", md: "text-base", lg: "text-lg [&_svg]:size-5" },
+      size: { sm: "text-xs", md: "text-sm", lg: "text-base [&_svg]:size-5" },
     },
     defaultVariants: { variant: "default", size: "md" },
   }

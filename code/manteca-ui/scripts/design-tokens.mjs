@@ -65,7 +65,7 @@ const component = (name, background, text, radius, extra = {}) => [
 const components = ["light", "dark"].flatMap((mode) => {
   const c = (name) => `${mode}.${name}`
   const suffix = mode === "light" ? "" : "-dark"
-  const button = { typography: "{typography.label-md}", height: "40px" }
+  const button = { typography: "{typography.label-sm}", height: "40px" }
   return [
     ...component(`button-primary${suffix}`, c("primary"), c("primary-foreground"), "lg", button),
     ...component(`button-primary-hover${suffix}`, c("primary-hover"), c("primary-foreground-hover"), "lg"),
