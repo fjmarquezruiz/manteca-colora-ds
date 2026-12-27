@@ -49,22 +49,22 @@ export function Playground<const C extends Record<string, Control>>({ name, cont
   const code = custom ? custom(args as Args<C>, props) : args.children ? `${open}>${args.children}</${name}>` : inner ? `${open}>\n  ${inner}\n</${name}>` : `${open} />`
 
   return (
-    <Card className="w-full gap-0 p-0 not-last:mb-8">
+    <Card className="w-full gap-0 p-0 text-sm not-last:mb-8">
       <div className="flex min-h-48 items-center justify-center p-4 sm:p-8">{render(args as Args<C>)}</div>
       <div className="grid gap-6 border-t p-6 sm:grid-cols-2 md:grid-cols-4">
         {Object.entries(controls).map(([key, control]) => (
           <Field key={key}>
-            <Label size="sm">{key}</Label>
+            <Label>{key}</Label>
             {typeof control === "object" && "min" in control ? (
-              <NumberInput size="sm" min={control.min} max={control.max} value={Number(args[key])} onValueChange={(v) => set(key, v)} />
+              <NumberInput min={control.min} max={control.max} value={Number(args[key])} onValueChange={(v) => set(key, v)} />
             ) : typeof control === "object" ? (
-              <NativeSelect size="sm" value={String(args[key])} onChange={(e) => set(key, e.target.value)}>
+              <NativeSelect value={String(args[key])} onChange={(e) => set(key, e.target.value)}>
                 {control.options.map((o) => <option key={o}>{o}</option>)}
               </NativeSelect>
             ) : typeof control === "boolean" ? (
-              <div className="flex h-8 items-center"><Switch checked={Boolean(args[key])} onCheckedChange={(v) => set(key, v)} /></div>
+              <div className="flex h-10 items-center"><Switch checked={Boolean(args[key])} onCheckedChange={(v) => set(key, v)} /></div>
             ) : (
-              <Input size="sm" value={String(args[key])} onChange={(e) => set(key, e.target.value)} />
+              <Input value={String(args[key])} onChange={(e) => set(key, e.target.value)} />
             )}
           </Field>
         ))}

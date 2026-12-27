@@ -20,7 +20,7 @@ function Breakfast() {
     <Card className="w-full max-w-md">
       <CardHeader><CardTitle>Tu desayuno</CardTitle><CardDescription>Todo lo que tocas aquí es del sistema.</CardDescription></CardHeader>
       <CardContent className="flex flex-col gap-6">
-        <ToggleGroup type="single" size="sm" variant="outline" aria-label="Pan" value={bread} onValueChange={(v) => v && setBread(v)}>
+        <ToggleGroup type="single" variant="outline" aria-label="Pan" value={bread} onValueChange={(v) => v && setBread(v)}>
           {["Mollete", "Viena", "Rebanada"].map((b) => <ToggleGroupItem key={b} value={b}>{b}</ToggleGroupItem>)}
         </ToggleGroup>
         <div className="flex flex-col gap-3">
