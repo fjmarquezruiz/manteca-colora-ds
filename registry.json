@@ -2477,6 +2477,192 @@
       ]
     },
     {
+      "name": "header-banner",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/banner",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-offer",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-offer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-photo",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-photo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-product",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/chart",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/stat-card"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-product.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-search",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/search-field"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-signup",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-signup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-split",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/aspect-ratio",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-testimonial",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/aspect-ratio",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/separator"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-testimonial.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-simple",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-simple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-store",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/navigation-menu",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/search-field"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-store.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ide",
       "type": "registry:block",
       "dependencies": [
@@ -2718,6 +2904,7 @@
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/app-shell",
         "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/empty",
         "fjmarquezruiz/manteca-colora-ds/link",
         "fjmarquezruiz/manteca-colora-ds/separator",
         "fjmarquezruiz/manteca-colora-ds/utils"

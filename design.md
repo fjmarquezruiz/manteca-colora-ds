@@ -631,6 +631,16 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Pie con suscripción | `footer-newsletter.tsx` | [footer-newsletter.md](design/plantillas/footer-newsletter.md) |
 | Pie con llamada a la acción | `footer-cta.tsx` | [footer-cta.md](design/plantillas/footer-cta.md) |
 | Pie oscuro | `footer-dark.tsx` | [footer-dark.md](design/plantillas/footer-dark.md) |
+| Cabecera simple | `header-simple.tsx` | [header-simple.md](design/plantillas/header-simple.md) |
+| Cabecera con aviso | `header-banner.tsx` | [header-banner.md](design/plantillas/header-banner.md) |
+| Cabecera de tienda | `header-store.tsx` | [header-store.md](design/plantillas/header-store.md) |
+| Cabecera con portada a dos columnas | `header-hero-split.tsx` | [header-hero-split.md](design/plantillas/header-hero-split.md) |
+| Cabecera con portada de alta | `header-hero-signup.tsx` | [header-hero-signup.md](design/plantillas/header-hero-signup.md) |
+| Cabecera con portada de búsqueda | `header-hero-search.tsx` | [header-hero-search.md](design/plantillas/header-hero-search.md) |
+| Cabecera con foto de fondo | `header-hero-photo.tsx` | [header-hero-photo.md](design/plantillas/header-hero-photo.md) |
+| Cabecera con vista de producto | `header-hero-product.tsx` | [header-hero-product.md](design/plantillas/header-hero-product.md) |
+| Cabecera con opinión de cliente | `header-hero-testimonial.tsx` | [header-hero-testimonial.md](design/plantillas/header-hero-testimonial.md) |
+| Cabecera de campaña | `header-hero-offer.tsx` | [header-hero-offer.md](design/plantillas/header-hero-offer.md) |
 
 ## Do's and Don'ts
 

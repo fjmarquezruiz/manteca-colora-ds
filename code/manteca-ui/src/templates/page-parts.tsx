@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { IconBrandInstagram, IconBrandPinterest, IconBrandYoutube } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/components/ui/link"
@@ -182,5 +183,23 @@ export function ColumnsFooter({ className }: { className?: string }) {
         </div>
       </div>
     </footer>
+  )
+}
+
+/** Alinea la marca y las acciones de App Header con un contenido centrado de `max-w-6xl`. */
+export const alignedHeader = "md:px-[max(--spacing(8),calc((100%-var(--container-6xl))/2+--spacing(8)))]"
+
+/** Hueco donde empieza tu página, bajo una cabecera sin portada. Sustitúyelo por tu contenido. */
+export function ContentSlot({ title }: { title: string }) {
+  return (
+    <main id={contentId} tabIndex={-1} className="mx-auto w-full max-w-6xl p-4 outline-none md:p-8">
+      <h1 className="sr-only">{title}</h1>
+      <Empty variant="outline" className="min-h-96 justify-center">
+        <EmptyHeader>
+          <EmptyTitle>Contenido de la página</EmptyTitle>
+          <EmptyDescription>Sustituye este bloque por el tuyo.</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    </main>
   )
 }

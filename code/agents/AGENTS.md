@@ -109,6 +109,16 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Pie con suscripción | `footer-newsletter` | Alta en el boletín junto a los grupos de enlaces. |
 | Pie con llamada a la acción | `footer-cta` | Una última invitación a actuar antes de los enlaces. Para portadas y páginas de venta. |
 | Pie oscuro | `footer-dark` | El pie en columnas, oscuro también en modo claro. Para separar el final de la página sin añadir piezas. |
+| Cabecera simple | `header-simple` | Marca, tres enlaces y las acciones de cuenta. Cabecera sin portada. |
+| Cabecera con aviso | `header-banner` | Un anuncio que se puede cerrar sobre la navegación con paneles. Cabecera sin portada. |
+| Cabecera de tienda | `header-store` | Búsqueda, cesta, cuenta y una fila de categorías. Cabecera sin portada. |
+| Cabecera con portada a dos columnas | `header-hero-split` | Mensaje y dos acciones junto a una foto. Cabecera con portada. |
+| Cabecera con portada de alta | `header-hero-signup` | Mensaje centrado y el correo para empezar. Cabecera con portada. |
+| Cabecera con portada de búsqueda | `header-hero-search` | Para un centro de ayuda o una documentación. Cabecera con portada. |
+| Cabecera con foto de fondo | `header-hero-photo` | Foto a todo el ancho y el mensaje en un panel opaco. Cabecera con portada. |
+| Cabecera con vista de producto | `header-hero-product` | Titular, dos acciones y el producto hecho con componentes. Cabecera con portada. |
+| Cabecera con opinión de cliente | `header-hero-testimonial` | Mensaje, una acción, la voz de un cliente y una foto. Cabecera con portada. |
+| Cabecera de campaña | `header-hero-offer` | Una oferta sobre foto y tres garantías. Cabecera con portada. |
 
 ## Componentes
 

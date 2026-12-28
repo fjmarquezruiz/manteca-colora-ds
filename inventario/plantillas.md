@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, Precios y cinco pies de página (fase 7).
+Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, Precios, cinco pies de página y diez cabeceras (fase 7).
 
 ## Antes de dar una plantilla por buena
 
@@ -150,7 +150,7 @@ Páginas que Astryx no tiene y se han pedido aparte.
 
 ## Fase 7. Secciones
 
-Piezas de página que se combinan con las demás plantillas. Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos.
+Piezas de página que se combinan con las demás plantillas. Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos. En las cabeceras, el hueco «Contenido de la página» marca dónde empieza lo tuyo.
 
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
@@ -159,3 +159,13 @@ Piezas de página que se combinan con las demás plantillas. Hechas: código, re
 | Pie con suscripción | `footer-newsletter` | Secciones | Field, Input, Button, Link | — |
 | Pie con llamada a la acción | `footer-cta` | Secciones | Button, Link, IconButton | — |
 | Pie oscuro | `footer-dark` | Secciones | Link, IconButton, Separator | — |
+| Cabecera simple | `header-simple` | Secciones | App Header, Button | — |
+| Cabecera con aviso | `header-banner` | Secciones | Banner, App Header, Navigation Menu | — |
+| Cabecera de tienda | `header-store` | Secciones | App Header, Search Field, Navigation Menu | — |
+| Cabecera con portada a dos columnas | `header-hero-split` | Secciones | App Header, Button, Aspect Ratio | — |
+| Cabecera con portada de alta | `header-hero-signup` | Secciones | App Header, Field, Input, Button | — |
+| Cabecera con portada de búsqueda | `header-hero-search` | Secciones | App Header, Search Field, Link | — |
+| Cabecera con foto de fondo | `header-hero-photo` | Secciones | App Header, Card, Button | — |
+| Cabecera con vista de producto | `header-hero-product` | Secciones | App Header, Badge, Stat Card, Chart | — |
+| Cabecera con opinión de cliente | `header-hero-testimonial` | Secciones | App Header, Avatar, Separator, Aspect Ratio | — |
+| Cabecera de campaña | `header-hero-offer` | Secciones | App Header, Card, Button | — |
