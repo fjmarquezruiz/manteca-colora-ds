@@ -140,6 +140,14 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | — |
 | Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | — |
 
+## Fuera de la lista de Astryx
+
+Páginas que Astryx no tiene y se han pedido aparte.
+
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Precios | `pricing` | Portadas | Card, Table, Toggle Group, Accordion | — |
+
 ## Fase 7. Secciones
 
 Trozos de página para combinar con cualquier plantilla. Las cabeceras están hechas con piezas existentes; el hueco «Contenido de la página» marca dónde empieza lo tuyo.

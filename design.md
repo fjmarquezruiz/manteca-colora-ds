@@ -625,6 +625,7 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Explorador de archivos | `file-explorer.tsx` | [file-explorer.md](design/plantillas/file-explorer.md) |
 | Kanban | `kanban-board.tsx` | [kanban-board.md](design/plantillas/kanban-board.md) |
 | Consola de incidencias | `incident-console.tsx` | [incident-console.md](design/plantillas/incident-console.md) |
+| Precios | `pricing.tsx` | [pricing.md](design/plantillas/pricing.md) |
 | Cabecera simple | `header-simple.tsx` | [header-simple.md](design/plantillas/header-simple.md) |
 | Cabecera con aviso | `header-banner.tsx` | [header-banner.md](design/plantillas/header-banner.md) |
 | Cabecera de tienda | `header-store.tsx` | [header-store.md](design/plantillas/header-store.md) |

@@ -4,9 +4,13 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
-## 3.9.0 · 2026-12-28
+## 3.10.0 · 2026-12-28
 
 Diez cabeceras (categoría «Secciones»): simple, con aviso y de tienda; con portada a dos columnas, de alta, de búsqueda, con foto de fondo, con vista de producto, con opinión y de campaña. Código, registro, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes, iconos ni tokens nuevos. La foto de plantilla admite `width`.
+
+## 3.9.0 · 2026-12-28
+
+Plantilla Precios: planes con uno recomendado, comparativa configurable y preguntas frecuentes. Código, registro, ficha y pantallas en Figma a 1280 y 360 px. Sin componentes, iconos ni tokens nuevos.
 
 ## 3.8.0 · 2026-12-28
 
