@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconPlus, IconReceipt, IconSearch, IconSettings, IconUpload } from "@tabler/icons-react"
+import { IconArchive, IconBowl, IconPlant, IconPlus, IconReceipt, IconSearch, IconSettings, IconUpload } from "@tabler/icons-react"
 import { AppHeader } from "@/components/ui/app-header"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
@@ -7,18 +7,16 @@ import { Button } from "@/components/ui/button"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { PageHeader } from "@/components/ui/page-header"
-import { Sidebar, SidebarContent, SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarProvider, SidebarSubItem, SidebarSubmenu, SidebarTrigger } from "@/components/ui/sidebar"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Toaster, toast } from "@/components/ui/toast"
-import { TreeView, type TreeNode } from "@/components/ui/tree-view"
 import { AccountMenu, Brand, contentId } from "./app-shell"
 
 const collections = [
-  { id: "vajilla", label: "Vajilla", children: ["Cuencos", "Platos", "Tazas"] },
-  { id: "decoracion", label: "Decoración", children: ["Jarrones", "Macetas", "Velas"] },
-  { id: "archivo", label: "Archivo", children: ["Invierno 2025", "Verano 2026"] },
+  { id: "vajilla", label: "Vajilla", icon: <IconBowl />, children: ["Cuencos", "Platos", "Tazas"] },
+  { id: "decoracion", label: "Decoración", icon: <IconPlant />, children: ["Jarrones", "Macetas", "Velas"] },
+  { id: "archivo", label: "Archivo", icon: <IconArchive />, children: ["Invierno 2025", "Verano 2026"] },
 ]
-const tree: TreeNode[] = collections.map((c) => ({ ...c, children: c.children.map((name) => ({ id: name, label: name })) }))
 
 const references = [
   { name: "Alba", ref: "ALB", price: "24 €", stock: 32 },
@@ -34,25 +32,7 @@ function stock(units: number) {
   return units < 10 ? <Badge variant="warning">Quedan {units}</Badge> : <Badge variant="success">{units} en taller</Badge>
 }
 
-/** Árbol del catálogo. En móvil, elegir una categoría cierra el panel. */
-function Categories({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
-  const { setMobileOpen } = useSidebar()
-  return (
-    <TreeView
-      aria-label="Categorías"
-      nodes={tree}
-      defaultExpanded={["vajilla", "decoracion"]}
-      selected={selected}
-      onSelect={(node) => {
-        if (node.children) return
-        onSelect(node.id)
-        setMobileOpen(false)
-      }}
-    />
-  )
-}
-
-/** Plantilla de navegación combinada: cabecera, árbol lateral y paleta de comandos (Ctrl + K). */
+/** Plantilla de navegación combinada: cabecera, barra lateral con submenús y paleta de comandos (Ctrl + K). */
 export default function ShellNavTemplate() {
   const [category, setCategory] = React.useState("Cuencos")
   const [open, setOpen] = React.useState(false)
@@ -94,7 +74,15 @@ export default function ShellNavTemplate() {
       <div className="flex min-w-0 flex-1">
         <Sidebar label="Catálogo" className="top-14 h-[calc(100svh-var(--spacing)*14)]">
           <SidebarContent aria-label="Categorías del catálogo">
-            <Categories selected={category} onSelect={setCategory} />
+            <SidebarGroup label="Catálogo">
+              {collections.map((c) => (
+                <SidebarSubmenu key={c.id} icon={c.icon} label={c.label} active={c === group} defaultOpen={c === group}>
+                  {c.children.map((name) => (
+                    <SidebarSubItem key={name} href={`#${encodeURIComponent(name)}`} active={name === category} onClick={() => setCategory(name)}>{name}</SidebarSubItem>
+                  ))}
+                </SidebarSubmenu>
+              ))}
+            </SidebarGroup>
           </SidebarContent>
         </Sidebar>
         <SidebarInset>

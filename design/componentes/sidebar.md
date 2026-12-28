@@ -2,7 +2,7 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2088-234) · [Código](../../code/manteca-ui/src/components/ui/sidebar.tsx) · shadcn: [Sidebar](https://ui.shadcn.com/docs/components/sidebar)
 
-Navegación lateral de una aplicación. Partes: Provider, Sidebar, Header, Content, Group, Item, Footer, Inset, Trigger. Versión reducida de la de shadcn (sin submenús ni cookie: controla `collapsed` para recordar la preferencia).
+Navegación lateral de una aplicación. Partes: Provider, Sidebar, Header, Content, Group, Item, Submenu, SubItem, Footer, Inset, Trigger. Versión reducida de la de shadcn (un solo nivel de submenú y sin cookie: controla `collapsed` para recordar la preferencia).
 
 ## Variantes (2)
 
@@ -11,6 +11,8 @@ Navegación lateral de una aplicación. Partes: Provider, Sidebar, Header, Conte
 | collapsed | false (256 px), true (56 px) |
 
 Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `label`, `icon`.
+
+Sidebar Submenu: collapsed × open. Sidebar Sub Item: state default, hover, focus, active; propiedad `label`.
 
 ## Uso
 
@@ -23,6 +25,7 @@ Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `lab
 | --- | --- |
 | Agrupa los destinos por tema. | No lo uses con tres o cuatro destinos. |
 | Marca la página actual. | No dejes iconos sin nombre al plegar. |
+| Usa `SidebarSubmenu` para un segundo nivel. | No metas [Tree View](tree-view.md) en la barra: plegada se queda sin iconos. |
 
 ## Anatomía
 
@@ -31,6 +34,7 @@ Sidebar Item: collapsed × state default, hover, focus, active. Propiedades `lab
 | Cabecera | Marca y botón para plegar. |
 | Grupo | Título opcional de un bloque. |
 | Elemento | Icono y etiqueta; la página actual en medium. |
+| Submenú | Destino con hijos, en un solo nivel. Plegada, el icono abre un menú al lado. |
 | Pie | Cuenta o ajustes, opcional. |
 
 ## Ejemplo
@@ -55,6 +59,7 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarItem, Sideb
 
 - `SidebarContent` usa [Scroll Area](scroll-area.md) con la barra suave, que aparece al desplazar. `aria-label` nombra la zona.
 - Ctrl o Cmd + B pliega. Plegada, cada icono conserva su nombre y muestra Tooltip.
+- El submenú usa `aria-expanded`; se abre solo si la página actual pasa a estar dentro.
 - Página actual con `aria-current="page"`, peso medium y fondo.
 - Por debajo de 768 px es un Sheet izquierdo; al cerrar, el foco vuelve a quien lo abrió.
 

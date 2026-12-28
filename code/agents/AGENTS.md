@@ -58,7 +58,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Ajustes en diálogo | `settings-dialog` | Ajustes cortos en un diálogo, sin salir de la página. |
 | Navegación superior | `shell-top-nav` | Cabecera con paneles, búsqueda y cesta sobre la portada de una tienda. |
 | Navegación lateral | `shell-side-nav` | Barra lateral plegable con la lista de pedidos. |
-| Navegación combinada | `shell-nav` | Cabecera, árbol lateral y paleta de comandos para catálogos grandes. |
+| Navegación combinada | `shell-nav` | Cabecera, barra lateral con submenús y paleta de comandos para catálogos grandes. |
 | Página en blanco | `blank` | Punto de partida: cabecera, título y la rejilla lista para rellenar. |
 
 ## Componentes
@@ -136,7 +136,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Breadcrumb | `breadcrumb` | Ubicación jerárquica | `breadcrumb` |
 | Pagination | `pagination` | Recorrer páginas | `pagination` |
 | Navigation Menu | `navigation-menu` | Navegación principal | `navigation-menu` |
-| Sidebar | `sidebar` | Navegación lateral | `sidebar` |
+| Sidebar | `sidebar` | Navegación lateral, con submenús de un nivel | `sidebar` |
 | Menubar | `menubar` | Barra de menús | `menubar` |
 | Stepper | `stepper` | Pasos de un proceso | `stepper` |
 

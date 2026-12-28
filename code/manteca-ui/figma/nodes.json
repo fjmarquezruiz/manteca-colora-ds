@@ -162,6 +162,9 @@
     "chart-bar": "2361:354",
     "help": "2361:368",
     "shopping-bag": "2361:381",
-    "layout-grid-add": "2361:396"
+    "layout-grid-add": "2361:396",
+    "bowl": "2362:297",
+    "plant": "2362:323",
+    "archive": "2362:347"
   }
 }

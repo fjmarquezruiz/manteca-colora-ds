@@ -1,5 +1,5 @@
-import { IconCalendar, IconHome, IconSettings, IconUsers } from "@tabler/icons-react"
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
+import { IconCalendar, IconHome, IconPackage, IconSettings, IconUsers } from "@tabler/icons-react"
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarItem, SidebarProvider, SidebarSubItem, SidebarSubmenu, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
 import { Example } from "@/docs/example"
 import { Playground } from "@/docs/playground"
 
@@ -18,6 +18,10 @@ function Examples() {
             <SidebarItem href="#inicio" icon={<IconHome />} label="Inicio" active />
             <SidebarItem href="#equipo" icon={<IconUsers />} label="Equipo" />
             <SidebarItem href="#calendario" icon={<IconCalendar />} label="Calendario" />
+            <SidebarSubmenu icon={<IconPackage />} label="Productos">
+              <SidebarSubItem href="#cuencos">Cuencos</SidebarSubItem>
+              <SidebarSubItem href="#platos">Platos</SidebarSubItem>
+            </SidebarSubmenu>
           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>

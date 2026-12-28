@@ -2,8 +2,9 @@
 
 import * as React from "react"
 import { Slot } from "radix-ui"
-import { IconLayoutSidebar, IconMenu2 } from "@tabler/icons-react"
+import { IconChevronRight, IconLayoutSidebar, IconMenu2 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 import { ScrollArea } from "./scroll-area"
 import { Sheet, SheetContent, SheetTitle } from "./sheet"
@@ -170,6 +171,8 @@ export function SidebarGroup({ label, children, className }: {
     </div>
   )
 }
+const row = "flex h-10 w-full cursor-pointer items-center gap-3 rounded-lg text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10"
+
 /** Elemento de navegación. `active` marca la página actual; plegado muestra el nombre en un Tooltip. */
 export function SidebarItem({
   icon,
@@ -201,7 +204,7 @@ export function SidebarItem({
     <Comp
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-10 items-center gap-3 rounded-lg text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10",
+        row,
         collapsed ? "justify-center" : "px-3",
         active && "bg-accent font-medium",
         className
@@ -224,6 +227,93 @@ export function SidebarItem({
       </Tooltip>
     </li>
   )
+}
+/** Dentro de un submenú plegado, los elementos son opciones de menú. */
+const SidebarFlyout = React.createContext(false)
+
+/**
+ * Destino con subelementos. Desplegada la barra, se abre debajo; plegada, el icono abre un menú al lado,
+ * así que ningún destino se queda sin icono ni fuera de alcance.
+ */
+export function SidebarSubmenu({ icon, label, active, defaultOpen = false, children }: {
+  /** Icono de Tabler; es lo que queda al plegar. */
+  icon: React.ReactNode
+  /** Nombre del grupo. */
+  label: string
+  /** Contiene la página actual: se marca cuando la barra está plegada. */
+  active?: boolean
+  /** Empieza abierto. */
+  defaultOpen?: boolean
+  /** Elementos `SidebarSubItem`. */
+  children: React.ReactNode
+}) {
+  const { collapsed } = useSidebar()
+  const [open, setOpen] = React.useState(defaultOpen)
+  // Si la página actual pasa a estar dentro (p. ej. desde la paleta de comandos), se abre.
+  const [wasActive, setWasActive] = React.useState(active)
+  if (active !== wasActive) {
+    setWasActive(active)
+    if (active) setOpen(true)
+  }
+  const id = React.useId()
+  const glyph = <span aria-hidden className="flex shrink-0 [&>svg]:size-4">{icon}</span>
+  if (collapsed) {
+    return (
+      <li>
+        <DropdownMenu>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <DropdownMenuTrigger asChild>
+                <button type="button" className={cn(row, "justify-center", active && "bg-accent")}>
+                  {glyph}
+                  <span className="sr-only">{label}</span>
+                </button>
+              </DropdownMenuTrigger>
+            </TooltipTrigger>
+            <TooltipContent side="right">{label}</TooltipContent>
+          </Tooltip>
+          <DropdownMenuContent side="right" sideOffset={12} className="min-w-48">
+            <DropdownMenuLabel>{label}</DropdownMenuLabel>
+            <SidebarFlyout.Provider value>{children}</SidebarFlyout.Provider>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </li>
+    )
+  }
+  return (
+    <li>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className={cn(row, "px-3")}>
+        {glyph}
+        <span className="truncate">{label}</span>
+        <IconChevronRight aria-hidden className={cn("ml-auto size-4 shrink-0 text-muted-foreground transition-transform duration-base motion-reduce:transition-none", open && "rotate-90")} />
+      </button>
+      <ul id={id} hidden={!open} className="ml-5 flex flex-col gap-1 border-l py-1 pl-3 [&[hidden]]:hidden">{children}</ul>
+    </li>
+  )
+}
+
+/** Destino dentro de `SidebarSubmenu`. `active` marca la página actual. */
+export function SidebarSubItem({ active, className, children, onClick, ...props }: React.ComponentProps<"a"> & {
+  /** Marca la página actual. */
+  active?: boolean
+}) {
+  const flyout = React.useContext(SidebarFlyout)
+  const { mobile, setMobileOpen } = useSidebar()
+  const link = (
+    <a
+      aria-current={active ? "page" : undefined}
+      onClick={(e) => {
+        onClick?.(e)
+        if (mobile) setMobileOpen(false)
+      }}
+      className={cn(!flyout && [row, "h-8 px-3"], active && "font-medium", active && !flyout && "bg-accent", className)}
+      {...props}
+    >
+      <span className="truncate">{children}</span>
+    </a>
+  )
+  if (flyout) return <DropdownMenuItem asChild>{link}</DropdownMenuItem>
+  return <li>{link}</li>
 }
 export function SidebarInset({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("min-w-0 flex-1", className)} {...props} />

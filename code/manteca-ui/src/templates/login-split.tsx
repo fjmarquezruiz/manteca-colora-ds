@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Link } from "@/components/ui/link"
 import { Toaster, toast } from "@/components/ui/toast"
-import { Brand, Piece } from "./app-shell"
+import { Brand, Photo } from "./app-shell"
 
 /** Plantilla de acceso a dos columnas: enlace por correo, sin contraseña, junto a las novedades de la tienda. */
 export default function LoginSplitTemplate() {
@@ -60,7 +60,7 @@ export default function LoginSplitTemplate() {
         </div>
         <div className="flex flex-col border-t md:border-t-0 md:border-l">
           <AspectRatio ratio={4 / 3} className="md:flex-1">
-            <Piece shape="vase" />
+            <Photo name="plate" focus={[0.5, 0.6]} />
           </AspectRatio>
           <div className="flex flex-col gap-1 border-t p-6 md:p-8">
             <h2 className="text-base font-bold">Nuevo: recogida en taller</h2>

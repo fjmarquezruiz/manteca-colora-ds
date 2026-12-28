@@ -10,11 +10,17 @@ Card, Field, Input, Button, Link, Aspect Ratio y Toast.
 
 ## Layout
 
-Una tarjeta de 896 px como máximo en dos mitades desde 768 px; debajo, la novedad pasa abajo. La imagen es un dibujo de ejemplo: cámbialo por la tuya. A diferencia de [Login](login.md), no pide contraseña ni lleva panel de marca. Sigue [layout.md](../layout.md).
+Una tarjeta de 896 px como máximo en dos mitades desde 768 px; debajo, la novedad pasa abajo. La foto es de ejemplo: cámbiala por la tuya. A diferencia de [Login](login.md), no pide contraseña ni lleva panel de marca. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 
 El cambio a «Revisa tu correo» se anuncia a los lectores de pantalla. Desde ahí se puede reenviar o cambiar el correo.
+
+## Fotos
+
+De Unsplash, con [licencia libre](https://unsplash.com/license):
+
+- [Gajos de naranja en un plato](https://unsplash.com/photos/round-white-ceramic-plate-with-sliced-oranges-ta6R9SGCgXA), de Fernando Andrade.
 
 ## Instalar
 
