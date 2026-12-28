@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las fases 1, 2 y 5 (26 plantillas). Las fases 3, 4 y 6 (32 plantillas) quedan pendientes.
+Están hechas las fases 1, 2, 5 y 6 (35 plantillas). Las fases 3 y 4 (23 plantillas) quedan pendientes.
 
 ## Antes de dar una plantilla por buena
 
@@ -122,14 +122,16 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 ## Fase 6. Aplicaciones
 
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. Lo que figuraba en «Falta» se resuelve sin piezas nuevas: el estado va en texto o en Tag, las tarjetas pulsables son Card sobre un enlace y en Kanban se arrastra o se mueve desde el menú. Quedan fuera el Markdown con formato, la búsqueda avanzada y la posición libre en el lienzo.
+
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
-| Chat de IA | `ai-chat` | Aplicaciones | Message Scroller, Chat Composer, Bubble, Code Block | Render de Markdown |
-| Inicio de chat de IA | `ai-chat-landing` | Aplicaciones | Chat Composer, Card | Tarjeta pulsable |
-| Mensajería | `messaging-shell` | Aplicaciones | Sidebar, Message, Chat Composer | Punto de estado |
+| Chat de IA | `ai-chat` | Aplicaciones | Message Scroller, Chat Composer, Bubble, Code Block | — |
+| Inicio de chat de IA | `ai-chat-landing` | Aplicaciones | Chat Composer, Card | — |
+| Mensajería | `messaging-shell` | Aplicaciones | Sidebar, Message, Chat Composer | — |
 | Editor | `editor` | Aplicaciones | Toolbar, Textarea, Table | — |
 | IDE | `ide` | Aplicaciones | Resizable, Tree View, Code Block | — |
-| Editor de lienzo | `canvas-editor` | Aplicaciones | Toolbar, Resizable, Slider | Lienzo |
+| Editor de lienzo | `canvas-editor` | Aplicaciones | Toolbar, Resizable, Slider | — |
 | Explorador de archivos | `file-explorer` | Aplicaciones | Tree View, Item, Description List | — |
-| Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | Arrastrar y soltar, punto de estado |
-| Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | Búsqueda avanzada, punto de estado |
+| Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | — |
+| Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | — |

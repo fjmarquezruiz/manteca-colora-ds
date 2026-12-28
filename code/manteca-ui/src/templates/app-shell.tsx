@@ -53,6 +53,27 @@ export function Photo({ name, ratio = 4 / 3, focus, zoom = 1, alt = "", classNam
   return <img src={src} alt={alt} loading="lazy" className={cn("size-full bg-muted object-cover", className)} />
 }
 
+/** Indica si la pantalla cumple la consulta. Las plantillas de aplicación cambian paneles fijos por paneles que se abren. */
+export function useMedia(query: string) {
+  const subscribe = React.useCallback((onChange: () => void) => {
+    const media = window.matchMedia(query)
+    media.addEventListener("change", onChange)
+    return () => media.removeEventListener("change", onChange)
+  }, [query])
+  return React.useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
+}
+
+/** Barra superior de una aplicación a pantalla completa: título a la izquierda y acciones a la derecha. */
+export function TopBar({ title, level = 1, className, children }: { title: React.ReactNode; level?: 1 | 2; className?: string; children?: React.ReactNode }) {
+  const Title = level === 1 ? "h1" : "h2"
+  return (
+    <header className={cn("flex min-h-14 shrink-0 flex-wrap items-center gap-2 border-b px-4 py-2", className)}>
+      <Title className="mr-auto flex min-w-0 items-center gap-2 text-base font-bold">{title}</Title>
+      {children}
+    </header>
+  )
+}
+
 /** Menú de cuenta que comparten las plantillas. */
 export function AccountMenu() {
   return (

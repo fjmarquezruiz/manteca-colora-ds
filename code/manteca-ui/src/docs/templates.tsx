@@ -18,11 +18,19 @@ function Thumbnail({ template, dark }: { template: string; dark: boolean }) {
   const [src] = React.useState(`?t=${template}${dark ? "&dark" : ""}`)
   const applyMode = () => frame.current?.contentDocument?.documentElement.classList.toggle("dark", dark)
   React.useEffect(() => void applyMode(), [dark])
+  // `loading="lazy"` carga con mucho margen y cada marco es una app entera: se monta al acercarse a la vista.
+  const box = React.useRef<HTMLDivElement>(null)
+  const [near, setNear] = React.useState(false)
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "200px" })
+    observer.observe(box.current!)
+    return () => observer.disconnect()
+  }, [])
   return (
-    <div aria-hidden inert className="border-b">
+    <div ref={box} aria-hidden inert className="border-b">
       <AspectRatio ratio={4 / 3}>
         <div className="size-full overflow-hidden">
-          <iframe ref={frame} src={src} title="" loading="lazy" tabIndex={-1} onLoad={applyMode} className="pointer-events-none size-[400%] origin-top-left scale-25 bg-background @2xl:size-[500%] @2xl:scale-20" />
+          {near && <iframe ref={frame} src={src} title="" tabIndex={-1} onLoad={applyMode} className="pointer-events-none size-[400%] origin-top-left scale-25 bg-background @2xl:size-[500%] @2xl:scale-20" />}
         </div>
       </AspectRatio>
     </div>
