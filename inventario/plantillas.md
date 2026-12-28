@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las fases 1 y 2 (15 plantillas). Las fases 3 a 6 (43 plantillas) quedan planificadas y sin fecha: no se empiezan sin pedirlo.
+Están hechas las fases 1, 2 y 5 (26 plantillas). Las fases 3, 4 y 6 (32 plantillas) quedan pendientes.
 
 ## Antes de dar una plantilla por buena
 
@@ -104,11 +104,13 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 ## Fase 5. Documentación, galerías y portadas
 
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. La «tarjeta pulsable» es Card sobre un enlace y el índice «En esta página» se compone con enlaces: no hizo falta ningún componente nuevo.
+
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
-| Documentación | `documentation` | Documentación | Card, Link | Tarjeta pulsable |
-| Documentación de diseño | `documentation-design` | Documentación | Code Block, Tabs, Table | Índice «En esta página» |
-| Documentación técnica | `documentation-technical` | Documentación | Code Block, Scroll Area | Índice «En esta página» |
+| Documentación | `documentation` | Documentación | Card, Link | — |
+| Documentación de diseño | `documentation-design` | Documentación | Code Block, Tabs, Table | — |
+| Documentación técnica | `documentation-technical` | Documentación | Code Block, Scroll Area | — |
 | Muestrario de temas | `theme-showcase` | Documentación | Casi todo el sistema | — |
 | Galería clásica | `classic-gallery` | Galerías | Aspect Ratio, Tabs | — |
 | Galería mixta | `mixed-gallery` | Galerías | Aspect Ratio | — |

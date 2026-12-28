@@ -4,6 +4,12 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 3.4.0 · 2026-12-28
+
+Plantillas de la fase 5: documentación (3), muestrario de temas, galerías (5, con Biblioteca) y portadas (2). Código, registro, fichas y pantallas en Figma a 1280 y 360 px.
+
+Siete fotos nuevas de Unsplash y `alt` en `Photo`.
+
 ## 3.3.0 · 2026-12-28
 
 Sidebar admite un segundo nivel: `SidebarSubmenu` y `SidebarSubItem`. Plegada, cada grupo conserva su icono y abre un menú al lado.
