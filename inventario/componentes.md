@@ -80,7 +80,7 @@ Al añadir o quitar un componente, actualiza este archivo y la página Inventari
 | Breadcrumb | Ubicación jerárquica | [Breadcrumb](https://ui.shadcn.com/docs/components/breadcrumb) | GOV.UK: cuándo usarlo y colapso en móvil |
 | Pagination | Recorrer páginas | [Pagination](https://ui.shadcn.com/docs/components/pagination) | GOV.UK: anterior, siguiente y numeración |
 | Navigation Menu | Navegación principal | [Navigation Menu](https://ui.shadcn.com/docs/components/navigation-menu) | Primer: patrones de navegación |
-| Sidebar | Navegación lateral | [Sidebar](https://ui.shadcn.com/docs/components/sidebar) | Atlassian: navegación lateral colapsable |
+| Sidebar | Navegación lateral, con submenús de un nivel | [Sidebar](https://ui.shadcn.com/docs/components/sidebar) | Atlassian: navegación lateral colapsable |
 | Menubar | Barra de menús | [Menubar](https://ui.shadcn.com/docs/components/menubar) | Fluent: menú de aplicación y teclado |
 | Stepper | Pasos de un proceso | — | Carbon: progress indicator |
 

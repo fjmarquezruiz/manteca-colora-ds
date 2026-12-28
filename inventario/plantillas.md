@@ -17,6 +17,16 @@ La primera versión de la fase 1 usaba bien los componentes, pero quedó visualm
 5. **Entregar las dos capturas** en el PR o en el hilo, con las diferencias que se dejan a propósito.
 6. **Llevar el mismo diseño a Figma** en el mismo cambio y comprobarlo con capturas.
 
+## Imágenes
+
+Cuando una plantilla necesite imágenes, son fotos de [Unsplash](https://unsplash.com):
+
+- Estilo minimalista: fondo limpio, un solo motivo y aire alrededor.
+- Acordes con nuestro estilo, con el naranja como único color de acento.
+- Mismo encuadre y misma luz dentro de una plantilla.
+- Con texto alternativo, o `alt=""` si solo decoran.
+- La ficha de la plantilla enlaza cada foto y nombra a su autor.
+
 ## Cada plantilla se entrega con
 
 - Código en `code/manteca-ui/src/templates/<id>.tsx`, con datos de ejemplo en español.

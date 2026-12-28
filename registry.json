@@ -1282,6 +1282,7 @@
       ],
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/dropdown-menu",
         "fjmarquezruiz/manteca-colora-ds/scroll-area",
         "fjmarquezruiz/manteca-colora-ds/sheet",
         "fjmarquezruiz/manteca-colora-ds/tooltip",
@@ -2030,8 +2031,7 @@
         "fjmarquezruiz/manteca-colora-ds/page-header",
         "fjmarquezruiz/manteca-colora-ds/sidebar",
         "fjmarquezruiz/manteca-colora-ds/table",
-        "fjmarquezruiz/manteca-colora-ds/toast",
-        "fjmarquezruiz/manteca-colora-ds/tree-view"
+        "fjmarquezruiz/manteca-colora-ds/toast"
       ],
       "files": [
         {

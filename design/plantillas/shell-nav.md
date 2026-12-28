@@ -2,19 +2,19 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2357-3151) · [Código](../../code/manteca-ui/src/templates/shell-nav.tsx) · [Plan](../../inventario/plantillas.md)
 
-Cabecera, árbol lateral y paleta de comandos para catálogos grandes.
+Cabecera, barra lateral con submenús y paleta de comandos para catálogos grandes.
 
 ## Piezas
 
-App Header, Sidebar, Tree View, Command, Kbd, Breadcrumb, Page Header, Table, Tag, User Menu y Toast.
+App Header, Sidebar, Command, Kbd, Breadcrumb, Page Header, Table, Tag, User Menu y Toast.
 
 ## Layout
 
-La barra va bajo la cabecera. La tabla se desplaza en horizontal si no cabe. En móvil el árbol pasa a un panel y la búsqueda, a un botón de icono. Sigue [layout.md](../layout.md).
+La barra va bajo la cabecera. La tabla se desplaza en horizontal si no cabe. En móvil la barra pasa a un panel y la búsqueda, a un botón de icono. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 
-Ctrl o Cmd + K abre la paleta y Ctrl o Cmd + B pliega la barra. El árbol se recorre con las flechas.
+Ctrl o Cmd + K abre la paleta y Ctrl o Cmd + B pliega la barra. Plegada, cada colección abre sus categorías en un menú al lado.
 
 ## Instalar
 
