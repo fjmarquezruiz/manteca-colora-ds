@@ -12,6 +12,8 @@ Plantillas de la fase 2: acceso, ajustes y estructura. Código, registro, fichas
 - Ajustes: con menú lateral y en diálogo.
 - Estructura: Navegación superior, lateral y combinada, y Página en blanco.
 
+Iconos: 14 nuevos de Tabler en el sistema (65 en total): `brand-google`, `brand-apple`, `shield-lock`, `shield-check`, `palette`, `building-store`, `truck`, `credit-card`, `lock`, `receipt`, `chart-bar`, `help`, `shopping-bag`, `layout-grid-add`.
+
 `app-shell` suma `Piece`, un dibujo que ocupa el sitio de la foto de producto.
 
 ## 3.0.0 · 2026-12-27
