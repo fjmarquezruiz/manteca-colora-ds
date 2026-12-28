@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconArrowLeft, IconPaperclip, IconUpload } from "@tabler/icons-react"
+import { IconArrowLeft, IconPaperclip } from "@tabler/icons-react"
 import { Attachment } from "@/components/ui/attachment"
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -95,7 +95,7 @@ export default function WorkItemDetailTemplate() {
               ))}
             </ul>
           </Section>
-          <Section divider title="Archivos" actions={<Button variant="secondary" onClick={() => toast("Elige un archivo")}><IconUpload aria-hidden />Añadir archivo</Button>}>
+          <Section divider title="Archivos" actions={<Button variant="secondary" onClick={() => toast("Elige un archivo")}>Añadir archivo</Button>}>
             <div className="@container">
               <div className="grid gap-2 @xl:grid-cols-2">
                 {files.map((f) => <Attachment key={f.name} {...f} href="?t=work-item-detail" className="w-full" />)}

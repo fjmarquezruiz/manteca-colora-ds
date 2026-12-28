@@ -1,6 +1,6 @@
 # Progreso
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=PENDIENTE-dashboard-progress) · [Código](../../code/manteca-ui/src/templates/dashboard-progress.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2372-9589) · [Código](../../code/manteca-ui/src/templates/dashboard-progress.tsx) · [Plan](../../inventario/plantillas.md)
 
 Seguimiento de un lanzamiento: avance, bloqueos, hitos y líneas de trabajo.
 

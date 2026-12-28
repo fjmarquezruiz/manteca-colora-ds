@@ -1,6 +1,6 @@
 # Curso
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=PENDIENTE-course-detail) · [Código](../../code/manteca-ui/src/templates/course-detail.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2372-14773) · [Código](../../code/manteca-ui/src/templates/course-detail.tsx) · [Plan](../../inventario/plantillas.md)
 
 Ficha de curso con temario, quién enseña, opiniones y matrícula.
 

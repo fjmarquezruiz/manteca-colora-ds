@@ -80,7 +80,7 @@ export default function DashboardAlertRailTemplate() {
                     </ItemContent>
                     {a.state !== "Resuelto" && (
                       <ItemActions>
-                        <Button variant="ghost" size="icon-sm" aria-label={`Marcar como resuelto: ${a.title}`} onClick={() => { setSolved((s) => [...s, a.title]); toast.success("Aviso resuelto") }}><IconCheck aria-hidden /></Button>
+                        <Button variant="ghost" aria-label={`Resolver: ${a.title}`} onClick={() => { setSolved((s) => [...s, a.title]); toast.success("Aviso resuelto") }}>Resolver</Button>
                       </ItemActions>
                     )}
                   </Item>

@@ -1,6 +1,6 @@
 # Alertas
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=PENDIENTE-dashboard-alert-rail) · [Código](../../code/manteca-ui/src/templates/dashboard-alert-rail.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-14926) · [Código](../../code/manteca-ui/src/templates/dashboard-alert-rail.tsx) · [Plan](../../inventario/plantillas.md)
 
 Estado de la tienda: cifras y gráficas, con los avisos siempre a la vista.
 

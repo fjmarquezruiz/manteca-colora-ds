@@ -1,6 +1,6 @@
 # Producto
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=PENDIENTE-product-detail) · [Código](../../code/manteca-ui/src/templates/product-detail.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2372-13943) · [Código](../../code/manteca-ui/src/templates/product-detail.tsx) · [Plan](../../inventario/plantillas.md)
 
 Ficha de producto con fotos, opciones, cantidad y compra.
 

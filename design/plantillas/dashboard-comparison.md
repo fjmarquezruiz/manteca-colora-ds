@@ -1,6 +1,6 @@
 # Comparativa
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=PENDIENTE-dashboard-comparison) · [Código](../../code/manteca-ui/src/templates/dashboard-comparison.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-13127) · [Código](../../code/manteca-ui/src/templates/dashboard-comparison.tsx) · [Plan](../../inventario/plantillas.md)
 
 Ocho cifras frente al día, la semana, el mes o el año anteriores, dispositivos, público y canales.
 

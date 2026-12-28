@@ -1,5 +1,4 @@
 import * as React from "react"
-import { IconDownload } from "@tabler/icons-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -59,7 +58,7 @@ export default function DashboardProgressTemplate() {
         title="Colección Brasa"
         tag={<Badge variant="danger">Bloqueado</Badge>}
         description="A la venta el 22 de enero de 2027."
-        actions={<Button variant="secondary" onClick={() => toast.success("Estado exportado")}><IconDownload aria-hidden />Exportar estado</Button>}
+        actions={<Button variant="secondary" onClick={() => toast.success("Estado exportado")}>Exportar estado</Button>}
       />
       <div className="@container flex flex-col gap-8">
         <div className="grid gap-4 @4xl:grid-cols-3">

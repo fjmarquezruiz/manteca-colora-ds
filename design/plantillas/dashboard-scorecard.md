@@ -1,6 +1,6 @@
 # Scorecard
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=PENDIENTE-dashboard-scorecard) · [Código](../../code/manteca-ui/src/templates/dashboard-scorecard.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2372-11927) · [Código](../../code/manteca-ui/src/templates/dashboard-scorecard.tsx) · [Plan](../../inventario/plantillas.md)
 
 Revisión semanal: indicadores, objetivos, tendencias y qué ha cambiado.
 

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconAlertTriangle, IconCircleCheck, IconDownload, IconInfoCircle } from "@tabler/icons-react"
+import { IconAlertTriangle, IconCircleCheck, IconInfoCircle } from "@tabler/icons-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -60,7 +60,7 @@ export default function DashboardScorecardTemplate() {
               <ToggleGroupItem value="mes">Mes</ToggleGroupItem>
               <ToggleGroupItem value="trimestre">Trimestre</ToggleGroupItem>
             </ToggleGroup>
-            <Button variant="secondary" onClick={() => toast.success("Revisión exportada")}><IconDownload aria-hidden />Exportar</Button>
+            <Button variant="secondary" onClick={() => toast.success("Revisión exportada")}>Exportar</Button>
           </>
         }
       />

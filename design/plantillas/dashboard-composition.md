@@ -1,6 +1,6 @@
 # Composición
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=PENDIENTE-dashboard-composition) · [Código](../../code/manteca-ui/src/templates/dashboard-composition.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-15053) · [Código](../../code/manteca-ui/src/templates/dashboard-composition.tsx) · [Plan](../../inventario/plantillas.md)
 
 De dónde salen los ingresos y qué productos se mueven hoy.
 

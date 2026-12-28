@@ -1,6 +1,6 @@
 # Embudo por cohortes
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=PENDIENTE-dashboard-cohort-funnel) · [Código](../../code/manteca-ui/src/templates/dashboard-cohort-funnel.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-10639) · [Código](../../code/manteca-ui/src/templates/dashboard-cohort-funnel.tsx) · [Plan](../../inventario/plantillas.md)
 
 Embudo de compra, conversión por semana y cuánta gente vuelve.
 

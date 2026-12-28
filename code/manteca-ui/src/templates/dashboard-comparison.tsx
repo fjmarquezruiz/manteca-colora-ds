@@ -1,5 +1,4 @@
 import * as React from "react"
-import { IconDownload } from "@tabler/icons-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle } from "@/components/ui/card"
@@ -67,7 +66,7 @@ export default function DashboardComparisonTemplate() {
                 {Object.entries(comparisons).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
-            <Button variant="secondary" onClick={() => toast.success("Informe exportado")}><IconDownload aria-hidden />Exportar</Button>
+            <Button variant="secondary" onClick={() => toast.success("Informe exportado")}>Exportar</Button>
           </>
         }
       />

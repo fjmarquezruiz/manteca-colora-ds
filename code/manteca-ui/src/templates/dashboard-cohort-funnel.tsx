@@ -1,5 +1,4 @@
 import * as React from "react"
-import { IconDownload } from "@tabler/icons-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -73,7 +72,7 @@ export default function DashboardCohortFunnelTemplate() {
                 <SelectItem value="365">Último año</SelectItem>
               </SelectContent>
             </Select>
-            <Button variant="secondary" onClick={() => toast.success("Informe exportado")}><IconDownload aria-hidden />Exportar</Button>
+            <Button variant="secondary" onClick={() => toast.success("Informe exportado")}>Exportar</Button>
           </>
         }
       />
