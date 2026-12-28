@@ -1,6 +1,6 @@
 # Documentación
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/documentation.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2367-4380) · [Código](../../code/manteca-ui/src/templates/documentation.tsx) · [Plan](../../inventario/plantillas.md)
 
 Índice de un centro de ayuda: presentación, búsqueda y temas en tarjetas pulsables.
 

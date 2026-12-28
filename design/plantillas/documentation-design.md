@@ -1,12 +1,12 @@
 # Documentación de diseño
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/documentation-design.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-14223) · [Código](../../code/manteca-ui/src/templates/documentation-design.tsx) · [Plan](../../inventario/plantillas.md)
 
 Ficha de un componente de un sistema de diseño: muestra, normas, variantes y accesibilidad.
 
 ## Piezas
 
-Tabs, Button, Badge, Table, Code Block, Link y el índice «En esta página».
+Tabs, Button, Tag, Table, Code Block, Link y el índice «En esta página».
 
 ## Layout
 

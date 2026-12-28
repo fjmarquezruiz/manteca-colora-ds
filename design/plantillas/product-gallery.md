@@ -1,6 +1,6 @@
 # Galería de producto
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/product-gallery.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-12085) · [Código](../../code/manteca-ui/src/templates/product-gallery.tsx) · [Plan](../../inventario/plantillas.md)
 
 Escaparate con presentación partida y productos con precio.
 

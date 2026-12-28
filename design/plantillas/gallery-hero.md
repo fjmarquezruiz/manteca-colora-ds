@@ -1,6 +1,6 @@
 # Portada con galería
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/gallery-hero.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-12370) · [Código](../../code/manteca-ui/src/templates/gallery-hero.tsx) · [Plan](../../inventario/plantillas.md)
 
 Portada con un mensaje, dos acciones y tres fotos.
 

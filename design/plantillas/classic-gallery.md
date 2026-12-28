@@ -1,6 +1,6 @@
 # Galería clásica
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/classic-gallery.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-11800) · [Código](../../code/manteca-ui/src/templates/classic-gallery.tsx) · [Plan](../../inventario/plantillas.md)
 
 Galería con título centrado, categorías en pestañas y una rejilla uniforme.
 

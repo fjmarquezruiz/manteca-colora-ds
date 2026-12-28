@@ -1,6 +1,6 @@
 # Galería mixta
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/mixed-gallery.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-11915) · [Código](../../code/manteca-ui/src/templates/mixed-gallery.tsx) · [Plan](../../inventario/plantillas.md)
 
 Galería editorial con fotos de una y dos columnas.
 

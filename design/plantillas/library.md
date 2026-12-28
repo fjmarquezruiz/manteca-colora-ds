@@ -1,6 +1,6 @@
 # Biblioteca
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/library.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-12556) · [Código](../../code/manteca-ui/src/templates/library.tsx) · [Plan](../../inventario/plantillas.md)
 
 Biblioteca de recursos con búsqueda, filtro, orden y tarjetas agrupadas.
 

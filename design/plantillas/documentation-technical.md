@@ -1,6 +1,6 @@
 # Documentación técnica
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/documentation-technical.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-14568) · [Código](../../code/manteca-ui/src/templates/documentation-technical.tsx) · [Plan](../../inventario/plantillas.md)
 
 Guía paso a paso de una API, con código, un aviso y una respuesta larga.
 

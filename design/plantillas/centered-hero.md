@@ -1,6 +1,6 @@
 # Portada centrada
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/centered-hero.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-12467) · [Código](../../code/manteca-ui/src/templates/centered-hero.tsx) · [Plan](../../inventario/plantillas.md)
 
 Portada con un mensaje, dos acciones y una foto grande.
 

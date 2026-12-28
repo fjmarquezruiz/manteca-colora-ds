@@ -1,6 +1,6 @@
 # Galería lateral
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/side-gallery.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-11985) · [Código](../../code/manteca-ui/src/templates/side-gallery.tsx) · [Plan](../../inventario/plantillas.md)
 
 Presentación con texto y cifras a un lado y una rejilla de fotos al otro.
 

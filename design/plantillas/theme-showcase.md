@@ -1,6 +1,6 @@
 # Muestrario de temas
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/theme-showcase.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2367-4579) · [Código](../../code/manteca-ui/src/templates/theme-showcase.tsx) · [Plan](../../inventario/plantillas.md)
 
 Casi todo el sistema en una tienda, para ver de un vistazo cómo queda un cambio de tokens.
 

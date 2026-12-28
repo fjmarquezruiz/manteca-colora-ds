@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconBox, IconChartBar, IconCreditCard, IconPackage, IconPalette, IconSettings, IconTruck, IconUsers } from "@tabler/icons-react"
+import { IconChartBar, IconCreditCard, IconPackage, IconPalette, IconSettings, IconShoppingBag, IconTruck, IconUsers } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
@@ -11,7 +11,7 @@ const groups = [
   {
     title: "Primeros pasos",
     topics: [
-      { title: "Crea tu catálogo", text: "Sube productos, fotos y precios, uno a uno o desde una hoja.", icon: IconBox },
+      { title: "Crea tu catálogo", text: "Sube productos, fotos y precios, uno a uno o desde una hoja.", icon: IconShoppingBag },
       { title: "Cobra tus pedidos", text: "Activa el pago con tarjeta y decide cuándo recibes el dinero.", icon: IconCreditCard },
       { title: "Configura los envíos", text: "Zonas, tarifas y recogida en el taller.", icon: IconTruck },
       { title: "Da estilo a tu tienda", text: "Logotipo, colores y la portada que ven tus clientes.", icon: IconPalette },
