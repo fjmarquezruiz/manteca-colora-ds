@@ -582,6 +582,17 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Navegación lateral | `shell-side-nav.tsx` | [shell-side-nav.md](design/plantillas/shell-side-nav.md) |
 | Navegación combinada | `shell-nav.tsx` | [shell-nav.md](design/plantillas/shell-nav.md) |
 | Página en blanco | `blank.tsx` | [blank.md](design/plantillas/blank.md) |
+| Documentación | `documentation.tsx` | [documentation.md](design/plantillas/documentation.md) |
+| Documentación de diseño | `documentation-design.tsx` | [documentation-design.md](design/plantillas/documentation-design.md) |
+| Documentación técnica | `documentation-technical.tsx` | [documentation-technical.md](design/plantillas/documentation-technical.md) |
+| Muestrario de temas | `theme-showcase.tsx` | [theme-showcase.md](design/plantillas/theme-showcase.md) |
+| Galería clásica | `classic-gallery.tsx` | [classic-gallery.md](design/plantillas/classic-gallery.md) |
+| Galería mixta | `mixed-gallery.tsx` | [mixed-gallery.md](design/plantillas/mixed-gallery.md) |
+| Galería lateral | `side-gallery.tsx` | [side-gallery.md](design/plantillas/side-gallery.md) |
+| Galería de producto | `product-gallery.tsx` | [product-gallery.md](design/plantillas/product-gallery.md) |
+| Portada con galería | `gallery-hero.tsx` | [gallery-hero.md](design/plantillas/gallery-hero.md) |
+| Portada centrada | `centered-hero.tsx` | [centered-hero.md](design/plantillas/centered-hero.md) |
+| Biblioteca | `library.tsx` | [library.md](design/plantillas/library.md) |
 | Chat de IA | `ai-chat.tsx` | [ai-chat.md](design/plantillas/ai-chat.md) |
 | Inicio de chat de IA | `ai-chat-landing.tsx` | [ai-chat-landing.md](design/plantillas/ai-chat-landing.md) |
 | Mensajería | `messaging-shell.tsx` | [messaging-shell.md](design/plantillas/messaging-shell.md) |

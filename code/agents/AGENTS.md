@@ -60,6 +60,17 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Navegación lateral | `shell-side-nav` | Barra lateral plegable con la lista de pedidos. |
 | Navegación combinada | `shell-nav` | Cabecera, barra lateral con submenús y paleta de comandos para catálogos grandes. |
 | Página en blanco | `blank` | Punto de partida: cabecera, título y la rejilla lista para rellenar. |
+| Documentación | `documentation` | Índice de un centro de ayuda: presentación, búsqueda y temas en tarjetas pulsables. |
+| Documentación de diseño | `documentation-design` | Ficha de un componente de un sistema de diseño: muestra, normas, variantes y accesibilidad. |
+| Documentación técnica | `documentation-technical` | Guía paso a paso de una API, con código, un aviso y una respuesta larga. |
+| Muestrario de temas | `theme-showcase` | Casi todo el sistema en una tienda, para ver de un vistazo cómo queda un cambio de tokens. |
+| Galería clásica | `classic-gallery` | Galería con título centrado, categorías en pestañas y una rejilla uniforme. |
+| Galería mixta | `mixed-gallery` | Galería editorial con fotos de una y dos columnas. |
+| Galería lateral | `side-gallery` | Presentación con texto y cifras a un lado y una rejilla de fotos al otro. |
+| Galería de producto | `product-gallery` | Escaparate con presentación partida y productos con precio. |
+| Portada con galería | `gallery-hero` | Portada con un mensaje, dos acciones y tres fotos. |
+| Portada centrada | `centered-hero` | Portada con un mensaje, dos acciones y una foto grande. |
+| Biblioteca | `library` | Biblioteca de recursos con búsqueda, filtro, orden y tarjetas agrupadas. |
 | Chat de IA | `ai-chat` | Conversación con un asistente y el documento que genera, lado a lado. |
 | Inicio de chat de IA | `ai-chat-landing` | Saludo, cuadro para escribir, sugerencias y conversaciones recientes. |
 | Mensajería | `messaging-shell` | Canales y personas, conversación e hilo de respuestas. |
