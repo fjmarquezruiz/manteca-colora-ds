@@ -32,16 +32,25 @@ const photos = {
   vase: "1784651858801-668ee47e73d9",
   mug: "1581574313687-c8b70fcd663a",
   window: "1600586658949-df4dcc26e408",
+  chair: "1561677978-583a8c7a4b43",
+  mandarin: "1638443169031-4aa3aafdee5c",
+  wallLamp: "1514185717947-d17d5f7a6263",
+  pendant: "1755854080290-3288426ee819",
+  stripes: "1519849968456-c4918b53e694",
+  tangerine: "1570916517188-ab7edf943064",
+  flowers: "1604435719097-7f73bfc6304a",
 }
 
+export type PhotoName = keyof typeof photos
+
 /**
- * Foto de producto o de ambiente, que llena su caja. Decorativa: el nombre va al lado.
+ * Foto de producto o de ambiente, que llena su caja. Sin `alt` es decorativa: el nombre va al lado.
  * `focus` acerca un punto (x, y de 0 a 1) con `zoom`. Sustitúyela por tus imágenes.
  */
-export function Photo({ name, ratio = 4 / 3, focus, zoom = 1, className }: { name: keyof typeof photos; ratio?: number; focus?: [number, number]; zoom?: number; className?: string }) {
+export function Photo({ name, ratio = 4 / 3, focus, zoom = 1, alt = "", className }: { name: PhotoName; alt?: string; ratio?: number; focus?: [number, number]; zoom?: number; className?: string }) {
   const crop = focus ? `&crop=focalpoint&fp-x=${focus[0]}&fp-y=${focus[1]}&fp-z=${zoom}` : ""
   const src = `https://images.unsplash.com/photo-${photos[name]}?auto=format&fit=crop&q=75&w=1200&h=${Math.round(1200 / ratio)}${crop}`
-  return <img src={src} alt="" loading="lazy" className={cn("size-full bg-muted object-cover", className)} />
+  return <img src={src} alt={alt} loading="lazy" className={cn("size-full bg-muted object-cover", className)} />
 }
 
 /** Menú de cuenta que comparten las plantillas. */

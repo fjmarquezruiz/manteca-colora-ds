@@ -1,0 +1,79 @@
+import * as React from "react"
+import { Link } from "@/components/ui/link"
+import { cn } from "@/lib/utils"
+import { Brand, contentId } from "./app-shell"
+
+/** Cabecera mínima de portadas y documentación pública: marca y un enlace. */
+export function SiteHeader({ link = "Entrar", href = "?t=login" }: { link?: string; href?: string }) {
+  return (
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 p-4 md:px-8">
+      <p className="text-base font-bold"><Brand /></p>
+      <Link variant="neutral" href={href}>{link}</Link>
+    </header>
+  )
+}
+
+export type OutlineItem = { id: string; label: string }
+
+/** Índice «En esta página»: marca el apartado que se está leyendo. */
+export function PageOutline({ items, className }: { items: OutlineItem[]; className?: string }) {
+  const [current, setCurrent] = React.useState<string | undefined>(items[0]?.id)
+  React.useEffect(() => {
+    // El apartado actual es el último cuyo título ya ha pasado el primer tercio de la ventana.
+    const update = () => {
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const passed = items.filter((i) => (document.getElementById(i.id)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight / 3)
+      setCurrent((end ? items.at(-1) : (passed.at(-1) ?? items[0]))?.id)
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [items])
+  return (
+    <nav aria-label="En esta página" className={cn("flex flex-col gap-2", className)}>
+      <p className="text-sm font-medium">En esta página</p>
+      <ul className="flex flex-col border-l">
+        {items.map((i) => (
+          <li key={i.id}>
+            <a
+              href={`#${i.id}`}
+              aria-current={current === i.id ? "location" : undefined}
+              className="-ml-px block border-l-2 border-transparent py-1.5 pl-3 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current]:border-foreground aria-[current]:font-medium aria-[current]:text-foreground"
+            >
+              {i.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+/** Página de documentación: artículo y, desde 1024 px, el índice fijo a la derecha; debajo, el índice va antes del texto. */
+export function DocsPage({ title, meta, outline, children }: { title: string; meta: string; outline: OutlineItem[]; children: React.ReactNode }) {
+  return (
+    <div className="min-h-svh bg-background text-foreground">
+      <SiteHeader link="Centro de ayuda" href="?t=documentation" />
+      <main id={contentId} className="mx-auto grid w-full max-w-6xl grid-cols-4 content-start gap-4 p-4 md:grid-cols-8 md:gap-8 md:p-8 lg:grid-cols-12">
+        <header className="col-span-4 flex flex-col gap-1 md:col-span-8">
+          <h1 className="text-3xl font-bold">{title}</h1>
+          <p className="text-sm text-muted-foreground">{meta}</p>
+        </header>
+        <aside className="col-span-4 md:col-span-8 lg:col-span-3 lg:col-start-10 lg:row-span-2 lg:row-start-1">
+          <PageOutline items={outline} className="lg:sticky lg:top-8" />
+        </aside>
+        <article className="col-span-4 flex min-w-0 flex-col gap-12 md:col-span-8 lg:col-start-1">{children}</article>
+      </main>
+    </div>
+  )
+}
+
+/** Apartado de un artículo, con el `id` al que apunta el índice. */
+export function DocsSection({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="flex min-w-0 scroll-mt-8 flex-col gap-4">
+      <h2 id={id} className="scroll-mt-8 text-xl font-bold">{title}</h2>
+      {children}
+    </section>
+  )
+}

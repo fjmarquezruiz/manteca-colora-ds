@@ -373,7 +373,7 @@ components:
 ---
 # Manteca Colora · Sistema de diseño
 
-Actualizado: 2026-12-27 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
+Actualizado: 2026-12-28 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
 
 Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo después.
 
@@ -582,6 +582,17 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Navegación lateral | `shell-side-nav.tsx` | [shell-side-nav.md](design/plantillas/shell-side-nav.md) |
 | Navegación combinada | `shell-nav.tsx` | [shell-nav.md](design/plantillas/shell-nav.md) |
 | Página en blanco | `blank.tsx` | [blank.md](design/plantillas/blank.md) |
+| Documentación | `documentation.tsx` | [documentation.md](design/plantillas/documentation.md) |
+| Documentación de diseño | `documentation-design.tsx` | [documentation-design.md](design/plantillas/documentation-design.md) |
+| Documentación técnica | `documentation-technical.tsx` | [documentation-technical.md](design/plantillas/documentation-technical.md) |
+| Muestrario de temas | `theme-showcase.tsx` | [theme-showcase.md](design/plantillas/theme-showcase.md) |
+| Galería clásica | `classic-gallery.tsx` | [classic-gallery.md](design/plantillas/classic-gallery.md) |
+| Galería mixta | `mixed-gallery.tsx` | [mixed-gallery.md](design/plantillas/mixed-gallery.md) |
+| Galería lateral | `side-gallery.tsx` | [side-gallery.md](design/plantillas/side-gallery.md) |
+| Galería de producto | `product-gallery.tsx` | [product-gallery.md](design/plantillas/product-gallery.md) |
+| Portada con galería | `gallery-hero.tsx` | [gallery-hero.md](design/plantillas/gallery-hero.md) |
+| Portada centrada | `centered-hero.tsx` | [centered-hero.md](design/plantillas/centered-hero.md) |
+| Biblioteca | `library.tsx` | [library.md](design/plantillas/library.md) |
 
 ## Do's and Don'ts
 

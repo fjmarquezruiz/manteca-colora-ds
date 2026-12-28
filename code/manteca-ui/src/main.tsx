@@ -9,7 +9,7 @@ const name = params.get("c")
 const demos = import.meta.glob<{ default: React.ComponentType }>("./demos/*.tsx")
 
 /** Plantillas de página en `src/templates/`: `?t=id`. Sin parámetros, el catálogo. */
-const templates = import.meta.glob<{ default: React.ComponentType }>(["./templates/*.tsx", "!./templates/app-shell.tsx"])
+const templates = import.meta.glob<{ default: React.ComponentType }>(["./templates/*.tsx", "!./templates/app-shell.tsx", "!./templates/page-parts.tsx"])
 
 async function view() {
   const template = templates[`./templates/${params.get("t")}.tsx`]
