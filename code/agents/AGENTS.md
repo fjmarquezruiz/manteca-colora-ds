@@ -60,6 +60,20 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Navegación lateral | `shell-side-nav` | Barra lateral plegable con la lista de pedidos. |
 | Navegación combinada | `shell-nav` | Cabecera, barra lateral con submenús y paleta de comandos para catálogos grandes. |
 | Página en blanco | `blank` | Punto de partida: cabecera, título y la rejilla lista para rellenar. |
+| Tabla básica | `table` | Equipo de una tienda, con orden por columna y acciones por fila. |
+| Tabla a página completa | `table-page` | Una factura: sus datos, sus líneas y el total. |
+| Tabla agrupada | `table-grouped` | Tareas por grupos que se pliegan, con agrupación a elegir. |
+| Tabla en árbol | `table-tree` | Recetario por carpetas, con su último cambio. |
+| Tabla desplegable | `table-collapsible` | Presupuesto por grupos, con sus partidas al abrirlos. |
+| Tabla comparativa | `table-comparison` | Comparación de hasta tres hornos. |
+| Bandeja de entrada | `table-inbox` | Mensajes de clientes en una tabla, con el mensaje abierto al lado. |
+| Contacto | `contact-form` | Formulario de encargos con lo que se ofrece encima. |
+| Formulario a dos columnas | `form-two-column` | Reserva de un taller, con foto y contacto al lado. |
+| Pago | `payment-form` | Pago en una página con el resumen del pedido. |
+| Asistente en diálogo | `form-wizard-dialog` | Programar un informe en tres pasos sin salir de la página. |
+| Asistente en línea | `form-wizard-inline` | Activar la venta en línea en cuatro pasos, uno debajo de otro. |
+| Asistente vertical | `form-wizard-vertical` | Dar de alta un producto, con los pasos a un lado. |
+| Compra por pasos | `checkout-wizard` | Cesta, envío, pago y confirmación. |
 | Alertas | `dashboard-alert-rail` | Estado de la tienda: cifras y gráficas, con los avisos siempre a la vista. |
 | Embudo por cohortes | `dashboard-cohort-funnel` | Embudo de compra, conversión por semana y cuánta gente vuelve. |
 | Comparativa | `dashboard-comparison` | Ocho cifras frente al día, la semana, el mes o el año anteriores, dispositivos, público y canales. |
@@ -69,6 +83,26 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Producto | `product-detail` | Ficha de producto con fotos, opciones, cantidad y compra. |
 | Curso | `course-detail` | Ficha de curso con temario, quién enseña, opiniones y matrícula. |
 | Tarea | `work-item-detail` | Detalle de una tarea: descripción, subtareas, archivos, actividad y sus datos. |
+| Documentación | `documentation` | Índice de un centro de ayuda: presentación, búsqueda y temas en tarjetas pulsables. |
+| Documentación de diseño | `documentation-design` | Ficha de un componente de un sistema de diseño: muestra, normas, variantes y accesibilidad. |
+| Documentación técnica | `documentation-technical` | Guía paso a paso de una API, con código, un aviso y una respuesta larga. |
+| Muestrario de temas | `theme-showcase` | Casi todo el sistema en una tienda, para ver de un vistazo cómo queda un cambio de tokens. |
+| Galería clásica | `classic-gallery` | Galería con título centrado, categorías en pestañas y una rejilla uniforme. |
+| Galería mixta | `mixed-gallery` | Galería editorial con fotos de una y dos columnas. |
+| Galería lateral | `side-gallery` | Presentación con texto y cifras a un lado y una rejilla de fotos al otro. |
+| Galería de producto | `product-gallery` | Escaparate con presentación partida y productos con precio. |
+| Portada con galería | `gallery-hero` | Portada con un mensaje, dos acciones y tres fotos. |
+| Portada centrada | `centered-hero` | Portada con un mensaje, dos acciones y una foto grande. |
+| Biblioteca | `library` | Biblioteca de recursos con búsqueda, filtro, orden y tarjetas agrupadas. |
+| Chat de IA | `ai-chat` | Conversación con un asistente y el documento que genera, lado a lado. |
+| Inicio de chat de IA | `ai-chat-landing` | Saludo, cuadro para escribir, sugerencias y conversaciones recientes. |
+| Mensajería | `messaging-shell` | Canales y personas, conversación e hilo de respuestas. |
+| Editor | `editor` | Editor de páginas por bloques, con capas y vista previa. |
+| IDE | `ide` | Árbol de archivos, código, terminal y datos del archivo. |
+| Editor de lienzo | `canvas-editor` | Capas, mesa de trabajo y propiedades de la pieza elegida. |
+| Explorador de archivos | `file-explorer` | Carpetas en columnas o en lista, con los datos de lo elegido. |
+| Kanban | `kanban-board` | Tablero de tareas por columnas, con búsqueda y filtro por responsable. |
+| Consola de incidencias | `incident-console` | Lista de incidencias por estado y detalle con su cronología. |
 
 ## Componentes
 

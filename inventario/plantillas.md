@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las fases 1, 2 y 4 (24 plantillas). Las fases 3, 5 y 6 (34 plantillas) quedan planificadas.
+Están hechas las seis fases (58 plantillas).
 
 ## Antes de dar una plantilla por buena
 
@@ -71,6 +71,8 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 ## Fase 3. Tablas y formularios
 
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. «Búsqueda avanzada», «Render de Markdown» y «Lightbox» se resuelven con Search Field, texto y Dialog: no hay piezas nuevas. Si la tabla no cabe, se desplaza en horizontal.
+
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
 | Tabla básica | `table` | Tablas | Table, Dropdown Menu, Tag | — |
@@ -106,11 +108,13 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 ## Fase 5. Documentación, galerías y portadas
 
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. La «tarjeta pulsable» es Card sobre un enlace y el índice «En esta página» se compone con enlaces: no hizo falta ningún componente nuevo.
+
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
-| Documentación | `documentation` | Documentación | Card, Link | Tarjeta pulsable |
-| Documentación de diseño | `documentation-design` | Documentación | Code Block, Tabs, Table | Índice «En esta página» |
-| Documentación técnica | `documentation-technical` | Documentación | Code Block, Scroll Area | Índice «En esta página» |
+| Documentación | `documentation` | Documentación | Card, Link | — |
+| Documentación de diseño | `documentation-design` | Documentación | Code Block, Tabs, Table | — |
+| Documentación técnica | `documentation-technical` | Documentación | Code Block, Scroll Area | — |
 | Muestrario de temas | `theme-showcase` | Documentación | Casi todo el sistema | — |
 | Galería clásica | `classic-gallery` | Galerías | Aspect Ratio, Tabs | — |
 | Galería mixta | `mixed-gallery` | Galerías | Aspect Ratio | — |
@@ -122,14 +126,16 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 ## Fase 6. Aplicaciones
 
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. Lo que figuraba en «Falta» se resuelve sin piezas nuevas: el estado va en texto o en Tag, las tarjetas pulsables son Card sobre un enlace y en Kanban se arrastra o se mueve desde el menú. Quedan fuera el Markdown con formato, la búsqueda avanzada y la posición libre en el lienzo.
+
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
-| Chat de IA | `ai-chat` | Aplicaciones | Message Scroller, Chat Composer, Bubble, Code Block | Render de Markdown |
-| Inicio de chat de IA | `ai-chat-landing` | Aplicaciones | Chat Composer, Card | Tarjeta pulsable |
-| Mensajería | `messaging-shell` | Aplicaciones | Sidebar, Message, Chat Composer | Punto de estado |
+| Chat de IA | `ai-chat` | Aplicaciones | Message Scroller, Chat Composer, Bubble, Code Block | — |
+| Inicio de chat de IA | `ai-chat-landing` | Aplicaciones | Chat Composer, Card | — |
+| Mensajería | `messaging-shell` | Aplicaciones | Sidebar, Message, Chat Composer | — |
 | Editor | `editor` | Aplicaciones | Toolbar, Textarea, Table | — |
 | IDE | `ide` | Aplicaciones | Resizable, Tree View, Code Block | — |
-| Editor de lienzo | `canvas-editor` | Aplicaciones | Toolbar, Resizable, Slider | Lienzo |
+| Editor de lienzo | `canvas-editor` | Aplicaciones | Toolbar, Resizable, Slider | — |
 | Explorador de archivos | `file-explorer` | Aplicaciones | Tree View, Item, Description List | — |
-| Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | Arrastrar y soltar, punto de estado |
-| Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | Búsqueda avanzada, punto de estado |
+| Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | — |
+| Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | — |
