@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 3.5.0 · 2026-12-28
+
+Plantillas de la fase 4: seis dashboards y tres detalles. Código, registro, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos.
+
 ## 3.4.0 · 2026-12-28
 
 Ajustes en diálogo: nueve secciones en tres grupos y buscador. En móvil, la sección se elige en un Native Select.
