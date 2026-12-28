@@ -81,7 +81,7 @@ export const guides: Page[] = [
   { path: "guias/agentes", title: "Agentes", file: "design/agentes.md", group: "Guías", summary: "AGENTS.md y la skill de diseño" },
   { path: "guias/contribuir", title: "Contribuir", file: "design/contribuir.md", group: "Guías", summary: "Cómo crear o modificar un componente" },
   { path: "guias/inventario", title: "Inventario", file: "inventario/componentes.md", group: "Guías", summary: "Componentes, para qué sirven y referencias" },
-  { path: "guias/plan-de-plantillas", title: "Plan de plantillas", file: "inventario/plantillas.md", group: "Guías", summary: "Las 58 plantillas, por fases" },
+  { path: "guias/plan-de-plantillas", title: "Plan de plantillas", file: "inventario/plantillas.md", group: "Guías", summary: "Las plantillas, por fases" },
   { path: "guias/cambios", title: "Registro de cambios", file: "CHANGELOG.md", group: "Guías", summary: "Qué cambia en cada versión" },
   { path: "guias/codigo", title: "Proyecto en código", file: "code/manteca-ui/README.md", group: "Guías", summary: "Instalación, demos y comprobaciones" },
 ]

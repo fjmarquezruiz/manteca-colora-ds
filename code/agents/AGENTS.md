@@ -104,6 +104,11 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Kanban | `kanban-board` | Tablero de tareas por columnas, con búsqueda y filtro por responsable. |
 | Consola de incidencias | `incident-console` | Lista de incidencias por estado y detalle con su cronología. |
 | Precios | `pricing` | Planes con uno recomendado, comparativa configurable y preguntas frecuentes. |
+| Pie sencillo | `footer-simple` | Marca, enlaces, aviso legal y redes en dos filas. Para productos con pocas páginas. |
+| Pie en columnas | `footer-columns` | Marca con redes y tres grupos de enlaces. Para tiendas y sitios con muchas páginas. |
+| Pie con suscripción | `footer-newsletter` | Alta en el boletín junto a los grupos de enlaces. |
+| Pie con llamada a la acción | `footer-cta` | Una última invitación a actuar antes de los enlaces. Para portadas y páginas de venta. |
+| Pie oscuro | `footer-dark` | El pie en columnas, oscuro también en modo claro. Para separar el final de la página sin añadir piezas. |
 | Cabecera simple | `header-simple` | Marca, tres enlaces y las acciones de cuenta. Cabecera sin portada. |
 | Cabecera con aviso | `header-banner` | Un anuncio que se puede cerrar sobre la navegación con paneles. Cabecera sin portada. |
 | Cabecera de tienda | `header-store` | Búsqueda, cesta, cuenta y una fila de categorías. Cabecera sin portada. |

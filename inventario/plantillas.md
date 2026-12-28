@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las seis fases (58 plantillas) y, en la fase 7, diez cabeceras.
+Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, Precios, cinco pies de página y diez cabeceras (fase 7).
 
 ## Antes de dar una plantilla por buena
 
@@ -150,10 +150,15 @@ Páginas que Astryx no tiene y se han pedido aparte.
 
 ## Fase 7. Secciones
 
-Trozos de página para combinar con cualquier plantilla. Las cabeceras están hechas con piezas existentes; el hueco «Contenido de la página» marca dónde empieza lo tuyo.
+Piezas de página que se combinan con las demás plantillas. Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos. En las cabeceras, el hueco «Contenido de la página» marca dónde empieza lo tuyo.
 
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
+| Pie sencillo | `footer-simple` | Secciones | Link, IconButton | — |
+| Pie en columnas | `footer-columns` | Secciones | Link, IconButton, Separator | — |
+| Pie con suscripción | `footer-newsletter` | Secciones | Field, Input, Button, Link | — |
+| Pie con llamada a la acción | `footer-cta` | Secciones | Button, Link, IconButton | — |
+| Pie oscuro | `footer-dark` | Secciones | Link, IconButton, Separator | — |
 | Cabecera simple | `header-simple` | Secciones | App Header, Button | — |
 | Cabecera con aviso | `header-banner` | Secciones | Banner, App Header, Navigation Menu | — |
 | Cabecera de tienda | `header-store` | Secciones | App Header, Search Field, Navigation Menu | — |
