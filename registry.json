@@ -1925,6 +1925,179 @@
       ]
     },
     {
+      "name": "course-detail",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/aspect-ratio",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/collapsible",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/progress",
+        "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/course-detail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-alert-rail",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/chart",
+        "fjmarquezruiz/manteca-colora-ds/empty",
+        "fjmarquezruiz/manteca-colora-ds/item",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/stat-card",
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/dashboard-alert-rail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-cohort-funnel",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/chart",
+        "fjmarquezruiz/manteca-colora-ds/description-list",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/stat-card",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/dashboard-cohort-funnel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-comparison",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/chart",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/progress",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/stat-card",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/dashboard-comparison.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-composition",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/chart",
+        "fjmarquezruiz/manteca-colora-ds/item",
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/stat-card",
+        "fjmarquezruiz/manteca-colora-ds/table"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/dashboard-composition.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-progress",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/chart",
+        "fjmarquezruiz/manteca-colora-ds/hover-card",
+        "fjmarquezruiz/manteca-colora-ds/item",
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/progress",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/dashboard-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-scorecard",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/chart",
+        "fjmarquezruiz/manteca-colora-ds/item",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/progress",
+        "fjmarquezruiz/manteca-colora-ds/stat-card",
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/dashboard-scorecard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "dashboard",
       "type": "registry:block",
       "registryDependencies": [
@@ -2505,6 +2678,33 @@
       ]
     },
     {
+      "name": "product-detail",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/accordion",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/aspect-ratio",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/carousel",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/number-input",
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/product-detail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "product-gallery",
       "type": "registry:block",
       "registryDependencies": [
@@ -2949,6 +3149,39 @@
       "files": [
         {
           "path": "code/manteca-ui/src/templates/theme-showcase.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "work-item-detail",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/attachment",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/checkbox",
+        "fjmarquezruiz/manteca-colora-ds/description-list",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/item",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/multi-select",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/progress",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/textarea",
+        "fjmarquezruiz/manteca-colora-ds/timeline",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/work-item-detail.tsx",
           "type": "registry:component"
         }
       ]

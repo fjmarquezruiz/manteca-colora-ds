@@ -596,6 +596,15 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Asistente en línea | `form-wizard-inline.tsx` | [form-wizard-inline.md](design/plantillas/form-wizard-inline.md) |
 | Asistente vertical | `form-wizard-vertical.tsx` | [form-wizard-vertical.md](design/plantillas/form-wizard-vertical.md) |
 | Compra por pasos | `checkout-wizard.tsx` | [checkout-wizard.md](design/plantillas/checkout-wizard.md) |
+| Alertas | `dashboard-alert-rail.tsx` | [dashboard-alert-rail.md](design/plantillas/dashboard-alert-rail.md) |
+| Embudo por cohortes | `dashboard-cohort-funnel.tsx` | [dashboard-cohort-funnel.md](design/plantillas/dashboard-cohort-funnel.md) |
+| Comparativa | `dashboard-comparison.tsx` | [dashboard-comparison.md](design/plantillas/dashboard-comparison.md) |
+| Composición | `dashboard-composition.tsx` | [dashboard-composition.md](design/plantillas/dashboard-composition.md) |
+| Progreso | `dashboard-progress.tsx` | [dashboard-progress.md](design/plantillas/dashboard-progress.md) |
+| Scorecard | `dashboard-scorecard.tsx` | [dashboard-scorecard.md](design/plantillas/dashboard-scorecard.md) |
+| Producto | `product-detail.tsx` | [product-detail.md](design/plantillas/product-detail.md) |
+| Curso | `course-detail.tsx` | [course-detail.md](design/plantillas/course-detail.md) |
+| Tarea | `work-item-detail.tsx` | [work-item-detail.md](design/plantillas/work-item-detail.md) |
 | Documentación | `documentation.tsx` | [documentation.md](design/plantillas/documentation.md) |
 | Documentación de diseño | `documentation-design.tsx` | [documentation-design.md](design/plantillas/documentation-design.md) |
 | Documentación técnica | `documentation-technical.tsx` | [documentation-technical.md](design/plantillas/documentation-technical.md) |

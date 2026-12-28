@@ -74,6 +74,15 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Asistente en línea | `form-wizard-inline` | Activar la venta en línea en cuatro pasos, uno debajo de otro. |
 | Asistente vertical | `form-wizard-vertical` | Dar de alta un producto, con los pasos a un lado. |
 | Compra por pasos | `checkout-wizard` | Cesta, envío, pago y confirmación. |
+| Alertas | `dashboard-alert-rail` | Estado de la tienda: cifras y gráficas, con los avisos siempre a la vista. |
+| Embudo por cohortes | `dashboard-cohort-funnel` | Embudo de compra, conversión por semana y cuánta gente vuelve. |
+| Comparativa | `dashboard-comparison` | Ocho cifras frente al día, la semana, el mes o el año anteriores, dispositivos, público y canales. |
+| Composición | `dashboard-composition` | De dónde salen los ingresos y qué productos se mueven hoy. |
+| Progreso | `dashboard-progress` | Seguimiento de un lanzamiento: avance, bloqueos, hitos y líneas de trabajo. |
+| Scorecard | `dashboard-scorecard` | Revisión semanal: indicadores, objetivos, tendencias y qué ha cambiado. |
+| Producto | `product-detail` | Ficha de producto con fotos, opciones, cantidad y compra. |
+| Curso | `course-detail` | Ficha de curso con temario, quién enseña, opiniones y matrícula. |
+| Tarea | `work-item-detail` | Detalle de una tarea: descripción, subtareas, archivos, actividad y sus datos. |
 | Documentación | `documentation` | Índice de un centro de ayuda: presentación, búsqueda y temas en tarjetas pulsables. |
 | Documentación de diseño | `documentation-design` | Ficha de un componente de un sistema de diseño: muestra, normas, variantes y accesibilidad. |
 | Documentación técnica | `documentation-technical` | Guía paso a paso de una API, con código, un aviso y una respuesta larga. |
