@@ -10,6 +10,8 @@ Plantillas de la fase 6, de aplicaciones: chat de IA y su inicio, mensajería, e
 
 Iconos: `hash`, `message`, `pencil-plus`, `pencil`, `adjustments`, `device-desktop`, `device-tablet`, `device-mobile`, `player-play`, `align-left`, `align-center`, `align-right`, `stack-2`, `chevron-left`, `list`, `columns-3`, `arrow-up-right`, `files`, `layout-grid`, `square`, `table`, `typography`, nuevos.
 
+El índice de plantillas del catálogo carga cada vista previa al acercarse a la pantalla.
+
 ## 3.4.0 · 2026-12-28
 
 Ajustes en diálogo: nueve secciones en tres grupos y buscador. En móvil, la sección se elige en un Native Select.
