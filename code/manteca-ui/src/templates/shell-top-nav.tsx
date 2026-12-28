@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { SearchField } from "@/components/ui/search-field"
 import { Toaster, toast } from "@/components/ui/toast"
-import { AccountMenu, Brand, Piece, Section, contentId } from "./app-shell"
+import { AccountMenu, Brand, Photo, Section, contentId } from "./app-shell"
 
 const navigation: AppHeaderNavItem[] = [
   {
@@ -23,15 +23,15 @@ const navigation: AppHeaderNavItem[] = [
 ]
 
 const products = [
-  { name: "Cuenco Alba", detail: "Gres esmaltado", price: "24 €", shape: "bowl", tag: "Nuevo" },
-  { name: "Jarrón Duna", detail: "Gres mate, 28 cm", price: "68 €", shape: "vase" },
-  { name: "Taza Niebla", detail: "300 ml", price: "18 €", shape: "cup" },
-  { name: "Plato Sol", detail: "26 cm", price: "22 €", shape: "plate", tag: "Últimas 3" },
+  { name: "Cuenco Alba", detail: "Gres esmaltado", price: "24 €", photo: { name: "bowl", focus: [0.62, 0.5] as [number, number], zoom: 1.4 }, tag: "Nuevo" },
+  { name: "Jarrón Duna", detail: "Gres mate, 28 cm", price: "68 €", photo: { name: "vase", focus: [0.17, 0.5] as [number, number], zoom: 1 } },
+  { name: "Taza Niebla", detail: "300 ml", price: "18 €", photo: { name: "mug", focus: [0.82, 0.38] as [number, number], zoom: 2 } },
+  { name: "Plato Sol", detail: "26 cm", price: "22 €", photo: { name: "plate", focus: [0.55, 0.65] as [number, number], zoom: 1.2 }, tag: "Últimas 3" },
 ] as const
 
 const collections = [
-  { name: "Mesa de diario", detail: "12 piezas que aguantan el lavavajillas.", shape: "plate" },
-  { name: "Serie Tierra", detail: "Barro sin esmaltar, cocido a 1.240 °C.", shape: "vase" },
+  { name: "Mesa de diario", detail: "12 piezas que aguantan el lavavajillas.", photo: { name: "window", focus: [0.4, 0.6] as [number, number], zoom: 1 } },
+  { name: "Serie Tierra", detail: "Barro sin esmaltar, cocido a 1.240 °C.", photo: { name: "vase", focus: [0.5, 0.55] as [number, number], zoom: 1 } },
 ] as const
 
 /** Plantilla de navegación superior: cabecera con paneles, búsqueda y cesta sobre una portada de tienda. */
@@ -65,13 +65,13 @@ export default function ShellTopNavTemplate() {
             <p className="text-sm text-muted-foreground">Piezas de gres hechas a mano en Málaga, en tandas pequeñas.</p>
             <Button onClick={() => toast.info("Abre aquí tu colección")}>Ver la colección</Button>
           </div>
-          <AspectRatio ratio={4 / 3}><Piece shape="bowl" /></AspectRatio>
+          <AspectRatio ratio={4 / 3}><Photo name="stand" focus={[0.55, 0.45]} /></AspectRatio>
         </Card>
         <Section title="Recién salidas" actions={<Button variant="ghost" size="sm">Ver todo</Button>}>
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
             {products.map((p) => (
               <li key={p.name} className="flex flex-col gap-3">
-                <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-xl"><Piece shape={p.shape} /></AspectRatio>
+                <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-xl"><Photo {...p.photo} /></AspectRatio>
                 <div className="flex flex-1 flex-col items-start gap-1">
                   <h3 className="text-sm font-medium">{p.name}</h3>
                   <p className="text-sm text-muted-foreground">{p.detail}</p>
@@ -90,7 +90,7 @@ export default function ShellTopNavTemplate() {
             {collections.map((c) => (
               <Card key={c.name} asChild className="gap-0 overflow-hidden p-0">
                 <a href="#colecciones">
-                  <AspectRatio ratio={16 / 9}><Piece shape={c.shape} /></AspectRatio>
+                  <AspectRatio ratio={16 / 9}><Photo {...c.photo} ratio={16 / 9} /></AspectRatio>
                   <span className="flex flex-col gap-1 border-t p-6">
                     <span className="text-base font-bold">{c.name}</span>
                     <span className="text-sm text-muted-foreground">{c.detail}</span>

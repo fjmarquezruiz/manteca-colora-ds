@@ -12,6 +12,8 @@ Corrige Navegación combinada: usaba Tree View en la barra y al plegarla se qued
 
 Iconos: `bowl`, `plant` y `archive`, nuevos.
 
+Fotos de Unsplash en Login a dos columnas y Navegación superior: `Photo` sustituye a los dibujos de `Piece`.
+
 ## 3.2.0 · 2026-12-28
 
 Plantillas de la fase 2: acceso, ajustes y estructura. Código, registro, fichas y pantallas en Figma a 1280 y 360 px.
