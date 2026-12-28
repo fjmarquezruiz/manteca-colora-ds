@@ -103,6 +103,12 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Explorador de archivos | `file-explorer` | Carpetas en columnas o en lista, con los datos de lo elegido. |
 | Kanban | `kanban-board` | Tablero de tareas por columnas, con búsqueda y filtro por responsable. |
 | Consola de incidencias | `incident-console` | Lista de incidencias por estado y detalle con su cronología. |
+| Cabecera simple | `header-simple` | Marca, cuatro enlaces y las acciones de cuenta. Cabecera sin portada. |
+| Cabecera con aviso | `header-banner` | Un anuncio que se puede cerrar sobre la navegación con paneles. Cabecera sin portada. |
+| Cabecera de tienda | `header-store` | Búsqueda, cesta, cuenta y una fila de categorías. Cabecera sin portada. |
+| Cabecera con portada a dos columnas | `header-hero-split` | Mensaje y dos acciones junto a una foto. Cabecera con portada. |
+| Cabecera con portada de alta | `header-hero-signup` | Mensaje centrado y el correo para empezar. Cabecera con portada. |
+| Cabecera con portada de búsqueda | `header-hero-search` | Para un centro de ayuda o una documentación. Cabecera con portada. |
 
 ## Componentes
 

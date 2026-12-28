@@ -625,6 +625,12 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Explorador de archivos | `file-explorer.tsx` | [file-explorer.md](design/plantillas/file-explorer.md) |
 | Kanban | `kanban-board.tsx` | [kanban-board.md](design/plantillas/kanban-board.md) |
 | Consola de incidencias | `incident-console.tsx` | [incident-console.md](design/plantillas/incident-console.md) |
+| Cabecera simple | `header-simple.tsx` | [header-simple.md](design/plantillas/header-simple.md) |
+| Cabecera con aviso | `header-banner.tsx` | [header-banner.md](design/plantillas/header-banner.md) |
+| Cabecera de tienda | `header-store.tsx` | [header-store.md](design/plantillas/header-store.md) |
+| Cabecera con portada a dos columnas | `header-hero-split.tsx` | [header-hero-split.md](design/plantillas/header-hero-split.md) |
+| Cabecera con portada de alta | `header-hero-signup.tsx` | [header-hero-signup.md](design/plantillas/header-hero-signup.md) |
+| Cabecera con portada de búsqueda | `header-hero-search.tsx` | [header-hero-search.md](design/plantillas/header-hero-search.md) |
 
 ## Do's and Don'ts
 

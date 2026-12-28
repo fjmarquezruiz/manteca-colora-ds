@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las seis fases (58 plantillas).
+Están hechas las seis fases (58 plantillas) y, en la fase 7, seis cabeceras.
 
 ## Antes de dar una plantilla por buena
 
@@ -139,3 +139,16 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Explorador de archivos | `file-explorer` | Aplicaciones | Tree View, Item, Description List | — |
 | Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | — |
 | Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | — |
+
+## Fase 7. Secciones
+
+Trozos de página para combinar con cualquier plantilla. Las cabeceras están hechas con piezas existentes; el hueco «Contenido de la página» marca dónde empieza lo tuyo.
+
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Cabecera simple | `header-simple` | Secciones | App Header, Button | — |
+| Cabecera con aviso | `header-banner` | Secciones | Banner, App Header, Navigation Menu | — |
+| Cabecera de tienda | `header-store` | Secciones | App Header, Search Field, Navigation Menu | — |
+| Cabecera con portada a dos columnas | `header-hero-split` | Secciones | App Header, Button, Aspect Ratio | — |
+| Cabecera con portada de alta | `header-hero-signup` | Secciones | App Header, Field, Input, Button | — |
+| Cabecera con portada de búsqueda | `header-hero-search` | Secciones | App Header, Search Field, Link | — |
