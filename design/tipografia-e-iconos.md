@@ -34,7 +34,7 @@ Solo estos tres:
 ## Iconos
 
 - Librería: [Tabler Icons](https://tabler.io/icons). En código, `@tabler/icons-react`.
-- En Figma (página `icons`, con catálogo de los 52): box-margin, heart, user, users, home, settings, arrow-narrow-left, arrow-narrow-right, arrow-left, arrow-right, chevron-up, chevron-down, x, check, minus, chevron-right, loader-2, search, info-circle, alert-triangle, circle-check, circle-x, dots, calendar, arrows-sort, clock, layout-sidebar, plus, upload, arrow-down, file, copy, folder-filled, folder-open-filled, file-text, braces, markdown, circle-dashed, bell, paperclip, arrow-up, player-stop-filled, logout, menu-2, download, trash, mail, photo, package, eye, eye-off, external-link.
+- En Figma (página `icons`, con catálogo de los 66): box-margin, heart, user, users, home, settings, arrow-narrow-left, arrow-narrow-right, arrow-left, arrow-right, chevron-up, chevron-down, x, check, minus, chevron-right, loader-2, search, info-circle, alert-triangle, circle-check, circle-x, dots, calendar, arrows-sort, clock, layout-sidebar, plus, upload, arrow-down, file, copy, folder-filled, folder-open-filled, file-text, braces, markdown, circle-dashed, bell, paperclip, arrow-up, player-stop-filled, logout, menu-2, download, trash, mail, photo, package, eye, eye-off, external-link, brand-google, brand-apple, shield-lock, shield-check, palette, building-store, truck, credit-card, lock, receipt, chart-bar, help, shopping-bag, layout-grid-add.
 - Tamaños: `icon/3xs, 2xs, xs, sm, base, lg, xl` (`2xs` 14 px, `xs` 16 px).
 - Junto a texto, en controles: 14 px en `sm`, 16 en `md` y 20 en `lg`. Solo icono: 16, 20 y 24.
 - El color sigue al texto del componente. Para iconos sueltos, `text/default/text-01` o `text-04`: no hay tokens propios de icono.

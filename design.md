@@ -573,6 +573,15 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Tabla con filtros | `table-filter.tsx` | [table-filter.md](design/plantillas/table-filter.md) |
 | Detalle de registro | `detail-page.tsx` | [detail-page.md](design/plantillas/detail-page.md) |
 | Asistente paso a paso | `form-wizard.tsx` | [form-wizard.md](design/plantillas/form-wizard.md) |
+| Login en tarjeta | `login-card.tsx` | [login-card.md](design/plantillas/login-card.md) |
+| Login a dos columnas | `login-split.tsx` | [login-split.md](design/plantillas/login-split.md) |
+| Login con SSO | `login-sso.tsx` | [login-sso.md](design/plantillas/login-sso.md) |
+| Ajustes con menú lateral | `settings-sidebar.tsx` | [settings-sidebar.md](design/plantillas/settings-sidebar.md) |
+| Ajustes en diálogo | `settings-dialog.tsx` | [settings-dialog.md](design/plantillas/settings-dialog.md) |
+| Navegación superior | `shell-top-nav.tsx` | [shell-top-nav.md](design/plantillas/shell-top-nav.md) |
+| Navegación lateral | `shell-side-nav.tsx` | [shell-side-nav.md](design/plantillas/shell-side-nav.md) |
+| Navegación combinada | `shell-nav.tsx` | [shell-nav.md](design/plantillas/shell-nav.md) |
+| Página en blanco | `blank.tsx` | [blank.md](design/plantillas/blank.md) |
 
 ## Do's and Don'ts
 

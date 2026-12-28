@@ -4,6 +4,18 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 3.2.0 · 2026-12-28
+
+Plantillas de la fase 2: acceso, ajustes y estructura. Código, registro, fichas y pantallas en Figma a 1280 y 360 px.
+
+- Acceso: Login en tarjeta, Login a dos columnas y Login con SSO.
+- Ajustes: con menú lateral y en diálogo.
+- Estructura: Navegación superior, lateral y combinada, y Página en blanco.
+
+Iconos: 14 nuevos de Tabler en el sistema (66 en total): `brand-google`, `brand-apple`, `shield-lock`, `shield-check`, `palette`, `building-store`, `truck`, `credit-card`, `lock`, `receipt`, `chart-bar`, `help`, `shopping-bag`, `layout-grid-add`.
+
+`app-shell` suma `Piece`, un dibujo que ocupa el sitio de la foto de producto.
+
 ## 3.1.0 · 2026-12-27
 
 Catálogo: índice de plantillas con vista previa de cada una, enlace a su página, botón para abrirla a pantalla completa y filtro por categorías.
