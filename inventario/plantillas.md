@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, cinco pies de página (fase 7).
+Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, Precios y cinco pies de página (fase 7).
 
 ## Antes de dar una plantilla por buena
 
@@ -139,6 +139,14 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Explorador de archivos | `file-explorer` | Aplicaciones | Tree View, Item, Description List | — |
 | Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | — |
 | Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | — |
+
+## Fuera de la lista de Astryx
+
+Páginas que Astryx no tiene y se han pedido aparte.
+
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Precios | `pricing` | Portadas | Card, Table, Toggle Group, Accordion | — |
 
 ## Fase 7. Secciones
 

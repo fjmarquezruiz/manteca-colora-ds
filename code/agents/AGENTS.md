@@ -103,6 +103,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Explorador de archivos | `file-explorer` | Carpetas en columnas o en lista, con los datos de lo elegido. |
 | Kanban | `kanban-board` | Tablero de tareas por columnas, con búsqueda y filtro por responsable. |
 | Consola de incidencias | `incident-console` | Lista de incidencias por estado y detalle con su cronología. |
+| Precios | `pricing` | Planes con uno recomendado, comparativa configurable y preguntas frecuentes. |
 | Pie sencillo | `footer-simple` | Marca, enlaces, aviso legal y redes en dos filas. Para productos con pocas páginas. |
 | Pie en columnas | `footer-columns` | Marca con redes y tres grupos de enlaces. Para tiendas y sitios con muchas páginas. |
 | Pie con suscripción | `footer-newsletter` | Alta en el boletín junto a los grupos de enlaces. |
