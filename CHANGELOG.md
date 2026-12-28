@@ -4,9 +4,17 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
-## 3.4.0 · 2026-12-28
+## 3.5.0 · 2026-12-28
 
 Plantillas de la fase 6, de aplicaciones: chat de IA y su inicio, mensajería, editor, IDE, editor de lienzo, explorador de archivos, Kanban y consola de incidencias. Sin componentes ni tokens nuevos. Código, registro, fichas y pantallas en Figma a 1280 y 360 px.
+
+Iconos: `hash`, `message`, `pencil-plus`, `pencil`, `adjustments`, `device-desktop`, `device-tablet`, `device-mobile`, `player-play`, `align-left`, `align-center`, `align-right`, `stack-2`, `chevron-left`, `list`, `columns-3`, `arrow-up-right`, `files`, `layout-grid`, `square`, `table`, `typography`, nuevos.
+
+## 3.4.0 · 2026-12-28
+
+Ajustes en diálogo: nueve secciones en tres grupos y buscador. En móvil, la sección se elige en un Native Select.
+
+Iconos: `world`, `keyboard` y `plug`, nuevos.
 
 ## 3.3.0 · 2026-12-28
 
