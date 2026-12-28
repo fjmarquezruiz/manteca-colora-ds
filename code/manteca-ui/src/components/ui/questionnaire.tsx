@@ -70,7 +70,7 @@ export function Questionnaire({ questions, onSubmit, className, ...props }: Ques
     <form
       data-slot="questionnaire"
       noValidate
-      className={cn("flex w-full flex-col gap-4 rounded-xl border bg-card p-4 text-card-foreground", className)}
+      className={cn("flex w-full flex-col gap-4 rounded-lg border bg-card p-4 text-card-foreground", className)}
       onSubmit={(e) => {
         e.preventDefault()
         if (q.required && answerOf(q.name).length === 0) return setError("Elige o escribe una respuesta.")
@@ -92,7 +92,7 @@ export function Questionnaire({ questions, onSubmit, className, ...props }: Ques
             const cid = `${id}-${q.name}-${c.value}`
             const checked = value.includes(c.value)
             return (
-              <label key={cid} htmlFor={cid} className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm hover:bg-accent has-data-[state=checked]:border-primary">
+              <label key={cid} htmlFor={cid} className="flex cursor-pointer items-start gap-3 rounded-md border p-3 text-sm hover:bg-accent has-data-[state=checked]:border-primary">
                 {q.multiple ? (
                   <Checkbox id={cid} checked={checked} onCheckedChange={(on) => pick(on ? [...value, c.value] : value.filter((v) => v !== c.value))} />
                 ) : (

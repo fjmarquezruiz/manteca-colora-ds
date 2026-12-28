@@ -55,4 +55,4 @@ Título como encabezado (`as`). Icono decorativo. Tras filtrar, anunciar con `ro
 
 ## Tokens
 
-layer-03, border/default, text-01 y 04, `border/radius/xl`.
+layer-03, border/default, text-01 y 04, `border/radius/lg`.

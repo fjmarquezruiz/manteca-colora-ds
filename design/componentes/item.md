@@ -57,4 +57,4 @@ Fila pulsable con `asChild` sobre `a` o `button`, sin controles dentro. Anillo d
 
 ## Tokens
 
-ghost/\*, layer-03 y 05 (muted), text-01 y text-04, border/default, `border/radius/lg`.
+ghost/\*, layer-03 y 05 (muted), text-01 y text-04, border/default, `border/radius/md`.

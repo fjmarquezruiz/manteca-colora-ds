@@ -46,7 +46,7 @@ export function Toolbar({ className, size = "sm", ref, ...props }: React.Compone
         <Bar.Root
           ref={setBar}
           data-slot="toolbar"
-          className={cn(" flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border bg-background p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch", className)}
+          className={cn(" flex w-fit max-w-full flex-wrap items-center gap-1 rounded-md border bg-background p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch", className)}
           {...props}
         />
       </TooltipProvider>
@@ -68,7 +68,7 @@ function Hint({ label, children }: { label?: string; children: React.ReactNode }
 /** Acción con texto. Sirve de disparador de Dropdown Menu o Popover con `asChild`. */
 export function ToolbarButton({ className, variant = "ghost", ...props }: Omit<React.ComponentProps<typeof Button>, "size" | "asChild">) {
   const size = React.useContext(Size)
-  return <Bar.Button asChild><Button variant={variant} size={size} className={cn("rounded-md", className)} {...props} /></Bar.Button>
+  return <Bar.Button asChild><Button variant={variant} size={size} className={cn("rounded-sm", className)} {...props} /></Bar.Button>
 }
 
 /** Acción solo con icono. `aria-label` la nombra y se muestra como tooltip. */
@@ -76,7 +76,7 @@ export function ToolbarIconButton({ className, variant = "ghost", ...props }: Om
   const size = React.useContext(Size)
   return (
     <Hint label={props["aria-label"]}>
-      <Bar.Button asChild><Button variant={variant} size={`icon-${size}`} className={cn("rounded-md", className)} {...props} /></Bar.Button>
+      <Bar.Button asChild><Button variant={variant} size={`icon-${size}`} className={cn("rounded-sm", className)} {...props} /></Bar.Button>
     </Hint>
   )
 }
@@ -90,7 +90,7 @@ export function ToolbarToggleItem({ className, ...props }: React.ComponentProps<
   const size = React.useContext(Size)
   return (
     <Hint label={props["aria-label"]}>
-      <Bar.ToggleItem className={cn(toggleVariants({ size: `icon-${size}` }), "focus-visible:relative focus-visible:z-10", "rounded-md", className)} {...props} />
+      <Bar.ToggleItem className={cn(toggleVariants({ size: `icon-${size}` }), "focus-visible:relative focus-visible:z-10", "rounded-sm", className)} {...props} />
     </Hint>
   )
 }

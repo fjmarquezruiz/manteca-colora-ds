@@ -61,7 +61,7 @@ export default function KanbanBoardTemplate() {
           {columns.map((column) => {
             const list = shown.filter((t) => t.column === column)
             return (
-              <section key={column} aria-label={column} className="flex min-h-0 w-72 shrink-0 snap-start flex-col gap-2 rounded-xl bg-layer-02 p-2 lg:w-auto lg:flex-1"
+              <section key={column} aria-label={column} className="flex min-h-0 w-72 shrink-0 snap-start flex-col gap-2 rounded-lg bg-layer-02 p-2 lg:w-auto lg:flex-1"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => move(Number(e.dataTransfer.getData("text")), column)}>
                 <div className="flex items-center gap-2 pl-2">

@@ -37,13 +37,13 @@ function css(value: string) {
 const short = (value: string) => (value.includes("/") ? `${Math.round(Number(value.split("/")[1]) * 100)} %` : value)
 /** Ajedrezado para que se vean las transparencias. */
 const checker = "bg-background bg-[conic-gradient(var(--layer-04)_25%,transparent_0_50%,var(--layer-04)_0_75%,transparent_0)] bg-size-[12px_12px]"
-const tile = "flex w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-lg border bg-card text-left hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+const tile = "flex w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-md border bg-card text-left hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 /** Muestra y valor, para la tabla de semánticos. */
 function Swatch({ value }: { value: string }) {
   return (
     <span className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
-      <span aria-hidden className="size-8 shrink-0 rounded-md border" style={{ background: css(value) }} />
+      <span aria-hidden className="size-8 shrink-0 rounded-sm border" style={{ background: css(value) }} />
       <span className="font-mono text-xs">{value}</span>
     </span>
   )
@@ -248,7 +248,7 @@ function Measures({ page }: { page: Page }) {
       </section>
       <Samples id="radios" title="Radios" token="" list={radii} className="border border-outline-border bg-layer-03" />
       <Samples id="bordes" title="Bordes" token="" list={borders} className="border-outline-border" />
-      <Samples id="sombras" title="Sombras" token="" list={shadows} className="rounded-lg border bg-popover" />
+      <Samples id="sombras" title="Sombras" token="" list={shadows} className="rounded-md border bg-popover" />
       <Markdown file={page.file}>{sections(read(page).body, isMeasure)}</Markdown>
     </>
   )

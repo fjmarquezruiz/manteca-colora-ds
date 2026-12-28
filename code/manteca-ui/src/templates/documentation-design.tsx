@@ -42,7 +42,7 @@ export default function DocumentationDesignTemplate() {
           <TabsTrigger value="codigo">Código</TabsTrigger>
         </TabsList>
         <TabsContent value="muestra">
-          <div className="flex min-h-64 flex-wrap items-center justify-center gap-2 rounded-xl bg-layer-02 p-6">
+          <div className="flex min-h-64 flex-wrap items-center justify-center gap-2 rounded-lg bg-layer-02 p-6">
             <Button><IconPlus aria-hidden />Nuevo producto</Button>
             <Button variant="secondary"><IconDownload aria-hidden />Exportar</Button>
             <Button variant="ghost">Cancelar</Button>

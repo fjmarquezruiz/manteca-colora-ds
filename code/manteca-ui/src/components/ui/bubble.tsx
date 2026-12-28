@@ -26,7 +26,7 @@ export function Bubble({ className, variant, align = "start", ...props }: React.
 
 /** Texto del globo. */
 export function BubbleContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="bubble-content" className={cn("w-fit max-w-full min-w-0 rounded-xl border border-transparent px-3 py-2 text-left text-sm leading-relaxed wrap-break-word", className)} {...props} />
+  return <div data-slot="bubble-content" className={cn("w-fit max-w-full min-w-0 rounded-lg border border-transparent px-3 py-2 text-left text-sm leading-relaxed wrap-break-word", className)} {...props} />
 }
 
 /** Reacciones bajo el globo. Cada una necesita texto accesible. */

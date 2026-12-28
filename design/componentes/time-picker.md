@@ -64,4 +64,4 @@ El botón de reloj es un IconButton ghost `field-*`, a 2 px del borde.
 
 ## Tokens
 
-Campo: `field-*`. Panel: los de Popover, `primary` (seleccionado), `accent` (hover), `ring` (foco) y radio `md`. Sin tokens nuevos.
+Campo: `field-*`. Panel: los de Popover, `primary` (seleccionado), `accent` (hover), `ring` (foco) y radio `sm`. Sin tokens nuevos.

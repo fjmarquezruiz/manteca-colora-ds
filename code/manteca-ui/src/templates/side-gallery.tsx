@@ -44,7 +44,7 @@ export default function SideGalleryTemplate() {
       </div>
       <ul className="grid grid-cols-3 gap-2 md:gap-4">
         {photos.map((p) => (
-          <li key={p.name} className="overflow-hidden rounded-lg">
+          <li key={p.name} className="overflow-hidden rounded-md">
             <AspectRatio ratio={1}><Photo name={p.name} ratio={1} alt={p.alt} /></AspectRatio>
           </li>
         ))}

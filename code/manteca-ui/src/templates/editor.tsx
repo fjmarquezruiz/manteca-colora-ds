@@ -38,7 +38,7 @@ function Preview({ block }: { block: Block }) {
     </div>
   )
   if (block.kind === "texto") return <div className="flex flex-col gap-1"><h2 className="text-base font-bold">{block.title}</h2><p className="text-sm text-muted-foreground">{block.body}</p></div>
-  if (block.kind === "imagen") return <figure className="flex flex-col gap-2"><div className="aspect-video overflow-hidden rounded-lg"><Photo name="vase" ratio={16 / 9} /></div><figcaption className="text-sm text-muted-foreground">{block.title}</figcaption></figure>
+  if (block.kind === "imagen") return <figure className="flex flex-col gap-2"><div className="aspect-video overflow-hidden rounded-md"><Photo name="vase" ratio={16 / 9} /></div><figcaption className="text-sm text-muted-foreground">{block.title}</figcaption></figure>
   if (block.kind === "tabla") return (
     <div className="flex flex-col gap-2">
       <h2 className="text-base font-bold">{block.title}</h2>
@@ -90,7 +90,7 @@ export default function EditorTemplate() {
           <h2 id="capas" className="text-sm font-bold">Capas</h2>
           <ul className="flex flex-col gap-1">
             {blocks.map((b, i) => (
-              <li key={b.id} className={cn("flex items-center gap-1 rounded-md", b.id === selected && "bg-accent")}>
+              <li key={b.id} className={cn("flex items-center gap-1 rounded-sm", b.id === selected && "bg-accent")}>
                 <Button variant="ghost" size="sm" className="min-w-0 flex-1 justify-start" aria-pressed={b.id === selected} onClick={() => setSelected(b.id)}>
                   <span className="truncate">{kinds[b.kind].label}: {b.title}</span>
                 </Button>
@@ -130,7 +130,7 @@ export default function EditorTemplate() {
           <ScrollArea aria-label="Vista previa" className="h-full" viewportProps={{ className: "[&>div]:block!" }}>
             <Card className={cn("mx-auto my-4 w-[calc(100%-var(--spacing)*8)] gap-8 md:my-8", widths[device])}>
               {blocks.length ? blocks.map((b) => (
-                <div key={b.id} onClick={() => setSelected(b.id)} className={cn("rounded-lg outline-offset-8", b.id === selected && "outline-2 outline-ring")}>
+                <div key={b.id} onClick={() => setSelected(b.id)} className={cn("rounded-md outline-offset-8", b.id === selected && "outline-2 outline-ring")}>
                   <Preview block={b} />
                 </div>
               )) : (

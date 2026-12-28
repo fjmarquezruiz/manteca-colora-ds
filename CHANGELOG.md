@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 3.12.0 · 2026-12-28
+
+Radios un paso menores, para una interfaz más sobria: controles de 8 a 6 px (`lg` → `md`), Card, Dialog y demás contenedores grandes de 12 a 8 px (`xl` → `lg`) y botones dentro de un campo, filas de menú y piezas interiores de 6 a 4 px (`md` → `sm`). Tag, Avatar y lo redondo no cambian. La escala de tokens es la misma, sin tokens nuevos.
+
 ## 3.11.0 · 2026-12-28
 
 Diez cabeceras (categoría «Secciones»): simple, con aviso y de tienda; con portada a dos columnas, de alta, de búsqueda, con foto de fondo, con vista de producto, con opinión y de campaña. Código, registro, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes, iconos ni tokens nuevos. La foto de plantilla admite `width`.

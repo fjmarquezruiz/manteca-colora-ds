@@ -171,7 +171,7 @@ export function SidebarGroup({ label, children, className }: {
     </div>
   )
 }
-const row = "flex h-10 w-full cursor-pointer items-center gap-3 rounded-lg text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10"
+const row = "flex h-10 w-full cursor-pointer items-center gap-3 rounded-md text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10"
 
 /** Elemento de navegación. `active` marca la página actual; plegado muestra el nombre en un Tooltip. */
 export function SidebarItem({

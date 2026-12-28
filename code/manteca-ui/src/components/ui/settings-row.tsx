@@ -32,7 +32,7 @@ export function SettingsGroup({ className, title, as: Title = "h2", description,
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>
         )}
-        <div className={cn("flex flex-col divide-y", variant === "outline" && cn("rounded-lg border", size === "sm" ? "*:px-3" : "*:px-4"))}>{children}</div>
+        <div className={cn("flex flex-col divide-y", variant === "outline" && cn("rounded-md border", size === "sm" ? "*:px-3" : "*:px-4"))}>{children}</div>
       </section>
     </Size.Provider>
   )

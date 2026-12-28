@@ -69,4 +69,4 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, Dr
 
 ## Tokens
 
-`background/default/floating` (`popover`), `border`, `input` (asa), `overlay`, `shadow-xl`, `rounded-xl`. Sin tokens nuevos.
+`background/default/floating` (`popover`), `border`, `input` (asa), `overlay`, `shadow-xl`, `rounded-lg`. Sin tokens nuevos.

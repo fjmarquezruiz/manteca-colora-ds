@@ -67,7 +67,7 @@ export default function FileExplorerTemplate() {
 
   const details = current === root ? <p className="text-sm text-muted-foreground">Elige un archivo para ver sus datos.</p> : (
     <div className="flex flex-col gap-4">
-      <div className="flex aspect-4/3 items-center justify-center rounded-xl bg-layer-02 [&>svg]:size-12 [&>svg]:text-muted-foreground">{icon(current)}</div>
+      <div className="flex aspect-4/3 items-center justify-center rounded-lg bg-layer-02 [&>svg]:size-12 [&>svg]:text-muted-foreground">{icon(current)}</div>
       <h2 className="text-base font-bold wrap-break-word">{current.name}</h2>
       <DescriptionList size="sm">
         <DescriptionItem term={current.children ? "Contiene" : "Tamaño"}>{meta(current)}</DescriptionItem>

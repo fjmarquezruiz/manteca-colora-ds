@@ -55,8 +55,8 @@ import { Button } from "@/components/ui/button"
 
 ## Dentro de un campo
 
-`field-sm`, `field-md`, `field-lg` (solo ghost, mismo tamaño que el campo): 26, 34 y 42 px de alto, radio `border/radius/md`, hover `background/ghost/pressed` y pressed `background/default/layer-05`. Texto, padding e icono como `sm`, `md` y `lg`. Para solo icono, ver [IconButton](icon-button.md).
+`field-sm`, `field-md`, `field-lg` (solo ghost, mismo tamaño que el campo): 26, 34 y 42 px de alto, radio `border/radius/sm`, hover `background/ghost/pressed` y pressed `background/default/layer-05`. Texto, padding e icono como `sm`, `md` y `lg`. Para solo icono, ver [IconButton](icon-button.md).
 
 ## Tokens
 
-`primary`: primary/\*. `secondary`: outline/\*. `ghost`: ghost/\*. `link`: link/\*. `destructive`: destructive/\*. Desactivado, todos: `background/disabled` y `text/disabled`. Radio `border/radius/lg`. Foco: `border/focus`, 2 px por fuera y separado 2 px.
+`primary`: primary/\*. `secondary`: outline/\*. `ghost`: ghost/\*. `link`: link/\*. `destructive`: destructive/\*. Desactivado, todos: `background/disabled` y `text/disabled`. Radio `border/radius/md`. Foco: `border/focus`, 2 px por fuera y separado 2 px.

@@ -42,7 +42,7 @@ export default function DocumentationTemplate() {
     <div className="min-h-svh bg-background text-foreground">
       <SiteHeader />
       <main id={contentId} className="mx-auto flex w-full max-w-6xl flex-col gap-12 p-4 md:p-8">
-        <div className="flex flex-col items-start gap-6 rounded-xl bg-layer-02 p-6 md:p-12">
+        <div className="flex flex-col items-start gap-6 rounded-lg bg-layer-02 p-6 md:p-12">
           <div className="flex max-w-prose flex-col gap-2">
             <h1 className="text-3xl font-bold">Centro de ayuda</h1>
             <p className="text-base text-muted-foreground">Guías cortas para abrir tu tienda, vender y enviar sin atascos.</p>

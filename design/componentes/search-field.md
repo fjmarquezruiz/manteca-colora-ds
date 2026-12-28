@@ -45,4 +45,4 @@ Limpiar es un IconButton ghost `field-*`, a 2 px del borde.
 
 ## Tokens
 
-form/\*, `border/radius/lg`.
+form/\*, `border/radius/md`.

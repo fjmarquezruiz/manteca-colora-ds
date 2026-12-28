@@ -119,7 +119,7 @@ export function TreeView({
           }}
           style={{ paddingLeft: `calc(var(--spacing) * ${2 + (level - 1) * 6})` }}
           className={cn(
-            "relative flex shrink-0 cursor-default items-center gap-2 rounded-md pr-2 text-foreground select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:z-10",
+            "relative flex shrink-0 cursor-default items-center gap-2 rounded-sm pr-2 text-foreground select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:z-10",
             sizes[rowSize],
             current === node.id && "bg-accent font-medium"
           )}
@@ -133,7 +133,7 @@ export function TreeView({
               return (
                 <span key={k} aria-hidden className="pointer-events-none absolute inset-y-0 w-6" style={{ left: `calc(var(--spacing) * ${2 + k * 6})` }}>
                   {continues && <span className="absolute inset-y-0 left-2 border-l border-input" />}
-                  {own && !continues && <span className={cn("absolute top-0 left-2 h-[calc(50%+1px)] rounded-bl-md border-b border-l border-input", reach)} />}
+                  {own && !continues && <span className={cn("absolute top-0 left-2 h-[calc(50%+1px)] rounded-bl-sm border-b border-l border-input", reach)} />}
                   {own && continues && <span className={cn("absolute top-1/2 left-2 border-t border-input", reach)} />}
                 </span>
               )

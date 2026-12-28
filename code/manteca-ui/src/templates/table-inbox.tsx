@@ -62,7 +62,7 @@ function Detail({ message, onDone }: { message: Message; onDone: () => void }) {
       <p className="text-sm whitespace-pre-line">{message.body}</p>
       {message.file && (
         <>
-          <button type="button" onClick={() => setZoom(true)} className="self-start rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <button type="button" onClick={() => setZoom(true)} className="self-start rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             <Attachment name="plato.jpg" description="Imagen, 240 kB" image={`${photo}&w=200&h=200`} />
             <span className="sr-only">, ampliar</span>
           </button>
@@ -70,7 +70,7 @@ function Detail({ message, onDone }: { message: Message; onDone: () => void }) {
             <DialogContent size="xl">
               <DialogTitle>plato.jpg</DialogTitle>
               <DialogDescription className="sr-only">Foto del plato adjunta al mensaje.</DialogDescription>
-              <img src={`${photo}&w=1200&h=900`} alt="Plato de cerámica blanca" className="aspect-4/3 w-full rounded-lg bg-muted object-cover" />
+              <img src={`${photo}&w=1200&h=900`} alt="Plato de cerámica blanca" className="aspect-4/3 w-full rounded-md bg-muted object-cover" />
             </DialogContent>
           </Dialog>
         </>
@@ -151,7 +151,7 @@ export default function TableInboxTemplate() {
         </TabsList>
         <TabsContent value={box}>
           {wide ? (
-            <ResizablePanelGroup className="min-h-128 rounded-xl border">
+            <ResizablePanelGroup className="min-h-128 rounded-lg border">
               <ResizablePanel defaultSize="45%" minSize="30%">{table}</ResizablePanel>
               <ResizableHandle withHandle aria-label="Cambiar el ancho de la lista" />
               <ResizablePanel minSize="35%">

@@ -56,4 +56,4 @@ import { Button } from "@/components/ui/button"
 
 ## Tokens
 
-`muted`, `accent-pressed`, `layer-05` y los de Checkbox y Button. Radio `lg`. Sin tokens nuevos.
+`muted`, `accent-pressed`, `layer-05` y los de Checkbox y Button. Radio `md`. Sin tokens nuevos.

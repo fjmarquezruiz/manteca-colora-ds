@@ -54,4 +54,4 @@ hover y focus solo si toda la tarjeta es un enlace (`asChild`).
 
 ## Tokens
 
-`border/default/default`, radio `xl`.
+`border/default/default`, radio `lg`.

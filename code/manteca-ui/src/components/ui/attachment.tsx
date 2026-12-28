@@ -29,14 +29,14 @@ export function Attachment({ name, description, state = "done", size = "md", ima
       data-slot="attachment"
       data-state={state}
       className={cn(
-        "relative flex w-64 max-w-full min-w-0 items-center rounded-xl border bg-card text-card-foreground data-[state=error]:border-danger-border",
+        "relative flex w-64 max-w-full min-w-0 items-center rounded-lg border bg-card text-card-foreground data-[state=error]:border-danger-border",
         sm ? "gap-2 p-1.5" : "gap-3 p-2",
         href && "has-[a:hover]:bg-accent has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
         className
       )}
       {...props}
     >
-      <div className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-layer-02", sm ? "size-8" : "size-10")}>
+      <div className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-layer-02", sm ? "size-8" : "size-10")}>
         {state === "uploading" ? (
           <Spinner size="sm" aria-label={`Subiendo ${name}`} />
         ) : state === "error" ? (
@@ -49,7 +49,7 @@ export function Attachment({ name, description, state = "done", size = "md", ima
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         {href ? (
-          <a href={href} className="truncate text-sm font-medium outline-none after:absolute after:inset-0 after:rounded-xl">{name}</a>
+          <a href={href} className="truncate text-sm font-medium outline-none after:absolute after:inset-0 after:rounded-lg">{name}</a>
         ) : (
           <span title={name} className="truncate text-sm font-medium">{name}</span>
         )}

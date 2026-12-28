@@ -99,7 +99,7 @@ export default function DetailPageTemplate() {
               <ItemGroup>
                 {articles.map((a) => (
                   <Item key={a.name} className="px-0 py-2">
-                    <ItemMedia aria-hidden className="size-12 items-center justify-center rounded-lg bg-muted text-muted-foreground"><IconPhoto /></ItemMedia>
+                    <ItemMedia aria-hidden className="size-12 items-center justify-center rounded-md bg-muted text-muted-foreground"><IconPhoto /></ItemMedia>
                     <ItemContent>
                       <ItemTitle>{a.name}</ItemTitle>
                       <ItemDescription>{a.detail}</ItemDescription>

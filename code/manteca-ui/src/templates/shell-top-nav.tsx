@@ -71,7 +71,7 @@ export default function ShellTopNavTemplate() {
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
             {products.map((p) => (
               <li key={p.name} className="flex flex-col gap-3">
-                <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-xl"><Photo {...p.photo} /></AspectRatio>
+                <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-lg"><Photo {...p.photo} /></AspectRatio>
                 <div className="flex flex-1 flex-col items-start gap-1">
                   <h3 className="text-sm font-medium">{p.name}</h3>
                   <p className="text-sm text-muted-foreground">{p.detail}</p>

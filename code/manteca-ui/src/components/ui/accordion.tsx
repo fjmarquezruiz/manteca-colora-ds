@@ -35,10 +35,10 @@ export function AccordionItem({ className, ...props }: React.ComponentProps<type
   return (
     <AccordionPrimitive.Item
       className={cn(
-        "has-[button:focus-visible]:rounded-lg has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-2 has-[button:focus-visible]:outline-ring",
+        "has-[button:focus-visible]:rounded-md has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-2 has-[button:focus-visible]:outline-ring",
         variant === "default"
           ? "border-b border-border"
-          : "overflow-hidden rounded-lg border border-border",
+          : "overflow-hidden rounded-md border border-border",
         className
       )}
       {...props}
@@ -56,7 +56,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
       <AccordionPrimitive.Trigger
         className={cn(
           "flex flex-1 items-center justify-between gap-4 text-left text-foreground outline-none transition-colors disabled:pointer-events-none disabled:text-disabled-foreground [&[data-state=open]>svg]:rotate-180",
-          variant === "default" ? "rounded-lg hover:bg-accent active:bg-accent-pressed" : "hover:bg-accent active:bg-accent-pressed",
+          variant === "default" ? "rounded-md hover:bg-accent active:bg-accent-pressed" : "hover:bg-accent active:bg-accent-pressed",
           trigger[size],
           className
         )}

@@ -43,7 +43,7 @@ export default function ShellSideNavTemplate() {
   const shown = orders.filter((o) => filter === "all" || o.state === filter)
   return (
     <SidebarProvider className="bg-background text-foreground">
-      <a href={`#${contentId}`} className="sr-only rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2">Saltar al contenido</a>
+      <a href={`#${contentId}`} className="sr-only rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2">Saltar al contenido</a>
       <Sidebar>
         <SidebarHeader><Brand /></SidebarHeader>
         <SidebarContent>

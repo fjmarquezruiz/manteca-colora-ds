@@ -62,4 +62,4 @@ Pulsar en cualquier punto elige la opción. El título y la descripción son el 
 
 ## Tokens
 
-`background/default/layer-01`, `border/default/default`, `border/outline/*` (la elegida usa `pressed`), `border/form/error`, radio `xl`, `space/3` y `space/4`.
+`background/default/layer-01`, `border/default/default`, `border/outline/*` (la elegida usa `pressed`), `border/form/error`, radio `lg`, `space/3` y `space/4`.

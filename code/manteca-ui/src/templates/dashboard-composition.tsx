@@ -84,7 +84,7 @@ export default function DashboardCompositionTemplate() {
           <ItemGroup className="grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-4">
             {best.map((b) => (
               <Item key={b.name} variant="outline" size="sm">
-                <ItemMedia aria-hidden className="size-12 overflow-hidden rounded-lg"><Photo name={b.photo} ratio={1} /></ItemMedia>
+                <ItemMedia aria-hidden className="size-12 overflow-hidden rounded-md"><Photo name={b.photo} ratio={1} /></ItemMedia>
                 <ItemContent>
                   <ItemTitle>{b.name}</ItemTitle>
                   <ItemDescription>{b.total} · {b.detail}</ItemDescription>

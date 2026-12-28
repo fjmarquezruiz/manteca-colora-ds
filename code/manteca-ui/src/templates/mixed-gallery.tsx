@@ -26,7 +26,7 @@ export default function MixedGalleryTemplate() {
           <li key={p.name} className={cn(p.wide && "md:col-span-2")}>
             <figure className="flex h-full flex-col gap-2">
               {/* En fila, la foto ancha toma el alto de sus vecinas. */}
-              <div className={cn("overflow-hidden rounded-xl", p.wide && "md:relative md:flex-1")}>
+              <div className={cn("overflow-hidden rounded-lg", p.wide && "md:relative md:flex-1")}>
                 <AspectRatio ratio={4 / 3} className={cn(p.wide && "md:!absolute md:!inset-0")}>
                   <Photo name={p.name} ratio={p.wide ? 16 / 9 : 4 / 3} />
                 </AspectRatio>
