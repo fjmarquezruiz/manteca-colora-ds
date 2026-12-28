@@ -139,3 +139,11 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Explorador de archivos | `file-explorer` | Aplicaciones | Tree View, Item, Description List | — |
 | Kanban | `kanban-board` | Aplicaciones | Card, Tag, Dropdown Menu | — |
 | Consola de incidencias | `incident-console` | Aplicaciones | Resizable, Item, Drawer | — |
+
+## Fuera de la lista de Astryx
+
+Páginas que Astryx no tiene y se han pedido aparte.
+
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Precios | `pricing` | Portadas | Card, Table, Toggle Group, Accordion | — |
