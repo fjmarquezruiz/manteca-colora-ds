@@ -4,7 +4,7 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
-## 3.4.0 · 2026-12-28
+## 3.5.0 · 2026-12-28
 
 Plantillas de la fase 3: tablas y formularios. Código, registro, fichas y pantallas en Figma a 1280 y 360 px.
 
@@ -12,6 +12,12 @@ Plantillas de la fase 3: tablas y formularios. Código, registro, fichas y panta
 - Formularios: contacto, dos columnas, pago, asistente en diálogo, en línea y vertical, y compra por pasos.
 
 `app-shell` suma `MinimalHeader`, `useFormErrors` y el pedido de ejemplo (`OrderSummary`). Sin componentes, iconos ni tokens nuevos.
+
+## 3.4.0 · 2026-12-28
+
+Ajustes en diálogo: nueve secciones en tres grupos y buscador. En móvil, la sección se elige en un Native Select.
+
+Iconos: `world`, `keyboard` y `plug`, nuevos.
 
 ## 3.3.0 · 2026-12-28
 
