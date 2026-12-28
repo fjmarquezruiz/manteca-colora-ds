@@ -582,6 +582,15 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Navegación lateral | `shell-side-nav.tsx` | [shell-side-nav.md](design/plantillas/shell-side-nav.md) |
 | Navegación combinada | `shell-nav.tsx` | [shell-nav.md](design/plantillas/shell-nav.md) |
 | Página en blanco | `blank.tsx` | [blank.md](design/plantillas/blank.md) |
+| Alertas | `dashboard-alert-rail.tsx` | [dashboard-alert-rail.md](design/plantillas/dashboard-alert-rail.md) |
+| Embudo por cohortes | `dashboard-cohort-funnel.tsx` | [dashboard-cohort-funnel.md](design/plantillas/dashboard-cohort-funnel.md) |
+| Comparativa | `dashboard-comparison.tsx` | [dashboard-comparison.md](design/plantillas/dashboard-comparison.md) |
+| Composición | `dashboard-composition.tsx` | [dashboard-composition.md](design/plantillas/dashboard-composition.md) |
+| Progreso | `dashboard-progress.tsx` | [dashboard-progress.md](design/plantillas/dashboard-progress.md) |
+| Scorecard | `dashboard-scorecard.tsx` | [dashboard-scorecard.md](design/plantillas/dashboard-scorecard.md) |
+| Producto | `product-detail.tsx` | [product-detail.md](design/plantillas/product-detail.md) |
+| Curso | `course-detail.tsx` | [course-detail.md](design/plantillas/course-detail.md) |
+| Tarea | `work-item-detail.tsx` | [work-item-detail.md](design/plantillas/work-item-detail.md) |
 
 ## Do's and Don'ts
 

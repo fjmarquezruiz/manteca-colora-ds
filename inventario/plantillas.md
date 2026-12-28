@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las fases 1 y 2 (15 plantillas). Las fases 3 a 6 (43 plantillas) quedan planificadas y sin fecha: no se empiezan sin pedirlo.
+Están hechas las fases 1, 2 y 4 (24 plantillas). Las fases 3, 5 y 6 (34 plantillas) quedan planificadas.
 
 ## Antes de dar una plantilla por buena
 
@@ -90,17 +90,19 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 ## Fase 4. Dashboards y detalle
 
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. «Punto de estado» se resuelve con Tag con texto y «tarjeta seleccionable» con Toggle Group: no hizo falta ningún componente nuevo.
+
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
-| Alertas | `dashboard-alert-rail` | Dashboards | Card, Item, Toggle Group, Empty | Punto de estado |
+| Alertas | `dashboard-alert-rail` | Dashboards | Card, Item, Toggle Group, Empty | — |
 | Embudo por cohortes | `dashboard-cohort-funnel` | Dashboards | Card, Table, Select | — |
 | Comparativa | `dashboard-comparison` | Dashboards | Card, Table, Progress | — |
 | Composición | `dashboard-composition` | Dashboards | Card, Chart, Table | — |
 | Progreso | `dashboard-progress` | Dashboards | Progress, Hover Card, Table | — |
 | Scorecard | `dashboard-scorecard` | Dashboards | Stat Card, Progress, Avatar | — |
-| Producto | `product-detail` | Detalle | Carousel, Number Input, Toggle Group | Tarjeta seleccionable |
+| Producto | `product-detail` | Detalle | Carousel, Number Input, Toggle Group | — |
 | Curso | `course-detail` | Detalle | Progress, Collapsible, Radio Group | — |
-| Tarea | `work-item-detail` | Detalle | Description List, Avatar, Multi Select | Punto de estado |
+| Tarea | `work-item-detail` | Detalle | Description List, Avatar, Multi Select | — |
 
 ## Fase 5. Documentación, galerías y portadas
 
