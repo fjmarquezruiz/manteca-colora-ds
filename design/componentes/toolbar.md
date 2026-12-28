@@ -31,7 +31,7 @@ Acciones agrupadas sobre un mismo contenido, como un editor. Para dos o tres bot
 | Elemento | Función |
 | --- | --- |
 | Barra | Contiene los grupos. Si no cabe, salta de línea. |
-| Acción | IconButton o Button en tipo ghost, con radio md. |
+| Acción | IconButton o Button en tipo ghost, con radio sm. |
 | Opción | Toggle: se queda activada. Selección única o múltiple por grupo. |
 | Separador | Separa los grupos. |
 | Principal | Como mucho una acción primary, al final. |
@@ -59,4 +59,4 @@ import { Toolbar, ToolbarButton, ToolbarIconButton, ToolbarSeparator } from "@/c
 
 ## Tokens
 
-`background`, `border` y los de Button, Toggle y Separator. Radio `lg` en la barra y `md` en las acciones. Sin tokens nuevos.
+`background`, `border` y los de Button, Toggle y Separator. Radio `md` en la barra y `sm` en las acciones. Sin tokens nuevos.

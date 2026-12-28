@@ -17,7 +17,7 @@ export function HoverCardContent({ className, size = "md", sideOffset = 4, ...pr
       <HoverCardPrimitive.Content
         sideOffset={sideOffset}
         collisionPadding={16}
-        className={cn("z-50 flex max-w-[calc(100vw-2rem)] gap-3 rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-md duration-fast ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none!", sizes[size], className)}
+        className={cn("z-50 flex max-w-[calc(100vw-2rem)] gap-3 rounded-md border bg-popover p-4 text-sm text-popover-foreground shadow-md duration-fast ease-enter animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-exit motion-reduce:animate-none!", sizes[size], className)}
         {...props}
       />
     </HoverCardPrimitive.Portal>

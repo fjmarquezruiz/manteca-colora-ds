@@ -9,7 +9,7 @@ function Examples() {
   const [items, setItems] = React.useState(Array.from({ length: 12 }, (_, i) => `Mensaje ${i + 1}`))
   return (
     <div className="flex w-[360px] max-w-full flex-col gap-2">
-      <MessageScroller aria-label="Conversación" className="h-80 rounded-lg border">
+      <MessageScroller aria-label="Conversación" className="h-80 rounded-md border">
         <div className="flex flex-col gap-2">
           {items.map((t, i) => (
             <Bubble key={t} align={i % 2 ? "end" : "start"} variant={i % 2 ? "default" : "muted"}><BubbleContent>{t}</BubbleContent></Bubble>
@@ -30,7 +30,7 @@ export default function Demo() {
         slots={["messages"]}
         code={(_, props) => `<MessageScroller aria-label="Conversación" className="h-48"${props}>\n  {mensajes.map((m) => (\n    <Bubble key={m.id} variant="muted"><BubbleContent>{m.texto}</BubbleContent></Bubble>\n  ))}\n</MessageScroller>`}
         render={({ messages, ...args }) => (
-        <MessageScroller aria-label="Conversación de ejemplo" className="h-48 w-72 max-w-full rounded-lg border" {...args}><div className="flex flex-col gap-2">{Array.from({ length: messages }, (_, i) => <Bubble key={i} variant="muted"><BubbleContent>Mensaje {i + 1}</BubbleContent></Bubble>)}</div></MessageScroller>
+        <MessageScroller aria-label="Conversación de ejemplo" className="h-48 w-72 max-w-full rounded-md border" {...args}><div className="flex flex-col gap-2">{Array.from({ length: messages }, (_, i) => <Bubble key={i} variant="muted"><BubbleContent>Mensaje {i + 1}</BubbleContent></Bubble>)}</div></MessageScroller>
         )}
       />
       <Example title="Conversación"><Examples /></Example>

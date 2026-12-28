@@ -34,7 +34,7 @@ export default function FormTwoColumnTemplate() {
             <h1 className="text-2xl font-bold">Aprende a hacer pan</h1>
             <p className="max-w-prose text-sm text-muted-foreground">Talleres de cuatro horas, con un máximo de ocho personas. Te llevas lo que horneas.</p>
           </div>
-          <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-xl"><Photo name="window" /></AspectRatio>
+          <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-lg"><Photo name="window" /></AspectRatio>
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
             {contacts.map(([term, value]) => (
               <React.Fragment key={term}>

@@ -33,7 +33,7 @@ export default function ClassicGalleryTemplate() {
               {photos.filter((p) => c === "Todo" || p.category === c).map((p) => (
                 <li key={p.name}>
                   <figure className="flex flex-col gap-2">
-                    <div className="overflow-hidden rounded-xl">
+                    <div className="overflow-hidden rounded-lg">
                       <AspectRatio ratio={4 / 5}><Photo name={p.name} ratio={4 / 5} alt="" /></AspectRatio>
                     </div>
                     <figcaption className="text-sm">{p.title}</figcaption>

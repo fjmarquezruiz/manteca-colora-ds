@@ -59,7 +59,7 @@ export function Chart({ label, showLabel = false, format = plainNumber, type = "
         isAnimationActive={false}
         content={({ active, payload, label: title }) =>
           active && payload?.length ? (
-            <div className="rounded-md border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
+            <div className="rounded-sm border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
               <p className="font-medium">{title}</p>
               {series.map((s, i) => (
                 <p key={s.key} className="flex items-center gap-1">
@@ -92,7 +92,7 @@ export function Chart({ label, showLabel = false, format = plainNumber, type = "
                 isAnimationActive={false}
                 content={({ active, payload }) =>
                   active && payload?.length ? (
-                    <div className="rounded-md border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
+                    <div className="rounded-sm border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
                       <p className="font-medium">{payload[0].name}</p>
                       <p>{series[0].label}: {format(Number(payload[0].value))} ({percent(Number(payload[0].value))})</p>
                     </div>

@@ -52,7 +52,7 @@ export default function DocumentationTechnicalTemplate() {
       </DocsSection>
       <DocsSection id="respuesta" title="Respuesta">
         <p className="max-w-prose text-base">Recibes el total y una lista con las líneas de cada pedido.</p>
-        <ScrollArea aria-label="Respuesta de ejemplo" variant="soft" orientation="both" className="h-72 rounded-lg border bg-layer-02">
+        <ScrollArea aria-label="Respuesta de ejemplo" variant="soft" orientation="both" className="h-72 rounded-md border bg-layer-02">
           <pre className="p-4 font-mono text-sm">{response}</pre>
         </ScrollArea>
       </DocsSection>

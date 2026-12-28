@@ -29,7 +29,7 @@ export default function GalleryHeroTemplate() {
         {/* En móvil, una grande y dos a su lado, para que las tres se vean sin desplazar mucho. */}
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8">
           {photos.map((p, i) => (
-            <li key={p.name} className={cn("overflow-hidden rounded-xl", i === 0 && "col-span-2 md:col-span-1")}>
+            <li key={p.name} className={cn("overflow-hidden rounded-lg", i === 0 && "col-span-2 md:col-span-1")}>
               <AspectRatio ratio={3 / 4}><Photo name={p.name} ratio={3 / 4} alt={p.alt} focus={p.name === "pendant" ? [0.78, 0.55] : undefined} zoom={1} /></AspectRatio>
             </li>
           ))}

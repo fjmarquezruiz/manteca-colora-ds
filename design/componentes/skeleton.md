@@ -40,4 +40,4 @@ Formas con `aria-hidden`; contenedor `aria-busy` y texto oculto «Cargando». Si
 
 ## Tokens
 
-layer-04; `border/radius/sm`, `lg`, `full`.
+layer-04; `border/radius/sm`, `md`, `full`.

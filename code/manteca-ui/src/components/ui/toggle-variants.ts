@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority"
 
 /** Estilos compartidos por Toggle y Toggle Group. */
 export const toggleVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent font-medium whitespace-nowrap text-foreground transition-colors motion-reduce:transition-none hover:bg-accent active:bg-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:text-disabled-foreground data-[state=on]:border-transparent data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-hover data-[state=on]:active:bg-primary-pressed data-[state=on]:disabled:bg-disabled data-[state=on]:disabled:text-disabled-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center rounded-md border border-transparent font-medium whitespace-nowrap text-foreground transition-colors motion-reduce:transition-none hover:bg-accent active:bg-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:text-disabled-foreground data-[state=on]:border-transparent data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-hover data-[state=on]:active:bg-primary-pressed data-[state=on]:disabled:bg-disabled data-[state=on]:disabled:text-disabled-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       /** Sin borde o con borde. */

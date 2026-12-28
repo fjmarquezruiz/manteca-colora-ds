@@ -63,4 +63,4 @@ Entra y sale con `motion/duration/base`. Con movimiento reducido no hay animaci√
 
 ## Tokens
 
-`background/default/floating`, `overlay/default`, `shadow/xl`, radio `xl`.
+`background/default/floating`, `overlay/default`, `shadow/xl`, radio `lg`.

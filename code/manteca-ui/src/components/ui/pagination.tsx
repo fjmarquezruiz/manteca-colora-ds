@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 const sizes = { sm: "h-8 min-w-8 text-xs", md: "h-10 min-w-10 text-sm" }
 
 const base =
-  "inline-flex items-center justify-center rounded-lg px-1 text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-disabled-foreground aria-disabled:pointer-events-none aria-disabled:text-disabled-foreground"
+  "inline-flex items-center justify-center rounded-md px-1 text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-disabled-foreground aria-disabled:pointer-events-none aria-disabled:text-disabled-foreground"
 
 /** Siempre cinco huecos a partir de cinco páginas, para que los botones no se muevan. */
 function slots(page: number, count: number): (number | "…")[] {

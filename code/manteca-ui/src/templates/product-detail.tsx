@@ -50,7 +50,7 @@ export default function ProductDetailTemplate() {
       <div className="grid gap-8 md:grid-cols-2">
         <Carousel aria-label="Fotos del producto" indicator="bullets" className="min-w-0 self-start">
           {slides.map((s) => (
-            <AspectRatio key={s.alt} ratio={1} role="img" aria-label={s.alt} className="overflow-hidden rounded-xl">
+            <AspectRatio key={s.alt} ratio={1} role="img" aria-label={s.alt} className="overflow-hidden rounded-lg">
               <Photo name="mug" ratio={1} focus={s.focus} zoom={s.zoom} />
             </AspectRatio>
           ))}

@@ -43,7 +43,7 @@ export function TraceStep({ title, description, status = "done", defaultOpen, ch
       {description && <span className={cn("min-w-0 truncate", status === "error" ? "text-foreground-danger" : "text-muted-foreground")}>{description}</span>}
     </>
   )
-  const rowClass = "flex min-h-8 w-full items-center gap-2 rounded-md px-2 text-left text-sm"
+  const rowClass = "flex min-h-8 w-full items-center gap-2 rounded-sm px-2 text-left text-sm"
 
   if (!children)
     return (

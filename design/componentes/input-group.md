@@ -66,7 +66,7 @@ En readonly el placeholder usa `text/form/secondary`: `text/form/placeholder` se
 
 ## Botones dentro del campo
 
-Llenan el alto con 2 px hasta el borde (26, 34 y 42 px) y radio `border/radius/md`. Los ghost usan `background/ghost/pressed` en hover y `background/default/layer-05` en pressed. En código lo aplica `InputGroup` a cualquier `Button` hijo directo.
+Llenan el alto con 2 px hasta el borde (26, 34 y 42 px) y radio `border/radius/sm`. Los ghost usan `background/ghost/pressed` en hover y `background/default/layer-05` en pressed. En código lo aplica `InputGroup` a cualquier `Button` hijo directo.
 
 ```tsx
 import { IconCopy, IconX } from "@tabler/icons-react"
@@ -85,4 +85,4 @@ El botón con texto usa `Button` `size="field-*"`.
 
 ## Tokens
 
-`background/form/*`, `border/form/*`, radio `lg`.
+`background/form/*`, `border/form/*`, radio `md`.

@@ -10,10 +10,10 @@ export const SheetClose = DialogPrimitive.Close
 export { DialogBody as SheetBody, DialogDescription as SheetDescription, DialogFooter as SheetFooter, DialogTitle as SheetTitle } from "./dialog"
 
 const sides = {
-  right: "inset-y-0 right-0 w-96 max-w-[calc(100%-3rem)] rounded-l-xl border-l slide-in-from-right data-[state=closed]:slide-out-to-right",
-  left: "inset-y-0 left-0 w-96 max-w-[calc(100%-3rem)] rounded-r-xl border-r slide-in-from-left data-[state=closed]:slide-out-to-left",
-  top: "inset-x-0 top-0 max-h-[calc(100%-3rem)] rounded-b-xl border-b slide-in-from-top data-[state=closed]:slide-out-to-top",
-  bottom: "inset-x-0 bottom-0 max-h-[calc(100%-3rem)] rounded-t-xl border-t slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
+  right: "inset-y-0 right-0 w-96 max-w-[calc(100%-3rem)] rounded-l-lg border-l slide-in-from-right data-[state=closed]:slide-out-to-right",
+  left: "inset-y-0 left-0 w-96 max-w-[calc(100%-3rem)] rounded-r-lg border-r slide-in-from-left data-[state=closed]:slide-out-to-left",
+  top: "inset-x-0 top-0 max-h-[calc(100%-3rem)] rounded-b-lg border-b slide-in-from-top data-[state=closed]:slide-out-to-top",
+  bottom: "inset-x-0 bottom-0 max-h-[calc(100%-3rem)] rounded-t-lg border-t slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
 }
 
 const motion = "duration-base ease-enter animate-in data-[state=closed]:animate-out data-[state=closed]:ease-exit motion-reduce:animate-none!"

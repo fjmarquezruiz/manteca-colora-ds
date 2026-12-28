@@ -43,7 +43,7 @@ export function InputGroup({
         <div
           data-slot="input-group"
           className={cn(
-            "flex w-full items-center gap-2 rounded-lg border border-input bg-field px-3 text-foreground transition-colors hover:border-field-border-hover hover:bg-field-hover has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring has-[input[aria-invalid=true]]:border-danger-border has-[input[readonly]]:bg-muted has-[input:disabled]:border-border has-[input:disabled]:bg-disabled has-[input:disabled]:text-disabled-foreground has-[>[data-slot=button]:first-child]:pl-0.5 has-[>[data-slot=button]:last-child]:pr-0.5 [&>[data-slot=button]]:rounded-md [&>[data-variant=ghost]]:hover:bg-accent-pressed [&>[data-variant=ghost]]:active:bg-layer-05 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground",
+            "flex w-full items-center gap-2 rounded-md border border-input bg-field px-3 text-foreground transition-colors hover:border-field-border-hover hover:bg-field-hover has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring has-[input[aria-invalid=true]]:border-danger-border has-[input[readonly]]:bg-muted has-[input:disabled]:border-border has-[input:disabled]:bg-disabled has-[input:disabled]:text-disabled-foreground has-[>[data-slot=button]:first-child]:pl-0.5 has-[>[data-slot=button]:last-child]:pr-0.5 [&>[data-slot=button]]:rounded-sm [&>[data-variant=ghost]]:hover:bg-accent-pressed [&>[data-variant=ghost]]:active:bg-layer-05 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground",
             sizes[size],
             statuses[status],
             className

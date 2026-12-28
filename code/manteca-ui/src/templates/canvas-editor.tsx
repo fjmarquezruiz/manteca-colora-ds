@@ -80,7 +80,7 @@ export default function CanvasEditorTemplate() {
         {desktop && <aside aria-label="Capas" className="w-60 shrink-0 overflow-y-auto border-r p-2">{explorer}</aside>}
         <main id={contentId} tabIndex={-1} className="relative flex min-w-0 flex-1 flex-col bg-layer-02 outline-none">
           <div className="flex min-h-0 flex-1 overflow-auto p-4 pb-20">
-            <div className="m-auto flex w-80 shrink-0 flex-col gap-4 rounded-xl border bg-card p-6" style={{ zoom: zoom / 100 }}>
+            <div className="m-auto flex w-80 shrink-0 flex-col gap-4 rounded-lg border bg-card p-6" style={{ zoom: zoom / 100 }}>
               {text("fecha", "text-muted-foreground")}
               {text("titulo", "font-bold text-balance")}
               <button type="button" aria-pressed={selected === "foto"} aria-label="Foto del cartel" onClick={() => setSelected("foto")} style={{ borderRadius: radius }} className={cn("aspect-4/5 cursor-pointer overflow-hidden outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring", selected === "foto" && "outline-2 outline-ring")}>

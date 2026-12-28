@@ -163,7 +163,7 @@ export function OrderSummary({ units, shipping }: { units: Record<string, number
       <ul className="flex flex-col gap-3">
         {lines.map((p) => (
           <li key={p.id} className="flex items-center gap-3">
-            <span className="size-12 shrink-0 overflow-hidden rounded-md"><Photo name={p.photo} ratio={1} /></span>
+            <span className="size-12 shrink-0 overflow-hidden rounded-sm"><Photo name={p.photo} ratio={1} /></span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="font-medium">{p.name}</span>
               <span className="text-muted-foreground">{units[p.id]} × {euros(p.price)}</span>

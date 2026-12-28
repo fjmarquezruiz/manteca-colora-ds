@@ -58,4 +58,4 @@ En vertical, los botones llenan el ancho y el texto fijo va centrado. En horizon
 
 ## Tokens
 
-Los de Button. En `secondary` el borde es `border/outline/default` en todos los estados (los lados se comparten): hover y pressed cambian solo el fondo. En Figma son Button `type=joined`, solo para este grupo. Separación `space/px` en primary; radio `border/radius/lg` solo en los extremos.
+Los de Button. En `secondary` el borde es `border/outline/default` en todos los estados (los lados se comparten): hover y pressed cambian solo el fondo. En Figma son Button `type=joined`, solo para este grupo. Separación `space/px` en primary; radio `border/radius/md` solo en los extremos.

@@ -120,7 +120,7 @@ export default function TableTreeTemplate() {
             </Empty>
           )}
           {current === "root" && (
-            <section aria-labelledby="leeme" className="flex flex-col gap-2 rounded-xl border p-6 text-sm">
+            <section aria-labelledby="leeme" className="flex flex-col gap-2 rounded-lg border p-6 text-sm">
               <h2 id="leeme" className="text-base font-bold">Cómo usar el recetario</h2>
               <ul className="flex list-disc flex-col gap-1 pl-5 text-muted-foreground">
                 <li>Una ficha por producto, en PDF y con el nombre en minúsculas.</li>

@@ -4,7 +4,7 @@ import { IconAlertTriangle, IconCircleCheck, IconCircleX, IconInfoCircle, IconX 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
 
-const alertVariants = cva("flex w-full items-start gap-3 rounded-lg border p-4", {
+const alertVariants = cva("flex w-full items-start gap-3 rounded-md border p-4", {
   variants: {
     /** Tono del mensaje; cambia color e icono. */
     variant: {

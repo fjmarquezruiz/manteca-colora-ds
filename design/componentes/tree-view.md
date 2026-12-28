@@ -65,7 +65,7 @@ Opcionales: se muestran por defecto. En código `icons={false}`; en Figma, la pr
 
 ## Ramas
 
-Con `lines`, unas líneas de 1 px, con el último codo redondeado (radio `md`), unen cada carpeta con su contenido; el primer nivel no lleva. Las filas van sin separación, con y sin ramas, para que la línea sea continua y la altura no cambie. Son decorativas (`aria-hidden`): la jerarquía ya la da `aria-level`.
+Con `lines`, unas líneas de 1 px, con el último codo redondeado (radio `sm`), unen cada carpeta con su contenido; el primer nivel no lleva. Las filas van sin separación, con y sin ramas, para que la línea sea continua y la altura no cambie. Son decorativas (`aria-hidden`): la jerarquía ya la da `aria-level`.
 
 ## Tokens
 

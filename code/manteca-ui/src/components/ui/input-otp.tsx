@@ -53,7 +53,7 @@ export function InputOTPSlot({ index, className, ...props }: React.ComponentProp
     <div
       data-active={isActive || undefined}
       className={cn(
-        "relative flex min-w-0 items-center justify-center rounded-lg border border-input bg-field text-foreground",
+        "relative flex min-w-0 items-center justify-center rounded-md border border-input bg-field text-foreground",
         sizes[size],
         invalid && "border-danger-border",
         disabled && "border-border bg-disabled text-disabled-foreground",

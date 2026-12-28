@@ -2,7 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
-export const emptyVariants = cva("group/empty flex w-full flex-col items-center rounded-xl text-center", {
+export const emptyVariants = cva("group/empty flex w-full flex-col items-center rounded-lg text-center", {
   variants: {
     /** `outline` añade un borde discontinuo. */
     variant: { default: "", outline: "border border-dashed" },

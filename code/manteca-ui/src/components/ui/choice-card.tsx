@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 const choiceCardVariants = cva(
   cn(
-    "group/choice flex w-full cursor-pointer items-start gap-2 rounded-xl border bg-card text-card-foreground transition-colors",
+    "group/choice flex w-full cursor-pointer items-start gap-2 rounded-lg border bg-card text-card-foreground transition-colors",
     // La elegida manda sobre hover y error; desactivada manda sobre todo.
     "not-has-data-[state=checked]:hover:border-outline-border-hover has-data-[state=checked]:border-outline-border-pressed",
     "not-has-data-[state=checked]:has-aria-invalid:border-danger-border not-has-data-[state=checked]:in-aria-invalid:border-danger-border",

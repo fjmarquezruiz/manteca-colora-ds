@@ -102,7 +102,7 @@ export function ComponentSheet({ page, section, dark }: { page: Page; section?: 
         <div className="min-w-0 xl:col-start-1 xl:row-start-1">
           {/* Siempre montado: cambiar de pestaña no reinicia la demo. */}
           <TabsContent value="resumen" forceMount className={cn(blocks, "data-[state=inactive]:hidden")}>
-            <div id="demo" data-toc="Demo" className="scroll-mt-20 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <div id="demo" data-toc="Demo" className="scroll-mt-20 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               <Preview demo={page.demo!} title={page.title} dark={dark} />
             </div>
             <Markdown file={page.file}>{part("resumen")}</Markdown>

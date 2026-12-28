@@ -31,7 +31,7 @@ function DayButton({ day, modifiers, className, ...props }: DayButtonProps) {
       ref={ref}
       data-day={day.isoDate}
       className={cn(
-        "flex items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-disabled-foreground disabled:line-through",
+        "flex items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10 disabled:pointer-events-none disabled:text-disabled-foreground disabled:line-through",
         cell[size],
         !selected && !middle && "hover:bg-accent",
         modifiers.outside && "text-muted-foreground",
@@ -86,7 +86,7 @@ export function Calendar({ className, size = "md", captionLayout = "label", clas
           },
           ...formatters,
         }}
-        className={cn("w-fit rounded-lg border bg-background p-3", className)}
+        className={cn("w-fit rounded-md border bg-background p-3", className)}
         classNames={{
           months: "relative flex flex-col gap-4 sm:flex-row",
           month: "flex flex-col gap-1",

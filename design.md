@@ -283,32 +283,32 @@ components:
   button-primary:
     backgroundColor: "{colors.light.primary}"
     textColor: "{colors.light.primary-foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     typography: "{typography.label-sm}"
     height: "40px"
   button-primary-hover:
     backgroundColor: "{colors.light.primary-hover}"
     textColor: "{colors.light.primary-foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
   button-destructive:
     backgroundColor: "{colors.light.destructive}"
     textColor: "{colors.light.destructive-foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     typography: "{typography.label-sm}"
     height: "40px"
   input:
     backgroundColor: "{colors.light.field}"
     textColor: "{colors.light.foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     height: "40px"
   card:
     backgroundColor: "{colors.light.card}"
     textColor: "{colors.light.card-foreground}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.lg}"
   popover:
     backgroundColor: "{colors.light.popover}"
     textColor: "{colors.light.popover-foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
   tag-success:
     backgroundColor: "{colors.light.success}"
     textColor: "{colors.light.success-foreground}"
@@ -328,32 +328,32 @@ components:
   button-primary-dark:
     backgroundColor: "{colors.dark.primary}"
     textColor: "{colors.dark.primary-foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     typography: "{typography.label-sm}"
     height: "40px"
   button-primary-hover-dark:
     backgroundColor: "{colors.dark.primary-hover}"
     textColor: "{colors.dark.primary-foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
   button-destructive-dark:
     backgroundColor: "{colors.dark.destructive}"
     textColor: "{colors.dark.destructive-foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     typography: "{typography.label-sm}"
     height: "40px"
   input-dark:
     backgroundColor: "{colors.dark.field}"
     textColor: "{colors.dark.foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     height: "40px"
   card-dark:
     backgroundColor: "{colors.dark.card}"
     textColor: "{colors.dark.card-foreground}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.lg}"
   popover-dark:
     backgroundColor: "{colors.dark.popover}"
     textColor: "{colors.dark.popover-foreground}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
   tag-success-dark:
     backgroundColor: "{colors.dark.success}"
     textColor: "{colors.dark.success-foreground}"
@@ -441,7 +441,7 @@ La jerarquía sale primero del color de superficie y del borde; la sombra, solo 
 
 ## Shapes
 
-Radio `lg` (8 px) en controles; `md` en botones dentro de un campo; `xl` en Card y Dialog; `full` en Tag y Avatar. Bordes de `border/width/*`. El borde `outline` es suave porque el texto o el icono identifican el control; donde el borde marca estado (página actual, hoy) va `border/outline/hover`. Los campos usan `border/form/*`, con 3:1 como mínimo.
+Radio `md` (6 px) en controles; `sm` (4 px) en botones dentro de un campo; `lg` (8 px) en Card y Dialog; `full` en Tag y Avatar. Bordes de `border/width/*`. El borde `outline` es suave porque el texto o el icono identifican el control; donde el borde marca estado (página actual, hoy) va `border/outline/hover`. Los campos usan `border/form/*`, con 3:1 como mínimo.
 
 ## Motion & Micro-interaction
 
@@ -651,7 +651,7 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 - Usar [Tabler Icons](https://tabler.io/icons).
 - Dar a los componentes variantes de tipo, tamaño y estado, en grid dentro del set. Button e IconButton son la referencia.
 - Usar una instancia cuando la pieza ya existe (IconButton, Separator, Spinner…).
-- Dejar 2 px y radio `md` en un botón dentro de un campo (ver [icon-button.md](design/componentes/icon-button.md#dentro-de-un-campo)).
+- Dejar 2 px y radio `sm` en un botón dentro de un campo (ver [icon-button.md](design/componentes/icon-button.md#dentro-de-un-campo)).
 - Documentar en Figma, en español, cada componente nuevo o rehecho, y actualizar la documentación con cada cambio.
 - Verificar cada cambio visual con capturas e indicar lo que no se ha comprobado.
 

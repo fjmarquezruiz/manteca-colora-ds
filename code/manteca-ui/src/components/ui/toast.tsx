@@ -40,7 +40,7 @@ export function Toast({ className, variant = "default", title, description, acti
   return (
     <ToastPrimitive.Root
       duration={duration ?? (action || variant === "danger" ? Infinity : 5000)}
-      className={cn("flex items-start gap-3 rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg duration-slow ease-enter animate-in slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-base data-[state=closed]:ease-exit motion-reduce:animate-none!", className)}
+      className={cn("flex items-start gap-3 rounded-md border bg-popover p-4 text-popover-foreground shadow-lg duration-slow ease-enter animate-in slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-base data-[state=closed]:ease-exit motion-reduce:animate-none!", className)}
       {...props}
     >
       <Icon aria-hidden className={cn("size-5 shrink-0", tone)} />

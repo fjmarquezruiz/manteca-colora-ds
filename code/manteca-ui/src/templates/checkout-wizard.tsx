@@ -88,7 +88,7 @@ export default function CheckoutWizardTemplate() {
                   <ul className="flex flex-col divide-y">
                     {lines.map((p) => (
                       <li key={p.id} className="flex gap-4 py-4 first:pt-0">
-                        <span className="size-20 shrink-0 overflow-hidden rounded-lg"><Photo name={p.photo} ratio={1} /></span>
+                        <span className="size-20 shrink-0 overflow-hidden rounded-md"><Photo name={p.photo} ratio={1} /></span>
                         <div className="flex min-w-0 flex-1 flex-col gap-2 text-sm">
                           <div className="flex justify-between gap-4">
                             <div className="flex flex-col">

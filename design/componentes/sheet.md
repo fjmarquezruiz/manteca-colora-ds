@@ -63,4 +63,4 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 
 ## Tokens
 
-`background/default/floating` (`popover`), `border`, `overlay`, `shadow-xl`, `rounded-xl`. Sin tokens nuevos.
+`background/default/floating` (`popover`), `border`, `overlay`, `shadow-xl`, `rounded-lg`. Sin tokens nuevos.

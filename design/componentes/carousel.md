@@ -65,4 +65,4 @@ Las flechas son IconButton ghost sm. Los puntos son `Carousel Bullet` (state: de
 
 ## Tokens
 
-`layer-02`, `border`, `rounded-lg`. Bullets: `bg-input` (`border/form/default`), `bg-field-border-hover`, `bg-primary`, `ring`, `rounded-full`, `size-6`, `h-2`, `w-2`/`w-4`. Sin tokens nuevos.
+`layer-02`, `border`, `rounded-md`. Bullets: `bg-input` (`border/form/default`), `bg-field-border-hover`, `bg-primary`, `ring`, `rounded-full`, `size-6`, `h-2`, `w-2`/`w-4`. Sin tokens nuevos.

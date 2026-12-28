@@ -4,7 +4,7 @@ import { IconChevronDown, IconChevronUp } from "@tabler/icons-react"
 import { cn } from "@/lib/utils"
 
 const item =
-  "inline-flex h-10 items-center gap-1 rounded-lg px-3 text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10"
+  "inline-flex h-10 items-center gap-1 rounded-md px-3 text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10"
 
 /** Navegación principal con paneles. Los paneles se alinean con el inicio del menú. */
 export function NavigationMenu({ className, ...props }: React.ComponentProps<typeof Nav.Root>) {
@@ -28,7 +28,7 @@ export function NavigationMenuContent({ className, ...props }: React.ComponentPr
   return (
     <Nav.Content
       className={cn(
-        "absolute top-full left-0 z-50 mt-1 w-80 max-w-[calc(100vw-2rem)] rounded-lg border bg-popover p-2 text-popover-foreground shadow-md duration-fast ease-enter animate-in fade-in-0 motion-reduce:animate-none!",
+        "absolute top-full left-0 z-50 mt-1 w-80 max-w-[calc(100vw-2rem)] rounded-md border bg-popover p-2 text-popover-foreground shadow-md duration-fast ease-enter animate-in fade-in-0 motion-reduce:animate-none!",
         className
       )}
       {...props}
@@ -53,7 +53,7 @@ export function NavigationMenuPanelLink({ className, title, asChild, children, .
     </>
   )
   return (
-    <Nav.Link asChild={asChild} className={cn("flex flex-col gap-0.5 rounded-md px-3 py-2 text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10", className)} {...props}>
+    <Nav.Link asChild={asChild} className={cn("flex flex-col gap-0.5 rounded-sm px-3 py-2 text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:relative focus-visible:z-10", className)} {...props}>
       {link ? React.cloneElement(link, {}, content) : content}
     </Nav.Link>
   )

@@ -8,7 +8,7 @@ function Examples() {
   return (
     <>
       <Example title="Horizontal">
-        <div className="h-48 w-[480px] max-w-full rounded-lg border">
+        <div className="h-48 w-[480px] max-w-full rounded-md border">
           <ResizablePanelGroup>
             <ResizablePanel defaultSize="30" minSize="20"><Box t="Lista" /></ResizablePanel>
             <ResizableHandle withHandle aria-label="Ancho de la lista" />
@@ -17,7 +17,7 @@ function Examples() {
         </div>
       </Example>
       <Example title="Vertical">
-        <div className="h-64 w-[480px] max-w-full rounded-lg border">
+        <div className="h-64 w-[480px] max-w-full rounded-md border">
           <ResizablePanelGroup orientation="vertical">
             <ResizablePanel defaultSize="50" minSize="20"><Box t="Editor" /></ResizablePanel>
             <ResizableHandle withHandle aria-label="Alto del editor" />
@@ -37,7 +37,7 @@ export default function Demo() {
         controls={{ orientation: { options: ["horizontal", "vertical"], value: "horizontal" }, withHandle: true }}
         code={({ orientation, withHandle }) => `<ResizablePanelGroup${orientation === "vertical" ? ' orientation="vertical"' : ""}>\n  <ResizablePanel minSize="20">Uno</ResizablePanel>\n  <ResizableHandle${withHandle ? " withHandle" : ""} aria-label="Tamaño de los paneles" />\n  <ResizablePanel minSize="20">Dos</ResizablePanel>\n</ResizablePanelGroup>`}
         render={(args) => (
-        <div className="h-48 w-full max-w-md rounded-lg border"><ResizablePanelGroup key={args.orientation} orientation={args.orientation}><ResizablePanel minSize="20"><Box t="Uno" /></ResizablePanel><ResizableHandle withHandle={args.withHandle} aria-label="Tamaño de los paneles" /><ResizablePanel minSize="20"><Box t="Dos" /></ResizablePanel></ResizablePanelGroup></div>
+        <div className="h-48 w-full max-w-md rounded-md border"><ResizablePanelGroup key={args.orientation} orientation={args.orientation}><ResizablePanel minSize="20"><Box t="Uno" /></ResizablePanel><ResizableHandle withHandle={args.withHandle} aria-label="Tamaño de los paneles" /><ResizablePanel minSize="20"><Box t="Dos" /></ResizablePanel></ResizablePanelGroup></div>
         )}
       />
       <Examples />

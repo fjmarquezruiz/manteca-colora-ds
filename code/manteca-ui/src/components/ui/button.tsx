@@ -10,7 +10,7 @@ const secondary =
   "border border-outline-border text-foreground hover:border-outline-border-hover hover:bg-accent active:border-outline-border-pressed active:bg-accent-pressed disabled:border-border disabled:bg-transparent disabled:text-disabled-foreground"
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center rounded-md font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none data-loading:pointer-events-none data-loading:[&>svg:not([data-slot=spinner])]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       /** Aspecto según la importancia de la acción. */
@@ -31,13 +31,13 @@ export const buttonVariants = cva(
         "icon-sm": "size-8 [&_svg]:size-4",
         "icon-md": "size-10 [&_svg]:size-5",
         "icon-lg": "size-12 [&_svg]:size-6",
-        "field-sm": "h-6.5 gap-1.5 rounded-md px-3 text-xs [&_svg]:size-3.5",
-        "field-md": "h-8.5 gap-2 rounded-md px-4 text-sm [&_svg]:size-4",
-        "field-lg": "h-10.5 gap-2 rounded-md px-5 text-base [&_svg]:size-5",
+        "field-sm": "h-6.5 gap-1.5 rounded-sm px-3 text-xs [&_svg]:size-3.5",
+        "field-md": "h-8.5 gap-2 rounded-sm px-4 text-sm [&_svg]:size-4",
+        "field-lg": "h-10.5 gap-2 rounded-sm px-5 text-base [&_svg]:size-5",
         // Dentro de un campo: su alto menos 1 px de borde y 2 px de margen por lado.
-        "icon-field-sm": "size-6.5 rounded-md [&_svg]:size-4",
-        "icon-field-md": "size-8.5 rounded-md [&_svg]:size-5",
-        "icon-field-lg": "size-10.5 rounded-md [&_svg]:size-6",
+        "icon-field-sm": "size-6.5 rounded-sm [&_svg]:size-4",
+        "icon-field-md": "size-8.5 rounded-sm [&_svg]:size-5",
+        "icon-field-lg": "size-10.5 rounded-sm [&_svg]:size-6",
       },
     },
     // Un enlace no tiene fondo: su margen lateral es mínimo.

@@ -74,7 +74,7 @@ export default function CourseDetailTemplate() {
           </aside>
         </Card>
         <div className="flex min-w-0 flex-col gap-8 lg:col-span-2">
-          <AspectRatio ratio={16 / 9} className="overflow-hidden rounded-xl">
+          <AspectRatio ratio={16 / 9} className="overflow-hidden rounded-lg">
             <Photo name="bowl" ratio={16 / 9} />
           </AspectRatio>
           <Section title="Sobre el curso">

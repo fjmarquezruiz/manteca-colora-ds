@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 export const skeletonVariants = cva("block animate-pulse bg-layer-04 motion-reduce:animate-none", {
   variants: {
     /** Forma: texto, círculo o bloque. */
-    variant: { text: "w-full rounded-sm", circle: "shrink-0 rounded-full", block: "w-full rounded-lg" },
+    variant: { text: "w-full rounded-sm", circle: "shrink-0 rounded-full", block: "w-full rounded-md" },
     /** Tamaño de la forma. */
     size: { sm: "", md: "", lg: "" },
   },

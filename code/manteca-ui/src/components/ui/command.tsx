@@ -17,7 +17,7 @@ export function Command({ className, size = "md", ...props }: React.ComponentPro
     <CommandContext.Provider value={size}>
       <CommandPrimitive
         data-slot="command"
-        className={cn("flex w-full flex-col overflow-hidden rounded-lg border bg-popover text-popover-foreground", size === "sm" ? "text-xs" : "text-sm", className)}
+        className={cn("flex w-full flex-col overflow-hidden rounded-md border bg-popover text-popover-foreground", size === "sm" ? "text-xs" : "text-sm", className)}
         {...props}
       />
     </CommandContext.Provider>
@@ -58,7 +58,7 @@ export function CommandItem({ className, ...props }: React.ComponentProps<typeof
   return (
     <CommandPrimitive.Item
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md px-2 outline-none select-none data-[selected=true]:bg-accent data-[disabled=true]:pointer-events-none data-[disabled=true]:text-disabled-foreground [&_svg]:size-4 [&_svg]:shrink-0",
+        "relative flex cursor-default items-center gap-2 rounded-sm px-2 outline-none select-none data-[selected=true]:bg-accent data-[disabled=true]:pointer-events-none data-[disabled=true]:text-disabled-foreground [&_svg]:size-4 [&_svg]:shrink-0",
         size === "sm" ? "h-8" : "h-10",
         className
       )}

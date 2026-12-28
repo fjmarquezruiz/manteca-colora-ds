@@ -44,7 +44,7 @@ export function DrawerContent({ className, children, ...props }: Omit<React.Comp
       <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex items-end">
         <DrawerPrimitive.Popup
           className={cn(
-            "flex max-h-[calc(100%-3rem)] w-full translate-y-(--drawer-swipe-movement-y,0px) touch-none flex-col gap-4 rounded-t-xl border-t bg-popover px-[max(--spacing(4),calc(50%-var(--container-2xl)/2))] py-4 shadow-xl outline-none transition-transform duration-slow ease-enter data-ending-style:translate-y-full data-ending-style:ease-exit data-starting-style:translate-y-full data-swiping:select-none data-swiping:duration-0 motion-reduce:transition-none",
+            "flex max-h-[calc(100%-3rem)] w-full translate-y-(--drawer-swipe-movement-y,0px) touch-none flex-col gap-4 rounded-t-lg border-t bg-popover px-[max(--spacing(4),calc(50%-var(--container-2xl)/2))] py-4 shadow-xl outline-none transition-transform duration-slow ease-enter data-ending-style:translate-y-full data-ending-style:ease-exit data-starting-style:translate-y-full data-swiping:select-none data-swiping:duration-0 motion-reduce:transition-none",
             className
           )}
           {...props}
@@ -72,7 +72,7 @@ export function DrawerDescription({ className, ...props }: Omit<React.ComponentP
   return <DrawerPrimitive.Description className={cn("text-sm text-muted-foreground", className)} {...props} />
 }
 export function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("-m-1 p-1 min-h-0 touch-auto overflow-y-auto rounded-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)} {...props} />
+  return <div className={cn("-m-1 p-1 min-h-0 touch-auto overflow-y-auto rounded-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)} {...props} />
 }
 /** Acciones: apiladas en móvil (la principal arriba), en fila desde `sm`. */
 export function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
