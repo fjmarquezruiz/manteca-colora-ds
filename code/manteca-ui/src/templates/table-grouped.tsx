@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconAdjustmentsHorizontal, IconChevronDown, IconChevronRight, IconPlus, IconSearch } from "@tabler/icons-react"
+import { IconChevronDown, IconChevronRight, IconPlus, IconSearch } from "@tabler/icons-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -102,7 +102,7 @@ export default function TableGroupedTemplate() {
         <div className="flex flex-wrap items-center gap-2">
           <SearchField className="min-w-0 flex-1 sm:max-w-72" aria-label="Buscar tareas" placeholder="Buscar tareas…" value={query} onValueChange={setQuery} />
           <Popover>
-            <PopoverTrigger asChild><Button variant="secondary" className="sm:ml-auto"><IconAdjustmentsHorizontal aria-hidden />Vista</Button></PopoverTrigger>
+            <PopoverTrigger asChild><Button variant="secondary" className="sm:ml-auto">Vista</Button></PopoverTrigger>
             <PopoverContent size="sm" align="end" aria-label="Vista">
               <p id="agrupar" className="mb-2 text-sm font-medium">Agrupar por</p>
               <RadioGroup aria-labelledby="agrupar" value={by} onValueChange={(v) => { setBy(v as GroupBy); setClosed([]) }}>

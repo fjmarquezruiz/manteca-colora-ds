@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconFileText, IconFolder, IconUpload } from "@tabler/icons-react"
+import { IconFileText, IconFolderFilled, IconUpload } from "@tabler/icons-react"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -92,7 +92,7 @@ export default function TableTreeTemplate() {
               </TableHeader>
               <TableBody>
                 {entries.map((e) => {
-                  const Icon = e.children ? IconFolder : IconFileText
+                  const Icon = e.children ? IconFolderFilled : IconFileText
                   return (
                     <TableRow key={e.id}>
                       <TableCell className="whitespace-nowrap">
@@ -112,7 +112,7 @@ export default function TableTreeTemplate() {
             </Table>
           ) : (
             <Empty variant="outline">
-              <EmptyMedia><IconFolder /></EmptyMedia>
+              <EmptyMedia><IconFolderFilled /></EmptyMedia>
               <EmptyHeader>
                 <EmptyTitle>Carpeta vacía</EmptyTitle>
                 <EmptyDescription>Sube la primera ficha.</EmptyDescription>

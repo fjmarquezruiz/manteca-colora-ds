@@ -582,6 +582,20 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Navegación lateral | `shell-side-nav.tsx` | [shell-side-nav.md](design/plantillas/shell-side-nav.md) |
 | Navegación combinada | `shell-nav.tsx` | [shell-nav.md](design/plantillas/shell-nav.md) |
 | Página en blanco | `blank.tsx` | [blank.md](design/plantillas/blank.md) |
+| Tabla básica | `table.tsx` | [table.md](design/plantillas/table.md) |
+| Tabla a página completa | `table-page.tsx` | [table-page.md](design/plantillas/table-page.md) |
+| Tabla agrupada | `table-grouped.tsx` | [table-grouped.md](design/plantillas/table-grouped.md) |
+| Tabla en árbol | `table-tree.tsx` | [table-tree.md](design/plantillas/table-tree.md) |
+| Tabla desplegable | `table-collapsible.tsx` | [table-collapsible.md](design/plantillas/table-collapsible.md) |
+| Tabla comparativa | `table-comparison.tsx` | [table-comparison.md](design/plantillas/table-comparison.md) |
+| Bandeja de entrada | `table-inbox.tsx` | [table-inbox.md](design/plantillas/table-inbox.md) |
+| Contacto | `contact-form.tsx` | [contact-form.md](design/plantillas/contact-form.md) |
+| Formulario a dos columnas | `form-two-column.tsx` | [form-two-column.md](design/plantillas/form-two-column.md) |
+| Pago | `payment-form.tsx` | [payment-form.md](design/plantillas/payment-form.md) |
+| Asistente en diálogo | `form-wizard-dialog.tsx` | [form-wizard-dialog.md](design/plantillas/form-wizard-dialog.md) |
+| Asistente en línea | `form-wizard-inline.tsx` | [form-wizard-inline.md](design/plantillas/form-wizard-inline.md) |
+| Asistente vertical | `form-wizard-vertical.tsx` | [form-wizard-vertical.md](design/plantillas/form-wizard-vertical.md) |
+| Compra por pasos | `checkout-wizard.tsx` | [checkout-wizard.md](design/plantillas/checkout-wizard.md) |
 
 ## Do's and Don'ts
 

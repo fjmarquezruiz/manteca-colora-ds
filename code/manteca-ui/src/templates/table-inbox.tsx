@@ -62,8 +62,9 @@ function Detail({ message, onDone }: { message: Message; onDone: () => void }) {
       <p className="text-sm whitespace-pre-line">{message.body}</p>
       {message.file && (
         <>
-          <button type="button" onClick={() => setZoom(true)} className="self-start rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" aria-label="Ampliar plato.jpg">
+          <button type="button" onClick={() => setZoom(true)} className="self-start rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             <Attachment name="plato.jpg" description="Imagen, 240 kB" image={`${photo}&w=200&h=200`} />
+            <span className="sr-only">, ampliar</span>
           </button>
           <Dialog open={zoom} onOpenChange={setZoom}>
             <DialogContent size="xl">

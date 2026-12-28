@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconClock, IconLeaf, IconTruckDelivery } from "@tabler/icons-react"
+import { IconClock, IconPlant, IconTruck } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldDescription, FieldMessage } from "@/components/ui/field"
@@ -13,8 +13,8 @@ import { MinimalHeader, useFormErrors } from "./app-shell"
 
 const reasons = [
   { icon: IconClock, title: "Respuesta en un día", text: "Te escribimos con precio y disponibilidad." },
-  { icon: IconLeaf, title: "Hecho esa mañana", text: "Horneamos de madrugada lo que sale por la puerta." },
-  { icon: IconTruckDelivery, title: "Te lo llevamos", text: "Reparto en la ciudad desde 60 €." },
+  { icon: IconPlant, title: "Hecho esa mañana", text: "Horneamos de madrugada lo que sale por la puerta." },
+  { icon: IconTruck, title: "Te lo llevamos", text: "Reparto en la ciudad desde 60 €." },
 ]
 const needs = ["Pan", "Bollería", "Tartas", "Desayunos", "Otra cosa"]
 const budgets = ["Menos de 100 €", "De 100 a 300 €", "De 300 a 1.000 €", "Más de 1.000 €"]

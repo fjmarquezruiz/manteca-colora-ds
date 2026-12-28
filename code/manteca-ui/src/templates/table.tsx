@@ -1,5 +1,5 @@
 import * as React from "react"
-import { IconArrowDown, IconArrowUp, IconDots, IconUserPlus } from "@tabler/icons-react"
+import { IconArrowDown, IconArrowUp, IconDots, IconPlus } from "@tabler/icons-react"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -52,7 +52,7 @@ export default function TableTemplate() {
         <PageHeader
           title="Equipo"
           description={`${rows.length} personas`}
-          actions={<Button onClick={() => toast.info("Abre aquí tu formulario de invitación")}><IconUserPlus aria-hidden />Invitar persona</Button>}
+          actions={<Button onClick={() => toast.info("Abre aquí tu formulario de invitación")}><IconPlus aria-hidden />Invitar persona</Button>}
         />
       </div>
       <Table label="Equipo">
