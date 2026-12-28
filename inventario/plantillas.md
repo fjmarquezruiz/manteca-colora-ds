@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las seis fases (58 plantillas).
+Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, Precios y cinco pies de página (fase 7).
 
 ## Antes de dar una plantilla por buena
 
@@ -147,3 +147,15 @@ Páginas que Astryx no tiene y se han pedido aparte.
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
 | Precios | `pricing` | Portadas | Card, Table, Toggle Group, Accordion | — |
+
+## Fase 7. Secciones
+
+Piezas de página que se combinan con las demás plantillas. Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos.
+
+| Plantilla | Id | Categoría | Piezas principales | Falta |
+| --- | --- | --- | --- | --- |
+| Pie sencillo | `footer-simple` | Secciones | Link, IconButton | — |
+| Pie en columnas | `footer-columns` | Secciones | Link, IconButton, Separator | — |
+| Pie con suscripción | `footer-newsletter` | Secciones | Field, Input, Button, Link | — |
+| Pie con llamada a la acción | `footer-cta` | Secciones | Button, Link, IconButton | — |
+| Pie oscuro | `footer-dark` | Secciones | Link, IconButton, Separator | — |
