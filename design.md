@@ -373,7 +373,7 @@ components:
 ---
 # Manteca Colora · Sistema de diseño
 
-Actualizado: 2026-12-27 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
+Actualizado: 2026-12-28 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
 
 Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo después.
 
@@ -582,6 +582,15 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Navegación lateral | `shell-side-nav.tsx` | [shell-side-nav.md](design/plantillas/shell-side-nav.md) |
 | Navegación combinada | `shell-nav.tsx` | [shell-nav.md](design/plantillas/shell-nav.md) |
 | Página en blanco | `blank.tsx` | [blank.md](design/plantillas/blank.md) |
+| Chat de IA | `ai-chat.tsx` | [ai-chat.md](design/plantillas/ai-chat.md) |
+| Inicio de chat de IA | `ai-chat-landing.tsx` | [ai-chat-landing.md](design/plantillas/ai-chat-landing.md) |
+| Mensajería | `messaging-shell.tsx` | [messaging-shell.md](design/plantillas/messaging-shell.md) |
+| Editor | `editor.tsx` | [editor.md](design/plantillas/editor.md) |
+| IDE | `ide.tsx` | [ide.md](design/plantillas/ide.md) |
+| Editor de lienzo | `canvas-editor.tsx` | [canvas-editor.md](design/plantillas/canvas-editor.md) |
+| Explorador de archivos | `file-explorer.tsx` | [file-explorer.md](design/plantillas/file-explorer.md) |
+| Kanban | `kanban-board.tsx` | [kanban-board.md](design/plantillas/kanban-board.md) |
+| Consola de incidencias | `incident-console.tsx` | [incident-console.md](design/plantillas/incident-console.md) |
 
 ## Do's and Don'ts
 
