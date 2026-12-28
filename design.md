@@ -631,6 +631,10 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Cabecera con portada a dos columnas | `header-hero-split.tsx` | [header-hero-split.md](design/plantillas/header-hero-split.md) |
 | Cabecera con portada de alta | `header-hero-signup.tsx` | [header-hero-signup.md](design/plantillas/header-hero-signup.md) |
 | Cabecera con portada de búsqueda | `header-hero-search.tsx` | [header-hero-search.md](design/plantillas/header-hero-search.md) |
+| Cabecera con foto de fondo | `header-hero-photo.tsx` | [header-hero-photo.md](design/plantillas/header-hero-photo.md) |
+| Cabecera con vista de producto | `header-hero-product.tsx` | [header-hero-product.md](design/plantillas/header-hero-product.md) |
+| Cabecera con opinión de cliente | `header-hero-testimonial.tsx` | [header-hero-testimonial.md](design/plantillas/header-hero-testimonial.md) |
+| Cabecera de campaña | `header-hero-offer.tsx` | [header-hero-offer.md](design/plantillas/header-hero-offer.md) |
 
 ## Do's and Don'ts
 

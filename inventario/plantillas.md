@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las seis fases (58 plantillas) y, en la fase 7, seis cabeceras.
+Están hechas las seis fases (58 plantillas) y, en la fase 7, diez cabeceras.
 
 ## Antes de dar una plantilla por buena
 
@@ -152,3 +152,7 @@ Trozos de página para combinar con cualquier plantilla. Las cabeceras están he
 | Cabecera con portada a dos columnas | `header-hero-split` | Secciones | App Header, Button, Aspect Ratio | — |
 | Cabecera con portada de alta | `header-hero-signup` | Secciones | App Header, Field, Input, Button | — |
 | Cabecera con portada de búsqueda | `header-hero-search` | Secciones | App Header, Search Field, Link | — |
+| Cabecera con foto de fondo | `header-hero-photo` | Secciones | App Header, Card, Button | — |
+| Cabecera con vista de producto | `header-hero-product` | Secciones | App Header, Badge, Stat Card, Chart | — |
+| Cabecera con opinión de cliente | `header-hero-testimonial` | Secciones | App Header, Avatar, Separator, Aspect Ratio | — |
+| Cabecera de campaña | `header-hero-offer` | Secciones | App Header, Button | — |

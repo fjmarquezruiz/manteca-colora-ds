@@ -47,9 +47,9 @@ export type PhotoName = keyof typeof photos
  * Foto de producto o de ambiente, que llena su caja. Sin `alt` es decorativa: el nombre va al lado.
  * `focus` acerca un punto (x, y de 0 a 1) con `zoom`. Sustitúyela por tus imágenes.
  */
-export function Photo({ name, ratio = 4 / 3, focus, zoom = 1, alt = "", className }: { name: PhotoName; alt?: string; ratio?: number; focus?: [number, number]; zoom?: number; className?: string }) {
+export function Photo({ name, ratio = 4 / 3, focus, zoom = 1, width = 1200, alt = "", className }: { name: PhotoName; alt?: string; ratio?: number; width?: number; focus?: [number, number]; zoom?: number; className?: string }) {
   const crop = focus ? `&crop=focalpoint&fp-x=${focus[0]}&fp-y=${focus[1]}&fp-z=${zoom}` : ""
-  const src = `https://images.unsplash.com/photo-${photos[name]}?auto=format&fit=crop&q=75&w=1200&h=${Math.round(1200 / ratio)}${crop}`
+  const src = `https://images.unsplash.com/photo-${photos[name]}?auto=format&fit=crop&q=75&w=${width}&h=${Math.round(width / ratio)}${crop}`
   return <img src={src} alt={alt} loading="lazy" className={cn("size-full bg-muted object-cover", className)} />
 }
 

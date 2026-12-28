@@ -2420,6 +2420,62 @@
       ]
     },
     {
+      "name": "header-hero-offer",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-offer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-photo",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-photo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-product",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/chart",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/stat-card"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-product.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "header-hero-search",
       "type": "registry:block",
       "registryDependencies": [
@@ -2470,6 +2526,25 @@
       "files": [
         {
           "path": "code/manteca-ui/src/templates/header-hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-hero-testimonial",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/aspect-ratio",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/separator"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/header-hero-testimonial.tsx",
           "type": "registry:component"
         }
       ]

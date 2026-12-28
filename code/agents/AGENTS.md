@@ -109,6 +109,10 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Cabecera con portada a dos columnas | `header-hero-split` | Mensaje y dos acciones junto a una foto. Cabecera con portada. |
 | Cabecera con portada de alta | `header-hero-signup` | Mensaje centrado y el correo para empezar. Cabecera con portada. |
 | Cabecera con portada de búsqueda | `header-hero-search` | Para un centro de ayuda o una documentación. Cabecera con portada. |
+| Cabecera con foto de fondo | `header-hero-photo` | Foto a todo el ancho y el mensaje en un panel opaco. Cabecera con portada. |
+| Cabecera con vista de producto | `header-hero-product` | Titular, dos acciones y el producto hecho con componentes. Cabecera con portada. |
+| Cabecera con opinión de cliente | `header-hero-testimonial` | Mensaje, una acción, la voz de un cliente y una foto. Cabecera con portada. |
+| Cabecera de campaña | `header-hero-offer` | Una oferta en color de marca y tres garantías. Cabecera con portada. |
 
 ## Componentes
 
