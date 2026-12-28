@@ -63,7 +63,7 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Login a dos columnas | `login-split` | Acceso | Field, Aspect Ratio, Empty | — |
 | Login con SSO | `login-sso` | Acceso | Card, Button, Avatar | — |
 | Ajustes con menú lateral | `settings-sidebar` | Ajustes | Sidebar, Settings Row, Form Section | — |
-| Ajustes en diálogo | `settings-dialog` | Ajustes | Dialog, Tabs, Settings Row, Choice Card | — |
+| Ajustes en diálogo | `settings-dialog` | Ajustes | Dialog, Search Field, Settings Row, Choice Card | — |
 | Navegación superior | `shell-top-nav` | Estructura | App Header, Navigation Menu, User Menu | — |
 | Navegación lateral | `shell-side-nav` | Estructura | Sidebar, User Menu | — |
 | Navegación combinada | `shell-nav` | Estructura | App Header, Sidebar, Command | — |
