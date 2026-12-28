@@ -74,6 +74,26 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Asistente en línea | `form-wizard-inline` | Activar la venta en línea en cuatro pasos, uno debajo de otro. |
 | Asistente vertical | `form-wizard-vertical` | Dar de alta un producto, con los pasos a un lado. |
 | Compra por pasos | `checkout-wizard` | Cesta, envío, pago y confirmación. |
+| Documentación | `documentation` | Índice de un centro de ayuda: presentación, búsqueda y temas en tarjetas pulsables. |
+| Documentación de diseño | `documentation-design` | Ficha de un componente de un sistema de diseño: muestra, normas, variantes y accesibilidad. |
+| Documentación técnica | `documentation-technical` | Guía paso a paso de una API, con código, un aviso y una respuesta larga. |
+| Muestrario de temas | `theme-showcase` | Casi todo el sistema en una tienda, para ver de un vistazo cómo queda un cambio de tokens. |
+| Galería clásica | `classic-gallery` | Galería con título centrado, categorías en pestañas y una rejilla uniforme. |
+| Galería mixta | `mixed-gallery` | Galería editorial con fotos de una y dos columnas. |
+| Galería lateral | `side-gallery` | Presentación con texto y cifras a un lado y una rejilla de fotos al otro. |
+| Galería de producto | `product-gallery` | Escaparate con presentación partida y productos con precio. |
+| Portada con galería | `gallery-hero` | Portada con un mensaje, dos acciones y tres fotos. |
+| Portada centrada | `centered-hero` | Portada con un mensaje, dos acciones y una foto grande. |
+| Biblioteca | `library` | Biblioteca de recursos con búsqueda, filtro, orden y tarjetas agrupadas. |
+| Chat de IA | `ai-chat` | Conversación con un asistente y el documento que genera, lado a lado. |
+| Inicio de chat de IA | `ai-chat-landing` | Saludo, cuadro para escribir, sugerencias y conversaciones recientes. |
+| Mensajería | `messaging-shell` | Canales y personas, conversación e hilo de respuestas. |
+| Editor | `editor` | Editor de páginas por bloques, con capas y vista previa. |
+| IDE | `ide` | Árbol de archivos, código, terminal y datos del archivo. |
+| Editor de lienzo | `canvas-editor` | Capas, mesa de trabajo y propiedades de la pieza elegida. |
+| Explorador de archivos | `file-explorer` | Carpetas en columnas o en lista, con los datos de lo elegido. |
+| Kanban | `kanban-board` | Tablero de tareas por columnas, con búsqueda y filtro por responsable. |
+| Consola de incidencias | `incident-console` | Lista de incidencias por estado y detalle con su cronología. |
 
 ## Componentes
 

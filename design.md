@@ -373,7 +373,7 @@ components:
 ---
 # Manteca Colora · Sistema de diseño
 
-Actualizado: 2026-12-27 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
+Actualizado: 2026-12-28 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
 
 Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo después.
 
@@ -596,6 +596,26 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Asistente en línea | `form-wizard-inline.tsx` | [form-wizard-inline.md](design/plantillas/form-wizard-inline.md) |
 | Asistente vertical | `form-wizard-vertical.tsx` | [form-wizard-vertical.md](design/plantillas/form-wizard-vertical.md) |
 | Compra por pasos | `checkout-wizard.tsx` | [checkout-wizard.md](design/plantillas/checkout-wizard.md) |
+| Documentación | `documentation.tsx` | [documentation.md](design/plantillas/documentation.md) |
+| Documentación de diseño | `documentation-design.tsx` | [documentation-design.md](design/plantillas/documentation-design.md) |
+| Documentación técnica | `documentation-technical.tsx` | [documentation-technical.md](design/plantillas/documentation-technical.md) |
+| Muestrario de temas | `theme-showcase.tsx` | [theme-showcase.md](design/plantillas/theme-showcase.md) |
+| Galería clásica | `classic-gallery.tsx` | [classic-gallery.md](design/plantillas/classic-gallery.md) |
+| Galería mixta | `mixed-gallery.tsx` | [mixed-gallery.md](design/plantillas/mixed-gallery.md) |
+| Galería lateral | `side-gallery.tsx` | [side-gallery.md](design/plantillas/side-gallery.md) |
+| Galería de producto | `product-gallery.tsx` | [product-gallery.md](design/plantillas/product-gallery.md) |
+| Portada con galería | `gallery-hero.tsx` | [gallery-hero.md](design/plantillas/gallery-hero.md) |
+| Portada centrada | `centered-hero.tsx` | [centered-hero.md](design/plantillas/centered-hero.md) |
+| Biblioteca | `library.tsx` | [library.md](design/plantillas/library.md) |
+| Chat de IA | `ai-chat.tsx` | [ai-chat.md](design/plantillas/ai-chat.md) |
+| Inicio de chat de IA | `ai-chat-landing.tsx` | [ai-chat-landing.md](design/plantillas/ai-chat-landing.md) |
+| Mensajería | `messaging-shell.tsx` | [messaging-shell.md](design/plantillas/messaging-shell.md) |
+| Editor | `editor.tsx` | [editor.md](design/plantillas/editor.md) |
+| IDE | `ide.tsx` | [ide.md](design/plantillas/ide.md) |
+| Editor de lienzo | `canvas-editor.tsx` | [canvas-editor.md](design/plantillas/canvas-editor.md) |
+| Explorador de archivos | `file-explorer.tsx` | [file-explorer.md](design/plantillas/file-explorer.md) |
+| Kanban | `kanban-board.tsx` | [kanban-board.md](design/plantillas/kanban-board.md) |
+| Consola de incidencias | `incident-console.tsx` | [incident-console.md](design/plantillas/incident-console.md) |
 
 ## Do's and Don'ts
 
