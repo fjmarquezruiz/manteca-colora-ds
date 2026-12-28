@@ -1858,6 +1858,33 @@
       ]
     },
     {
+      "name": "checkout-wizard",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/banner",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/empty",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/number-input",
+        "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/stepper",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/checkout-wizard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "classic-gallery",
       "type": "registry:block",
       "registryDependencies": [
@@ -1868,6 +1895,31 @@
       "files": [
         {
           "path": "code/manteca-ui/src/templates/classic-gallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/checkbox",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/textarea",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/contact-form.tsx",
           "type": "registry:component"
         }
       ]
@@ -2031,6 +2083,108 @@
       "files": [
         {
           "path": "code/manteca-ui/src/templates/file-explorer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-two-column",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/aspect-ratio",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/form-section",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/number-input",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/textarea",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/form-two-column.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-wizard-dialog",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/checkbox",
+        "fjmarquezruiz/manteca-colora-ds/date-picker",
+        "fjmarquezruiz/manteca-colora-ds/description-list",
+        "fjmarquezruiz/manteca-colora-ds/dialog",
+        "fjmarquezruiz/manteca-colora-ds/empty",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/stepper",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/form-wizard-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-wizard-inline",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/checkbox",
+        "fjmarquezruiz/manteca-colora-ds/collapsible",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/spinner",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/form-wizard-inline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-wizard-vertical",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/description-list",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/file-upload",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/number-input",
+        "fjmarquezruiz/manteca-colora-ds/progress",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/stepper",
+        "fjmarquezruiz/manteca-colora-ds/textarea",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/form-wizard-vertical.tsx",
           "type": "registry:component"
         }
       ]
@@ -2324,6 +2478,33 @@
       ]
     },
     {
+      "name": "payment-form",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/checkbox",
+        "fjmarquezruiz/manteca-colora-ds/choice-card",
+        "fjmarquezruiz/manteca-colora-ds/collapsible",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/form-section",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/payment-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "product-gallery",
       "type": "registry:block",
       "registryDependencies": [
@@ -2521,6 +2702,52 @@
       ]
     },
     {
+      "name": "table-collapsible",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/progress",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/table-collapsible.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-comparison",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/switch",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/tooltip"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/table-comparison.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "table-filter",
       "type": "registry:block",
       "dependencies": [
@@ -2547,6 +2774,145 @@
       "files": [
         {
           "path": "code/manteca-ui/src/templates/table-filter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-grouped",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/dialog",
+        "fjmarquezruiz/manteca-colora-ds/empty",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/popover",
+        "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/search-field",
+        "fjmarquezruiz/manteca-colora-ds/select",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/table-grouped.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-inbox",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/attachment",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/dialog",
+        "fjmarquezruiz/manteca-colora-ds/drawer",
+        "fjmarquezruiz/manteca-colora-ds/empty",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/resizable",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/tabs",
+        "fjmarquezruiz/manteca-colora-ds/textarea",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/table-inbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-page",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/breadcrumb",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/data-table",
+        "fjmarquezruiz/manteca-colora-ds/description-list",
+        "fjmarquezruiz/manteca-colora-ds/filter-bar",
+        "fjmarquezruiz/manteca-colora-ds/hover-card",
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/search-field",
+        "fjmarquezruiz/manteca-colora-ds/separator",
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/table-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-tree",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/breadcrumb",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/empty",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/tree-view"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/table-tree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/alert-dialog",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/avatar",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/dropdown-menu",
+        "fjmarquezruiz/manteca-colora-ds/page-header",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toast"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/table.tsx",
           "type": "registry:component"
         }
       ]

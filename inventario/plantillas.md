@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las fases 1, 2, 5 y 6 (35 plantillas). Las fases 3 y 4 (23 plantillas) quedan pendientes.
+Están hechas las fases 1, 2, 3, 5 y 6 (49 plantillas). La fase 4 (9 plantillas) queda pendiente.
 
 ## Antes de dar una plantilla por buena
 
@@ -70,6 +70,8 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Página en blanco | `blank` | Estructura | Rejilla de layout | — |
 
 ## Fase 3. Tablas y formularios
+
+Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 px. «Búsqueda avanzada», «Render de Markdown» y «Lightbox» se resuelven con Search Field, texto y Dialog: no hay piezas nuevas. Si la tabla no cabe, se desplaza en horizontal.
 
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |

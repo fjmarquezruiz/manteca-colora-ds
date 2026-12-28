@@ -118,3 +118,68 @@ export function AppShell({ current, wide, children }: { current: string; wide?: 
     </div>
   )
 }
+
+/**
+ * Errores de un formulario a partir de las reglas nativas (`required`, `type`, `pattern`).
+ * El mensaje de cada campo va en su `data-error`. `check` devuelve `true` si se puede seguir y, si no, enfoca el primer error.
+ */
+export function useFormErrors() {
+  const [errors, setErrors] = React.useState<Record<string, string>>({})
+  const check = (form: HTMLFormElement) => {
+    const invalid = [...form.querySelectorAll<HTMLInputElement>("input[name], textarea[name]")].filter((field) => !field.validity.valid)
+    setErrors(Object.fromEntries(invalid.map((field) => [field.name, field.dataset.error ?? field.validationMessage])))
+    invalid[0]?.focus()
+    return !invalid.length
+  }
+  const clear = () => setErrors({})
+  return { errors, check, clear }
+}
+
+/** Cabecera de una pantalla sin navegación (formularios y compra): la marca y una salida. */
+export function MinimalHeader({ children }: { children?: React.ReactNode }) {
+  return (
+    <header className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-2 md:px-8">
+      <span className="text-sm font-bold"><Brand /></span>
+      {children}
+    </header>
+  )
+}
+
+/** Pedido de ejemplo que comparten el pago y la compra por pasos. */
+export const cart = [
+  { id: "plato", name: "Plato de gres", detail: "22 cm, blanco", price: 18, units: 2, photo: "plate" },
+  { id: "taza", name: "Taza del obrador", detail: "300 ml", price: 14, units: 1, photo: "mug" },
+  { id: "cuenco", name: "Cuenco para masa", detail: "2 litros", price: 29, units: 1, photo: "bowl" },
+] as const
+
+export const euros = (n: number) => n.toLocaleString("es-ES", { style: "currency", currency: "EUR" })
+
+/** Líneas del pedido y sus totales. `units` va por `id` de producto. */
+export function OrderSummary({ units, shipping }: { units: Record<string, number>; shipping: number }) {
+  const lines = cart.filter((p) => units[p.id] > 0)
+  const subtotal = lines.reduce((sum, p) => sum + p.price * units[p.id], 0)
+  return (
+    <div className="flex flex-col gap-4 text-sm">
+      <ul className="flex flex-col gap-3">
+        {lines.map((p) => (
+          <li key={p.id} className="flex items-center gap-3">
+            <span className="size-12 shrink-0 overflow-hidden rounded-md"><Photo name={p.photo} ratio={1} /></span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="font-medium">{p.name}</span>
+              <span className="text-muted-foreground">{units[p.id]} × {euros(p.price)}</span>
+            </span>
+            <span className="tabular-nums">{euros(p.price * units[p.id])}</span>
+          </li>
+        ))}
+      </ul>
+      <dl className="grid grid-cols-[1fr_auto] gap-y-2 border-t pt-4 tabular-nums">
+        <dt className="text-muted-foreground">Subtotal</dt>
+        <dd className="text-right">{euros(subtotal)}</dd>
+        <dt className="text-muted-foreground">Envío</dt>
+        <dd className="text-right">{shipping ? euros(shipping) : "Gratis"}</dd>
+        <dt className="text-base font-bold">Total</dt>
+        <dd className="text-right text-base font-bold">{euros(subtotal + shipping)}</dd>
+      </dl>
+    </div>
+  )
+}
