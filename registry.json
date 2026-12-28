@@ -2678,6 +2678,33 @@
       ]
     },
     {
+      "name": "pricing",
+      "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/accordion",
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/badge",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/card",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/link",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/switch",
+        "fjmarquezruiz/manteca-colora-ds/table",
+        "fjmarquezruiz/manteca-colora-ds/toggle-group",
+        "fjmarquezruiz/manteca-colora-ds/utils"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/pricing.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "product-detail",
       "type": "registry:block",
       "dependencies": [
