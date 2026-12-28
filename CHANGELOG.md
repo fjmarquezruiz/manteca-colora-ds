@@ -6,7 +6,9 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 
 ## 3.1.0 · 2026-12-27
 
-Catálogo: índice de plantillas con vista previa de cada una, enlace a su página y filtro por categorías.
+Catálogo: índice de plantillas con vista previa de cada una, enlace a su página, botón para abrirla a pantalla completa y filtro por categorías.
+
+Iconos: `external-link`, nuevo.
 
 ## 3.0.0 · 2026-12-27
 

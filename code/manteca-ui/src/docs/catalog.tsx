@@ -140,8 +140,8 @@ function Pager({ page }: { page: Page }) {
 function Document({ page, section, dark }: { page: Page; section?: string; dark: boolean }) {
   const { links, lead, body } = read(page)
   const Foundation = foundationViews[page.path]
-  // Las fichas reservan sitio a la derecha para el índice.
-  const width = page.demo ? "max-w-7xl" : "max-w-6xl"
+  // Las fichas reservan sitio a la derecha para el índice; el de plantillas, para cuatro columnas.
+  const width = page.demo || page === templateIndex ? "max-w-7xl" : "max-w-6xl"
   return (
     <>
       <div className={cn("mx-auto w-full px-4 pt-8 md:px-8", width)}>
