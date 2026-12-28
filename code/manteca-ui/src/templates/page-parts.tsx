@@ -2,6 +2,7 @@ import * as React from "react"
 import { IconBrandInstagram, IconBrandPinterest, IconBrandYoutube } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/components/ui/link"
+import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 import { Brand, contentId } from "./app-shell"
 
@@ -158,3 +159,28 @@ export function SocialLinks({ className }: { className?: string }) {
 }
 
 export const copyright = "© 2026 Manteca. Todos los derechos reservados."
+
+/** Pie en columnas: marca con redes, tres grupos de enlaces y la línea legal. Con `className="dark"` es siempre oscuro. */
+export function ColumnsFooter({ className }: { className?: string }) {
+  return (
+    <footer className={cn("border-t bg-background text-foreground", className)}>
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 p-4 py-12 md:px-8">
+        <div className="grid grid-cols-4 gap-8 md:grid-cols-8 lg:grid-cols-12">
+          <div className="col-span-4 flex flex-col items-start gap-4 md:col-span-8 lg:col-span-5">
+            <div className="flex flex-col gap-1">
+              <p className="text-base font-bold"><Brand /></p>
+              <p className="max-w-prose text-sm text-muted-foreground">Cerámica de taller, hecha a mano y enviada desde nuestro obrador.</p>
+            </div>
+            <SocialLinks className="-ml-2" />
+          </div>
+          <FooterColumns className="col-span-4 md:col-span-8 lg:col-span-7" />
+        </div>
+        <Separator />
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-muted-foreground">{copyright}</p>
+          <FooterNav label="Legal" links={legalLinks} />
+        </div>
+      </div>
+    </footer>
+  )
+}

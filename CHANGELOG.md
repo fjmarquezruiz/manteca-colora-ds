@@ -6,9 +6,9 @@ Al publicar cambios: añade una entrada aquí y sube la versión (parche: correc
 
 ## 3.9.0 · 2026-12-28
 
-Cuatro pies de página, en la categoría nueva «Secciones»: sencillo, en columnas, con suscripción y con llamada a la acción. Código, registro, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos.
+Cinco pies de página, en la categoría nueva «Secciones»: sencillo, en columnas, con suscripción, con llamada a la acción y oscuro. Código, registro, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos.
 
-`page-parts` suma `FooterPage`, `FooterNav`, `FooterColumns` y `SocialLinks`.
+`page-parts` suma `FooterPage`, `FooterNav`, `FooterColumns`, `ColumnsFooter` y `SocialLinks`.
 
 Iconos: `brand-instagram`, `brand-pinterest` y `brand-youtube`, nuevos.
 

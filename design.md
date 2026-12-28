@@ -629,6 +629,7 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Pie en columnas | `footer-columns.tsx` | [footer-columns.md](design/plantillas/footer-columns.md) |
 | Pie con suscripción | `footer-newsletter.tsx` | [footer-newsletter.md](design/plantillas/footer-newsletter.md) |
 | Pie con llamada a la acción | `footer-cta.tsx` | [footer-cta.md](design/plantillas/footer-cta.md) |
+| Pie oscuro | `footer-dark.tsx` | [footer-dark.md](design/plantillas/footer-dark.md) |
 
 ## Do's and Don'ts
 

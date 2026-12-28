@@ -107,6 +107,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Pie en columnas | `footer-columns` | Marca con redes y tres grupos de enlaces. Para tiendas y sitios con muchas páginas. |
 | Pie con suscripción | `footer-newsletter` | Alta en el boletín junto a los grupos de enlaces. |
 | Pie con llamada a la acción | `footer-cta` | Una última invitación a actuar antes de los enlaces. Para portadas y páginas de venta. |
+| Pie oscuro | `footer-dark` | El pie en columnas, oscuro también en modo claro. Para separar el final de la página sin añadir piezas. |
 
 ## Componentes
 

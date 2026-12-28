@@ -4,7 +4,7 @@ Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/),
 
 ## Estado
 
-Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, cuatro pies de página (fase 7).
+Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, cinco pies de página (fase 7).
 
 ## Antes de dar una plantilla por buena
 
@@ -150,3 +150,4 @@ Piezas de página que se combinan con las demás plantillas. Hechas: código, re
 | Pie en columnas | `footer-columns` | Secciones | Link, IconButton, Separator | — |
 | Pie con suscripción | `footer-newsletter` | Secciones | Field, Input, Button, Link | — |
 | Pie con llamada a la acción | `footer-cta` | Secciones | Button, Link, IconButton | — |
+| Pie oscuro | `footer-dark` | Secciones | Link, IconButton, Separator | — |
