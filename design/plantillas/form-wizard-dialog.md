@@ -1,6 +1,6 @@
 # Asistente en diálogo
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/form-wizard-dialog.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-8091) · [Código](../../code/manteca-ui/src/templates/form-wizard-dialog.tsx) · [Plan](../../inventario/plantillas.md)
 
 Programar un informe en tres pasos sin salir de la página.
 

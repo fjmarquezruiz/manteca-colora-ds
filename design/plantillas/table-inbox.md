@@ -1,6 +1,6 @@
 # Bandeja de entrada
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/table-inbox.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-11171) · [Código](../../code/manteca-ui/src/templates/table-inbox.tsx) · [Plan](../../inventario/plantillas.md)
 
 Mensajes de clientes en una tabla, con el mensaje abierto al lado.
 

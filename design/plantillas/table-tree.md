@@ -1,6 +1,6 @@
 # Tabla en árbol
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/table-tree.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-8501) · [Código](../../code/manteca-ui/src/templates/table-tree.tsx) · [Plan](../../inventario/plantillas.md)
 
 Recetario por carpetas, con su último cambio.
 

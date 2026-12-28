@@ -31,7 +31,7 @@ const sections: { title: string; specs: Spec[] }[] = [
     { label: "Potencia", unit: "kW", best: "min" },
     { label: "Precio", unit: "€", best: "min" },
     { label: "Garantía", unit: "años", best: "max" },
-    { label: "Plazo de entrega", unit: "semanas", best: "min" },
+    { label: "Plazo en semanas", best: "min" },
   ] },
 ]
 const specs = sections.flatMap((s) => s.specs)

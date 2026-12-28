@@ -1,6 +1,6 @@
 # Tabla comparativa
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/table-comparison.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-9738) · [Código](../../code/manteca-ui/src/templates/table-comparison.tsx) · [Plan](../../inventario/plantillas.md)
 
 Comparación de hasta tres hornos.
 

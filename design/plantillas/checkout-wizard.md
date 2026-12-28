@@ -1,6 +1,6 @@
 # Compra por pasos
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/checkout-wizard.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-9281) · [Código](../../code/manteca-ui/src/templates/checkout-wizard.tsx) · [Plan](../../inventario/plantillas.md)
 
 Cesta, envío, pago y confirmación.
 

@@ -1,6 +1,6 @@
 # Tabla básica
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/table.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-4711) · [Código](../../code/manteca-ui/src/templates/table.tsx) · [Plan](../../inventario/plantillas.md)
 
 Equipo de una tienda, con orden por columna y acciones por fila.
 

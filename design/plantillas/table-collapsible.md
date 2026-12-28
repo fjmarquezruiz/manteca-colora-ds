@@ -1,6 +1,6 @@
 # Tabla desplegable
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/table-collapsible.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-9371) · [Código](../../code/manteca-ui/src/templates/table-collapsible.tsx) · [Plan](../../inventario/plantillas.md)
 
 Presupuesto por grupos, con sus partidas al abrirlos.
 

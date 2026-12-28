@@ -1,6 +1,6 @@
 # Tabla a página completa
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/table-page.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-6144) · [Código](../../code/manteca-ui/src/templates/table-page.tsx) · [Plan](../../inventario/plantillas.md)
 
 Una factura: sus datos, sus líneas y el total.
 

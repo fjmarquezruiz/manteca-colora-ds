@@ -1,6 +1,6 @@
 # Asistente en línea
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/form-wizard-inline.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-8815) · [Código](../../code/manteca-ui/src/templates/form-wizard-inline.tsx) · [Plan](../../inventario/plantillas.md)
 
 Activar la venta en línea en cuatro pasos, uno debajo de otro.
 

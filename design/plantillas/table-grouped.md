@@ -1,6 +1,6 @@
 # Tabla agrupada
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/table-grouped.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-7322) · [Código](../../code/manteca-ui/src/templates/table-grouped.tsx) · [Plan](../../inventario/plantillas.md)
 
 Tareas por grupos que se pliegan, con agrupación a elegir.
 

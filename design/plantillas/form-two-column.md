@@ -1,6 +1,6 @@
 # Formulario a dos columnas
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/form-two-column.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-7368) · [Código](../../code/manteca-ui/src/templates/form-two-column.tsx) · [Plan](../../inventario/plantillas.md)
 
 Reserva de un taller, con foto y contacto al lado.
 

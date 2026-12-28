@@ -1,6 +1,6 @@
 # Pago
 
-[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · [Código](../../code/manteca-ui/src/templates/payment-form.tsx) · [Plan](../../inventario/plantillas.md)
+[Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-7647) · [Código](../../code/manteca-ui/src/templates/payment-form.tsx) · [Plan](../../inventario/plantillas.md)
 
 Pago en una página con el resumen del pedido.
 
