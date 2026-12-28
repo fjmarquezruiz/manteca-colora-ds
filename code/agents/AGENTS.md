@@ -113,7 +113,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Cabecera con foto de fondo | `header-hero-photo` | Foto a todo el ancho y el mensaje en un panel opaco. Cabecera con portada. |
 | Cabecera con vista de producto | `header-hero-product` | Titular, dos acciones y el producto hecho con componentes. Cabecera con portada. |
 | Cabecera con opinión de cliente | `header-hero-testimonial` | Mensaje, una acción, la voz de un cliente y una foto. Cabecera con portada. |
-| Cabecera de campaña | `header-hero-offer` | Una oferta en color de marca y tres garantías. Cabecera con portada. |
+| Cabecera de campaña | `header-hero-offer` | Una oferta sobre foto y tres garantías. Cabecera con portada. |
 
 ## Componentes
 

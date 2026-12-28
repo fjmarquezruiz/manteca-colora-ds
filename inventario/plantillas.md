@@ -163,4 +163,4 @@ Trozos de página para combinar con cualquier plantilla. Las cabeceras están he
 | Cabecera con foto de fondo | `header-hero-photo` | Secciones | App Header, Card, Button | — |
 | Cabecera con vista de producto | `header-hero-product` | Secciones | App Header, Badge, Stat Card, Chart | — |
 | Cabecera con opinión de cliente | `header-hero-testimonial` | Secciones | App Header, Avatar, Separator, Aspect Ratio | — |
-| Cabecera de campaña | `header-hero-offer` | Secciones | App Header, Button | — |
+| Cabecera de campaña | `header-hero-offer` | Secciones | App Header, Card, Button | — |
