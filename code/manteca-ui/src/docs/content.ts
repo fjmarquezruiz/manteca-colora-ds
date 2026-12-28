@@ -33,6 +33,8 @@ export type Page = {
   demo?: string
   /** Archivo de `src/templates/`, solo en plantillas. */
   template?: string
+  /** Con la que se filtra en el índice de plantillas. */
+  category?: string
 }
 
 const cells = (row: string) => row.split("|").slice(1, -1).map((c) => c.trim())
@@ -83,13 +85,18 @@ export const guides: Page[] = [
   { path: "guias/cambios", title: "Registro de cambios", file: "CHANGELOG.md", group: "Guías", summary: "Qué cambia en cada versión" },
   { path: "guias/codigo", title: "Proyecto en código", file: "code/manteca-ui/README.md", group: "Guías", summary: "Instalación, demos y comprobaciones" },
 ]
+/** Categoría de cada plantilla, de la columna del plan. */
+const categories = new Map([...plan.matchAll(/^\| [^|]+ \| `([\w-]+)` \| ([^|]+?) \|/gm)].map((m) => [m[1], m[2]]))
+
 /** Plantillas de página, de la tabla de `design.md`. */
 export const templates: Page[] = design.split("\n").flatMap((l) => {
   const row = l.match(/^\| ([^|]+?) \|.*\((design\/plantillas\/([\w-]+)\.md)\) \|$/)
-  return row ? [{ path: `plantillas/${row[3]}`, title: row[1], file: row[2], group: "Plantillas", summary: "Plantilla de página", template: row[3] }] : []
+  return row ? [{ path: `plantillas/${row[3]}`, title: row[1], file: row[2], group: "Plantillas", summary: "Plantilla de página", template: row[3], category: categories.get(row[3]) ?? "Otras" }] : []
 })
 
-export const pages = [...foundations, ...guides, ...components, ...templates]
+export const templateIndex: Page = { path: "plantillas", title: "Todas las plantillas", file: "design.md", group: "Plantillas", summary: "Pantallas completas para partir de ellas. Filtra por una o varias categorías." }
+
+export const pages = [...foundations, ...guides, ...components, templateIndex, ...templates]
 
 /** Páginas agrupadas, en orden. */
 export const groups = [...Map.groupBy(pages, (p) => p.group)]

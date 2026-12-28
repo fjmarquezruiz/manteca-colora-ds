@@ -7,7 +7,7 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { toast, Toaster } from "@/components/ui/toast"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { components, figma, groups, repository } from "./content"
+import { components, figma, groups, repository, templateIndex } from "./content"
 
 const spice = (level: number) => (level === 0 ? "Sin pimentón" : level < 40 ? "Suave" : level < 80 ? "Colorá" : "Muy colorá")
 
@@ -56,7 +56,7 @@ export function Home() {
             <div className="flex items-baseline gap-3 self-start text-sm lg:pt-2">
               <span className="font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               <h2 className="font-medium">{group}</h2>
-              <span className="text-muted-foreground">{list.length}</span>
+              <span className="text-muted-foreground">{list.filter((p) => p !== templateIndex).length}</span>
             </div>
             {/* Cada fila pinta una línea a todo el ancho; el recorte quita la de la primera y lo que sobra por los lados. */}
             <ul className="-ml-1 grid gap-x-4 overflow-clip pl-1 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">

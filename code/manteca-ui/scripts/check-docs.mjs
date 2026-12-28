@@ -70,6 +70,12 @@ for (const dir of ["src/components/ui", "src/templates"])
     if (own) failures.push(`${dir}/${file}: scroll propio (${own[0]}). El suave ya viene de globals.css.`)
   }
 
+// El índice de plantillas filtra por la categoría del plan: ninguna se queda sin ella.
+const plan = readFileSync("../../inventario/plantillas.md", "utf8")
+for (const file of readdirSync("src/templates").filter((f) => f.endsWith(".tsx") && f !== "app-shell.tsx"))
+  if (!new RegExp(`^\\| [^|]+ \\| \`${file.replace(".tsx", "")}\` \\| [^|\`]+ \\|`, "m").test(plan))
+    failures.push(`src/templates/${file}: falta su categoría en inventario/plantillas.md`)
+
 for (const f of failures) console.error(`✗ ${f}`)
 console.log(failures.length ? `${failures.length} fallos en las fichas.` : "Fichas completas y ejemplos compilados.")
 if (!failures.length) rmSync(out, { recursive: true })
