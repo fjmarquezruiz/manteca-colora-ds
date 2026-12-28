@@ -2261,6 +2261,69 @@
       ]
     },
     {
+      "name": "footer-columns",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/separator"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/footer-columns.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-cta",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/footer-cta.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-newsletter",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
+        "fjmarquezruiz/manteca-colora-ds/field",
+        "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/separator"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/footer-newsletter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-simple",
+      "type": "registry:block",
+      "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/page-parts"
+      ],
+      "files": [
+        {
+          "path": "code/manteca-ui/src/templates/footer-simple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "form-two-column",
       "type": "registry:block",
       "registryDependencies": [
@@ -2638,8 +2701,12 @@
     {
       "name": "page-parts",
       "type": "registry:block",
+      "dependencies": [
+        "@tabler/icons-react@^3.61.0"
+      ],
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/app-shell",
+        "fjmarquezruiz/manteca-colora-ds/button",
         "fjmarquezruiz/manteca-colora-ds/link",
         "fjmarquezruiz/manteca-colora-ds/utils"
       ],

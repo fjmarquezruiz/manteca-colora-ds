@@ -1,4 +1,6 @@
 import * as React from "react"
+import { IconBrandInstagram, IconBrandPinterest, IconBrandYoutube } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
 import { Link } from "@/components/ui/link"
 import { cn } from "@/lib/utils"
 import { Brand, contentId } from "./app-shell"
@@ -77,3 +79,82 @@ export function DocsSection({ id, title, children }: { id: string; title: string
     </section>
   )
 }
+
+/** Página de muestra de un pie: contenido mínimo y el pie abajo del todo, aunque haya poco que leer. */
+export function FooterPage({ title, footer }: { title: string; footer: React.ReactNode }) {
+  return (
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
+      <SiteHeader />
+      <main id={contentId} className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-1 p-4 md:p-8">
+        <h1 className="text-2xl font-bold">{title}</h1>
+        <p className="text-sm text-muted-foreground">Aquí va el contenido de tu página.</p>
+      </main>
+      {footer}
+    </div>
+  )
+}
+
+export type FooterLink = { label: string; href: string }
+
+/** Grupos de enlaces de ejemplo que comparten los pies. Cambia los destinos por los tuyos. */
+export const footerGroups: { title: string; links: FooterLink[] }[] = [
+  { title: "Tienda", links: [{ label: "Productos", href: "?t=product-gallery" }, { label: "Novedades", href: "?t=gallery-hero" }, { label: "Mi cuenta", href: "?t=login" }] },
+  { title: "Vende", links: [{ label: "Crear tienda", href: "?t=form-wizard" }, { label: "Pedidos", href: "?t=table-filter" }, { label: "Resumen", href: "?t=dashboard" }] },
+  { title: "Ayuda", links: [{ label: "Guías", href: "?t=documentation" }, { label: "Contacto", href: "?t=contact-form" }, { label: "Cursos", href: "?t=course-detail" }] },
+]
+
+export const legalLinks: FooterLink[] = [
+  { label: "Privacidad", href: "?t=documentation" },
+  { label: "Términos", href: "?t=documentation" },
+  { label: "Cookies", href: "?t=documentation" },
+]
+
+/** Lista de enlaces en fila, con nombre para lectores de pantalla. */
+export function FooterNav({ label, links, className }: { label: string; links: FooterLink[]; className?: string }) {
+  return (
+    <nav aria-label={label}>
+      <ul className={cn("flex flex-wrap gap-x-6 gap-y-2", className)}>
+        {links.map((l) => <li key={l.label}><Link variant="neutral" href={l.href}>{l.label}</Link></li>)}
+      </ul>
+    </nav>
+  )
+}
+
+/** Grupos de enlaces con título: dos columnas en móvil y una por grupo desde 640 px. */
+export function FooterColumns({ className }: { className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-2 gap-8 sm:grid-cols-3", className)}>
+      {footerGroups.map((g) => (
+        <nav key={g.title} aria-label={g.title} className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium">{g.title}</h2>
+          <ul className="flex flex-col items-start gap-2">
+            {g.links.map((l) => <li key={l.label}><Link variant="neutral" href={l.href}>{l.label}</Link></li>)}
+          </ul>
+        </nav>
+      ))}
+    </div>
+  )
+}
+
+const socials = [
+  { label: "Instagram", href: "https://www.instagram.com", Icon: IconBrandInstagram },
+  { label: "Pinterest", href: "https://www.pinterest.com", Icon: IconBrandPinterest },
+  { label: "YouTube", href: "https://www.youtube.com", Icon: IconBrandYoutube },
+]
+
+/** Redes sociales como botones de icono. */
+export function SocialLinks({ className }: { className?: string }) {
+  return (
+    <ul className={cn("flex gap-1", className)}>
+      {socials.map(({ label, href, Icon }) => (
+        <li key={label}>
+          <Button asChild variant="ghost" size="icon-sm" aria-label={label}>
+            <a href={href} target="_blank" rel="noreferrer"><Icon aria-hidden /></a>
+          </Button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export const copyright = "© 2026 Manteca. Todos los derechos reservados."

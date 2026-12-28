@@ -4,6 +4,14 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 3.9.0 · 2026-12-28
+
+Cuatro pies de página, en la categoría nueva «Secciones»: sencillo, en columnas, con suscripción y con llamada a la acción. Código, registro, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos.
+
+`page-parts` suma `FooterPage`, `FooterNav`, `FooterColumns` y `SocialLinks`.
+
+Iconos: `brand-instagram`, `brand-pinterest` y `brand-youtube`, nuevos.
+
 ## 3.8.0 · 2026-12-28
 
 Plantillas de la fase 4: seis dashboards y tres detalles. Código, registro, fichas y pantallas en Figma a 1280 y 360 px. Sin componentes ni tokens nuevos.
