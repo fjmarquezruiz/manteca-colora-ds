@@ -1941,13 +1941,15 @@
         "fjmarquezruiz/manteca-colora-ds/dialog",
         "fjmarquezruiz/manteca-colora-ds/field",
         "fjmarquezruiz/manteca-colora-ds/input",
+        "fjmarquezruiz/manteca-colora-ds/kbd",
         "fjmarquezruiz/manteca-colora-ds/label",
+        "fjmarquezruiz/manteca-colora-ds/native-select",
         "fjmarquezruiz/manteca-colora-ds/page-header",
         "fjmarquezruiz/manteca-colora-ds/radio-group",
+        "fjmarquezruiz/manteca-colora-ds/search-field",
         "fjmarquezruiz/manteca-colora-ds/select",
         "fjmarquezruiz/manteca-colora-ds/settings-row",
         "fjmarquezruiz/manteca-colora-ds/switch",
-        "fjmarquezruiz/manteca-colora-ds/tabs",
         "fjmarquezruiz/manteca-colora-ds/toast"
       ],
       "files": [
