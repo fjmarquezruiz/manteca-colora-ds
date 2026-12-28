@@ -55,7 +55,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Login a dos columnas | `login-split` | Acceso sin contraseña, con un enlace por correo, junto a una novedad de la tienda. |
 | Login con SSO | `login-sso` | Acceso de empresa: primero el correo y, según su dominio, inicio único o contraseña. |
 | Ajustes con menú lateral | `settings-sidebar` | Secciones en una barra lateral, datos que se editan en su sitio y opciones que se aplican al momento. |
-| Ajustes en diálogo | `settings-dialog` | Ajustes cortos en un diálogo, sin salir de la página. |
+| Ajustes en diálogo | `settings-dialog` | Ajustes en un diálogo, con buscador y secciones por grupos, sin salir de la página. |
 | Navegación superior | `shell-top-nav` | Cabecera con paneles, búsqueda y cesta sobre la portada de una tienda. |
 | Navegación lateral | `shell-side-nav` | Barra lateral plegable con la lista de pedidos. |
 | Navegación combinada | `shell-nav` | Cabecera, barra lateral con submenús y paleta de comandos para catálogos grandes. |
