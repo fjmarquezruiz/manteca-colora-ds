@@ -16,6 +16,27 @@ Marca y tres columnas desde 1024 px. Por debajo, la marca va arriba y los grupos
 
 Cada grupo es un `nav` con su título. Los botones de redes llevan el nombre de la red.
 
+## Opción: con suscripción
+
+Un formulario de correo a la izquierda de `FooterColumns`. Valida el correo y confirma con `role="status"`. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/footer-newsletter.tsx).
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { Field } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+<form className="flex max-w-md flex-col gap-2 xs:flex-row xs:items-start">
+  <div className="min-w-0 flex-1">
+    <Field>
+      <Label className="sr-only">Correo electrónico</Label>
+      <Input name="email" type="email" required autoComplete="email" placeholder="tu@correo.com" />
+    </Field>
+  </div>
+  <Button type="submit">Suscribirme</Button>
+</form>
+```
+
 ## Instalar
 
 ```sh

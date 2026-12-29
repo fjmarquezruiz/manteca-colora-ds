@@ -16,6 +16,22 @@ App Header, Page Header, Chart, Stat Card, Card, Table, Progress y Toast.
 
 Cada gráfico tiene título, periodo y «Ver datos» como alternativa en tabla.
 
+## Opción: comparar periodos
+
+Un `Select` en las acciones de Page Header que cambia la tendencia y la descripción de cada Stat Card. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/dashboard-comparison.tsx).
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+
+<Select defaultValue="mes">
+  <SelectTrigger aria-label="Comparar con" className="w-60"><SelectValue /></SelectTrigger>
+  <SelectContent>
+    <SelectItem value="mes">Frente al mes anterior</SelectItem>
+    <SelectItem value="año">Frente al año anterior</SelectItem>
+  </SelectContent>
+</Select>
+```
+
 ## Instalar
 
 ```sh

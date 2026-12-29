@@ -1,10 +1,10 @@
 # Manteca Colora · Plan de plantillas
 
-Objetivo: tener las 58 páginas que ofrece [Astryx](https://astryx.atmeta.com/), hechas con nuestros componentes y tokens. Astryx sirve de lista y de referencia; no se copia su código ni su estilo.
+Objetivo: una plantilla por tarea o estructura, hecha con nuestros componentes y tokens. Menos, pero mejor: si solo cambia un bloque, un color o la posición de los pasos, es una opción de otra plantilla y se documenta en su ficha. [Astryx](https://astryx.atmeta.com/) sirve de referencia; no se copia su código ni su estilo.
 
 ## Estado
 
-Están hechas las seis fases (58 plantillas) y, fuera de la lista de Astryx, Precios, cinco pies de página y diez cabeceras (fase 7).
+Hay 55 plantillas. En la versión 4.0.0 se pasó de 74 a 55: 11 se convirtieron en opciones de otra y 8 se quitaron (ver [CHANGELOG](../CHANGELOG.md)).
 
 ## Antes de dar una plantilla por buena
 
@@ -61,7 +61,6 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | --- | --- | --- | --- | --- |
 | Login en tarjeta | `login-card` | Acceso | Card, Field, Separator | — |
 | Login a dos columnas | `login-split` | Acceso | Field, Aspect Ratio, Empty | — |
-| Login con SSO | `login-sso` | Acceso | Card, Button, Avatar | — |
 | Ajustes con menú lateral | `settings-sidebar` | Ajustes | Sidebar, Settings Row, Form Section | — |
 | Ajustes en diálogo | `settings-dialog` | Ajustes | Dialog, Search Field, Settings Row, Choice Card | — |
 | Navegación superior | `shell-top-nav` | Estructura | App Header, Navigation Menu, User Menu | — |
@@ -78,16 +77,12 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Tabla básica | `table` | Tablas | Table, Dropdown Menu, Tag | — |
 | Tabla a página completa | `table-page` | Tablas | Data Table, Filter Bar, Hover Card | Búsqueda avanzada |
 | Tabla agrupada | `table-grouped` | Tablas | Data Table, Popover, Dialog | Búsqueda avanzada |
-| Tabla en árbol | `table-tree` | Tablas | Table, Tree View, Breadcrumb | Render de Markdown |
-| Tabla desplegable | `table-collapsible` | Tablas | Table, Collapsible, Progress | — |
 | Tabla comparativa | `table-comparison` | Tablas | Table, Switch, Tooltip | — |
 | Bandeja de entrada | `table-inbox` | Tablas | Table, Resizable, Attachment, Drawer | Lightbox |
 | Contacto | `contact-form` | Formularios | Field, Textarea, Checkbox | — |
 | Formulario a dos columnas | `form-two-column` | Formularios | Form Section, Field, Aspect Ratio | — |
 | Pago | `payment-form` | Formularios | Field, Radio Group, Collapsible | — |
 | Asistente en diálogo | `form-wizard-dialog` | Formularios | Dialog, Stepper, Date Picker | — |
-| Asistente en línea | `form-wizard-inline` | Formularios | Stepper, Collapsible, Spinner | — |
-| Asistente vertical | `form-wizard-vertical` | Formularios | Stepper, File Upload, Progress | — |
 | Compra por pasos | `checkout-wizard` | Formularios | Stepper, Number Input, Banner | — |
 
 ## Fase 4. Dashboards y detalle
@@ -98,10 +93,7 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | --- | --- | --- | --- | --- |
 | Alertas | `dashboard-alert-rail` | Dashboards | Card, Item, Toggle Group, Empty | — |
 | Embudo por cohortes | `dashboard-cohort-funnel` | Dashboards | Card, Table, Select | — |
-| Comparativa | `dashboard-comparison` | Dashboards | Card, Table, Progress | — |
-| Composición | `dashboard-composition` | Dashboards | Card, Chart, Table | — |
 | Progreso | `dashboard-progress` | Dashboards | Progress, Hover Card, Table | — |
-| Scorecard | `dashboard-scorecard` | Dashboards | Stat Card, Progress, Avatar | — |
 | Producto | `product-detail` | Detalle | Carousel, Number Input, Toggle Group | — |
 | Curso | `course-detail` | Detalle | Progress, Collapsible, Radio Group | — |
 | Tarea | `work-item-detail` | Detalle | Description List, Avatar, Multi Select | — |
@@ -113,15 +105,11 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
 | Documentación | `documentation` | Documentación | Card, Link | — |
-| Documentación de diseño | `documentation-design` | Documentación | Code Block, Tabs, Table | — |
 | Documentación técnica | `documentation-technical` | Documentación | Code Block, Scroll Area | — |
 | Muestrario de temas | `theme-showcase` | Documentación | Casi todo el sistema | — |
-| Galería clásica | `classic-gallery` | Galerías | Aspect Ratio, Tabs | — |
 | Galería mixta | `mixed-gallery` | Galerías | Aspect Ratio | — |
-| Galería lateral | `side-gallery` | Galerías | Aspect Ratio, Separator | — |
 | Galería de producto | `product-gallery` | Galerías | Card, Aspect Ratio | — |
 | Portada con galería | `gallery-hero` | Portadas | Aspect Ratio, Button | — |
-| Portada centrada | `centered-hero` | Portadas | Button, Aspect Ratio | — |
 | Biblioteca | `library` | Galerías | Search Field, Toggle Group, Card | — |
 
 ## Fase 6. Aplicaciones
@@ -156,16 +144,9 @@ Piezas de página que se combinan con las demás plantillas. Hechas: código, re
 | --- | --- | --- | --- | --- |
 | Pie sencillo | `footer-simple` | Secciones | Link, IconButton | — |
 | Pie en columnas | `footer-columns` | Secciones | Link, IconButton, Separator | — |
-| Pie con suscripción | `footer-newsletter` | Secciones | Field, Input, Button, Link | — |
-| Pie con llamada a la acción | `footer-cta` | Secciones | Button, Link, IconButton | — |
-| Pie oscuro | `footer-dark` | Secciones | Link, IconButton, Separator | — |
 | Cabecera simple | `header-simple` | Secciones | App Header, Button | — |
-| Cabecera con aviso | `header-banner` | Secciones | Banner, App Header, Navigation Menu | — |
 | Cabecera de tienda | `header-store` | Secciones | App Header, Search Field, Navigation Menu | — |
 | Cabecera con portada a dos columnas | `header-hero-split` | Secciones | App Header, Button, Aspect Ratio | — |
 | Cabecera con portada de alta | `header-hero-signup` | Secciones | App Header, Field, Input, Button | — |
 | Cabecera con portada de búsqueda | `header-hero-search` | Secciones | App Header, Search Field, Link | — |
 | Cabecera con foto de fondo | `header-hero-photo` | Secciones | App Header, Card, Button | — |
-| Cabecera con vista de producto | `header-hero-product` | Secciones | App Header, Badge, Stat Card, Chart | — |
-| Cabecera con opinión de cliente | `header-hero-testimonial` | Secciones | App Header, Avatar, Separator, Aspect Ratio | — |
-| Cabecera de campaña | `header-hero-offer` | Secciones | App Header, Card, Button | — |

@@ -16,6 +16,16 @@ Columna centrada a `max-w-2xl` y barra de acciones fija abajo. Desde 640 px, Ste
 
 Cada paso se valida al continuar y el foco va al primer error. Al cambiar de paso, el foco va al formulario. Los pasos completados se pueden pulsar para volver.
 
+## Opción: pasos en vertical
+
+Desde 1024 px, el Stepper va a un lado en 3 columnas; debajo, una línea «Paso N de M». Para pedir fotos, usa File Upload. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/form-wizard-vertical.tsx).
+
+```tsx
+import { Stepper } from "@/components/ui/stepper"
+
+<Stepper orientation="vertical" size="sm" className="hidden lg:flex" aria-label="Pasos" steps={[{ label: "Producto" }, { label: "Fotos" }]} current={0} />
+```
+
 ## Instalar
 
 ```sh

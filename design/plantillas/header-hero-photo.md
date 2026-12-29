@@ -22,6 +22,19 @@ De Unsplash, con [licencia libre](https://unsplash.com/license). Son de ejemplo:
 
 - [Lámpara colgante](https://unsplash.com/photos/orange-retro-pendant-lamp-hangs-in-a-white-shelved-niche-OYv4K4SAxlc), de Aleksandr Zaitsev.
 
+## Opción: campaña con oferta
+
+Cambia el titular por la oferta y añade las fechas encima. Para el panel a la derecha, usa estas clases; las garantías van en una lista de tres columnas bajo la foto. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/header-hero-offer.tsx).
+
+```tsx
+import { Card } from "@/components/ui/card"
+
+<Card className="-mt-16 items-center gap-6 text-center md:mr-0 md:ml-auto md:mt-0 md:max-w-md">
+  <p className="text-base font-medium">Del 2 al 15 de enero</p>
+  <h1 className="text-4xl font-bold text-balance">Rebajas de invierno</h1>
+</Card>
+```
+
 ## Instalar
 
 ```sh
