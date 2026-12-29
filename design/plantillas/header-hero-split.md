@@ -22,6 +22,20 @@ De Unsplash, con [licencia libre](https://unsplash.com/license). Son de ejemplo:
 
 - [Naranjas en un soporte blanco](https://unsplash.com/photos/YJ7dFJTHEjI), de Aliona Gumeniuk.
 
+## Opción: con opinión de cliente
+
+Debajo de las acciones, separada con `Separator`. Publica solo citas reales y con permiso. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/header-hero-testimonial.tsx).
+
+```tsx
+import { Separator } from "@/components/ui/separator"
+
+<Separator />
+<figure className="flex flex-col gap-3">
+  <blockquote className="max-w-prose text-base text-pretty">«Cita de ejemplo: sustitúyela por la de un cliente.»</blockquote>
+  <figcaption className="text-sm text-muted-foreground"><span className="font-medium text-foreground">Nombre Apellido</span>, oficio y ciudad</figcaption>
+</figure>
+```
+
 ## Instalar
 
 ```sh

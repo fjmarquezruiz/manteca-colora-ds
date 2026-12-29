@@ -23,7 +23,7 @@ export default function HeaderHeroSplitTemplate() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild><a href="?t=product-gallery">Ver la colección</a></Button>
-            <Button asChild variant="secondary"><a href="?t=side-gallery">Conocer el taller</a></Button>
+            <Button asChild variant="secondary"><a href="?t=mixed-gallery">Conocer el taller</a></Button>
           </div>
         </div>
         <div className="col-span-4 overflow-hidden rounded-2xl md:col-span-8 lg:col-span-7">

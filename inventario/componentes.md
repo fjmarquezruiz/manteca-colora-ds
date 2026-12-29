@@ -144,7 +144,7 @@ Al añadir o quitar un componente, actualiza este archivo y la página Inventari
 
 ## Plantillas
 
-Páginas completas hechas con los componentes. Las 32 pendientes están en el [plan de plantillas](plantillas.md).
+Páginas completas hechas con los componentes. El criterio y las categorías están en el [plan de plantillas](plantillas.md).
 
 | Plantilla | Ficha | Código |
 | --- | --- | --- |
@@ -156,7 +156,6 @@ Páginas completas hechas con los componentes. Las 32 pendientes están en el [p
 | Asistente paso a paso | [form-wizard.md](../design/plantillas/form-wizard.md) | `form-wizard.tsx` |
 | Login en tarjeta | [login-card.md](../design/plantillas/login-card.md) | `login-card.tsx` |
 | Login a dos columnas | [login-split.md](../design/plantillas/login-split.md) | `login-split.tsx` |
-| Login con SSO | [login-sso.md](../design/plantillas/login-sso.md) | `login-sso.tsx` |
 | Ajustes con menú lateral | [settings-sidebar.md](../design/plantillas/settings-sidebar.md) | `settings-sidebar.tsx` |
 | Ajustes en diálogo | [settings-dialog.md](../design/plantillas/settings-dialog.md) | `settings-dialog.tsx` |
 | Navegación superior | [shell-top-nav.md](../design/plantillas/shell-top-nav.md) | `shell-top-nav.tsx` |
@@ -164,15 +163,11 @@ Páginas completas hechas con los componentes. Las 32 pendientes están en el [p
 | Navegación combinada | [shell-nav.md](../design/plantillas/shell-nav.md) | `shell-nav.tsx` |
 | Página en blanco | [blank.md](../design/plantillas/blank.md) | `blank.tsx` |
 | Documentación | [documentation.md](../design/plantillas/documentation.md) | `documentation.tsx` |
-| Documentación de diseño | [documentation-design.md](../design/plantillas/documentation-design.md) | `documentation-design.tsx` |
 | Documentación técnica | [documentation-technical.md](../design/plantillas/documentation-technical.md) | `documentation-technical.tsx` |
 | Muestrario de temas | [theme-showcase.md](../design/plantillas/theme-showcase.md) | `theme-showcase.tsx` |
-| Galería clásica | [classic-gallery.md](../design/plantillas/classic-gallery.md) | `classic-gallery.tsx` |
 | Galería mixta | [mixed-gallery.md](../design/plantillas/mixed-gallery.md) | `mixed-gallery.tsx` |
-| Galería lateral | [side-gallery.md](../design/plantillas/side-gallery.md) | `side-gallery.tsx` |
 | Galería de producto | [product-gallery.md](../design/plantillas/product-gallery.md) | `product-gallery.tsx` |
 | Portada con galería | [gallery-hero.md](../design/plantillas/gallery-hero.md) | `gallery-hero.tsx` |
-| Portada centrada | [centered-hero.md](../design/plantillas/centered-hero.md) | `centered-hero.tsx` |
 | Biblioteca | [library.md](../design/plantillas/library.md) | `library.tsx` |
 
 ## Dónde consultar cada referencia

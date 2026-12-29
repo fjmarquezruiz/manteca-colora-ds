@@ -16,6 +16,18 @@ App Header a todo el ancho, con la marca y las acciones alineadas al contenido (
 
 Una sola acción principal: «Crear cuenta». Por debajo de 1024 px los enlaces pasan a un menú lateral.
 
+## Opción: con aviso
+
+Un `Banner` que se puede cerrar, encima de App Header. Para paneles en la navegación, da `items` a una entrada de `navigation`. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/header-banner.tsx).
+
+```tsx
+import { Banner, bannerActionClass } from "@/components/ui/banner"
+
+<Banner size="sm" onDismiss={() => {}} action={<a href="#envios" className={bannerActionClass}>Ver cómo funciona</a>}>
+  Ya puedes imprimir las etiquetas de envío desde el pedido.
+</Banner>
+```
+
 ## Instalar
 
 ```sh

@@ -373,7 +373,7 @@ components:
 ---
 # Manteca Colora · Sistema de diseño
 
-Actualizado: 2026-12-28 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
+Actualizado: 2026-12-29 · [Archivo de Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New) · React, Tailwind v4, shadcn/ui.
 
 Este archivo es el índice. Léelo antes de tocar el sistema y actualízalo después.
 
@@ -575,7 +575,6 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Asistente paso a paso | `form-wizard.tsx` | [form-wizard.md](design/plantillas/form-wizard.md) |
 | Login en tarjeta | `login-card.tsx` | [login-card.md](design/plantillas/login-card.md) |
 | Login a dos columnas | `login-split.tsx` | [login-split.md](design/plantillas/login-split.md) |
-| Login con SSO | `login-sso.tsx` | [login-sso.md](design/plantillas/login-sso.md) |
 | Ajustes con menú lateral | `settings-sidebar.tsx` | [settings-sidebar.md](design/plantillas/settings-sidebar.md) |
 | Ajustes en diálogo | `settings-dialog.tsx` | [settings-dialog.md](design/plantillas/settings-dialog.md) |
 | Navegación superior | `shell-top-nav.tsx` | [shell-top-nav.md](design/plantillas/shell-top-nav.md) |
@@ -585,36 +584,25 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Tabla básica | `table.tsx` | [table.md](design/plantillas/table.md) |
 | Tabla a página completa | `table-page.tsx` | [table-page.md](design/plantillas/table-page.md) |
 | Tabla agrupada | `table-grouped.tsx` | [table-grouped.md](design/plantillas/table-grouped.md) |
-| Tabla en árbol | `table-tree.tsx` | [table-tree.md](design/plantillas/table-tree.md) |
-| Tabla desplegable | `table-collapsible.tsx` | [table-collapsible.md](design/plantillas/table-collapsible.md) |
 | Tabla comparativa | `table-comparison.tsx` | [table-comparison.md](design/plantillas/table-comparison.md) |
 | Bandeja de entrada | `table-inbox.tsx` | [table-inbox.md](design/plantillas/table-inbox.md) |
 | Contacto | `contact-form.tsx` | [contact-form.md](design/plantillas/contact-form.md) |
 | Formulario a dos columnas | `form-two-column.tsx` | [form-two-column.md](design/plantillas/form-two-column.md) |
 | Pago | `payment-form.tsx` | [payment-form.md](design/plantillas/payment-form.md) |
 | Asistente en diálogo | `form-wizard-dialog.tsx` | [form-wizard-dialog.md](design/plantillas/form-wizard-dialog.md) |
-| Asistente en línea | `form-wizard-inline.tsx` | [form-wizard-inline.md](design/plantillas/form-wizard-inline.md) |
-| Asistente vertical | `form-wizard-vertical.tsx` | [form-wizard-vertical.md](design/plantillas/form-wizard-vertical.md) |
 | Compra por pasos | `checkout-wizard.tsx` | [checkout-wizard.md](design/plantillas/checkout-wizard.md) |
 | Alertas | `dashboard-alert-rail.tsx` | [dashboard-alert-rail.md](design/plantillas/dashboard-alert-rail.md) |
 | Embudo por cohortes | `dashboard-cohort-funnel.tsx` | [dashboard-cohort-funnel.md](design/plantillas/dashboard-cohort-funnel.md) |
-| Comparativa | `dashboard-comparison.tsx` | [dashboard-comparison.md](design/plantillas/dashboard-comparison.md) |
-| Composición | `dashboard-composition.tsx` | [dashboard-composition.md](design/plantillas/dashboard-composition.md) |
 | Progreso | `dashboard-progress.tsx` | [dashboard-progress.md](design/plantillas/dashboard-progress.md) |
-| Scorecard | `dashboard-scorecard.tsx` | [dashboard-scorecard.md](design/plantillas/dashboard-scorecard.md) |
 | Producto | `product-detail.tsx` | [product-detail.md](design/plantillas/product-detail.md) |
 | Curso | `course-detail.tsx` | [course-detail.md](design/plantillas/course-detail.md) |
 | Tarea | `work-item-detail.tsx` | [work-item-detail.md](design/plantillas/work-item-detail.md) |
 | Documentación | `documentation.tsx` | [documentation.md](design/plantillas/documentation.md) |
-| Documentación de diseño | `documentation-design.tsx` | [documentation-design.md](design/plantillas/documentation-design.md) |
 | Documentación técnica | `documentation-technical.tsx` | [documentation-technical.md](design/plantillas/documentation-technical.md) |
 | Muestrario de temas | `theme-showcase.tsx` | [theme-showcase.md](design/plantillas/theme-showcase.md) |
-| Galería clásica | `classic-gallery.tsx` | [classic-gallery.md](design/plantillas/classic-gallery.md) |
 | Galería mixta | `mixed-gallery.tsx` | [mixed-gallery.md](design/plantillas/mixed-gallery.md) |
-| Galería lateral | `side-gallery.tsx` | [side-gallery.md](design/plantillas/side-gallery.md) |
 | Galería de producto | `product-gallery.tsx` | [product-gallery.md](design/plantillas/product-gallery.md) |
 | Portada con galería | `gallery-hero.tsx` | [gallery-hero.md](design/plantillas/gallery-hero.md) |
-| Portada centrada | `centered-hero.tsx` | [centered-hero.md](design/plantillas/centered-hero.md) |
 | Biblioteca | `library.tsx` | [library.md](design/plantillas/library.md) |
 | Chat de IA | `ai-chat.tsx` | [ai-chat.md](design/plantillas/ai-chat.md) |
 | Inicio de chat de IA | `ai-chat-landing.tsx` | [ai-chat-landing.md](design/plantillas/ai-chat-landing.md) |
@@ -628,19 +616,12 @@ Páginas completas en `code/manteca-ui/src/templates/`, hechas solo con componen
 | Precios | `pricing.tsx` | [pricing.md](design/plantillas/pricing.md) |
 | Pie sencillo | `footer-simple.tsx` | [footer-simple.md](design/plantillas/footer-simple.md) |
 | Pie en columnas | `footer-columns.tsx` | [footer-columns.md](design/plantillas/footer-columns.md) |
-| Pie con suscripción | `footer-newsletter.tsx` | [footer-newsletter.md](design/plantillas/footer-newsletter.md) |
-| Pie con llamada a la acción | `footer-cta.tsx` | [footer-cta.md](design/plantillas/footer-cta.md) |
-| Pie oscuro | `footer-dark.tsx` | [footer-dark.md](design/plantillas/footer-dark.md) |
 | Cabecera simple | `header-simple.tsx` | [header-simple.md](design/plantillas/header-simple.md) |
-| Cabecera con aviso | `header-banner.tsx` | [header-banner.md](design/plantillas/header-banner.md) |
 | Cabecera de tienda | `header-store.tsx` | [header-store.md](design/plantillas/header-store.md) |
 | Cabecera con portada a dos columnas | `header-hero-split.tsx` | [header-hero-split.md](design/plantillas/header-hero-split.md) |
 | Cabecera con portada de alta | `header-hero-signup.tsx` | [header-hero-signup.md](design/plantillas/header-hero-signup.md) |
 | Cabecera con portada de búsqueda | `header-hero-search.tsx` | [header-hero-search.md](design/plantillas/header-hero-search.md) |
 | Cabecera con foto de fondo | `header-hero-photo.tsx` | [header-hero-photo.md](design/plantillas/header-hero-photo.md) |
-| Cabecera con vista de producto | `header-hero-product.tsx` | [header-hero-product.md](design/plantillas/header-hero-product.md) |
-| Cabecera con opinión de cliente | `header-hero-testimonial.tsx` | [header-hero-testimonial.md](design/plantillas/header-hero-testimonial.md) |
-| Cabecera de campaña | `header-hero-offer.tsx` | [header-hero-offer.md](design/plantillas/header-hero-offer.md) |
 
 ## Do's and Don'ts
 

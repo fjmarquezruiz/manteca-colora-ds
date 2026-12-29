@@ -4,6 +4,28 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 4.0.0 · 2026-12-29
+
+Menos plantillas: de 74 a 55, para quitar las que repetían estructura. **Rompe la instalación** de las 19 que salen del registro; su código sigue en la versión 3.12.0.
+
+Ahora son una opción, documentada en la ficha de otra:
+
+- `header-hero-testimonial` → `header-hero-split`
+- `header-hero-offer` → `header-hero-photo`
+- `header-banner` → `header-simple`
+- `footer-newsletter` → `footer-columns`
+- `footer-cta` → `footer-simple`
+- `login-sso` → `login-card`
+- `dashboard-comparison` → `dashboard`
+- `dashboard-scorecard` → `dashboard-progress`
+- `table-collapsible` → `table-grouped`
+- `form-wizard-vertical` → `form-wizard`
+- `documentation-design` → `documentation-technical`
+
+Se quitan: `centered-hero`, `header-hero-product`, `footer-dark`, `classic-gallery`, `side-gallery`, `dashboard-composition`, `table-tree` y `form-wizard-inline`.
+
+«Conocer el taller» enlaza ahora a `mixed-gallery`.
+
 ## 3.12.0 · 2026-12-28
 
 Radios un paso menores, para una interfaz más sobria: controles de 8 a 6 px (`lg` → `md`), Card, Dialog y demás contenedores grandes de 12 a 8 px (`xl` → `lg`) y botones dentro de un campo, filas de menú y piezas interiores de 6 a 4 px (`md` → `sm`). Tag, Avatar y lo redondo no cambian. La escala de tokens es la misma, sin tokens nuevos.

@@ -28,7 +28,7 @@ export default function HeaderHeroPhotoTemplate() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Button asChild><a href="?t=product-gallery">Ver lámparas</a></Button>
-              <Button asChild variant="secondary"><a href="?t=side-gallery">Conocer el taller</a></Button>
+              <Button asChild variant="secondary"><a href="?t=mixed-gallery">Conocer el taller</a></Button>
             </div>
           </Card>
         </div>

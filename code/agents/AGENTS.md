@@ -53,7 +53,6 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Asistente paso a paso | `form-wizard` | Alta de una tienda en cuatro pasos, a pantalla completa. |
 | Login en tarjeta | `login-card` | Acceso en una tarjeta centrada, con Google o Apple, o con correo y contraseña. |
 | Login a dos columnas | `login-split` | Acceso sin contraseña, con un enlace por correo, junto a una novedad de la tienda. |
-| Login con SSO | `login-sso` | Acceso de empresa: primero el correo y, según su dominio, inicio único o contraseña. |
 | Ajustes con menú lateral | `settings-sidebar` | Secciones en una barra lateral, datos que se editan en su sitio y opciones que se aplican al momento. |
 | Ajustes en diálogo | `settings-dialog` | Ajustes en un diálogo, con buscador y secciones por grupos, sin salir de la página. |
 | Navegación superior | `shell-top-nav` | Cabecera con paneles, búsqueda y cesta sobre la portada de una tienda. |
@@ -63,36 +62,25 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Tabla básica | `table` | Equipo de una tienda, con orden por columna y acciones por fila. |
 | Tabla a página completa | `table-page` | Una factura: sus datos, sus líneas y el total. |
 | Tabla agrupada | `table-grouped` | Tareas por grupos que se pliegan, con agrupación a elegir. |
-| Tabla en árbol | `table-tree` | Recetario por carpetas, con su último cambio. |
-| Tabla desplegable | `table-collapsible` | Presupuesto por grupos, con sus partidas al abrirlos. |
 | Tabla comparativa | `table-comparison` | Comparación de hasta tres hornos. |
 | Bandeja de entrada | `table-inbox` | Mensajes de clientes en una tabla, con el mensaje abierto al lado. |
 | Contacto | `contact-form` | Formulario de encargos con lo que se ofrece encima. |
 | Formulario a dos columnas | `form-two-column` | Reserva de un taller, con foto y contacto al lado. |
 | Pago | `payment-form` | Pago en una página con el resumen del pedido. |
 | Asistente en diálogo | `form-wizard-dialog` | Programar un informe en tres pasos sin salir de la página. |
-| Asistente en línea | `form-wizard-inline` | Activar la venta en línea en cuatro pasos, uno debajo de otro. |
-| Asistente vertical | `form-wizard-vertical` | Dar de alta un producto, con los pasos a un lado. |
 | Compra por pasos | `checkout-wizard` | Cesta, envío, pago y confirmación. |
 | Alertas | `dashboard-alert-rail` | Estado de la tienda: cifras y gráficas, con los avisos siempre a la vista. |
 | Embudo por cohortes | `dashboard-cohort-funnel` | Embudo de compra, conversión por semana y cuánta gente vuelve. |
-| Comparativa | `dashboard-comparison` | Ocho cifras frente al día, la semana, el mes o el año anteriores, dispositivos, público y canales. |
-| Composición | `dashboard-composition` | De dónde salen los ingresos y qué productos se mueven hoy. |
 | Progreso | `dashboard-progress` | Seguimiento de un lanzamiento: avance, bloqueos, hitos y líneas de trabajo. |
-| Scorecard | `dashboard-scorecard` | Revisión semanal: indicadores, objetivos, tendencias y qué ha cambiado. |
 | Producto | `product-detail` | Ficha de producto con fotos, opciones, cantidad y compra. |
 | Curso | `course-detail` | Ficha de curso con temario, quién enseña, opiniones y matrícula. |
 | Tarea | `work-item-detail` | Detalle de una tarea: descripción, subtareas, archivos, actividad y sus datos. |
 | Documentación | `documentation` | Índice de un centro de ayuda: presentación, búsqueda y temas en tarjetas pulsables. |
-| Documentación de diseño | `documentation-design` | Ficha de un componente de un sistema de diseño: muestra, normas, variantes y accesibilidad. |
 | Documentación técnica | `documentation-technical` | Guía paso a paso de una API, con código, un aviso y una respuesta larga. |
 | Muestrario de temas | `theme-showcase` | Casi todo el sistema en una tienda, para ver de un vistazo cómo queda un cambio de tokens. |
-| Galería clásica | `classic-gallery` | Galería con título centrado, categorías en pestañas y una rejilla uniforme. |
 | Galería mixta | `mixed-gallery` | Galería editorial con fotos de una y dos columnas. |
-| Galería lateral | `side-gallery` | Presentación con texto y cifras a un lado y una rejilla de fotos al otro. |
 | Galería de producto | `product-gallery` | Escaparate con presentación partida y productos con precio. |
 | Portada con galería | `gallery-hero` | Portada con un mensaje, dos acciones y tres fotos. |
-| Portada centrada | `centered-hero` | Portada con un mensaje, dos acciones y una foto grande. |
 | Biblioteca | `library` | Biblioteca de recursos con búsqueda, filtro, orden y tarjetas agrupadas. |
 | Chat de IA | `ai-chat` | Conversación con un asistente y el documento que genera, lado a lado. |
 | Inicio de chat de IA | `ai-chat-landing` | Saludo, cuadro para escribir, sugerencias y conversaciones recientes. |
@@ -106,19 +94,12 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Precios | `pricing` | Planes con uno recomendado, comparativa configurable y preguntas frecuentes. |
 | Pie sencillo | `footer-simple` | Marca, enlaces, aviso legal y redes en dos filas. Para productos con pocas páginas. |
 | Pie en columnas | `footer-columns` | Marca con redes y tres grupos de enlaces. Para tiendas y sitios con muchas páginas. |
-| Pie con suscripción | `footer-newsletter` | Alta en el boletín junto a los grupos de enlaces. |
-| Pie con llamada a la acción | `footer-cta` | Una última invitación a actuar antes de los enlaces. Para portadas y páginas de venta. |
-| Pie oscuro | `footer-dark` | El pie en columnas, oscuro también en modo claro. Para separar el final de la página sin añadir piezas. |
 | Cabecera simple | `header-simple` | Marca, tres enlaces y las acciones de cuenta. Cabecera sin portada. |
-| Cabecera con aviso | `header-banner` | Un anuncio que se puede cerrar sobre la navegación con paneles. Cabecera sin portada. |
 | Cabecera de tienda | `header-store` | Búsqueda, cesta, cuenta y una fila de categorías. Cabecera sin portada. |
 | Cabecera con portada a dos columnas | `header-hero-split` | Mensaje y dos acciones junto a una foto. Cabecera con portada. |
 | Cabecera con portada de alta | `header-hero-signup` | Mensaje centrado y el correo para empezar. Cabecera con portada. |
 | Cabecera con portada de búsqueda | `header-hero-search` | Para un centro de ayuda o una documentación. Cabecera con portada. |
 | Cabecera con foto de fondo | `header-hero-photo` | Foto a todo el ancho y el mensaje en un panel opaco. Cabecera con portada. |
-| Cabecera con vista de producto | `header-hero-product` | Titular, dos acciones y el producto hecho con componentes. Cabecera con portada. |
-| Cabecera con opinión de cliente | `header-hero-testimonial` | Mensaje, una acción, la voz de un cliente y una foto. Cabecera con portada. |
-| Cabecera de campaña | `header-hero-offer` | Una oferta sobre foto y tres garantías. Cabecera con portada. |
 
 ## Componentes
 

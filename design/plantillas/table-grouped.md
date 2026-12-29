@@ -16,6 +16,10 @@ App Header, Page Header, Dialog, Field, Select, Search Field, Popover, Radio Gro
 
 Cada grupo es un botón con `aria-expanded`. «Vista» cambia la agrupación.
 
+## Opción: con totales por grupo
+
+Para presupuestos: la fila de cada grupo suma sus cifras y lleva un Progress con lo consumido. Los importes van a la derecha con `tabular-nums`. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/table-collapsible.tsx).
+
 ## Instalar
 
 ```sh

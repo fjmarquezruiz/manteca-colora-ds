@@ -23,7 +23,7 @@ export default function GalleryHeroTemplate() {
           </div>
           <div className="flex flex-wrap justify-center gap-2">
             <Button asChild><a href="?t=product-gallery">Ver la colección</a></Button>
-            <Button asChild variant="secondary"><a href="?t=side-gallery">Conocer el taller</a></Button>
+            <Button asChild variant="secondary"><a href="?t=mixed-gallery">Conocer el taller</a></Button>
           </div>
         </div>
         {/* En móvil, una grande y dos a su lado, para que las tres se vean sin desplazar mucho. */}
