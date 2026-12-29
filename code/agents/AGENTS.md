@@ -80,7 +80,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Muestrario de temas | `theme-showcase` | Casi todo el sistema en una tienda, para ver de un vistazo cómo queda un cambio de tokens. |
 | Galería mixta | `mixed-gallery` | Galería editorial con fotos de una y dos columnas. |
 | Galería de producto | `product-gallery` | Escaparate con presentación partida y productos con precio. |
-| Portada con galería | `gallery-hero` | Portada con un mensaje, dos acciones y tres fotos. |
+| Portada con galería | `gallery-hero` | Título grande, una acción y tres fotos a sangre. |
 | Biblioteca | `library` | Biblioteca de recursos con búsqueda, filtro, orden y tarjetas agrupadas. |
 | Chat de IA | `ai-chat` | Conversación con un asistente y el documento que genera, lado a lado. |
 | Inicio de chat de IA | `ai-chat-landing` | Saludo, cuadro para escribir, sugerencias y conversaciones recientes. |
@@ -96,10 +96,10 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Pie en columnas | `footer-columns` | Marca con redes y tres grupos de enlaces. Para tiendas y sitios con muchas páginas. |
 | Cabecera simple | `header-simple` | Marca, tres enlaces y las acciones de cuenta. Cabecera sin portada. |
 | Cabecera de tienda | `header-store` | Búsqueda, cesta, cuenta y una fila de categorías. Cabecera sin portada. |
-| Cabecera con portada a dos columnas | `header-hero-split` | Mensaje y dos acciones junto a una foto. Cabecera con portada. |
-| Cabecera con portada de alta | `header-hero-signup` | Mensaje centrado y el correo para empezar. Cabecera con portada. |
+| Cabecera con portada a dos columnas | `header-hero-split` | Una pieza, su título y una acción junto a una foto a sangre. Cabecera con portada. |
+| Cabecera con portada de alta | `header-hero-signup` | Mensaje y correo para empezar, junto a una foto a sangre. Cabecera con portada. |
 | Cabecera con portada de búsqueda | `header-hero-search` | Para un centro de ayuda o una documentación. Cabecera con portada. |
-| Cabecera con foto de fondo | `header-hero-photo` | Foto a todo el ancho y el mensaje en un panel opaco. Cabecera con portada. |
+| Cabecera con foto de fondo | `header-hero-photo` | Foto a sangre arriba y el mensaje debajo, nunca encima. Cabecera con portada. |
 
 ## Componentes
 

@@ -8,6 +8,7 @@
 | `font/family/mono` | Google Sans Code | `font-mono` |
 
 - Estilos de texto: `{xs, sm, base, lg, xl, 2xl … 9xl}/{regular, medium, bold}`. Usan `font/size/*` y `font/line-height/*`, equivalentes a `text-*` de Tailwind.
+- `6xl/bold` y `7xl/bold`: solo títulos de portada ([layout.md](layout.md#portadas)).
 - En código, las dos familias se cargan con `@fontsource` desde `globals.css`: Inter en 400, 500 y 600; Google Sans Code en 400 y 700.
 - En código, los archivos web de Inter no traen ⌘ ⇧ ⌥ ← → ✓: se dibujan con otra fuente. Para flechas y marcas, usa un icono.
 - Código: `mono/sm/regular` (`font-mono text-sm`). Lo usa Code Block.

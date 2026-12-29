@@ -109,7 +109,7 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | Muestrario de temas | `theme-showcase` | Documentación | Casi todo el sistema | — |
 | Galería mixta | `mixed-gallery` | Galerías | Aspect Ratio | — |
 | Galería de producto | `product-gallery` | Galerías | Card, Aspect Ratio | — |
-| Portada con galería | `gallery-hero` | Portadas | Aspect Ratio, Button | — |
+| Portada con galería | `gallery-hero` | Portadas | App Header, Button | — |
 | Biblioteca | `library` | Galerías | Search Field, Toggle Group, Card | — |
 
 ## Fase 6. Aplicaciones
@@ -146,7 +146,7 @@ Piezas de página que se combinan con las demás plantillas. Hechas: código, re
 | Pie en columnas | `footer-columns` | Secciones | Link, IconButton, Separator | — |
 | Cabecera simple | `header-simple` | Secciones | App Header, Button | — |
 | Cabecera de tienda | `header-store` | Secciones | App Header, Search Field, Navigation Menu | — |
-| Cabecera con portada a dos columnas | `header-hero-split` | Secciones | App Header, Button, Aspect Ratio | — |
+| Cabecera con portada a dos columnas | `header-hero-split` | Secciones | App Header, Button | — |
 | Cabecera con portada de alta | `header-hero-signup` | Secciones | App Header, Field, Input, Button | — |
-| Cabecera con portada de búsqueda | `header-hero-search` | Secciones | App Header, Search Field, Link | — |
-| Cabecera con foto de fondo | `header-hero-photo` | Secciones | App Header, Card, Button | — |
+| Cabecera con portada de búsqueda | `header-hero-search` | Secciones | App Header, Search Field, Button | — |
+| Cabecera con foto de fondo | `header-hero-photo` | Secciones | App Header, Button | — |

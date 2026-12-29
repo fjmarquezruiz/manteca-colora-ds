@@ -236,6 +236,16 @@ typography:
     fontSize: "36px"
     fontWeight: 600
     lineHeight: 1.111
+  title-6xl:
+    fontFamily: "Inter"
+    fontSize: "60px"
+    fontWeight: 600
+    lineHeight: 1
+  title-7xl:
+    fontFamily: "Inter"
+    fontSize: "72px"
+    fontWeight: 600
+    lineHeight: 1
 rounded:
   none: "0px"
   xs: "2px"
