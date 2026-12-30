@@ -1,8 +1,8 @@
 import { AppHeader } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Brand, contentId, Photo } from "./app-shell"
-import { alignedHeader, ContentSlot } from "./page-parts"
+import { cn } from "@/lib/utils"
+import { Brand, contentId } from "./app-shell"
+import { ContentSlot, CoverKicker, CoverPhoto, coverPlane, coverScreen, coverTitle } from "./page-parts"
 
 const navigation = [
   { label: "Colección", href: "#coleccion" },
@@ -10,29 +10,27 @@ const navigation = [
   { label: "Visítanos", href: "#visitanos" },
 ]
 
-/** Plantilla de cabecera con foto de fondo: el mensaje va en un panel opaco, legible sobre cualquier foto. */
+/** Plantilla de portada con foto a sangre: la foto arriba y el mensaje debajo, nunca encima. */
 export default function HeaderHeroPhotoTemplate() {
   return (
-    <div className="min-h-svh bg-background text-foreground">
-      <AppHeader className={alignedHeader} brand={<Brand />} contentId={contentId} navigation={navigation} actions={<Button asChild variant="ghost" size="sm"><a href="?t=login">Entrar</a></Button>} />
-      <section aria-labelledby="portada" className="relative border-b">
-        {/* En estrecho la foto va arriba y el panel la pisa; desde md llena el fondo. */}
-        <div className="h-72 md:absolute md:inset-0 md:h-auto">
-          <Photo name="pendant" ratio={16 / 9} width={2400} className="object-[75%_90%]" />
-        </div>
-        <div className="relative mx-auto w-full max-w-6xl p-4 md:px-8 md:py-24">
-          <Card className="-mt-16 items-start gap-6 md:mt-0 md:max-w-md">
-            <div className="flex flex-col gap-2">
-              <h1 id="portada" className="text-4xl font-bold text-balance">Luz cálida para las tardes largas</h1>
-              <p className="text-base text-pretty text-muted-foreground">Lámparas tejidas a mano, una a una. Envío gratis en la península.</p>
+    <div className="bg-background text-foreground">
+      <div className={coverScreen}>
+        <AppHeader brand={<Brand />} contentId={contentId} navigation={navigation} actions={<Button asChild variant="ghost" size="sm"><a href="?t=login">Entrar</a></Button>} />
+        <section aria-labelledby="portada" className="flex flex-1 flex-col border-b">
+          <CoverPhoto name="pendant" ratio={16 / 9} className="flex-1" imgClassName="object-[78%_90%]" />
+          <div className={cn(coverPlane, "grid items-end gap-6 lg:grid-cols-12 lg:gap-8")}>
+            <div className="flex flex-col gap-4 lg:col-span-8">
+              <CoverKicker>Iluminación</CoverKicker>
+              <h1 id="portada" className={coverTitle}>Luz para las tardes largas</h1>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild><a href="?t=product-gallery">Ver lámparas</a></Button>
-              <Button asChild variant="secondary"><a href="?t=mixed-gallery">Conocer el taller</a></Button>
+            <div className="flex flex-col items-start gap-4 lg:col-span-4">
+              <p className="text-lg text-pretty">Lámparas tejidas a mano, una a una.</p>
+              <Button asChild size="lg"><a href="?t=product-gallery">Ver lámparas</a></Button>
+              <p className="text-xs text-muted-foreground">Datos de ejemplo.</p>
             </div>
-          </Card>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
       <ContentSlot title="Catálogo" />
     </div>
   )

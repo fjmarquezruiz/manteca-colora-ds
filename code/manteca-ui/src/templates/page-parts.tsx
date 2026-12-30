@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Link } from "@/components/ui/link"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
-import { Brand, contentId } from "./app-shell"
+import { Brand, contentId, Photo } from "./app-shell"
 
 /** Cabecera mínima de portadas y documentación pública: marca y un enlace. */
 export function SiteHeader({ link = "Entrar", href = "?t=login" }: { link?: string; href?: string }) {
@@ -201,5 +201,33 @@ export function ContentSlot({ title }: { title: string }) {
         </EmptyHeader>
       </Empty>
     </main>
+  )
+}
+
+/** Título de portada: 36 px en móvil, 60 desde 768 y 72 desde 1024. */
+export const coverTitle = "text-4xl font-bold text-balance md:text-6xl lg:text-7xl"
+
+/** Relleno del plano de texto de una portada. */
+export const coverPlane = "p-4 py-8 md:p-8 lg:p-12"
+
+/** Primera pantalla de una portada: la cabecera y el cartel llenan la ventana. */
+export const coverScreen = "flex min-h-svh flex-col"
+
+/** Categoría sobre el título de una portada, con el punto de marca. */
+export function CoverKicker({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="flex items-center gap-2 text-sm font-medium">
+      <span aria-hidden className="size-2 shrink-0 rounded-full bg-brand" />
+      {children}
+    </p>
+  )
+}
+
+/** Foto a sangre de una portada: llena su hueco. `imgClassName` fija qué parte se ve al recortar. */
+export function CoverPhoto({ className, imgClassName, ...photo }: React.ComponentProps<typeof Photo> & { imgClassName?: string }) {
+  return (
+    <div className={cn("relative min-h-64", className)}>
+      <Photo width={2000} {...photo} className={cn("absolute inset-0", imgClassName)} />
+    </div>
   )
 }

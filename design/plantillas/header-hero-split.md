@@ -2,19 +2,19 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2373-12950) · [Código](../../code/manteca-ui/src/templates/header-hero-split.tsx) · [Plan](../../inventario/plantillas.md)
 
-Mensaje y dos acciones junto a una foto. Cabecera con portada.
+Una pieza, su título y una acción junto a una foto a sangre. Cabecera con portada.
 
 ## Piezas
 
-App Header, Button y Aspect Ratio.
+App Header y Button.
 
 ## Layout
 
-Desde 1024 px, texto en 5 columnas y foto en 7. Debajo, el texto va antes que la foto. Sigue [layout.md](../layout.md).
+Desde 1024 px, dos mitades. Debajo, la foto va arriba y el texto debajo. Llena la primera pantalla. Es un cartel: título `text-4xl`, `6xl` desde 768 y `7xl` desde 1024, punto de marca sobre la categoría y ninguna superficie en `brand`. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 
-Una sola acción principal, en la portada; «Entrar» es `ghost`. La foto tiene texto alternativo.
+Una sola acción principal; «Entrar» es `ghost`. La foto tiene texto alternativo.
 
 ## Fotos
 
@@ -24,7 +24,7 @@ De Unsplash, con [licencia libre](https://unsplash.com/license). Son de ejemplo:
 
 ## Opción: con opinión de cliente
 
-Debajo de las acciones, separada con `Separator`. Publica solo citas reales y con permiso. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/header-hero-testimonial.tsx).
+Debajo de la acción, separada con `Separator`. Publica solo citas reales y con permiso. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/header-hero-testimonial.tsx).
 
 ```tsx
 import { Separator } from "@/components/ui/separator"

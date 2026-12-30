@@ -164,6 +164,15 @@ Si una pieza depende de su hueco y no de la pantalla, usa container queries (`@c
 - **Barras:** solo hay dos, las de [Scroll Area](componentes/scroll-area.md): `default` y `soft`. El scroll nativo (tablas, diálogos, listas, código) ya es `soft` desde `globals.css`; si hace falta la `default`, usa Scroll Area. Ningún componente ni plantilla define la suya, en código ni en Figma.
 - **Saltos:** todo salto a un sitio (índice «En esta página», ancla, «Ir al final») es suave, desde `globals.css`. Sin animación: con movimiento reducido, al cambiar de página, al seguir contenido que va llegando y al recorrer con las flechas una lista o un menú.
 
+## Portadas
+
+Una portada es un cartel: llena la primera pantalla, con foto a sangre y un plano de fondo.
+
+- Título grande: `4xl/bold`, `6xl/bold` desde 768 px y `7xl/bold` desde 1024.
+- Encima, la categoría con un punto `brand`. No se pintan planos en `brand`.
+- Una sola acción. El texto nunca va sobre la foto.
+- Los datos inventados llevan «Datos de ejemplo».
+
 ## Sí y no
 
 | Sí | No |

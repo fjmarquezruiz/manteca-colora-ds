@@ -4,6 +4,10 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 4.1.0 · 2026-12-29
+
+Las cinco portadas (con galería, a dos columnas, de alta, de búsqueda y con foto de fondo) pasan a ser carteles: foto a sangre, título de 72 px (`7xl/bold`, estilo ya existente), punto de marca y una sola acción. Código, fichas y Figma. Sin componentes ni tokens nuevos.
+
 ## 4.0.0 · 2026-12-29
 
 Menos plantillas: de 74 a 55, para quitar las que repetían estructura. **Rompe la instalación** de las 19 que salen del registro; su código sigue en la versión 3.12.0.

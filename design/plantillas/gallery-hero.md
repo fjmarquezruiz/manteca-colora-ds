@@ -2,15 +2,15 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2369-12370) · [Código](../../code/manteca-ui/src/templates/gallery-hero.tsx) · [Plan](../../inventario/plantillas.md)
 
-Portada con un mensaje, dos acciones y tres fotos.
+Título grande, una acción y tres fotos a sangre.
 
 ## Piezas
 
-Button, Link y Aspect Ratio.
+App Header y Button.
 
 ## Layout
 
-Tres fotos 3:4 en fila desde 768 px; en móvil, una grande y dos debajo. Sigue [layout.md](../layout.md).
+El mensaje arriba (título en 8 columnas y acción en 4 desde 1024 px) y las fotos llenan el resto de la primera pantalla. En estrecho, una foto grande y dos debajo. Es un cartel: título `text-4xl`, `6xl` desde 768 y `7xl` desde 1024, punto de marca sobre la categoría y ninguna superficie en `brand`. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 

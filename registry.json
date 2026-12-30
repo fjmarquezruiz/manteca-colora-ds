@@ -2243,8 +2243,8 @@
       "name": "gallery-hero",
       "type": "registry:block",
       "registryDependencies": [
+        "fjmarquezruiz/manteca-colora-ds/app-header",
         "fjmarquezruiz/manteca-colora-ds/app-shell",
-        "fjmarquezruiz/manteca-colora-ds/aspect-ratio",
         "fjmarquezruiz/manteca-colora-ds/button",
         "fjmarquezruiz/manteca-colora-ds/page-parts",
         "fjmarquezruiz/manteca-colora-ds/utils"
@@ -2263,8 +2263,8 @@
         "fjmarquezruiz/manteca-colora-ds/app-header",
         "fjmarquezruiz/manteca-colora-ds/app-shell",
         "fjmarquezruiz/manteca-colora-ds/button",
-        "fjmarquezruiz/manteca-colora-ds/card",
-        "fjmarquezruiz/manteca-colora-ds/page-parts"
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/utils"
       ],
       "files": [
         {
@@ -2280,9 +2280,9 @@
         "fjmarquezruiz/manteca-colora-ds/app-header",
         "fjmarquezruiz/manteca-colora-ds/app-shell",
         "fjmarquezruiz/manteca-colora-ds/button",
-        "fjmarquezruiz/manteca-colora-ds/link",
         "fjmarquezruiz/manteca-colora-ds/page-parts",
-        "fjmarquezruiz/manteca-colora-ds/search-field"
+        "fjmarquezruiz/manteca-colora-ds/search-field",
+        "fjmarquezruiz/manteca-colora-ds/utils"
       ],
       "files": [
         {
@@ -2302,7 +2302,8 @@
         "fjmarquezruiz/manteca-colora-ds/input",
         "fjmarquezruiz/manteca-colora-ds/label",
         "fjmarquezruiz/manteca-colora-ds/page-parts",
-        "fjmarquezruiz/manteca-colora-ds/toast"
+        "fjmarquezruiz/manteca-colora-ds/toast",
+        "fjmarquezruiz/manteca-colora-ds/utils"
       ],
       "files": [
         {
@@ -2317,9 +2318,9 @@
       "registryDependencies": [
         "fjmarquezruiz/manteca-colora-ds/app-header",
         "fjmarquezruiz/manteca-colora-ds/app-shell",
-        "fjmarquezruiz/manteca-colora-ds/aspect-ratio",
         "fjmarquezruiz/manteca-colora-ds/button",
-        "fjmarquezruiz/manteca-colora-ds/page-parts"
+        "fjmarquezruiz/manteca-colora-ds/page-parts",
+        "fjmarquezruiz/manteca-colora-ds/utils"
       ],
       "files": [
         {

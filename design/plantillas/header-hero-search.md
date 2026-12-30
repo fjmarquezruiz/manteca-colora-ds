@@ -6,15 +6,15 @@ Para un centro de ayuda o una documentación. Cabecera con portada.
 
 ## Piezas
 
-App Header, Search Field, Link y Button.
+App Header, Search Field y Button.
 
 ## Layout
 
-Portada centrada en 65 caracteres, con filete debajo. Sigue [layout.md](../layout.md).
+Título y buscador sobre `layer-02`, y debajo cuatro temas separados por filetes: una, dos o cuatro columnas según el ancho. Es un cartel: título `text-4xl`, `6xl` desde 768 y `7xl` desde 1024, punto de marca sobre la categoría y ninguna superficie en `brand`. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 
-El buscador es el foco de la vista; «Contactar» es `secondary`. Los temas frecuentes son enlaces.
+El buscador es el foco de la vista; «Contactar» es `secondary`. Cada tema es un enlace con foco visible.
 
 ## Instalar
 
