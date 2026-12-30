@@ -48,7 +48,7 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 | --- | --- | --- | --- | --- |
 | Login | `login` | Acceso | Field, Input, Password Input, Button, Link, Alert | — |
 | Ajustes | `settings` | Ajustes | App Header, Page Header, Form Section, Field, Textarea, Settings Row, Switch, Select, Avatar, Alert Dialog | — |
-| Dashboard | `dashboard` | Dashboards | App Header, Page Header, Stat Card, Chart, Table, Progress | — |
+| Dashboard | `dashboard` | Dashboards | App Header, Page Header, Description List, Chart, Table, Progress | — |
 | Tabla con filtros | `table-filter` | Tablas | Page Header, Filter Bar, Select, Data Table, Avatar, Tag, Sheet, Drawer | — |
 | Detalle de registro | `detail-page` | Detalle | Page Header, Tabs, Item, Description List, Timeline, Field, Textarea, Tag, Alert Dialog | — |
 | Asistente paso a paso | `form-wizard` | Formularios | Stepper, Field, Select, Choice Card, Radio Group, Description List, Toast | — |
@@ -104,7 +104,7 @@ Hechas: código, registro, catálogo, fichas y pantallas en Figma a 1280 y 360 p
 
 | Plantilla | Id | Categoría | Piezas principales | Falta |
 | --- | --- | --- | --- | --- |
-| Documentación | `documentation` | Documentación | Card, Link | — |
+| Documentación | `documentation` | Documentación | Item, Search Field | — |
 | Documentación técnica | `documentation-technical` | Documentación | Code Block, Scroll Area | — |
 | Muestrario de temas | `theme-showcase` | Documentación | Casi todo el sistema | — |
 | Galería mixta | `mixed-gallery` | Galerías | Aspect Ratio | — |

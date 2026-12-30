@@ -1,5 +1,4 @@
 import * as React from "react"
-import { IconClock, IconPlant, IconTruck } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldDescription, FieldMessage } from "@/components/ui/field"
@@ -11,16 +10,11 @@ import { Textarea } from "@/components/ui/textarea"
 import { Toaster, toast } from "@/components/ui/toast"
 import { MinimalHeader, useFormErrors } from "./app-shell"
 
-const reasons = [
-  { icon: IconClock, title: "Respuesta en un día", text: "Te escribimos con precio y disponibilidad." },
-  { icon: IconPlant, title: "Hecho esa mañana", text: "Horneamos de madrugada lo que sale por la puerta." },
-  { icon: IconTruck, title: "Te lo llevamos", text: "Reparto en la ciudad desde 60 €." },
-]
 const needs = ["Pan", "Bollería", "Tartas", "Desayunos", "Otra cosa"]
 const budgets = ["Menos de 100 €", "De 100 a 300 €", "De 300 a 1.000 €", "Más de 1.000 €"]
 const sources = ["Paso por la tienda", "Me lo recomendaron", "Buscando en internet"]
 
-/** Plantilla de contacto: qué se ofrece y un formulario de una columna. */
+/** Plantilla de contacto: lo que se ofrece en una línea y un formulario de una columna. */
 export default function ContactFormTemplate() {
   const { errors, check, clear } = useFormErrors()
   const [key, setKey] = React.useState(0)
@@ -37,17 +31,8 @@ export default function ContactFormTemplate() {
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 p-4 md:p-8">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold">Cuéntanos tu encargo</h1>
-          <p className="text-sm text-muted-foreground">Para una fiesta, una oficina o tu cafetería.</p>
+          <p className="text-sm text-muted-foreground">Te respondemos en un día. Horneamos esa mañana y repartimos en la ciudad desde 60 €.</p>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {reasons.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex flex-col gap-2 text-sm">
-              <Icon aria-hidden className="size-5" />
-              <span className="font-medium">{title}</span>
-              <span className="text-muted-foreground">{text}</span>
-            </li>
-          ))}
-        </ul>
         <form key={key} noValidate onSubmit={submit} className="flex flex-col gap-6 border-t pt-8">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field>

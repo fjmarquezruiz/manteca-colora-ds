@@ -2,15 +2,15 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2280-1836) · [Código](../../code/manteca-ui/src/templates/dashboard.tsx) · [Plan](../../inventario/plantillas.md)
 
-Cifras clave con tendencia, visitas del día, de dónde vienen y lo más vendido.
+Ventas como cifra principal, el resto de cifras en lista, visitas del día, de dónde vienen y lo más vendido.
 
 ## Piezas
 
-App Header, Page Header, Chart, Stat Card, Card, Table, Progress y Toast.
+App Header, Page Header, Chart, Description List, Badge, Card, Table, Progress y Toast.
 
 ## Layout
 
-`max-w-7xl` y container queries: cifras en 1, 2 o 4 columnas; gráficos y listas en 1 o 2. Sigue [layout.md](../layout.md).
+`max-w-7xl` y container queries: la cifra principal ocupa un tercio y la lista dos, o se apilan; gráficos y listas en 1 o 2. Las cifras no llevan tarjeta ni minigráfico. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 
@@ -18,7 +18,7 @@ Cada gráfico tiene título, periodo y «Ver datos» como alternativa en tabla.
 
 ## Opción: comparar periodos
 
-Un `Select` en las acciones de Page Header que cambia la tendencia y la descripción de cada Stat Card. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/dashboard-comparison.tsx).
+Un `Select` en las acciones de Page Header que cambia la tendencia de cada cifra y el texto de la principal. [Ejemplo completo](https://github.com/fjmarquezruiz/manteca-colora-ds/blob/2ada4f4f47dd4a1a767954362f6450fadbc94a7f/code/manteca-ui/src/templates/dashboard-comparison.tsx).
 
 ```tsx
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"

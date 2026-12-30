@@ -6,11 +6,11 @@ Embudo de compra, conversión por semana y cuánta gente vuelve.
 
 ## Piezas
 
-Page Header, Select, Stat Card, Card, Chart, Description List, Table y Badge.
+Page Header, Select, Card, Chart, Description List, Table y Badge.
 
 ## Layout
 
-Cifras en 1, 2 o 4 columnas y dos gráficas en paralelo según el ancho. La tabla de retención se desplaza en horizontal si no cabe. Sigue [layout.md](../layout.md).
+Dos gráficas en paralelo según el ancho; las tasas de cada paso, con su cambio, van en una lista bajo el embudo. La tabla de retención se desplaza en horizontal si no cabe. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 

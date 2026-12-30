@@ -6,17 +6,9 @@ import { Chart } from "@/components/ui/chart"
 import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
 import { PageHeader } from "@/components/ui/page-header"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { StatCard } from "@/components/ui/stat-card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Toaster, toast } from "@/components/ui/toast"
-import { AppShell, Section } from "./app-shell"
-
-const stats = [
-  { label: "De visita a cuenta", value: "32,1 %", trend: { value: "1,8 puntos", direction: "up" as const } },
-  { label: "De cuenta a cesta", value: "54,9 %", trend: { value: "2,4 puntos", direction: "up" as const } },
-  { label: "De cesta a compra", value: "40,3 %", trend: { value: "1,1 puntos", direction: "down" as const } },
-  { label: "Repiten en 4 semanas", value: "43,2 %", trend: { value: "3,6 puntos", direction: "up" as const } },
-]
+import { AppShell, Section, TrendBadge } from "./app-shell"
 
 const funnel = [
   { Paso: "Visitan", Personas: 128400 },
@@ -25,7 +17,12 @@ const funnel = [
   { Paso: "Compran", Personas: 9120 },
   { Paso: "Repiten", Personas: 3940 },
 ]
-const steps = [["De visitar a crear cuenta", "32,1 %"], ["De cuenta a cesta", "54,9 %"], ["De cesta a compra", "40,3 %"], ["De comprar a repetir", "43,2 %"]]
+const steps = [
+  { term: "De visitar a crear cuenta", value: "32,1 %", trend: { value: "1,8 puntos", direction: "up" as const } },
+  { term: "De cuenta a cesta", value: "54,9 %", trend: { value: "2,4 puntos", direction: "up" as const } },
+  { term: "De cesta a compra", value: "40,3 %", trend: { value: "1,1 puntos", direction: "down" as const } },
+  { term: "De comprar a repetir", value: "43,2 %", trend: { value: "3,6 puntos", direction: "up" as const } },
+]
 
 const weeks = Array.from({ length: 12 }, (_, i) => ({
   Semana: `S${i + 1}`,
@@ -77,15 +74,16 @@ export default function DashboardCohortFunnelTemplate() {
         }
       />
       <div className="@container flex flex-col gap-8">
-        <section aria-label="Cifras clave" className="grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-4">
-          {stats.map((s) => <StatCard key={s.label} size="sm" description="frente al periodo anterior" {...s} />)}
-        </section>
         <div className="grid gap-4 @4xl:grid-cols-2">
           <Card size="sm" className="min-w-0">
-            <CardHeader><CardTitle>Embudo de compra</CardTitle><CardDescription>Personas en cada paso.</CardDescription></CardHeader>
+            <CardHeader><CardTitle>Embudo de compra</CardTitle><CardDescription>Personas en cada paso y cambio frente al periodo anterior.</CardDescription></CardHeader>
             <Chart label="Personas por paso" type="bar-horizontal" category="Paso" data={funnel} series={[{ key: "Personas", label: "Personas" }]} />
             <DescriptionList size="sm" variant="divided">
-              {steps.map(([term, value]) => <DescriptionItem key={term} term={term} className="tabular-nums">{value}</DescriptionItem>)}
+              {steps.map((s) => (
+                <DescriptionItem key={s.term} term={s.term}>
+                  <span className="flex items-center justify-between gap-4"><span className="font-medium tabular-nums">{s.value}</span><TrendBadge {...s.trend} /></span>
+                </DescriptionItem>
+              ))}
             </DescriptionList>
           </Card>
           <Card size="sm" className="min-w-0">

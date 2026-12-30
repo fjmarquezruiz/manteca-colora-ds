@@ -20,7 +20,6 @@ const modules = [
   { title: "Secado, esmalte y horno", time: "59 min", lessons: [["Secar sin grietas", "14 min"], ["Esmaltar por inmersión", "25 min"], ["Las dos cocciones", "20 min"]] },
 ]
 const skills = ["Amasado", "Centrado", "Torneado", "Asas", "Esmaltado"]
-const ratings = [["Contenido", 4.9], ["Prácticas", 4.8], ["Claridad", 4.9], ["Ritmo", 4.6]] as const
 const reviews = [
   { name: "Diana Yuste", when: "hace 2 semanas", text: "Por fin consigo centrar. La lección de errores frecuentes vale el curso entero." },
   { name: "Javi Soler", when: "hace un mes", text: "Se ven las manos de cerca y se explica por qué pasa cada cosa, no solo cómo." },
@@ -37,17 +36,16 @@ export default function CourseDetailTemplate() {
     <AppShell current="Resumen">
       <PageHeader
         title="Curso de torno: tazas y cuencos"
-        tag={<span className="flex gap-2"><Badge variant="warning">Más vendido</Badge><Badge variant="secondary">Iniciación</Badge></span>}
-        description="4,8 de 5 con 1.284 opiniones. 3.840 alumnos. 4 h 7 min en 13 lecciones."
+        tag={<Badge variant="secondary">Iniciación</Badge>}
+        description="4 h 7 min en 13 lecciones."
       />
       <div className="grid items-start gap-8 lg:grid-cols-3">
         <Card asChild className="lg:sticky lg:top-8 lg:order-last">
           <aside aria-label="Matrícula">
-            <p className="flex flex-wrap items-center gap-2">
-              <span className="text-2xl font-bold">89,00 €</span>
-              <s className="text-muted-foreground"><span className="sr-only">Antes </span>129,00 €</s>
-              <Badge variant="info">Oferta</Badge>
-            </p>
+            <div className="flex flex-col gap-1">
+              <p className="text-2xl font-bold">89,00 €</p>
+              <p className="text-sm text-muted-foreground">Datos de ejemplo.</p>
+            </div>
             {enrolled && (
               <div className="flex flex-col gap-1.5 text-sm">
                 <p>Vas por 1 de 13 lecciones.</p>
@@ -104,20 +102,12 @@ export default function CourseDetailTemplate() {
               <Avatar size="lg" aria-hidden><AvatarFallback>GF</AvatarFallback></Avatar>
               <div className="text-sm">
                 <p className="font-medium">Gabriela Fernández</p>
-                <p className="text-muted-foreground">Ceramista. 4 cursos, 12.840 alumnos.</p>
+                <p className="text-muted-foreground">Ceramista.</p>
               </div>
             </div>
             <p className="max-w-prose text-sm">Lleva nueve años con taller propio en Málaga. Hace la vajilla de varios restaurantes y enseña como le habría gustado aprender.</p>
           </Section>
-          <Section divider title="Opiniones" description="4,8 de 5 con 1.284 opiniones.">
-            <ul className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
-              {ratings.map(([name, value]) => (
-                <li key={name} className="flex flex-col gap-1.5">
-                  <span className="flex justify-between"><span>{name}</span><span className="tabular-nums">{value.toLocaleString("es-ES")}</span></span>
-                  <Progress size="sm" aria-label={name} value={value} max={5} />
-                </li>
-              ))}
-            </ul>
+          <Section divider title="Opiniones" description="Opiniones de ejemplo.">
             <div className="grid gap-4 sm:grid-cols-2">
               {reviews.map((r) => (
                 <Card key={r.name} size="sm">

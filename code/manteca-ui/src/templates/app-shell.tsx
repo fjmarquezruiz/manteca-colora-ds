@@ -1,6 +1,7 @@
 import * as React from "react"
-import { IconSettings, IconUser } from "@tabler/icons-react"
+import { IconArrowDown, IconArrowUp, IconSettings, IconUser } from "@tabler/icons-react"
 import { AppHeader } from "@/components/ui/app-header"
+import { Badge } from "@/components/ui/badge"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { UserMenu } from "@/components/ui/user-menu"
 import { cn } from "@/lib/utils"
@@ -101,6 +102,18 @@ export function Section({ title, description, tag, actions, divider, className, 
       </div>
       {children}
     </section>
+  )
+}
+
+/** Cambio de una cifra frente al periodo anterior. Subir es bueno salvo que `tone` diga otra cosa. */
+export function TrendBadge({ value, direction, tone }: { value: string; direction: "up" | "down"; tone?: "success" | "danger" }) {
+  const up = direction === "up"
+  return (
+    <Badge variant={tone ?? (up ? "success" : "danger")}>
+      {up ? <IconArrowUp aria-hidden /> : <IconArrowDown aria-hidden />}
+      <span className="sr-only">{up ? "Sube" : "Baja"} </span>
+      {value}
+    </Badge>
   )
 }
 
