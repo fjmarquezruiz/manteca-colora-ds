@@ -6,11 +6,11 @@ Estado de la tienda: cifras y gráficas, con los avisos siempre a la vista.
 
 ## Piezas
 
-App Header, Page Header, Toggle Group, Stat Card, Card, Chart, Item, Badge, Empty y Toast.
+App Header, Page Header, Toggle Group, Description List, Card, Chart, Item, Badge, Empty y Toast.
 
 ## Layout
 
-Dos tercios para cifras y gráficas y un tercio para avisos y servicios desde 1024 px; debajo, los avisos van primero. Sigue [layout.md](../layout.md).
+Dos tercios para cifras (en lista, sin tarjetas) y gráficas y un tercio para avisos y servicios desde 1024 px; debajo, los avisos van primero. Sigue [layout.md](../layout.md).
 
 ## Comportamiento y accesibilidad
 

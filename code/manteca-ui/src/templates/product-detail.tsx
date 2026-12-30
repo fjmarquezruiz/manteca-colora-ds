@@ -2,7 +2,6 @@ import * as React from "react"
 import { IconArrowLeft } from "@tabler/icons-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Carousel } from "@/components/ui/carousel"
 import { Field } from "@/components/ui/field"
@@ -58,13 +57,9 @@ export default function ProductDetailTemplate() {
         <div className="flex min-w-0 flex-col gap-6">
           <div className="flex flex-col gap-3">
             <h1 className="text-2xl font-bold">Taza Solsticio</h1>
-            <p className="text-sm text-muted-foreground">4,8 de 5, con 128 opiniones</p>
-            <p className="flex flex-wrap items-center gap-2">
-              <span className="text-2xl font-bold">22,00 €</span>
-              <s className="text-muted-foreground"><span className="sr-only">Antes </span>28,00 €</s>
-              <Badge variant="info">Oferta</Badge>
-            </p>
+            <p className="text-2xl font-bold">22,00 €</p>
             <p className="max-w-prose text-sm">Torneado a mano, para el café de cada día. Caben 35 cl y el asa admite tres dedos sin apretar. Cada pieza sale del horno un poco distinta.</p>
+            <p className="text-sm text-muted-foreground">Datos de ejemplo.</p>
           </div>
           <Options label="Esmalte" value={glaze} onChange={setGlaze} options={["Nieve", "Salvia", "Carbón"]} />
           <Options label="Acabado" value={finish} onChange={setFinish} options={["Mate", "Satinado", "Moteado"]} />

@@ -2,7 +2,7 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2372-13943) · [Código](../../code/manteca-ui/src/templates/product-detail.tsx) · [Plan](../../inventario/plantillas.md)
 
-Ficha de producto con fotos, opciones, cantidad y compra.
+Ficha de producto con fotos, opciones, cantidad y compra. El precio va marcado como ejemplo.
 
 ## Piezas
 

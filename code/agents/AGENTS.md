@@ -47,7 +47,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | --- | --- | --- |
 | Login | `login` | Panel de marca, formulario y validación con error de acceso. |
 | Ajustes | `settings` | Menú de secciones; cada una es un formulario o ajustes que se aplican al momento. |
-| Dashboard | `dashboard` | Cifras clave con tendencia, visitas del día, de dónde vienen y lo más vendido. |
+| Dashboard | `dashboard` | Ventas como cifra principal, el resto de cifras en lista, visitas del día, de dónde vienen y lo más vendido. |
 | Tabla con filtros | `table-filter` | Listado de pedidos con búsqueda, filtros, selección, detalle lateral y acciones en lote. |
 | Detalle de registro | `detail-page` | Un pedido con artículos, envío, factura y actividad. Al lado, su contexto: cliente, notas, pedidos anteriores y documentos. |
 | Asistente paso a paso | `form-wizard` | Alta de una tienda en cuatro pasos, a pantalla completa. |
@@ -64,7 +64,7 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Tabla agrupada | `table-grouped` | Tareas por grupos que se pliegan, con agrupación a elegir. |
 | Tabla comparativa | `table-comparison` | Comparación de hasta tres hornos. |
 | Bandeja de entrada | `table-inbox` | Mensajes de clientes en una tabla, con el mensaje abierto al lado. |
-| Contacto | `contact-form` | Formulario de encargos con lo que se ofrece encima. |
+| Contacto | `contact-form` | Formulario de encargos con lo que se ofrece en una línea encima. |
 | Formulario a dos columnas | `form-two-column` | Reserva de un taller, con foto y contacto al lado. |
 | Pago | `payment-form` | Pago en una página con el resumen del pedido. |
 | Asistente en diálogo | `form-wizard-dialog` | Programar un informe en tres pasos sin salir de la página. |
@@ -72,10 +72,10 @@ Antes de montar una pantalla desde cero, mira si hay una plantilla.
 | Alertas | `dashboard-alert-rail` | Estado de la tienda: cifras y gráficas, con los avisos siempre a la vista. |
 | Embudo por cohortes | `dashboard-cohort-funnel` | Embudo de compra, conversión por semana y cuánta gente vuelve. |
 | Progreso | `dashboard-progress` | Seguimiento de un lanzamiento: avance, bloqueos, hitos y líneas de trabajo. |
-| Producto | `product-detail` | Ficha de producto con fotos, opciones, cantidad y compra. |
-| Curso | `course-detail` | Ficha de curso con temario, quién enseña, opiniones y matrícula. |
+| Producto | `product-detail` | Ficha de producto con fotos, opciones, cantidad y compra. El precio va marcado como ejemplo. |
+| Curso | `course-detail` | Ficha de curso con temario, quién enseña, opiniones y matrícula. Las opiniones y el precio van marcados como ejemplo. |
 | Tarea | `work-item-detail` | Detalle de una tarea: descripción, subtareas, archivos, actividad y sus datos. |
-| Documentación | `documentation` | Índice de un centro de ayuda: presentación, búsqueda y temas en tarjetas pulsables. |
+| Documentación | `documentation` | Índice de un centro de ayuda: presentación, búsqueda y temas en dos listas de enlaces. |
 | Documentación técnica | `documentation-technical` | Guía paso a paso de una API, con código, un aviso y una respuesta larga. |
 | Muestrario de temas | `theme-showcase` | Casi todo el sistema en una tienda, para ver de un vistazo cómo queda un cambio de tokens. |
 | Galería mixta | `mixed-gallery` | Galería editorial con fotos de una y dos columnas. |

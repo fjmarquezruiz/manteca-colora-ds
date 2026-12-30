@@ -2,7 +2,7 @@
 
 [Figma](https://www.figma.com/design/veQBRdrfEEu8wRkySlcIzZ/Manteca-Colora-DS-New?node-id=2371-6859) · [Código](../../code/manteca-ui/src/templates/contact-form.tsx) · [Plan](../../inventario/plantillas.md)
 
-Formulario de encargos con lo que se ofrece encima.
+Formulario de encargos con lo que se ofrece en una línea encima.
 
 ## Piezas
 

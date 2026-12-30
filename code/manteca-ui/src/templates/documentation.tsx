@@ -1,8 +1,7 @@
 import * as React from "react"
-import { IconChartBar, IconCreditCard, IconPackage, IconPalette, IconSettings, IconShoppingBag, IconTruck, IconUsers } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { SearchField } from "@/components/ui/search-field"
 import { contentId } from "./app-shell"
 import { SiteHeader } from "./page-parts"
@@ -11,26 +10,26 @@ const groups = [
   {
     title: "Primeros pasos",
     topics: [
-      { title: "Crea tu catálogo", text: "Sube productos, fotos y precios, uno a uno o desde una hoja.", icon: IconShoppingBag },
-      { title: "Cobra tus pedidos", text: "Activa el pago con tarjeta y decide cuándo recibes el dinero.", icon: IconCreditCard },
-      { title: "Configura los envíos", text: "Zonas, tarifas y recogida en el taller.", icon: IconTruck },
-      { title: "Da estilo a tu tienda", text: "Logotipo, colores y la portada que ven tus clientes.", icon: IconPalette },
+      { title: "Crea tu catálogo", text: "Sube productos, fotos y precios, uno a uno o desde una hoja." },
+      { title: "Cobra tus pedidos", text: "Activa el pago con tarjeta y decide cuándo recibes el dinero." },
+      { title: "Configura los envíos", text: "Zonas, tarifas y recogida en el taller." },
+      { title: "Da estilo a tu tienda", text: "Logotipo, colores y la portada que ven tus clientes." },
     ],
   },
   {
     title: "El día a día",
     topics: [
-      { title: "Prepara un pedido", text: "Del aviso de compra a la etiqueta de envío.", icon: IconPackage },
-      { title: "Atiende a tus clientes", text: "Mensajes, devoluciones y reembolsos.", icon: IconUsers },
-      { title: "Entiende tus ventas", text: "Qué significa cada cifra del resumen.", icon: IconChartBar },
-      { title: "Ajusta tu cuenta", text: "Accesos del equipo, avisos y facturación.", icon: IconSettings },
+      { title: "Prepara un pedido", text: "Del aviso de compra a la etiqueta de envío." },
+      { title: "Atiende a tus clientes", text: "Mensajes, devoluciones y reembolsos." },
+      { title: "Entiende tus ventas", text: "Qué significa cada cifra del resumen." },
+      { title: "Ajusta tu cuenta", text: "Accesos del equipo, avisos y facturación." },
     ],
   },
 ]
 
 const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
 
-/** Plantilla de índice de documentación: presentación, búsqueda y temas en tarjetas pulsables. */
+/** Plantilla de índice de documentación: presentación, búsqueda y temas en dos listas de enlaces. */
 export default function DocumentationTemplate() {
   const [query, setQuery] = React.useState("")
   const shown = groups
@@ -59,26 +58,25 @@ export default function DocumentationTemplate() {
             </EmptyHeader>
           </Empty>
         )}
-        {shown.map((g) => (
-          <section key={g.title} aria-label={g.title} className="flex flex-col gap-4">
-            <h2 className="text-base font-bold">{g.title}</h2>
-            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              {g.topics.map(({ title, text, icon: Icon }) => (
-                <li key={title}>
-                  <Card asChild size="sm" className="h-full">
+        <div className="grid gap-8 md:grid-cols-2">
+          {shown.map((g) => (
+            <section key={g.title} aria-label={g.title} className="flex min-w-0 flex-col gap-2">
+              <h2 className="text-base font-bold">{g.title}</h2>
+              <ItemGroup className="-mx-3 w-auto">
+                {g.topics.map(({ title, text }) => (
+                  <Item key={title} asChild size="sm">
                     <a href="?t=documentation-technical">
-                      <Icon aria-hidden className="size-5" />
-                      <CardHeader>
-                        <CardTitle>{title}</CardTitle>
-                        <CardDescription>{text}</CardDescription>
-                      </CardHeader>
+                      <ItemContent>
+                        <ItemTitle className="text-sm">{title}</ItemTitle>
+                        <ItemDescription>{text}</ItemDescription>
+                      </ItemContent>
                     </a>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+                  </Item>
+                ))}
+              </ItemGroup>
+            </section>
+          ))}
+        </div>
       </main>
     </div>
   )

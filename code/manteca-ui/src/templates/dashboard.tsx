@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle } from "@/components/ui/card"
 import { Chart } from "@/components/ui/chart"
+import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
 import { PageHeader } from "@/components/ui/page-header"
 import { Progress } from "@/components/ui/progress"
-import { StatCard } from "@/components/ui/stat-card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Toaster, toast } from "@/components/ui/toast"
-import { AppShell, Section } from "./app-shell"
+import { AppShell, Section, TrendBadge } from "./app-shell"
 
 const visits = Array.from({ length: 16 }, (_, i) => ({
   Hora: `${String((i * 90 + 840) / 60 % 24 | 0).padStart(2, "0")}:${i % 2 ? "30" : "00"}`,
@@ -14,11 +14,12 @@ const visits = Array.from({ length: 16 }, (_, i) => ({
   mobile: [38, 37, 40, 52, 50, 46, 30, 19, 14, 14, 15, 33, 40, 33, 35, 37][i],
 }))
 
+const lead = { label: "Ventas", value: "12,4 mil €", trend: { value: "18 %", direction: "up" as const } }
+
 const stats = [
-  { label: "Ventas", value: "12,4 mil €", trend: { value: "18 %", direction: "up" as const }, series: [32, 30, 25, 29, 27, 28, 24, 31, 34, 28, 36] },
-  { label: "Pedidos", value: "214", trend: { value: "12 %", direction: "up" as const }, series: [40, 41, 36, 42, 40, 39, 33, 44, 47, 38, 49] },
-  { label: "Visitas", value: "27,3 mil", trend: { value: "14 %", direction: "down" as const }, series: [50, 49, 44, 51, 48, 46, 41, 45, 40, 38, 39] },
-  { label: "Devoluciones", value: "2,3 %", trend: { value: "9 %", direction: "down" as const, tone: "success" as const }, series: [30, 33, 31, 34, 32, 33, 30, 29, 28, 29, 27] },
+  { label: "Pedidos", value: "214", trend: { value: "12 %", direction: "up" as const } },
+  { label: "Visitas", value: "27,3 mil", trend: { value: "14 %", direction: "down" as const } },
+  { label: "Devoluciones", value: "2,3 %", trend: { value: "9 %", direction: "down" as const, tone: "success" as const } },
 ]
 
 const audience = [
@@ -43,8 +44,19 @@ export default function DashboardTemplate() {
         actions={<Button variant="secondary" onClick={() => toast.success("Datos actualizados")}>Actualizar</Button>}
       />
       <div className="@container flex flex-col gap-8">
-        <section aria-label="Cifras clave" className="grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-4">
-          {stats.map((s) => <StatCard key={s.label} size="sm" description="frente al mes anterior" {...s} />)}
+        <section aria-label="Cifras clave" className="grid items-start gap-6 @3xl:grid-cols-3 @3xl:gap-8">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-muted-foreground">{lead.label}</p>
+            <p className="text-3xl font-bold">{lead.value}</p>
+            <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><TrendBadge {...lead.trend} />frente al mes anterior</p>
+          </div>
+          <DescriptionList variant="divided" className="@3xl:col-span-2">
+            {stats.map((s) => (
+              <DescriptionItem key={s.label} term={s.label}>
+                <span className="flex items-center justify-between gap-4"><span className="font-medium tabular-nums">{s.value}</span><TrendBadge {...s.trend} /></span>
+              </DescriptionItem>
+            ))}
+          </DescriptionList>
         </section>
         <Section divider title="Visitas de hoy" description="Cada hora y media, en las últimas 24 horas.">
           <Chart label="Visitas de hoy" type="line" category="Hora" data={visits} series={[{ key: "desktop", label: "Escritorio" }, { key: "mobile", label: "Móvil" }]} />

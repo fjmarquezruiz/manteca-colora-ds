@@ -4,6 +4,14 @@ Cambios del sistema (Figma y código). La versión es la de `code/manteca-ui`; e
 
 Al publicar cambios: añade una entrada aquí y sube la versión (parche: correcciones; menor: componentes o variantes nuevas y cambios visibles; mayor: cambios que rompen la API).
 
+## 4.2.0 · 2026-12-30
+
+Plantillas más sobrias. Código, fichas y Figma. Sin componentes ni tokens nuevos.
+
+- Datos de ejemplo: fuera «Más vendido», las valoraciones, el número de alumnos y los precios tachados del curso y el producto; opiniones y precios quedan marcados como ejemplo.
+- Paneles: se quitan las filas de Stat Card. `dashboard` destaca las ventas y lista el resto, `dashboard-alert-rail` usa una lista y `dashboard-cohort-funnel` junta las tasas con el embudo.
+- `documentation` cambia las ocho tarjetas por dos listas de enlaces; `contact-form` resume las tres ventajas en una línea.
+
 ## 4.1.0 · 2026-12-29
 
 Las cinco portadas (con galería, a dos columnas, de alta, de búsqueda y con foto de fondo) pasan a ser carteles: foto a sangre, título de 72 px (`7xl/bold`, estilo ya existente), punto de marca y una sola acción. Código, fichas y Figma. Sin componentes ni tokens nuevos.

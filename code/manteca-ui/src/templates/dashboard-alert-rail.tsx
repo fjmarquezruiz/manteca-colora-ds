@@ -4,19 +4,19 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Chart } from "@/components/ui/chart"
+import { DescriptionItem, DescriptionList } from "@/components/ui/description-list"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { PageHeader } from "@/components/ui/page-header"
-import { StatCard } from "@/components/ui/stat-card"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Toaster, toast } from "@/components/ui/toast"
-import { AppShell, Section } from "./app-shell"
+import { AppShell, Section, TrendBadge } from "./app-shell"
 
 const stats = [
-  { label: "Disponibilidad", value: "99,98 %", trend: { value: "0,01 %", direction: "up" as const }, series: [99, 99, 98, 99, 99, 99, 97, 99, 99, 99, 99] },
-  { label: "Errores", value: "1,84 %", trend: { value: "0,9 %", direction: "up" as const, tone: "danger" as const }, series: [12, 14, 11, 13, 12, 22, 14, 13, 26, 15, 18] },
-  { label: "Tiempo de respuesta", value: "512 ms", trend: { value: "84 ms", direction: "up" as const, tone: "danger" as const }, series: [40, 42, 41, 58, 43, 44, 61, 46, 45, 70, 51] },
-  { label: "Pagos aceptados", value: "97,6 %", trend: { value: "0,4 %", direction: "down" as const }, series: [98, 98, 99, 98, 98, 97, 98, 98, 97, 96, 97] },
+  { label: "Disponibilidad", value: "99,98 %", trend: { value: "0,01 %", direction: "up" as const } },
+  { label: "Errores", value: "1,84 %", trend: { value: "0,9 %", direction: "up" as const, tone: "danger" as const } },
+  { label: "Tiempo de respuesta", value: "512 ms", trend: { value: "84 ms", direction: "up" as const, tone: "danger" as const } },
+  { label: "Pagos aceptados", value: "97,6 %", trend: { value: "0,4 %", direction: "down" as const } },
 ]
 
 const hours = ["00:00", "03:00", "06:00", "09:00", "12:00", "15:00", "18:00", "21:00"]
@@ -111,9 +111,15 @@ export default function DashboardAlertRailTemplate() {
           </Section>
         </aside>
         <div className="@container flex min-w-0 flex-col gap-4 lg:col-span-2">
-          <section aria-label="Cifras clave" className="grid gap-4 @xl:grid-cols-2">
-            {stats.map((s) => <StatCard key={s.label} size="sm" description={`frente a ${ranges[range]}`} {...s} />)}
-          </section>
+          <Section title="Ahora" description={`Cambio frente a ${ranges[range]}.`}>
+            <DescriptionList variant="divided">
+              {stats.map((s) => (
+                <DescriptionItem key={s.label} term={s.label}>
+                  <span className="flex items-center justify-between gap-4"><span className="font-medium tabular-nums">{s.value}</span><TrendBadge {...s.trend} /></span>
+                </DescriptionItem>
+              ))}
+            </DescriptionList>
+          </Section>
           <Card size="sm" className="min-w-0">
             <Chart showLabel label="Tiempo de respuesta en milisegundos" type="line" category="Hora" data={latency} series={[{ key: "web", label: "Tienda web" }, { key: "pago", label: "Pago" }]} />
           </Card>
